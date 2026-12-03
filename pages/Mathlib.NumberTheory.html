@@ -27,6 +27,7 @@ window.MathJax = {
  pre{background:#f6f8fa;border:1px solid #e1e4e8;border-radius:6px;padding:.45rem .6rem;overflow:auto;font-size:.8em;white-space:pre-wrap;margin:0}
  pre.lean{background:#fbf8ef;border-color:#ece3c8}
  .text{font-size:.95em;padding-top:.2rem}
+ .text ul{margin:.2rem 0}
  .missing{color:#999;font-style:italic}
  .forced{color:#999;font-size:.75em}
  table.proof{border-collapse:collapse;font-size:.95em;margin:.1rem 0}
@@ -80,7 +81,7 @@ which the buttons at each entry show there, and the check boxes above the entrie
 instance arguments and maps Lean's arithmetic and logic to Informath's base
 (<code>mapping.tsv</code>); the other Mathlib constants are worded by the symbol table
 <code>mathlib.dkgf</code>, whose English wordings Informath also renders in the other languages. Constants without a wording appear as
-$\mathrm{name}$.</p><table class=cov><tr><th>module</th><th>statements</th><th>fully worded, English</th><th>French</th></tr><tr><td><a href="#Mathlib.NumberTheory.Divisors">Mathlib.NumberTheory.Divisors</a></td><td>132</td><td>80</td><td>80</td></tr></table><div class=langs>Show also: <label><input type=checkbox data-lang="Fre"> French</label></div></header>
+$\mathrm{name}$.</p><table class=cov><tr><th>module</th><th>statements</th><th>fully worded, English</th><th>French</th></tr><tr><td><a href="#Mathlib.NumberTheory.Divisors">Mathlib.NumberTheory.Divisors</a></td><td>132</td><td>83</td><td>83</td></tr></table><div class=langs>Show also: <label><input type=checkbox data-lang="Fre"> French</label></div></header>
 <h2 id="Mathlib.NumberTheory.Divisors">Mathlib.NumberTheory.Divisors <a href="https://github.com/leanprover-community/mathlib4/blob/15cf10d19dfd4cdee9602318e271fa3ce99c454d/Mathlib/NumberTheory/Divisors.lean#L1">source</a></h2>
 <div class=entry id="Nat.divisors"><span class=name>Nat.divisors</span><span class="k def">def</span><a class=src href="https://github.com/leanprover-community/mathlib4/blob/15cf10d19dfd4cdee9602318e271fa3ce99c454d/Mathlib/NumberTheory/Divisors.lean#L52">Divisors.lean:52</a><button type=button class=langlink data-lang="Fre" title="show or hide French here">French</button><div class=doc><code>divisors n</code> is the <code>Finset</code> of divisors of <code>n</code>. By convention, we set <code>divisors 0 = ∅</code>.</div><div class="row"><div class=lab>Lean</div><div><pre class=lean>@[oeis A027750]
 def divisors : Finset ℕ := {d ∈ Ico 1 (n + 1) | d ∣ n}</pre></div></div><div class="row"><div class=lab>Dedukti</div><div><details><summary>2 lines</summary><pre>def Nat__divisors : (n : Elem Nat) -&gt; Elem (Finset Nat) :=

@@ -52,6 +52,8 @@ PROOF_TIMEOUT = 300               # seconds for one call of -proof-text in the f
 # of the assumptions, and the variables and hypotheses of a scope in one line
 PROOF_FLAGS = ['-proof-indent', '-proof-goals', '-proof-merge-hypos', '-proof-no-cite']
 TACTIC_LANGUAGES = LANGUAGES     # the languages of the proof texts of tactic proofs
+# many or complex hypotheses etc. as bullet lists, in the statements
+READING_FLAGS = ['-bullet-lists']
 TMP = '.index-'                   # prefix of the temporary files
 OUT = 'out'                       # the directory of the exported modules
 
@@ -189,7 +191,7 @@ def verbal_readings(dk, table, langs, force=False, timeout=None):
     """Dedukti name -> language -> reading, the languages in one call; with
     a timeout, subprocess.TimeoutExpired if the call takes longer."""
     r = subprocess.run([RUN, '-json', '-no-back-to-dedukti', '-languages=' + ','.join(langs),
-                        '-add-symboltables=' + table] + (['-force-symbolic'] if force else []) + [dk],
+                        '-add-symboltables=' + table] + READING_FLAGS + (['-force-symbolic'] if force else []) + [dk],
                        capture_output=True, text=True, timeout=timeout)
     if r.returncode:
         raise RuntimeError(r.stderr[-500:])
@@ -401,7 +403,7 @@ def main():
 
     # the readings of the same statements with the same table are kept (a
     # reading of all can take hours when it has to go in chunks)
-    key = hashlib.sha1((open(all_stmts).read() + open(verbal).read() + ','.join(FAST_LANGUAGES)).encode()).hexdigest()
+    key = hashlib.sha1((open(all_stmts).read() + open(verbal).read() + ','.join(FAST_LANGUAGES + READING_FLAGS)).encode()).hexdigest()
     cache = INDEX + '.verbal-cache.json'  # beside the index: the TMP files are removed at the end
     cached = json.load(open(cache)) if os.path.exists(cache) else {}
     if cached.get('key') == key:

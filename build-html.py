@@ -173,6 +173,7 @@ STYLE = """
  pre{background:#f6f8fa;border:1px solid #e1e4e8;border-radius:6px;padding:.45rem .6rem;overflow:auto;font-size:.8em;white-space:pre-wrap;margin:0}
  pre.lean{background:#fbf8ef;border-color:#ece3c8}
  .text{font-size:.95em;padding-top:.2rem}
+ .text ul{margin:.2rem 0}
  .missing{color:#999;font-style:italic}
  .forced{color:#999;font-size:.75em}
  table.proof{border-collapse:collapse;font-size:.95em;margin:.1rem 0}
