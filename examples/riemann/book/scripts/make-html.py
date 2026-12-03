@@ -59,6 +59,7 @@ details{display:inline}summary{cursor:pointer;color:#555;display:inline}
 .thm{border-left:3px solid #1F4E79;padding:.3em .9em;margin:1em 0;background:#f7f9fc}
 .m{color:#777;font-size:.85em}li{margin:.2em 0}
 .reading,.thm{overflow-x:auto;overflow-y:hidden}
+.reading ul,.thm ul{margin:.2em 0}
 """
 
 
@@ -119,6 +120,13 @@ def source_head(d):
     return (text[:m.start()] if m else text).strip()
 
 
+def reading_html(text):
+    """A reading, with its bullet lists (RunInformath -bullet-lists)."""
+    t = html.escape(text, quote=False)
+    t = t.replace('\\begin{itemize}', '<ul>').replace('\\end{itemize}', '</ul>')
+    return re.sub(r'\\item\b\s*', '<li>', t)
+
+
 def anchor(name):
     return re.sub(r"[^A-Za-z0-9_.'-]", lambda m: '_%x_' % ord(m.group(0)), name)
 
@@ -165,7 +173,7 @@ def claim(name, title, deps, readings, where, prefix=''):
     path = (d.get('module') or 'Main').replace('.', '/')
     return ('<div class=thm><b>%s.</b> %s<div class=src><a href="%s">src/%s.lean: %s</a> &middot; '
             '<a href="%spages/%s#%s">in the book</a></div></div>'
-            % (html.escape(title), html.escape(rd.get('Eng', ''), quote=False), GRH_URL % (path, d.get('line') or 1),
+            % (html.escape(title), reading_html(rd.get('Eng', '')), GRH_URL % (path, d.get('line') or 1),
                html.escape(path), html.escape(name), prefix, page(where.get(name, '')), anchor(name)))
 
 
@@ -217,7 +225,7 @@ def main():
                  % (d['kind'], anchor(x), kind, mi, num,
                     GRH_URL % (path, d['line'] or 1), html.escape(path), html.escape(x))]
             if rd.get('Eng'):
-                e.append('<div class=reading>%s</div>' % html.escape(rd['Eng'], quote=False))
+                e.append('<div class=reading>%s</div>' % reading_html(rd['Eng']))
             elif inst:
                 e.append('<div class=reading><span class=lean>%s</span></div>' % html.escape(source_head(d)))
             else:

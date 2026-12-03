@@ -16,3 +16,4 @@ details{display:inline}summary{cursor:pointer;color:#555;display:inline}
 .thm{border-left:3px solid #1F4E79;padding:.3em .9em;margin:1em 0;background:#f7f9fc}
 .m{color:#777;font-size:.85em}li{margin:.2em 0}
 .reading,.thm{overflow-x:auto;overflow-y:hidden}
+.reading ul,.thm ul{margin:.2em 0}
