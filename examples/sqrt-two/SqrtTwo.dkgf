@@ -1,0 +1,4 @@
+#COERCION Nat__cast 2
+#COERCION Int__cast 2
+#COERCION Rat__cast 2
+#HIDE abs 1
