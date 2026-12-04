@@ -16,6 +16,9 @@ Pipeline (grh-lean cloned to `~/claude/grh-lean`, built in `grh-compact`):
     INFORMATH_ROOT=$HOME/claude/informath python3 scripts/read-modules.py work/index.json <modules>
     python3 scripts/make-html.py                        # index.html, pages/
 
+After a change in the tables, `scripts/read-claims.py` reads only the claims of
+`index.html` again (half a minute), before `make-html.py`.
+
 `grh.dkgf` is the hand-written symbol table of the project's central notions;
 `grh-names.dkgf` is generated from the names of the declarations. `preface.html` is
 the hand-written preface included in `index.html`.

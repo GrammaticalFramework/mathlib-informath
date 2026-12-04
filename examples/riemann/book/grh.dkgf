@@ -56,7 +56,7 @@ ENat__toNat : $#1$
 # the claims: the theorems of Challenge state these propositions by name only;
 # their statements are read with the definitions unfolded (Export.lean)
 #UNFOLD_STATEMENT RiemannHypothesis RiemannZetaZerosOnLine DirichletLNonvanishingRightOfHalf DirichletLZerosOnLine PrimitiveDirichletLZerosOnLine
-Complex__re : "the real part of #1" | $\operatorname{Re} #1$
+Complex__re : "the real part of #1" | $\Re #1$
 
 ## the central notions of grh-lean (src/New/Data, src/Lib/...), from their
 ## definitions and source comments; #k counts the shown (explicit) arguments
@@ -160,3 +160,17 @@ Filter__FrequentlyAtTop : AdverbPropBinder frequently_Adverb | \FilterFrequently
 #MACRO \newcommand{\FilterFrequentlyAtTop}[2]{\exists^{\mathrm{f}} #1 \to \infty,\ #2}
 # in words wherever a sentence allows it, the macros only inside formulas
 #VERBAL Filter__Eventually Filter__Frequently Filter__EventuallyAtTop Filter__EventuallyCofinite Filter__EventuallyNhds Filter__EventuallyAe Filter__FrequentlyAtTop
+
+## Mathlib notation that the generated names (grh-names.dkgf) would hide: the
+## forms of mathlib.dkgf
+
+Neg__neg : "the negation of #1" | $-#1$
+Inv__inv : "the inverse of #1" | ${#1}^{-1}$
+Membership__mem : "#2 is an element of #1" | $#2 \in #1$
+HSMul__hSMul : $#1 \cdot #2$
+IsUnit : "#1 is a unit"
+Subtype__val : $#1$
+
+# products without a sign, equations as formulas
+times : times_Term
+Eqt : equalset_Adj2 [2,3] | Eq_Compar [2,3]
