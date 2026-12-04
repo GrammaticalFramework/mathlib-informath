@@ -171,6 +171,9 @@ HSMul__hSMul : $#1 \cdot #2$
 IsUnit : "#1 is a unit"
 Subtype__val : $#1$
 
+# "let s \in C", not "let s be a complex"
+Complex : $\mathbb{C}$
+
 # products without a sign, equations as formulas
 times : times_Term
-Eqt : equalset_Adj2 [2,3] | Eq_Compar [2,3]
+Eqt : Eq_Compar [2,3]
