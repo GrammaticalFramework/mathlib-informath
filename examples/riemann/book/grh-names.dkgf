@@ -5449,7 +5449,7 @@ Filling__amplitudeAbs__in_6 : $\operatorname{amplitudeAbs}(#1, #2, #3, #4)$
 Filling__amplitudeSum__in_6 : $\operatorname{amplitudeSum}(#1, #2, #3, #4, #5)$
 Filling__besselKernel__in_6 : $\operatorname{besselKernel}(#1, #2, #3)$
 HomogeneousLocalization__Away__isLocalizationElem__in_7 : "the element of #2 and #3"
-Inner__inner__in : $\operatorname{inner}(#1, #3, #4)$
+Inner__inner__in : $\langle #3, #4 \rangle$
 IsCrystalline__in_11 : $\operatorname{IsCrystalline}(#2)$
 IsLocalGalois__in_8 : $\operatorname{IsLocalGalois}(#1, #2, #4)$
 IsPotCrys__in_13 : $\operatorname{IsPotCrys}(#2)$
@@ -5461,7 +5461,6 @@ LinearMap__restrictScalars__in_9_10 : "the scalar restriction of #1 and #4" | $\
 Matrix__PosDef__in_4 : "#2 is a positive part"
 MeasureTheory__Measure__addHaarMeasure__in_5 : "the Haar measure on the locally compact additive group of #2" | $\mathop{\mathrm{addHaarMeasure}}(#2)$
 Metric__ball__in : $B(#2, #3)$
-Norm__norm__in : $\operatorname{norm}(#2)$
 PlaceEmbedding___u3a6___in : $\Phi(#2)$
 TensorProduct__in_8 : "tensor product of #2 and #3" | $\mathop{\mathrm{TensorProduct}}(#1, #2, #3)$
 actionRep__in_10 : $\operatorname{actionRep}(#1, #2, #4)$
