@@ -27,6 +27,8 @@ def load(name, path):
     return m
 
 
+sys.path.insert(0, HERE)
+from selfnames import rename_self
 dry = '-n' in sys.argv[1:]
 sys.argv = [sys.argv[0]]
 html = load('make_html', os.path.join(HERE, 'make-html.py'))
@@ -40,7 +42,7 @@ hides = sorted({os.path.join(EXPORT, d['module'] + '-hide.dkgf') for d in index[
 tables = [os.path.join(MI, t) for t in bi.TABLES] + [os.path.join(HERE, '..', t) for t in ('grh-names.dkgf', 'grh.dkgf')]
 bi.TABLE = bi.write('table.dkgf', ''.join(open(t).read() + '\n' for t in tables + hides if os.path.exists(t)))
 verbal = bi.verbal_table()
-dk = bi.write('claims.dk', '\n\n'.join((d['dedukti'].split(' :=')[0].rstrip('. \n').removeprefix('thm ') + '.' if d['kind'] == 'theorem' else d['dedukti'].strip())
+dk = bi.write('claims.dk', '\n\n'.join(rename_self(d['dedukti'].split(' :=')[0].rstrip('. \n').removeprefix('thm ') + '.' if d['kind'] == 'theorem' else d['dedukti'].strip())
                                       for d in claims) + '\n')
 readings = bi.verbal_readings(dk, verbal, ['Eng'])
 
