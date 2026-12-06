@@ -508,10 +508,29 @@ def main():
             continue
         one = write('forced.dk', '\n\n'.join(blocks[d['lean']] for d in missing) + '\n')
         if modes == FAST_LANGUAGES:
-            got = (lambda v: {d['lean']: v.get(d['dk'], {}) for d in missing})(
-                verbal_readings(one, verbal, FAST_LANGUAGES, True))
+            try:
+                v = verbal_readings(one, verbal, FAST_LANGUAGES, True)
+            except RuntimeError:
+                # RunInformath fails on one of them: each alone, without those it fails on
+                v = {}
+                for d in missing:
+                    try:
+                        v.update(verbal_readings(write('forced1.dk', blocks[d['lean']] + '\n'),
+                                                 verbal, FAST_LANGUAGES, True))
+                    except RuntimeError:
+                        print('forced reading failed:', d['lean'], flush=True)
+            got = {d['lean']: v.get(d['dk'], {}) for d in missing}
         elif modes == ['formula']:
-            got = {k: {'formula': v} for k, v in formulas(one, missing, True).items()}
+            try:
+                fs = formulas(one, missing, True)
+            except RuntimeError:
+                fs = {}     # as above: each alone
+                for d in missing:
+                    try:
+                        fs.update(formulas(write('forced1.dk', blocks[d['lean']] + '\n'), [d], True))
+                    except RuntimeError:
+                        print('forced formula failed:', d['lean'], flush=True)
+            got = {k: {'formula': v} for k, v in fs.items()}
         else:
             lang = modes[0]
             fb = {d['lean']: (d['dk'], blocks[d['lean']]) for d in missing}
