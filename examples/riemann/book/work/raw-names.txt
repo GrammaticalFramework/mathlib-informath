@@ -48,6 +48,7 @@ AddMonoidHom__id
 AddMonoidHom__liftOfSurjective
 AddMonoidHom__liftOfSurjective__app
 AddMonoidHom__mapMatrix
+AddMonoidHom__map_zero
 AddMonoidHom__mk
 AddMonoidHom__mk'
 AddMonoidHom__mul
@@ -586,6 +587,7 @@ ContinuousLinearMap__restrictScalars
 ContinuousLinearMap__toLinearMap
 ContinuousLinearMap__toLinearMap_u2081__u2082_
 ContinuousLinearMap__toLinearMap_u2081__u2082___app
+ContinuousMap
 ContinuousMap__evalCLM
 ContinuousMap__mk
 ContinuousMonoidHom
@@ -698,6 +700,7 @@ Data__heckeOperator___proof_1
 Data__heckeOperator___proof_6
 Data__heckeOperator___proof_7
 Data__iotaAtLevel
+Data__iotaAtLevel___proof_3
 Data__iotaAtLevel__app
 Data__iotaPlus
 Data__iotaPlus___proof_2
@@ -771,6 +774,7 @@ DiscreteModule__cartierDual___proof_6
 DiscreteModule__cartierDual___proof_7
 DiscreteModule__cartierDual___proof_8
 DiscreteModule__coboundary
+DiscreteModule__coboundary___proof_1
 DiscreteModule__coboundary__app
 DiscreteModule__const___proof_1
 DiscreteModule__continuous
@@ -1036,6 +1040,7 @@ Finsupp__lsingle
 Finsupp__lsum
 Finsupp__lsum__app
 Finsupp__mapDomain
+Finsupp__mapRange
 Finsupp__mapRange__linearMap
 Finsupp__multinomial
 Finsupp__sum
@@ -1287,6 +1292,7 @@ HodgeTest__withIndex___proof_7
 Homeomorph__sumArrowHomeomorphProdArrow
 Homeomorph__symm
 Homeomorph__symm__app
+HomogeneousLocalization__Away__isLocalizationElem__in_7
 Ideal
 IdealFamily__atSection___proof_1
 IdealFamily__botLocus___proof_1
@@ -1368,6 +1374,7 @@ IsCompletionEmb__on
 IsConjApart__star_ne
 IsCoprime
 IsCutBessel__toRealPlaceSizes
+IsCyclotomicExtension__autEquivPow
 IsDedekindDomain__HeightOneSpectrum
 IsDedekindDomain__HeightOneSpectrum__adicCompletion__equiv
 IsDedekindDomain__HeightOneSpectrum__intValuation
@@ -1524,6 +1531,7 @@ Lg
 Lift__AdicBasis__coord
 Lift__AdicBasis__coord__app
 Lift__Chart___u3c6_
+Lift__Chart___u3c6____proof_2
 Lift__Chart___u3c6___app
 Lift__Chart__ainfToBPlus
 Lift__Chart__ainfToBPlus__app
@@ -1924,6 +1932,7 @@ ModuleCat__carrier
 ModuleCat__of
 ModuleCat__ofHom
 ModuleObj__on
+Module__Basis__baseChange
 Module__Basis__constr
 Module__Basis__constr__app
 Module__Basis__coord
@@ -1993,6 +2002,7 @@ MonoidHom__mk'
 MonoidHom__mrange
 MonoidHom__mulSingle
 MonoidHom__ofClass
+MonoidHom__ofInjective
 MonoidHom__pi
 MonoidHom__prod
 MonoidHom__prodMap
@@ -2039,6 +2049,8 @@ MulEquiv__mk
 MulEquiv__ofBijective
 MulEquiv__piUnits
 MulEquiv__prodComm
+MulEquiv__prodUnits
+MulEquiv__subgroupCongr
 MulEquiv__symm
 MulEquiv__symm__app
 MulEquiv__toEquiv
@@ -2262,8 +2274,10 @@ PadicTest__structMap_twist
 PadicTest__structureMap
 PadicTest__structureMap__app
 PadicTest__thetaGeneric
+PadicTest__thetaGeneric___proof_5
 PadicTest__thetaGeneric__app
 PadicTest__thickeningProj
+PadicTest__thickeningProj___proof_3
 PadicTest__thickeningProj__app
 PadicTest__tiltPiEquiv___proof_6
 PadicTest__tilt___proof_2
@@ -2468,6 +2482,7 @@ QZChar__ofZModCocycle__app
 QZChar__symmetrise___proof_2
 QZChar__toHom___proof_1
 QZ__expUnit
+QZ__expUnit___proof_5
 QZ__expUnit__app
 QZ__mk
 QZ__mk__app
@@ -2863,6 +2878,7 @@ Submodule__orthogonalProjectionOnto
 Submodule__pi
 Submodule__quotientRel
 Submodule__restrictScalars
+Submodule__spanSingleton
 Submodule__span_singleton_le_iff_mem___simp_1
 Submodule__starProjection
 Submodule__starProjection__app
@@ -2984,6 +3000,7 @@ TimesBNat__natWithShift___proof_1
 TimesBNat__natWithShift___proof_2
 TimesBNat__shiftEnd
 TimesBNat__shiftEnd__app
+TopCat__Presheaf__germ
 TopCat__Presheaf__stalk
 TopologicalAbelianization
 TopologicalSpace
@@ -3780,7 +3797,9 @@ frobData
 frobEnd
 frobEnd__app
 frobEnd_bijective
+frobModPd___proof_5
 frobPow___proof_1
+frobenius
 frobeniusEquiv
 frobenius_congr
 funext
@@ -4006,6 +4025,7 @@ integralFormsAt___proof_8
 integratedRep
 integratedRep__app
 intertwines
+invMonoidHom
 invTransposeGL
 invTransposeGL___proof_1
 invTransposeGL___proof_2
@@ -4119,6 +4139,7 @@ level_eq
 level_ne_zero
 level_notMem
 levi___proof_1
+levi___proof_2
 lg
 liftIntegralFn
 liftIntegralFn___proof_1
@@ -4251,6 +4272,7 @@ model
 moduleCompletion___proof_6
 moduleCompletion___proof_7
 modulusResidue
+modulusResidue___proof_2
 modulusResidue__app
 mostFrobenii___proof_1
 mostFrobenii___proof_2
@@ -4278,6 +4300,7 @@ normAbsChar
 normAbsChar___proof_1
 normAbsChar___proof_2
 normAbsChar__app
+normHom
 norm_eq_one
 norm_map
 norm_piG
@@ -4420,6 +4443,7 @@ pointsToBase___proof_1
 polyOfCoeffs
 polyOfCoeffs__app
 polyVector
+polyVector___proof_1
 polyVector__app
 posBlockEmb
 posBlockEmb___proof_1
@@ -4442,6 +4466,7 @@ primitive
 primitiveRoots
 principalIdele
 principalIdele__app
+principalLevel___proof_2
 principal_sup_idelesUnitOff
 proIwahori___proof_3
 projLinePow___proof_1
@@ -4504,6 +4529,7 @@ realVec__app
 realWeil
 realWeil__app
 reduceAt
+reduceAt___proof_3
 reduceAt__app
 reduceGL
 reduceGL__app
@@ -4570,6 +4596,7 @@ rootPowHom___proof_4
 rootPowHom___proof_5
 rootSystems__atOne___proof_1
 rowBudget___proof_3
+rowStabilizer___proof_1
 rowSubst
 rowSubst__app
 s_le
@@ -4883,6 +4910,7 @@ unitModulus___proof_2
 unitPoints___proof_1
 unitSeries
 unitary
+unitaryLevel___proof_1
 unitaryLie___proof_1
 unitaryLie___proof_2
 unitaryLie___proof_3

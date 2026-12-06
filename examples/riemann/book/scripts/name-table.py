@@ -205,6 +205,24 @@ for c, t in sorted(types.items()):
         out.append('%s : $%s(%s)$' % (c, op, ', '.join(ks)))
     else:
         out.append('%s : $%s$' % (c, op))
+# a constant of Mathlib with words of its own in mathlib-informath's tables
+# ("finite type", "the spectrum of #1") keeps them, with the name only as the
+# notation where words do not fit (in a formula: \mathrm{Spec} (R) otherwise);
+# as \mathop{\mathrm{Spec}}, which build-index.py's verbal_table keeps (it
+# drops the \operatorname{...} alternatives of the entries with words)
+words = {}
+for t in ['definitions.dkgf', 'mathlib.dkgf', 'structures.dkgf']:
+    for l in open(os.path.join(_MI, t)):
+        m = re.match(r"([A-Za-z_][\w']*) : (.*)", l.rstrip('\n'))
+        if m:
+            words[m.group(1)] = m.group(2).strip()
+merged = 0
+for i, l in enumerate(out[1:], 1):
+    c, e = l.split(' : ', 1)
+    if c not in project and re.fullmatch(r'"[^"]*"', words.get(c, '')):
+        out[i] = '%s : %s | %s' % (c, words[c], re.sub(r'\\operatorname\{([^}]*)\}', r'\\mathop{\\mathrm{\1}}', e))
+        merged += 1
+print(merged, 'of them keep the words of mathlib-informath, with the name as notation')
 # the hand-written entries must have one #k per shown argument
 arity = {}
 for l in out[1:]:
@@ -287,6 +305,7 @@ for c, t in sorted(apptypes.items()):
         continue
     points = ', '.join('#%d' % k for k in range(nb + 1, n + 1))
     e = entry.get(base, '')
+    e = re.sub(r'^"[^"]*" \| (\$.*\$)$', r'\1', e)     # the notation of an entry with words
     if e.startswith('$') and e.endswith('$') and max([int(k) for k in re.findall(r'#(\d+)', e)] or [0]) <= nb:
         b = e[1:-1].strip()
         simple = re.fullmatch(r'\\?[A-Za-z]+(\{[A-Za-z]+\})?|\\[a-z]+\{[^{}]*\}|#\d+', b)

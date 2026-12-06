@@ -177,3 +177,22 @@ Complex : $\mathbb{C}$
 # products without a sign, equations as formulas
 times : times_Term
 Eqt : Eq_Compar [2,3]
+
+## frequent constants of Mathlib with no entry in mathlib-informath (their
+## generated entries are names); #k counts the shown arguments
+
+Sum : $#1 \oplus #2$
+Unit : $\{\ast\}$
+autoParam : $#1$
+optParam : $#1$
+Norm__norm__in : $\| #2 \|$
+Inner__inner : $\langle #2, #3 \rangle$
+Sigma : $\Sigma\, #1$
+IsAlgClosed : "#1 is algebraically closed"
+Opposite__op : ${#1}^{\mathrm{op}}$
+Matrix__fromBlocks : $\begin{pmatrix} #1 & #2 \\ #3 & #4 \end{pmatrix}$
+Matrix__fromCols : $\begin{pmatrix} #1 & #2 \end{pmatrix}$
+unitary : $\mathrm{U}(#1)$
+InnerProductSpace : "#2 is an inner product space over #1"
+# (not "#1 is measure preserving from #2 to #3", "#1 acts on the ring #2":
+# RunInformath fails on measurePreserving_count, smul_frobEnd with them)
