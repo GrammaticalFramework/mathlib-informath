@@ -194,5 +194,6 @@ Matrix__fromBlocks : $\begin{pmatrix} #1 & #2 \\ #3 & #4 \end{pmatrix}$
 Matrix__fromCols : $\begin{pmatrix} #1 & #2 \end{pmatrix}$
 unitary : $\mathrm{U}(#1)$
 InnerProductSpace : "#2 is an inner product space over #1"
-# (not "#1 is measure preserving from #2 to #3", "#1 acts on the ring #2":
-# RunInformath fails on measurePreserving_count, smul_frobEnd with them)
+# (words that Informath's grammar parses: not "acts on", "is measure preserving")
+MulSemiringAction : "#2 is a ring with an action of #1"
+MeasureTheory__MeasurePreserving : "#1 is a measure preserving map with respect to #2 and #3"

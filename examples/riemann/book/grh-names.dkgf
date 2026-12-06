@@ -63,6 +63,7 @@ AddSubgroup__IsOpen : $\operatorname{IsOpen}(#1)$
 AddSubgroup__addSubgroupOf : "the additive subgroup of #1 and #2" | $\mathop{\mathrm{addSubgroupOf}}(#1, #2)$
 AddSubgroup__comap : "the preimage of #1 and #2" | $\mathop{\mathrm{comap}}(#1, #2)$
 AddSubgroup__inclusion : "the inclusion homomorphism of #1" | $\mathop{\mathrm{inclusion}}(#1)$
+AddSubgroup__index : "the index of #1" | $\mathop{\mathrm{index}}(#1)$
 AddSubgroup__map : "the map of #1 and #2" | $\mathop{\mathrm{map}}(#1, #2)$
 AddSubgroup__mk : $\operatorname{mk}(#1, #2)$
 AddSubgroup__ofSub : "the additive subgroup of #1" | $\mathop{\mathrm{ofSub}}(#1, #2, #3)$
@@ -188,6 +189,7 @@ AnalyticFamily__mk : $\operatorname{mk}$
 AnalyticFamily__reflection : $\operatorname{reflection}(#1, #2)$
 AnalyticFamily__torus : $\operatorname{torus}(#1, #2)$
 AnalyticOnNhd : $\operatorname{AnalyticOnNhd}(#1, #2, #3)$
+ArithmeticFunction__vonMangoldt__residueClass : "the residue class of #1 and #2" | $\mathop{\mathrm{residueClass}}(#1, #2)$
 ArrowPair : $\operatorname{ArrowPair}(#1, #2, #3, #4, #5)$
 ArrowPair__embX : $\operatorname{embX}$
 ArrowPair__finEval : $\operatorname{finEval}(#1)$
@@ -309,7 +311,7 @@ CMBase : $\operatorname{CMBase}(#1)$
 CMBase__mk : $\operatorname{mk}$
 CMBase__v_u2080_ : $v_{0}$
 CMLattice : $\operatorname{CMLattice}(#1)$
-CMLattice___u39b_ : $\Lamda(#1)$
+CMLattice___u39b_ : $\Lambda(#1)$
 CMLattice___u3b8_ : $\theta(#1, #2)$
 CMLattice__a_u2081_ : $a_{1}(#1)$
 CMLattice__galConjugate : $\operatorname{galConjugate}(#1, #2)$
@@ -594,6 +596,7 @@ Comparison__trans : $\operatorname{trans}(#1, #2)$
 CompleteSplitting : $\operatorname{CompleteSplitting}(#1, #2)$
 CompleteSplitting__lagrangian : $\operatorname{lagrangian}(#1)$
 ComplexPoint : $\operatorname{ComplexPoint}(#1)$
+Complex__Gamma_u211d_ : "the Gamma of #1" | $\mathop{\mathrm{Gammaℝ}}(#1)$
 Complex__I : $I$
 Complex__commRing : $\operatorname{commRing}$
 Complex__conjCLE : $\operatorname{conjCLE}$
@@ -1039,9 +1042,11 @@ DifferentiableAt : "#2 is differentiable at #3" | $\mathop{\mathrm{Differentiabl
 DifferentiableAtU : $\operatorname{DifferentiableAtU}(#1, #2)$
 DirectSum__instAddCommMonoid : $\operatorname{instAddCommMonoid}(#1, #2)$
 DirectSum__lmap : $\operatorname{lmap}(#1)$
+DirectSum__map : "the map of #1" | $\mathop{\mathrm{map}}(#1)$
 DirectSum__of : $\operatorname{of}(#1, #2)$
 DirichletCharacter : "Dirichlet character of #1 and #2" | $\mathop{\mathrm{DirichletCharacter}}(#1, #2)$
 DirichletCharacter__LFunctionTrivChar_u2081_ : "the function trivial characteristic of #1 and #2" | $\mathop{\mathrm{LFunctionTrivChar}}_{1}(#1)$
+DirichletCharacter__gammaFactor : "the Gamma factor of #1 and #2" | $\mathop{\mathrm{gammaFactor}}(#1, #2)$
 DirichletLNonvanishingRightOfHalf : $\operatorname{DirichletLNonvanishingRightOfHalf}$
 DirichletLZerosOnLine : $\operatorname{DirichletLZerosOnLine}$
 DiscreteModule : $\operatorname{DiscreteModule}(#1, #2)$
@@ -1142,6 +1147,7 @@ Equiv__prodCongr : "the product congruence of #1 and #2" | $\mathop{\mathrm{prod
 Equiv__prodSumDistrib : $\operatorname{prodSumDistrib}(#1, #2, #3)$
 Equiv__prodUnique : $\operatorname{prodUnique}(#1, #2)$
 Equiv__refl : "the identity of #1" | $\mathop{\mathrm{refl}}(#1)$
+Equiv__sigmaFiberEquiv : "the sigma fiber equivalence of #1" | $\mathop{\mathrm{sigmaFiberEquiv}}(#1)$
 Equiv__subtypeEquiv : "the subtype equivalence of #1 and #2" | $\mathop{\mathrm{subtypeEquiv}}(#1, #2)$
 Equiv__subtypeUnivEquiv : "the subtype universal set equivalence of #1" | $\mathop{\mathrm{subtypeUnivEquiv}}(#1)$
 Equiv__sumAssoc : "the sum associator of #2 and #3" | $\mathop{\mathrm{sumAssoc}}(#1, #2, #3)$
@@ -1360,6 +1366,7 @@ Finset__Ioo : "the open interval of #1 and #2" | $\mathop{\mathrm{Ioo}}(#1, #2)$
 Finset__StarStable : $\operatorname{StarStable}(#1)$
 Finset__attach : $\operatorname{attach}(#1)$
 Finset__biUnion : $\operatorname{biUnion}(#1, #2)$
+Finset__expect : "the expectation of #1 and #2" | $\mathop{\mathrm{expect}}(#1, #2)$
 Finset__finsuppAntidiag : $\operatorname{finsuppAntidiag}(#1, #2)$
 Finset__image_u2082_ : "the image of #2 and #3" | $\mathop{\mathrm{image}}_{2}(#1, #2, #3)$
 Finset__lcm : "the least common multiple of #1 and #2" | $\mathop{\mathrm{lcm}}(#1, #2)$
@@ -1466,7 +1473,7 @@ GalSemidirect : $\operatorname{GalSemidirect}(#1, #2, #3)$
 Gauge : $\operatorname{Gauge}(#1)$
 GaugeLe : $\operatorname{GaugeLe}(#1, #2, #3)$
 Gauge__HasFibreBound : $\operatorname{HasFibreBound}(#1, #2, #3, #4, #5)$
-Gauge___u39b_ : $\Lamda(#1)$
+Gauge___u39b_ : $\Lambda(#1)$
 Gauge__amplitude_support_and_plancherel___auto_1 : $\operatorname{\_auto\_1}$
 Gauge__floorConst : $\operatorname{floorConst}(#1, #2)$
 Gauge__floorMassLe_of_chart___auto_1 : $\operatorname{\_auto\_1}$
@@ -1769,11 +1776,13 @@ Ideal__Quotient__semiring : $\operatorname{semiring}(#1)$
 Ideal__ResidueField : "residue field of #1" | $\mathop{\mathrm{ResidueField}}(#1)$
 Ideal__comap : "the preimage of #2 under #1" | $\mathop{\mathrm{comap}}(#1, #2)$
 Ideal__inertia : "the inertia of #1 and #2" | $\mathop{\mathrm{inertia}}(#1, #2)$
+Ideal__inertiaDeg : "the inertia degree of #1 and #2" | $\mathop{\mathrm{inertiaDeg}}(#1, #2)$
 Ideal__map : "the map of #1 and #2" | $\mathop{\mathrm{map}}(#1, #2)$
 Ideal__ofList : "the ideal generated by a list of elements of #1" | $\mathop{\mathrm{ofList}}(#1)$
 Ideal__primeCompl : "the complement of #1" | $\mathop{\mathrm{primeCompl}}(#1)$
 Ideal__quotientMap : "the quotient map of #1 and #2" | $\mathop{\mathrm{quotientMap}}(#1, #2, #3)$
 Ideal__radical : "the radical of #1" | $\mathop{\mathrm{radical}}(#1)$
+Ideal__ramificationIdx : "the ramification index of #1 and #2" | $\mathop{\mathrm{ramificationIdx}}(#1, #2)$
 Ideal__span : "the span of #1" | $\mathop{\mathrm{span}}(#1)$
 Ideal__torsionOf : "the torsion of #3" | $\mathop{\mathrm{torsionOf}}(#1, #2, #3)$
 Ideal__under : $\operatorname{under}(#1, #2)$
@@ -1930,6 +1939,7 @@ IsCyclotomicExtension__autEquivPow : "the automorphism equivalence power of #1 a
 IsDedekindDomain__HeightOneSpectrum : "height one spectrum of #1" | $\mathop{\mathrm{HeightOneSpectrum}}(#1)$
 IsDedekindDomain__HeightOneSpectrum__adicCompletion__equiv : "the equivalence of #1 and #2" | $\mathop{\mathrm{equiv}}(#1, #2)$
 IsDedekindDomain__HeightOneSpectrum__asIdeal : $\operatorname{asIdeal}(#1)$
+IsDedekindDomain__HeightOneSpectrum__comap : "the preimage of #1 and #3" | $\mathop{\mathrm{comap}}(#1, #2, #3)$
 IsDedekindDomain__HeightOneSpectrum__mk : $\operatorname{mk}(#1, #2, #3)$
 IsDedekindDomain__HeightOneSpectrum__under : $\operatorname{under}(#1, #2)$
 IsDedekindDomain__HeightOneSpectrum__valuation : "the valuation of #1 and #2" | $\mathop{\mathrm{valuation}}(#1, #2)$
@@ -2203,6 +2213,7 @@ Kf__reduceFamily : $\operatorname{reduceFamily}(#1)$
 KoszulExact : $\operatorname{KoszulExact}(#1, #2)$
 Kw : $\operatorname{Kw}(#1, #2)$
 LE__le__hom : "the homomorphism of #1" | $\mathop{\mathrm{hom}}(#1)$
+LSeries : "the series of #1 and #2" | $\mathop{\mathrm{LSeries}}(#1, #2)$
 LSeriesHasSum : $\operatorname{LSeriesHasSum}(#1, #2, #3)$
 LValueData : $\operatorname{LValueData}(#1, #2)$
 LValueData___u3bc_ : $\mu(#1)$
@@ -2696,6 +2707,7 @@ Matrix__toSquareBlock : "the square block of #2 and #3" | $\mathop{\mathrm{toSqu
 Matrix__toSquareBlockProp : $\operatorname{toSquareBlockProp}(#1, #2)$
 Matrix__trace : "the trace of #1" | $\mathop{\mathrm{trace}}(#1)$
 Matrix__traceLinearMap : "the trace linear map of #2 and #3" | $\mathop{\mathrm{traceLinearMap}}(#1, #2, #3)$
+Matrix__transvection : "the transvection of #2 and #3" | $\mathop{\mathrm{transvection}}(#1, #2, #3)$
 Matrix__unitaryGroup : "the unitary group of #1 and #2" | $\mathop{\mathrm{unitaryGroup}}(#1, #2)$
 Matrix__vandermonde : $\operatorname{vandermonde}(#1)$
 Matrix__vec : "the vector of #1 and #2" | $\mathop{\mathrm{vec}}(#1)$
@@ -2914,6 +2926,7 @@ MvPolynomial__bind_u2081_ : $\operatorname{bind}_{1}(#1)$
 MvPolynomial__coeToMvPowerSeries__algHom : "the algebra homomorphism of #1" | $\mathop{\mathrm{algHom}}(#1)$
 MvPolynomial__degreeOf : "the degree of #1 and #2" | $\mathop{\mathrm{degreeOf}}(#1, #2)$
 MvPolynomial__eval : "the evaluation of #1" | $\mathop{\mathrm{eval}}(#1)$
+MvPolynomial__eval_u2082_ : "the evaluation of #2 and #3" | $\mathop{\mathrm{eval}}_{2}(#1, #2, #3)$
 MvPolynomial__homogeneousSubmodule : "the homogeneous submodule of #3" | $\mathop{\mathrm{homogeneousSubmodule}}(#1, #2, #3)$
 MvPolynomial__instModuleSelf : $\operatorname{instModuleSelf}$
 MvPolynomial__map : "the map of #1" | $\mathop{\mathrm{map}}(#1)$
@@ -2973,6 +2986,7 @@ NumberField__InfinitePlace__nrComplexPlaces : $\operatorname{nrComplexPlaces}(#1
 NumberField__IsCMField : $\operatorname{IsCMField}(#1)$
 NumberField__IsCMField__complexConj : "the complex conjugate of #1" | $\mathop{\mathrm{complexConj}}(#1)$
 NumberField__RingOfIntegers__val : "the value of #1" | $\mathop{\mathrm{val}}(#1)$
+NumberField__Units__torsionOrder : "the order of the torsion subgroup of #1" | $\mathop{\mathrm{torsionOrder}}(#1)$
 NumberField__classNumber : "the class number of #1" | $\mathop{\mathrm{classNumber}}(#1)$
 NumberField__discr : "the absolute discriminant of #1" | $\mathop{\mathrm{discr}}(#1)$
 NumberField__instCommRingRingOfIntegers : $\operatorname{instCommRingRingOfIntegers}(#1)$
@@ -3240,6 +3254,7 @@ Polynomial__comp : "the composition of #1 and #2" | $\mathop{\mathrm{comp}}(#1, 
 Polynomial__compRingHom : "the composition ring homomorphism of #1" | $\mathop{\mathrm{compRingHom}}(#1)$
 Polynomial__cyclotomic : $\operatorname{cyclotomic}(#1, #2)$
 Polynomial__degreeLT : $\operatorname{degreeLT}(#1, #2)$
+Polynomial__eval_u2082_ : "the evaluation of #2 and #3" | $\mathop{\mathrm{eval}}_{2}(#1, #2, #3)$
 Polynomial__freeMonic : $\operatorname{freeMonic}(#1, #2)$
 Polynomial__leadingCoeff : "the leading coefficient of #1" | $\mathop{\mathrm{leadingCoeff}}(#1)$
 Polynomial__liftsRing : "the lift ring of #1" | $\mathop{\mathrm{liftsRing}}(#1)$
@@ -3407,6 +3422,7 @@ RestrictedProduct__single : $\operatorname{single}(#1, #2)$
 RiemannZetaZerosOnLine : $\operatorname{RiemannZetaZerosOnLine}$
 Ring : "#1 is a ring" | $\mathop{\mathrm{Ring}}(#1)$
 RingEquiv__ofBijective : "the ring isomorphism of #1 and #2" | $\mathop{\mathrm{ofBijective}}(#1, #2)$
+RingEquiv__refl : "the identity map of #1" | $\mathop{\mathrm{refl}}(#1)$
 RingEquiv__symm : "the inverse of #1" | $\mathop{\mathrm{symm}}(#1)$
 RingEquiv__toEquiv : $\operatorname{toEquiv}(#1)$
 RingEquiv__toMulEquiv : "the multiplicative equivalence of #1" | $\mathop{\mathrm{toMulEquiv}}(#1)$
@@ -3622,7 +3638,7 @@ Space__VacuumExpansion__mk : $\operatorname{mk}$
 Space__VacuumExpansion__multiplier : $\operatorname{multiplier}$
 Space__VacuumExpansion__shift : $\operatorname{shift}(#1, #2)$
 Space___u393_ : $\Gamma(#1)$
-Space___u393_f : $\Gammaf(#1)$
+Space___u393_f : $\Gamma f(#1)$
 Space___u3b8_ : $\theta(#1)$
 Space___u3c9_ : $\omega(#1)$
 Space___u3f1_ : $\varrho(#1, #2)$
@@ -3830,6 +3846,7 @@ Subring__centralizer : "the centralizer of #1" | $\mathop{\mathrm{centralizer}}(
 Subring__closure : "the closure of #1" | $\mathop{\mathrm{closure}}(#1)$
 Subring__comap : "the preimage of #1 and #2" | $\mathop{\mathrm{comap}}(#1, #2)$
 Subring__inclusion : "the inclusion of #1" | $\mathop{\mathrm{inclusion}}(#1)$
+Subring__map : "the map of #1 and #2" | $\mathop{\mathrm{map}}(#1, #2)$
 Subring__matrix : "the matrix of #1" | $\mathop{\mathrm{matrix}}(#1)$
 Subring__mk : $\operatorname{mk}(#1, #2)$
 Subring__subtype : "the subtype of #1" | $\mathop{\mathrm{subtype}}(#1)$
@@ -3974,6 +3991,7 @@ TrivSqZeroExt__fst : "the first component of #1" | $\mathop{\mathrm{fst}}$
 TrivSqZeroExt__fstHom : "the first component homomorphism of #2 and #3" | $\mathop{\mathrm{fstHom}}(#1, #2, #3)$
 TrivSqZeroExt__inl : "the left injection of #1" | $\mathop{\mathrm{inl}}(#1)$
 TrivSqZeroExt__inr : "the right injection of #1" | $\mathop{\mathrm{inr}}(#1)$
+TrivSqZeroExt__kerIdeal : "the kernel ideal of #1 and #2" | $\mathop{\mathrm{kerIdeal}}(#1, #2)$
 TrivSqZeroExt__map : "the map of #1" | $\mathop{\mathrm{map}}(#1)$
 TrivSqZeroExt__semiring : $\operatorname{semiring}$
 TrivSqZeroExt__snd : "the second component of #1" | $\mathop{\mathrm{snd}}(#1)$
@@ -4157,7 +4175,7 @@ _u3a9_ : $\Omega$
 _u3a9___fieldEmb : $\operatorname{\_fieldEmb}$
 _u3b3_ : $\gamma(#1, #2)$
 _u3c7_ : $\chi$
-_u3c8_f : $\psif(#1)$
+_u3c8_f : $\psi f(#1)$
 _ud4_ : $\operatorname{Ô}(#1)$
 abCoker : $\operatorname{abCoker}(#1)$
 abCoker___u3c0_ : $\pi(#1)$
@@ -4713,6 +4731,7 @@ integral_rpow_neg_le_of_layers___auto_7 : $\operatorname{\_auto\_7}$
 integral_skew_product___auto_1 : $\operatorname{\_auto\_1}$
 integratedRep : $\operatorname{integratedRep}(#1, #2)$
 intertwiner : $\operatorname{intertwiner}(#1, #2, #3)$
+intervalIntegral : "the interval integral of #3 and #4" | $\mathop{\mathrm{intervalIntegral}}(#1, #2, #3, #4)$
 invCorner : $\operatorname{invCorner}(#1)$
 invDifferentIdele : $\operatorname{invDifferentIdele}(#1)$
 invFirstRows : $\operatorname{invFirstRows}(#1, #2)$
@@ -4764,6 +4783,7 @@ latticeMeasure : $\operatorname{latticeMeasure}(#1, #2)$
 laurent_split__match_1 : $\operatorname{match\_1}(#1, #2, #3)$
 leadingMinor : $\operatorname{leadingMinor}(#1, #2)$
 leftTranslation : $\operatorname{leftTranslation}$
+legendreSym : "the Legendre symmetric power of #1 and #2" | $\mathop{\mathrm{legendreSym}}(#1, #2)$
 lerayHirsch : $\operatorname{lerayHirsch}(#1, #2)$
 letterMinor : $\operatorname{letterMinor}(#1, #2, #3)$
 letterPoly : $\operatorname{letterPoly}$
@@ -5900,7 +5920,7 @@ WittVector__fontaineTheta__app : $\left(\operatorname{fontaineTheta}(#1, #2)\rig
 WittVector__map__app : $\left(\mathop{\mathrm{map}}(#1)\right)(#2)$
 WittVector__teichmuller__app : $\left(\mathop{\mathrm{teichmuller}}(#1)\right)(#2)$
 _u3c7___app : $\chi(#1)$
-_u3c8_f__app : $\left(\psif(#1)\right)(#2)$
+_u3c8_f__app : $\left(\psi f(#1)\right)(#2)$
 actionRep__app : $\left(\operatorname{actionRep}(#1, #2, #3)\right)(#4)$
 adeleCombination__app : $\left(\operatorname{adeleCombination}(#1)\right)(#2)$
 adeleExtension__app : $\left(\operatorname{adeleExtension}(#1)\right)(#2)$

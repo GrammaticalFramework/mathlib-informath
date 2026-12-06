@@ -107,7 +107,7 @@ def symbol(ch):
         return GREEK_VARIANTS[n]
     m = re.match(r'GREEK (SMALL|CAPITAL) LETTER (\w+)$', n)
     if m:
-        w = m.group(2).lower()
+        w = m.group(2).lower().replace('lamda', 'lambda')   # Unicode's spelling
         if m.group(1) == 'CAPITAL':
             w = w.capitalize()
             if w in ('Alpha', 'Beta', 'Epsilon', 'Zeta', 'Eta', 'Iota', 'Kappa', 'Mu', 'Nu', 'Omicron', 'Rho', 'Tau', 'Chi'):
@@ -144,7 +144,9 @@ def display(name):
     if text:
         # a single letter (D.a, D.x, P.d) is a variable of the text: in italics
         out.append(text if re.fullmatch(r'[A-Za-z]', text) else r'\operatorname{%s}' % text.replace('_', r'\_'))
-    return ''.join(out) or r'\operatorname{%s}' % name
+    # a command followed by a letter needs a space: \psi f, not \psif
+    return ''.join(x + ' ' if re.search(r'\\[A-Za-z]+$', x) and i + 1 < len(out) and out[i + 1][:1].isalpha() else x
+                   for i, x in enumerate(out)) or r'\operatorname{%s}' % name
 # the number of arguments each constant is applied to in the statements: a
 # constant whose value is a function (Matrix.mulVec M v, a function of i) is
 # mostly applied to fewer arguments than its type has, and an entry fits

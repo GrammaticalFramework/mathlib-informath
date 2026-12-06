@@ -67,6 +67,7 @@ AddMonoidHom__toZeroHom
 AddSubgroup__addSubgroupOf
 AddSubgroup__comap
 AddSubgroup__inclusion
+AddSubgroup__index
 AddSubgroup__map
 AddSubgroup__mk
 AddSubgroup__ofSub
@@ -215,6 +216,7 @@ ArithmeticFunction__moebius
 ArithmeticFunction__moebius__app
 ArithmeticFunction__vonMangoldt
 ArithmeticFunction__vonMangoldt__app
+ArithmeticFunction__vonMangoldt__residueClass
 ArrowPair__embX
 ArrowPair__embX__app
 ArrowPair__finEval
@@ -540,6 +542,7 @@ Comparison__pull_u2097_
 Comparison__pull_u2097____proof_1
 Comparison__pull_u2097____proof_2
 Comparison__pull_u2097___app
+Complex__Gamma_u211d_
 Complex__I
 Complex__conjCLE
 Complex__exp
@@ -754,12 +757,14 @@ Derivation__toLinearMap
 Differentiable
 DifferentiableAt
 DirectSum__lmap
+DirectSum__map
 DirectSum__of
 DirectSum__of__app
 DirichletCharacter
 DirichletCharacter__LFunctionTrivChar_u2081_
 DirichletCharacter__changeLevel
 DirichletCharacter__changeLevel__app
+DirichletCharacter__gammaFactor
 DiscreteModule__FiniteKilledFixedInj__of_isShortExact
 DiscreteModule__Hom__cartierDualMap___proof_3
 DiscreteModule__Hom__mapH2
@@ -861,6 +866,7 @@ Equiv__prodCongr
 Equiv__prodSumDistrib
 Equiv__prodUnique
 Equiv__refl
+Equiv__sigmaFiberEquiv
 Equiv__subtypeEquiv
 Equiv__subtypeUnivEquiv
 Equiv__sumAssoc
@@ -1014,6 +1020,7 @@ Finset__Ioi
 Finset__Ioo
 Finset__attach
 Finset__biUnion
+Finset__expect
 Finset__finite_toSet
 Finset__finsuppAntidiag
 Finset__image_u2082_
@@ -1320,6 +1327,7 @@ Ideal__Quotient__mk_u2090_
 Ideal__ResidueField
 Ideal__comap
 Ideal__inertia
+Ideal__inertiaDeg
 Ideal__le_comap_pow
 Ideal__map
 Ideal__mem_comap___simp_1
@@ -1328,6 +1336,7 @@ Ideal__primeCompl
 Ideal__quotientMap
 Ideal__quotientMap__app
 Ideal__radical
+Ideal__ramificationIdx
 Ideal__span
 Ideal__torsionOf
 Ideal__under
@@ -1377,6 +1386,7 @@ IsCutBessel__toRealPlaceSizes
 IsCyclotomicExtension__autEquivPow
 IsDedekindDomain__HeightOneSpectrum
 IsDedekindDomain__HeightOneSpectrum__adicCompletion__equiv
+IsDedekindDomain__HeightOneSpectrum__comap
 IsDedekindDomain__HeightOneSpectrum__intValuation
 IsDedekindDomain__HeightOneSpectrum__intValuation__app
 IsDedekindDomain__HeightOneSpectrum__mk
@@ -1486,6 +1496,7 @@ Kf__reduceAt__app
 Kf__reduceFamily
 Kf__reduceFamily__app
 LE__le__hom
+LSeries
 LSeriesHasSum
 LT__lt__le
 LValueData__a_hasWeight
@@ -1861,6 +1872,7 @@ Matrix__toSquareBlockProp
 Matrix__trace
 Matrix__traceLinearMap
 Matrix__transpose_one
+Matrix__transvection
 Matrix__unitaryGroup
 Matrix__vandermonde
 Matrix__vec
@@ -2100,6 +2112,7 @@ MvPolynomial__constantCoeff__app
 MvPolynomial__degreeOf
 MvPolynomial__eval
 MvPolynomial__eval__app
+MvPolynomial__eval_u2082_
 MvPolynomial__eval_u2082_Hom
 MvPolynomial__eval_u2082_Hom__app
 MvPolynomial__gradedAlgebra
@@ -2188,6 +2201,7 @@ NumberField__IsCMField__complexConj
 NumberField__RingOfIntegers__mapRingHom
 NumberField__RingOfIntegers__mapRingHom__app
 NumberField__RingOfIntegers__val
+NumberField__Units__torsionOrder
 NumberField__classNumber
 NumberField__discr
 NumberField__mixedEmbedding
@@ -2402,6 +2416,7 @@ Polynomial__compRingHom
 Polynomial__cyclotomic
 Polynomial__derivative
 Polynomial__derivative__app
+Polynomial__eval_u2082_
 Polynomial__expand
 Polynomial__expand__app
 Polynomial__freeMonic
@@ -2578,6 +2593,8 @@ RestrictedProduct__mapAlongRingHom
 RestrictedProduct__single
 Ring
 RingEquiv__ofBijective
+RingEquiv__refl
+RingEquiv__surjective
 RingEquiv__symm
 RingEquiv__symm__app
 RingEquiv__toEquiv
@@ -2906,6 +2923,7 @@ Subring__centralizer
 Subring__closure
 Subring__comap
 Subring__inclusion
+Subring__map
 Subring__matrix
 Subring__mk
 Subring__subtype
@@ -3041,6 +3059,7 @@ TrivSqZeroExt__fst
 TrivSqZeroExt__fstHom
 TrivSqZeroExt__inl
 TrivSqZeroExt__inr
+TrivSqZeroExt__kerIdeal
 TrivSqZeroExt__map
 TrivSqZeroExt__snd
 True
@@ -4025,6 +4044,7 @@ integralFormsAt___proof_8
 integratedRep
 integratedRep__app
 intertwines
+intervalIntegral
 invMonoidHom
 invTransposeGL
 invTransposeGL___proof_1
@@ -4120,6 +4140,7 @@ le_sup_right
 leftTranslation___proof_1
 leftTranslation___proof_2
 leg
+legendreSym
 lerayHirsch
 lerayHirsch__app
 letterPoly
