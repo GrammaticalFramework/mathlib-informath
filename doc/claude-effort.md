@@ -1,0 +1,48 @@
+# Claude effort
+
+mathlib-informath and its two larger examples were written by Claude (Opus
+5.5) in Claude Code sessions, almost entirely in main sessions: unlike the
+Godement formalizations, they used only two small subagents. The numbers are
+measured from the session transcripts by `scripts/claude-effort.py` (method
+and caveats in [claude-effort-method.md](claude-effort-method.md)); snapshot
+2026-12-07.
+
+| | mathlib-informath | examples/riemann | examples/navier-stokes |
+|---|---|---|---|
+| dates (UTC) | Oct 21 – Dec 4 (22 days with activity) | Nov 24 – Dec 6 (6 days) | Nov 19 – 20, follow-up Nov 24 |
+| subagents | 0 | 1 (web fetch) | 1 (exporter investigation) |
+| active hours, wall-clock | 26.4 | 10.1 | 3.0 |
+| active hours, main session | 26.4 | 10.0 | 2.9 |
+| agent-hours, subagents summed | 0 | < 0.1 | < 0.1 |
+| assistant messages | 2 345 | 925 | 255 |
+| output tokens | 2.0 M | 0.6 M | 0.2 M |
+| total tokens | 1 097 M | 271 M | 102 M |
+| of which Informath changes made for it (main session) | 295 M | 37 M | 6 M |
+| cost, prorated from Claude Code's session counters | ≈ $370 | ≈ $100 | ≈ $33 |
+
+The riemann column includes the book of the grh-lean formalization
+(`examples/riemann/book`) and the work in the external checkouts
+(riemann-hypothesis-original, grh-lean); navier-stokes includes
+NavierStokesAndEuler and navier-stokes-informath. Writing the paper in
+`~/papers/mathlib` is not in the table: 1.4 active hours, 173 messages, 46 M
+tokens, ≈ $15 (Nov 20 – 27, mostly in one session).
+
+- **Lower bound for mathlib-informath.** The transcripts do cover the first
+  day (Oct 21), but 30 of the 116 commits (Oct 25, Nov 8–9, Nov 12–13,
+  Nov 23, among them the tiers A–F of the pages) were made outside all
+  available transcripts, presumably on another machine or in deleted
+  sessions. The examples are fully covered.
+- **Cost** is an estimate: no session was entirely one column, so each
+  session's dollar counter is prorated by the columns' price-weighted token
+  shares. Sessions mixed this work with the Godement formalizations, and are
+  separated per turn by the paths that the tool calls touched.
+- *Active hours* count the gaps of less than 15 minutes between events;
+  they include build time and the user's reading time. *Tokens*: about 99% of
+  the total is re-reading of cached context; output tokens are the better
+  measure of the work produced.
+- The columns are not independent: the examples reuse the exporter, symbol
+  tables and page generator built for mathlib-informath, and changes made to
+  them during example work were counted where the turn's majority lay. The
+  Informath row is part of the totals; it is large for mathlib-informath
+  because the project was started inside the Informath session, and Informath
+  turns that did not touch mathlib-informath count as other work.
