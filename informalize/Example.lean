@@ -35,16 +35,16 @@ def IsSquare' (n : ℕ) : Prop := ∃ m, m * m = n
 theorem four_isSquare : IsSquare' 4 := ⟨2, rfl⟩
 #informalize
 
--- an entry for IsSquare', after it; another as the attribute of the declaration
-informal IsSquare' "#1 is a square"
-@[informal "#1 is a twin prime"]
+-- entries as lines of a .dkgf, with Lean's names: the rest of the line as it is
+informal IsSquare' : "#1 is a square"
 def Twin (p : ℕ) : Prop := p.Prime ∧ (p + 2).Prime
+informal Twin : "#1 is a twin prime"
 theorem twin_three : Twin 3 := ⟨Nat.prime_three, Nat.prime_five⟩
 #informalize IsSquare' four_isSquare twin_three
 
--- a verbal form and a notation (a raw string)
+-- a verbal form and a notation, separated by |
 def addTo {α : Type} [Add α] (a b : α) : α := a + b
-informal addTo "the sum of #1 and #2" r"$#1 \oplus #2$"
+informal addTo : "the sum of #1 and #2" | $#1 \oplus #2$
 #informalize addTo
 
 -- drafts for the constants without entries: Try this inserts them before the command

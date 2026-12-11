@@ -41,36 +41,41 @@ the declarations of the file being edited work as well as Mathlib's.
 
 ## Entries in Lean: `informal`
 
-A constant of your own gets its words by an entry, given in Lean, after the
-declaration or as its attribute:
+A constant of your own gets its words by an entry, given in Lean as a line of a
+`.dkgf` table, but with Lean's name of the constant:
 
 ```lean
 def IsSquare' (n : ℕ) : Prop := ∃ m, m * m = n
-informal IsSquare' "#1 is a square"
+informal IsSquare' : "#1 is a square"
 
-@[informal "#1 is a twin prime"]
-def Twin (p : ℕ) : Prop := p.Prime ∧ (p + 2).Prime
+def addTo {α : Type} [Add α] (a b : α) : α := a + b
+informal addTo : "the sum of #1 and #2" | $#1 \oplus #2$
 
 theorem four_isSquare : IsSquare' 4 := ⟨2, rfl⟩
 #informalize four_isSquare    -- four_isSquare. $4$ is a square.
 ```
 
+- After `informal c :`, the rest of the line is the entry as it is in a `.dkgf`:
+  verbal forms in quotes, notations without, separated by `|`, backslashes
+  single.
 - The name is Lean's, resolved as in any command (`open`, namespaces); its
-  Dedukti name (`Nat__Prime`) is made as the export makes it.
+  Dedukti name (`Nat__Prime`) is made as the export makes it. This is the one
+  difference from a `.dkgf` line, and the reason for the command: Lean finds
+  the constant and its arguments.
 - `#1`, `#2`, ... are the shown arguments, the implicit ones and the instances
-  being hidden, as in the `.dkgf` tables. They are checked: `informal addTo "the
-  sum of #1 and #3"` is an error, "addTo has 2 shown arguments ... so there is no #3".
+  being hidden, as in the `.dkgf` tables. They are checked: `informal addTo :
+  "the sum of #1 and #3"` is an error, "addTo has 2 shown arguments ... so there
+  is no #3".
 - If `informalize.check` (the default), the server's `/check-entries` parses the
-  entry with the grammar, and an entry that does not parse is an error at its
-  string. Without a server, the entry is kept with a warning.
-- More strings give more forms, as `|` in a `.dkgf`: a string that begins with
-  `$` or `\` is a notation, best written as a raw string:
-  `informal addTo "the sum of #1 and #2" r"$#1 + #2$"`.
+  entry with the grammar, and an entry that does not parse is an error at it.
+  Without a server, the entry is kept with a warning.
 - The entries are kept in the environment, as docstrings are: the files that
   import a module have its entries, and `#informalize` sends them all.
-- The drafts of `#informalize` are such lines: "Try this" puts them before the
-  command (and before its `set_option ... in`), one or all of them; a draft
-  that the grammar cannot parse is marked, and is an error until edited.
+- The drafts of `#informalize` are such lines: "Try this" ([apply] in the
+  infoview) puts them before the command (and before its `set_option ... in`),
+  one or all of them; a draft that the grammar cannot parse is marked, and is an
+  error until edited.
+- `informal` is a keyword in the files that import `Informalize`.
 
 `informalize.entries`, a `.dkgf` file of entries, still works as well.
 

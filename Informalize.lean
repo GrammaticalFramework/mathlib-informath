@@ -22,8 +22,8 @@ Options: `informalize.server` (default http://localhost:8080), `informalize.lang
 default -bullet-lists). Like `lake exe export`, the command reads mapping.tsv,
 binders.txt and the tables from the directory where Lean runs: this project's.
 
-Entries for the constants of one's own are given in Lean, by `informal c "..."`
-or `@[informal "..."]`, kept in the environment (so imports carry them) and
+Entries for the constants of one's own are given in Lean, by `informal c : "..." | $...$`,
+a .dkgf line with Lean's name, kept in the environment (so imports carry them) and
 sent with the tables; the drafts of entries for the constants without one are
 "Try this" suggestions of such lines. See informalize/README.md.
 -/
@@ -263,7 +263,7 @@ def readings (lang body : String) : List (String × String) :=
 def markdownLists (s : String) : String :=
   s.replace "\\begin{itemize}" "\n" |>.replace "\\item " "\n- " |>.replace "\\end{itemize}" "\n\n"
 
-/-! ## Entries in Lean: `informal c "..."` and `@[informal "..."]`
+/-! ## Entries in Lean: `informal c : ...`, a .dkgf line with Lean's name
 
 The entries of a file are kept in an environment extension, as docstrings are,
 so that the files that import it have them too; `#informalize` sends them all
@@ -338,42 +338,31 @@ def checkEntry (line : String) (opts : Options) : IO (Option String) := do
     return some ("; ".intercalate why)
   return none
 
-/-- The right-hand side of an entry from its strings: a verbal form in quotes,
-a notation (`$...$` or a `\macro`) as it is, separated by `|`. -/
-def entryText (strs : Array (TSyntax `str)) : CoreM String := do
-  let parts ← strs.mapM fun s => do
-    let v := (Syntax.isStrLit? s).getD ""
-    if v.startsWith "$" || v.startsWith "\\" then return v
-    if v.any (· == '"') || v.any (· == '\n') then
-      throwErrorAt s "an entry's verbal form cannot have a \" or a line break"
-    return s!"\"{v}\""
-  return " | ".intercalate parts.toList
-
-/-- Check the entry `strs` of `n` and add it to the environment. -/
-def addEntry (n : Name) (strs : Array (TSyntax `str)) (shown? : Option (Option Nat) := none) :
-    CoreM Unit := do
-  let rhs ← entryText strs
+/-- Check the entry `rhs` of `n` (the right-hand side of a .dkgf line, as it is)
+and add it to the environment; `ref` is where its errors go. -/
+def addEntry (n : Name) (rhs : String) (ref : Syntax) : CoreM Unit := do
+  let rhs := strip rhs
+  if rhs.isEmpty then throwErrorAt ref "an empty entry"
   let opts ← getOptions
   -- its #k against the arguments that the entry shows
-  match ← match shown? with | some k => pure k | none => shownArguments n with
-  | none => logWarningAt strs[0]! m!"{n} cannot be exported to Dedukti: the entry is kept unchecked"
+  match ← shownArguments n with
+  | none => logWarningAt ref m!"{n} cannot be exported to Dedukti: the entry is kept unchecked"
   | some k =>
-    for s in strs do
-      let bad := (placeholders ((Syntax.isStrLit? s).getD "")).filter (· > k)
-      unless bad.isEmpty do
-        throwErrorAt s m!"{n} has {k} shown argument{if k == 1 then "" else "s"} \
-          (the implicit ones and the instances are hidden), so there is no #{bad.head!}"
+    let bad := (placeholders rhs).filter (· > k)
+    unless bad.isEmpty do
+      throwErrorAt ref m!"{n} has {k} shown argument{if k == 1 then "" else "s"} \
+        (the implicit ones and the instances are hidden), so there is no #{bad.head!}"
   -- a constant that the mapping turns into another one: its own entry is not used there
   let dir : System.FilePath := (informalize.dir.get opts : String)
   let (mapping, _) ← readMapping dir
   if let some c := mapping.get? n then
-    logWarningAt strs[0]! m!"{n} is translated to {c} (mapping.tsv), whose entry is used for it; \
+    logWarningAt ref m!"{n} is translated to {c} (mapping.tsv), whose entry is used for it; \
       this one is only for {mangle n} itself"
   if informalize.check.get opts then
     match ← checkEntry s!"{mangle n} : {rhs}" opts with
     | none => pure ()
-    | some "" => logWarningAt strs[0]! m!"the entry is not checked: no answer from {informalize.server.get opts}"
-    | some why => throwErrorAt strs[0]! m!"the grammar cannot parse this entry: {why}"
+    | some "" => logWarningAt ref m!"the entry is not checked: no answer from {informalize.server.get opts}"
+    | some why => throwErrorAt ref m!"the grammar cannot parse this entry: {why}"
   modifyEnv (entriesExt.addEntry · (n, rhs))
 
 /-- The characters of a Dedukti name with its _uXX_ escapes decoded (mangle). -/
@@ -400,13 +389,6 @@ def leanName (env : Environment) (d : String) : Option Name :=
   let n := s.toName
   if env.contains n && mangle n == d then some n else none
 
-/-- An entry's right-hand side as the strings of `informal`. -/
-def entryStrings (rhs : String) : String :=
-  " ".intercalate <| (rhs.splitOn " | ").map fun p =>
-    let p := strip p
-    if p.startsWith "\"" && p.endsWith "\"" && !(p.any (· == '\\')) then p
-    else if p.any (· == '"') then s!"r#\"{p}\"#" else s!"r\"{p}\""
-
 /-- Where the `informal` lines of drafts go: before the command, and before the
 `set_option ... in` lines that precede it. -/
 def insertionPoint (src : String) (pos : String.Pos.Raw) : String.Pos.Raw := Id.run do
@@ -422,48 +404,33 @@ def insertionPoint (src : String) (pos : String.Pos.Raw) : String.Pos.Raw := Id.
 
 end Informalize
 
-/-- `informal c "#1 is a square"`: an entry for the constant `c` in the symbol
-table of `#informalize`, as a line `c : "#1 is a square"` of a .dkgf would be;
-`#1`, `#2`, ... are its shown arguments (not the implicit ones nor the instances).
-More strings give more forms: a notation is a string that begins with `$` or `\`,
-best written raw: `informal Finset.range "the range of #1" r"$\{0, \dots, #1 - 1\}$"`.
-The entry is checked: its #k against the arguments, and, if `informalize.check`
-(the default), its parse by the grammar on the server. The files that import
-this one have its entries too. -/
-syntax (name := informalCmd) "informal " ident (ppSpace str)+ : command
+section
+open Lean.Parser
 
-/-- `@[informal "#1 is a square"]`: the entry of the declaration, as `informal`
-gives it after the declaration. -/
-syntax (name := informalAttr) "informal" (ppSpace str)+ : attr
+/-- The rest of the line, as it is: the right-hand side of a .dkgf line. -/
+def entryLine : Parser :=
+  { fn := rawFn (takeUntilFn (· == '\n')) (trailingWs := true), info := mkAtomicInfo "entryLine" }
+@[combinator_formatter entryLine] def entryLine.formatter : PrettyPrinter.Formatter :=
+  PrettyPrinter.Formatter.visitAtom .anonymous
+@[combinator_parenthesizer entryLine] def entryLine.parenthesizer : PrettyPrinter.Parenthesizer :=
+  PrettyPrinter.Parenthesizer.visitToken
 
-elab_rules : command
-  | `(informal $id:ident $strs:str*) => liftCoreM do
-    let n ← realizeGlobalConstNoOverloadWithInfo id
-    Informalize.addEntry n strs
+/-- `informal c : "#1 is a square" | $\square #1$`: an entry for the constant `c`
+in the symbol table of `#informalize`, written as a line of a .dkgf is, but with
+Lean's name of the constant (resolved as in any command: namespaces, `open`).
+The rest of the line is the entry as it is: verbal forms in quotes, notations
+without, separated by `|`. `#1`, `#2`, ... are the shown arguments (not the
+implicit ones nor the instances). The entry is checked: its #k against the
+arguments, and, if `informalize.check` (the default), its parse by the grammar
+on the server. The files that import this one have its entries too. -/
+@[command_parser] def informalCmd := leading_parser
+  "informal " >> ident >> " : " >> entryLine
 
-initialize registerBuiltinAttribute {
-  name := `informalAttr
-  descr := "an entry of #informalize's symbol table for the declaration"
-  -- (when the declaration has its ranges, which the export needs)
-  applicationTime := .afterCompilation
-  add := fun decl stx kind => do
-    unless kind == .global do throwError "informal: only a global attribute"
-    match stx with
-    | `(attr| informal $strs:str*) =>
-      -- the export leaves out a declaration without source ranges, which Lean adds
-      -- after its attributes: for the count of its arguments, the attribute's range
-      let shown ← if (← findDeclarationRanges? decl).isSome then Informalize.shownArguments decl else
-        match ← getDeclarationRange? stx with
-        | none => pure none
-        | some r =>
-          let env0 ← getEnv
-          addDeclarationRanges decl { range := r, selectionRange := r }
-          let k ← Informalize.shownArguments decl
-          setEnv env0
-          pure k
-      Informalize.addEntry decl strs (some shown)
-    | _ => throwUnsupportedSyntax
-}
+end
+
+@[command_elab informalCmd] def elabInformal : CommandElab := fun stx => liftCoreM do
+  let n ← realizeGlobalConstNoOverloadWithInfo stx[1]
+  Informalize.addEntry n stx[3].getAtomVal stx[3]
 
 open ProofWidgets in
 /-- `#informalize c₁ c₂ ...`: the readings of the declarations by a RunInformath
@@ -527,7 +494,7 @@ elab "#informalize" ids:(ppSpace ident)* : command => do
       | some n =>
         let short ← liftCoreM <| unresolveNameGlobal n
         suggestions := suggestions.push
-          (s!"informal {short} {Informalize.entryStrings (" : ".intercalate rest)}", unparsed)
+          (s!"informal {short} : {strip (" : ".intercalate rest)}", unparsed)
       | none => others := others.push l
     | _ => others := others.push l
   if !suggestions.isEmpty then
