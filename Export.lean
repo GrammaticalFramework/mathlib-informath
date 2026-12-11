@@ -105,7 +105,7 @@ reading shows what is claimed and not only its name. Unlike #UNFOLD, the
 constant stays itself everywhere else. -/
 initialize unfoldStatementSet : IO.Ref (Std.HashSet String) ← IO.mkRef {}
 
-def readEntryArities : IO Unit := do
+def readEntryArities (dir : System.FilePath := ".") : IO Unit := do
   let mut m : Std.HashMap String Nat := {}
   let mut lx : Std.HashMap String String := {}
   -- the hand-written tables only: the generated wordings of definitions.dkgf
@@ -116,7 +116,7 @@ def readEntryArities : IO Unit := do
     | some ts => (ts.splitOn ":").filter (fun t : String => !t.isEmpty)
     | none => ["mathlib.dkgf", "structures.dkgf"]
   for t in tables do
-    let path : System.FilePath := t
+    let path : System.FilePath := if (t : System.FilePath).isAbsolute then t else dir / t
     if !(← path.pathExists) then continue
     for line in (← IO.FS.lines path) do
       if line.startsWith "#UNFOLD_STATEMENT " then
@@ -1005,8 +1005,8 @@ def wanted (env : Environment) (n : Name) (ci : ConstantInfo) : Bool :=
 
 def jsonStr (s : String) : String := (Json.str s).compress
 
-def readBinders : IO (Std.HashSet Name) := do
-  let path : System.FilePath := "binders.txt"
+def readBinders (dir : System.FilePath := ".") : IO (Std.HashSet Name) := do
+  let path : System.FilePath := dir / "binders.txt"
   if !(← path.pathExists) then return {}
   let mut b := {}
   for line in (← IO.FS.lines path) do
@@ -1014,8 +1014,8 @@ def readBinders : IO (Std.HashSet Name) := do
     b := b.insert (strip line).toName
   return b
 
-def readMapping : IO (Std.HashMap Name String × Std.HashSet Name) := do
-  let path : System.FilePath := "mapping.tsv"
+def readMapping (dir : System.FilePath := ".") : IO (Std.HashMap Name String × Std.HashSet Name) := do
+  let path : System.FilePath := dir / "mapping.tsv"
   if !(← path.pathExists) then return ({}, {})
   let mut m := {}
   let mut all := {}
