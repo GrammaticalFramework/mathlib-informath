@@ -105,6 +105,15 @@ Options:
 
 Without a server: `no answer from http://localhost:8080 (curl: 7); is RunInformath -server running?`
 
+In VS Code (tested): the infoview (Cmd+Shift+Enter) shows the readings with
+the formulas typeset by MathJax and the Lean names in bold, when the cursor is
+on an `#informalize` line; the hover over the command shows the plain text with
+the LaTeX as it is. If the infoview is blank (not even a header with the file
+and position) or says "Could not register service worker", it is VS Code's
+webview cache, not Lean: quit VS Code (Cmd+Q), remove
+`~/Library/Application Support/Code/{Service Worker,Cache,CachedData,GPUCache,Code Cache}`,
+and start it again.
+
 ## Next steps
 
 - The declaration under the cursor, by a code action or a hover, instead of a command.
