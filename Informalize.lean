@@ -182,7 +182,11 @@ def ask (dk hide : String) (opts : Options) : IO String := do
   let code := strip lines.getLast!
   let body := "\n".intercalate lines.dropLast
   if code != "200" then
-    throw <| IO.userError s!"the server answered {code}:\n{body}"
+    let hint := if (body.splitOn "not in the symbol table menu").length > 1 then
+      "\nStart the server with this project's tables in its menu: RunInformath -server \
+       -symboltable-menu=share/baseconstants.dkgf,<this project>/definitions.dkgf,\
+       <this project>/mathlib.dkgf,<this project>/structures.dkgf (informalize/README.md)" else ""
+    throw <| IO.userError s!"the server answered {code}:\n{body}{hint}"
   return strip body
 
 /-- The LaTeX macros of the tables and the #HIDE lines' entries, from the server's /macros. -/

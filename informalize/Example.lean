@@ -8,7 +8,8 @@ import Mathlib.Algebra.Group.Basic
 import Mathlib.Algebra.BigOperators.Intervals
 import Informalize
 
-set_option informalize.server "http://localhost:8094"
+-- the server: http://localhost:8080 by default, or
+-- set_option informalize.server "http://localhost:8094"
 
 -- declarations of Mathlib
 #informalize Nat.Prime.two_le

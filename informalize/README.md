@@ -19,7 +19,96 @@ In the infoview the readings are rendered (Markdown with MathJax, as the
 infoview shows them); on the command line, and where widgets are not shown,
 they are plain text with LaTeX. A theorem is read as its statement only.
 
-A prototype (`../Informalize.lean`). The examples are in `Example.lean`.
+A prototype (`../Informalize.lean`). The examples are in `Example.lean`; to set
+it up, see "Getting started from scratch" below.
+
+## Getting started from scratch
+
+You need: git, curl, [elan](https://github.com/leanprover/elan) (Lean's
+installer; it fetches the toolchain of `lean-toolchain` by itself), VS Code with
+the extension "Lean 4" (leanprover.lean4), and Informath's `RunInformath`, either
+as a ready-made binary or built from source with Haskell's `stack` and GF (see
+Informath's README).
+
+**1. Three repositories side by side.** This project finds Mathlib in
+`../mathlib4` (`lakefile.toml`), so the three go in the same directory:
+
+```
+mkdir informalize-work && cd informalize-work
+git clone https://github.com/leanprover-community/mathlib4.git
+git clone https://github.com/aarneranta/mathlib-informath.git
+git clone https://github.com/GrammaticalFramework/informath.git
+```
+
+**2. Mathlib, at the version of this project's Lean** (`lean-toolchain`,
+v4.36.0-rc2; tested with Mathlib's master of 16 November 2026, commit
+`15cf10d19dfd`), with its compiled files downloaded rather than built (a few
+minutes, about 7 GB):
+
+```
+cd mathlib4
+git checkout 15cf10d19dfd4cdee9602318e271fa3ce99c454d
+lake exe cache get
+cd ..
+```
+
+**3. Informath.** Either put the ready-made `RunInformath` on your `PATH` and
+the `.pgf` files of the grammar package in `informath/share/`, or build it:
+
+```
+cd informath
+make                   # RunInformath and the grammars (needs GF, the RGL, BNFC, GHC: Informath's README)
+make full_grammar      # share/InformathFull.pgf: needed for French, German, ...
+stack install          # RunInformath to ~/.local/bin, which should be on your PATH
+cd ..
+```
+
+**4. This project's library** (seconds: only `Export.lean` and
+`Informalize.lean` are compiled, Mathlib is already there):
+
+```
+cd mathlib-informath
+lake build Informalize
+cd ..
+```
+
+**5. The server,** in a terminal of its own, which stays open. It must have
+this project's symbol tables in its menu:
+
+```
+cd informath
+export INFORMATH_ROOT=$PWD
+MI=$PWD/../mathlib-informath
+RunInformath -server -symboltable-menu=share/baseconstants.dkgf,$MI/definitions.dkgf,$MI/mathlib.dkgf,$MI/structures.dkgf
+```
+
+It listens on `http://localhost:8080`, which is where `#informalize` looks
+(`-port=N` and `set_option informalize.server "http://localhost:N"` to change
+it). A server started without the menu above answers, but without Mathlib's
+words.
+
+**6. Try it.** On the command line, from `mathlib-informath`:
+
+```
+lake env lean informalize/Example.lean
+```
+
+prints the readings (about half a minute, most of it loading Mathlib). In VS
+Code: File → Open Folder… → `mathlib-informath` (this folder itself, not a
+parent: the extension needs its `lakefile.toml`), open
+`informalize/Example.lean`, wait until the orange bar at the left is gone, open
+the infoview (Cmd+Shift+Enter, or ∀ → "Infoview: Toggle"), and put the cursor
+on an `#informalize` line. Then write your own declarations and `#informalize`
+in that file or in a new `.lean` file of the folder that has `import
+Informalize` after its Mathlib imports.
+
+If the infoview is blank (not even a header with the file and position) or says
+"Could not register service worker", it is VS Code's webview cache, not Lean:
+quit VS Code (Cmd+Q), remove
+`~/Library/Application Support/Code/{Service Worker,Cache,CachedData,GPUCache,Code Cache}`
+(on Linux `~/.config/Code/...`), and start it again. After `lake build
+Informalize` again (a new version of this project), the infoview says that the
+imports are out of date: Cmd+Shift+P → "Lean 4: Server: Restart File".
 
 ## How it works
 
@@ -79,23 +168,13 @@ theorem four_isSquare : IsSquare' 4 := ⟨2, rfl⟩
 
 `informalize.entries`, a `.dkgf` file of entries, still works as well.
 
-## Running it
+## Options, and other projects
 
-Start a server with this project's tables in its menu, in Informath's directory:
-
-```
-MI=~/claude/mathlib-informath
-RunInformath -server -symboltable-menu=share/baseconstants.dkgf,$MI/definitions.dkgf,$MI/mathlib.dkgf,$MI/structures.dkgf
-```
-
-Build the library once (`lake build Informalize`), and use `#informalize` in a
-file of this project, opened in VS Code from this directory, or run it with
-`lake env lean informalize/Example.lean`. The command reads `mapping.tsv`,
-`binders.txt` and the tables of this project from `informalize.dir`, by default
-the directory where Lean runs; the source of an imported module is found next
-to its `.olean`. So another project can use it with `informalize.dir` set to this
-directory (tested with a file outside the project and this project's `LEAN_PATH`;
-as a Lake dependency, not yet).
+The command reads `mapping.tsv`, `binders.txt` and the tables of this project
+from `informalize.dir`, by default the directory where Lean runs; the source of
+an imported module is found next to its `.olean`. So another project can use it
+with `informalize.dir` set to this directory (tested with a file outside the
+project and this project's `LEAN_PATH`; as a Lake dependency, not yet).
 
 Options:
 
@@ -110,14 +189,9 @@ Options:
 
 Without a server: `no answer from http://localhost:8080 (curl: 7); is RunInformath -server running?`
 
-In VS Code (tested): the infoview (Cmd+Shift+Enter) shows the readings with
-the formulas typeset by MathJax and the Lean names in bold, when the cursor is
-on an `#informalize` line; the hover over the command shows the plain text with
-the LaTeX as it is. If the infoview is blank (not even a header with the file
-and position) or says "Could not register service worker", it is VS Code's
-webview cache, not Lean: quit VS Code (Cmd+Q), remove
-`~/Library/Application Support/Code/{Service Worker,Cache,CachedData,GPUCache,Code Cache}`,
-and start it again.
+In VS Code (tested): the infoview shows the readings with the formulas typeset
+by MathJax and the Lean names in bold; the hover over the command shows the
+plain text with the LaTeX as it is.
 
 ## Next steps
 
