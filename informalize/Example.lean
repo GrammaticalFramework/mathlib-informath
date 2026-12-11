@@ -35,6 +35,19 @@ def IsSquare' (n : ℕ) : Prop := ∃ m, m * m = n
 theorem four_isSquare : IsSquare' 4 := ⟨2, rfl⟩
 #informalize
 
--- with an entry for IsSquare' in a file of one's own
-set_option informalize.entries "informalize/example.dkgf" in
-#informalize IsSquare' four_isSquare
+-- an entry for IsSquare', after it; another as the attribute of the declaration
+informal IsSquare' "#1 is a square"
+@[informal "#1 is a twin prime"]
+def Twin (p : ℕ) : Prop := p.Prime ∧ (p + 2).Prime
+theorem twin_three : Twin 3 := ⟨Nat.prime_three, Nat.prime_five⟩
+#informalize IsSquare' four_isSquare twin_three
+
+-- a verbal form and a notation (a raw string)
+def addTo {α : Type} [Add α] (a b : α) : α := a + b
+informal addTo "the sum of #1 and #2" r"$#1 \oplus #2$"
+#informalize addTo
+
+-- drafts for the constants without entries: Try this inserts them before the command
+def Cube (n : ℕ) : Prop := ∃ m, m * m * m = n
+theorem cube_eight : Cube 8 := ⟨2, rfl⟩
+#informalize cube_eight

@@ -22,7 +22,10 @@ Options: `informalize.server` (default http://localhost:8080), `informalize.lang
 default -bullet-lists). Like `lake exe export`, the command reads mapping.tsv,
 binders.txt and the tables from the directory where Lean runs: this project's.
 
-A prototype: plain text, no rendered formulas yet.
+Entries for the constants of one's own are given in Lean, by `informal c "..."`
+or `@[informal "..."]`, kept in the environment (so imports carry them) and
+sent with the tables; the drafts of entries for the constants without one are
+"Try this" suggestions of such lines. See informalize/README.md.
 -/
 import Export
 import ProofWidgets.Component.Basic
@@ -46,6 +49,10 @@ register_option informalize.dir : String := {
   defValue := "."
   descr := "the directory of mathlib-informath, whose mapping.tsv, binders.txt and tables #informalize reads"
 }
+register_option informalize.check : Bool := {
+  defValue := true
+  descr := "whether `informal` asks the server of informalize.server if the grammar parses the entry"
+}
 register_option informalize.flags : String := {
   defValue := "-bullet-lists"
   descr := "more flags of RunInformath for #informalize, separated by spaces"
@@ -62,7 +69,7 @@ initialize tablesRead : IO.Ref Bool ← IO.mkRef false
 the file being edited, its text; for an imported one, its file, found next to
 its .olean. Export.lean uses them to tell
 whether a definition is given by a term. -/
-def sourceLines (n : Name) : CommandElabM (Name × Array String) := do
+def sourceLines (n : Name) : CoreM (Name × Array String) := do
   let env ← getEnv
   match env.getModuleIdxFor? n with
   | none => return (env.mainModule, ((← getFileMap).source.splitOn "\n").toArray)
@@ -78,7 +85,7 @@ def sourceLines (n : Name) : CommandElabM (Name × Array String) := do
 
 /-- The Dedukti of the declarations `ns` and the #HIDE lines of their constants,
 by `exportDecls`, a call for the declarations of each module. -/
-def exportDecls' (ns : Array Name) : CommandElabM (String × String) := do
+def exportDecls' (ns : Array Name) : CoreM (String × String) := do
   let dir : System.FilePath := (informalize.dir.get (← getOptions) : String)
   unless ← tablesRead.get do
     readEntryArities dir
@@ -256,7 +263,207 @@ def readings (lang body : String) : List (String × String) :=
 def markdownLists (s : String) : String :=
   s.replace "\\begin{itemize}" "\n" |>.replace "\\item " "\n- " |>.replace "\\end{itemize}" "\n\n"
 
+/-! ## Entries in Lean: `informal c "..."` and `@[informal "..."]`
+
+The entries of a file are kept in an environment extension, as docstrings are,
+so that the files that import it have them too; `#informalize` sends them all
+to the server with the #HIDE lines. -/
+
+/-- The entries: Lean's name of the constant and the right-hand side of its
+.dkgf line (`"#1 is a square"`, `"the range of #1" | $\{0, \dots, #1 - 1\}$`). -/
+initialize entriesExt : SimplePersistentEnvExtension (Name × String) (Array (Name × String)) ←
+  registerSimplePersistentEnvExtension {
+    addEntryFn := Array.push
+    addImportedFn := fun as => as.foldl (· ++ ·) #[]
+  }
+
+/-- The entries of the environment as .dkgf lines, by their Dedukti names, the last
+one of a constant if it has several. -/
+def envEntries (env : Environment) : String := Id.run do
+  let es := entriesExt.getState env
+  let mut seen : Std.HashSet Name := {}
+  let mut lines : Array String := #[]
+  for (n, rhs) in es.reverse do
+    unless seen.contains n do
+      seen := seen.insert n
+      lines := lines.push s!"{mangle n} : {rhs}"
+  return "\n".intercalate lines.reverse.toList ++ "\n"
+
+/-- The numbers k of the #k of an entry. -/
+def placeholders (s : String) : List Nat :=
+  (s.splitOn "#").drop 1 |>.filterMap fun part =>
+    let ds := part.toList.takeWhile Char.isDigit
+    if ds.isEmpty then none else (String.ofList ds).toNat?
+
+/-- The number of arguments of an arrow type of Dedukti: its `->` outside parentheses. -/
+def arrows (t : String) : Nat := Id.run do
+  let cs := t.toList.toArray
+  let mut depth := 0
+  let mut n := 0
+  for i in [0:cs.size] do
+    let c := cs[i]!
+    if c == '(' then depth := depth + 1
+    else if c == ')' then depth := depth - 1
+    else if c == '-' && depth == 0 && cs[i+1]? == some '>' then n := n + 1
+  return n
+
+/-- The number of arguments of `n` that an entry shows: those of its type in the
+export, less the hidden ones of its #HIDE line. `none` if it is not exported. -/
+def shownArguments (n : Name) : CoreM (Option Nat) := do
+  let (dk, hide) ← exportDecls' #[n]
+  let d := mangle n
+  let decl := (dk.splitOn "\n\n").findSome? fun block =>
+    (block.splitOn "\n").findSome? fun l =>
+      let l := if l.startsWith "def " then l.drop 4 |>.toString else l
+      if l.startsWith (d ++ " : ") then some (l.drop (d.length + 3) |>.toString) else none
+  let some t := decl | return none
+  let t := (t.splitOn " :=").headD t
+  let hidden := (hide.splitOn "\n").findSome? fun l =>
+    match (l.splitOn " ").filter (· != "") with
+    | "#HIDE" :: c :: ks => if c == d then some ks.length else none
+    | _ => none
+  return some (arrows t - hidden.getD 0)
+
+/-- What the server's /check-entries says of an entry: `none` if the grammar parses
+it, else why not; `""` if the server cannot be asked. -/
+def checkEntry (line : String) (opts : Options) : IO (Option String) := do
+  let out ← IO.Process.output {
+    cmd := "curl"
+    args := #["-s", "--max-time", "30", s!"{informalize.server.get opts}/check-entries",
+              "--data-urlencode", s!"symboltables={",".intercalate tables}",
+              "--data-urlencode", s!"entries={line}"] }
+  if out.exitCode != 0 || !(out.stdout.startsWith "line ") then return some ""
+  if (out.stdout.splitOn " BAD: ").length > 1 then
+    let why := (out.stdout.splitOn "\n").filter (·.startsWith "    ") |>.map strip
+    return some ("; ".intercalate why)
+  return none
+
+/-- The right-hand side of an entry from its strings: a verbal form in quotes,
+a notation (`$...$` or a `\macro`) as it is, separated by `|`. -/
+def entryText (strs : Array (TSyntax `str)) : CoreM String := do
+  let parts ← strs.mapM fun s => do
+    let v := (Syntax.isStrLit? s).getD ""
+    if v.startsWith "$" || v.startsWith "\\" then return v
+    if v.any (· == '"') || v.any (· == '\n') then
+      throwErrorAt s "an entry's verbal form cannot have a \" or a line break"
+    return s!"\"{v}\""
+  return " | ".intercalate parts.toList
+
+/-- Check the entry `strs` of `n` and add it to the environment. -/
+def addEntry (n : Name) (strs : Array (TSyntax `str)) (shown? : Option (Option Nat) := none) :
+    CoreM Unit := do
+  let rhs ← entryText strs
+  let opts ← getOptions
+  -- its #k against the arguments that the entry shows
+  match ← match shown? with | some k => pure k | none => shownArguments n with
+  | none => logWarningAt strs[0]! m!"{n} cannot be exported to Dedukti: the entry is kept unchecked"
+  | some k =>
+    for s in strs do
+      let bad := (placeholders ((Syntax.isStrLit? s).getD "")).filter (· > k)
+      unless bad.isEmpty do
+        throwErrorAt s m!"{n} has {k} shown argument{if k == 1 then "" else "s"} \
+          (the implicit ones and the instances are hidden), so there is no #{bad.head!}"
+  -- a constant that the mapping turns into another one: its own entry is not used there
+  let dir : System.FilePath := (informalize.dir.get opts : String)
+  let (mapping, _) ← readMapping dir
+  if let some c := mapping.get? n then
+    logWarningAt strs[0]! m!"{n} is translated to {c} (mapping.tsv), whose entry is used for it; \
+      this one is only for {mangle n} itself"
+  if informalize.check.get opts then
+    match ← checkEntry s!"{mangle n} : {rhs}" opts with
+    | none => pure ()
+    | some "" => logWarningAt strs[0]! m!"the entry is not checked: no answer from {informalize.server.get opts}"
+    | some why => throwErrorAt strs[0]! m!"the grammar cannot parse this entry: {why}"
+  modifyEnv (entriesExt.addEntry · (n, rhs))
+
+/-- The characters of a Dedukti name with its _uXX_ escapes decoded (mangle). -/
+partial def unescape : List Char → List Char
+  | '_' :: 'u' :: rest =>
+    let hex := rest.takeWhile (·.isAlphanum)
+    match rest.drop hex.length, hex.foldl (fun acc c =>
+        acc.bind fun a => (if c.isDigit then some (c.toNat - '0'.toNat)
+          else if 'a' ≤ c && c ≤ 'f' then some (c.toNat - 'a'.toNat + 10)
+          else if 'A' ≤ c && c ≤ 'F' then some (c.toNat - 'A'.toNat + 10) else none).map (a * 16 + ·))
+        (some 0) with
+    | '_' :: rest', some code => if hex.isEmpty then '_' :: 'u' :: unescape rest
+                                 else Char.ofNat code :: unescape rest'
+    | _, _ => '_' :: 'u' :: unescape rest
+  | c :: rest => c :: unescape rest
+  | [] => []
+
+/-- Lean's name of a Dedukti name of the export, if it is a constant of `env`. -/
+def leanName (env : Environment) (d : String) : Option Name :=
+  -- __ for the dots, _uXX_ for the other characters (mangle)
+  let s := String.ofList (unescape (d.replace "__" ".").toList)
+  let s := if s.startsWith "Lean_" && ["Set", "Elem", "Prop", "Proof", "Type"].contains (s.drop 5).toString
+    then (s.drop 5).toString else s
+  let n := s.toName
+  if env.contains n && mangle n == d then some n else none
+
+/-- An entry's right-hand side as the strings of `informal`. -/
+def entryStrings (rhs : String) : String :=
+  " ".intercalate <| (rhs.splitOn " | ").map fun p =>
+    let p := strip p
+    if p.startsWith "\"" && p.endsWith "\"" && !(p.any (· == '\\')) then p
+    else if p.any (· == '"') then s!"r#\"{p}\"#" else s!"r\"{p}\""
+
+/-- Where the `informal` lines of drafts go: before the command, and before the
+`set_option ... in` lines that precede it. -/
+def insertionPoint (src : String) (pos : String.Pos.Raw) : String.Pos.Raw := Id.run do
+  let mut p := pos
+  for _ in [0:20] do
+    let before := String.ofList ((String.Pos.Raw.extract src 0 p).toList.reverse.dropWhile Char.isWhitespace).reverse
+    if before.endsWith " in" || before.endsWith "\nin" then
+      let last := (before.splitOn "\n").getLast!
+      let indent := (last.toList.takeWhile (· == ' ')).length
+      p := ⟨before.utf8ByteSize - last.utf8ByteSize + indent⟩
+    else break
+  return p
+
 end Informalize
+
+/-- `informal c "#1 is a square"`: an entry for the constant `c` in the symbol
+table of `#informalize`, as a line `c : "#1 is a square"` of a .dkgf would be;
+`#1`, `#2`, ... are its shown arguments (not the implicit ones nor the instances).
+More strings give more forms: a notation is a string that begins with `$` or `\`,
+best written raw: `informal Finset.range "the range of #1" r"$\{0, \dots, #1 - 1\}$"`.
+The entry is checked: its #k against the arguments, and, if `informalize.check`
+(the default), its parse by the grammar on the server. The files that import
+this one have its entries too. -/
+syntax (name := informalCmd) "informal " ident (ppSpace str)+ : command
+
+/-- `@[informal "#1 is a square"]`: the entry of the declaration, as `informal`
+gives it after the declaration. -/
+syntax (name := informalAttr) "informal" (ppSpace str)+ : attr
+
+elab_rules : command
+  | `(informal $id:ident $strs:str*) => liftCoreM do
+    let n ← realizeGlobalConstNoOverloadWithInfo id
+    Informalize.addEntry n strs
+
+initialize registerBuiltinAttribute {
+  name := `informalAttr
+  descr := "an entry of #informalize's symbol table for the declaration"
+  -- (when the declaration has its ranges, which the export needs)
+  applicationTime := .afterCompilation
+  add := fun decl stx kind => do
+    unless kind == .global do throwError "informal: only a global attribute"
+    match stx with
+    | `(attr| informal $strs:str*) =>
+      -- the export leaves out a declaration without source ranges, which Lean adds
+      -- after its attributes: for the count of its arguments, the attribute's range
+      let shown ← if (← findDeclarationRanges? decl).isSome then Informalize.shownArguments decl else
+        match ← getDeclarationRange? stx with
+        | none => pure none
+        | some r =>
+          let env0 ← getEnv
+          addDeclarationRanges decl { range := r, selectionRange := r }
+          let k ← Informalize.shownArguments decl
+          setEnv env0
+          pure k
+      Informalize.addEntry decl strs (some shown)
+    | _ => throwUnsupportedSyntax
+}
 
 open ProofWidgets in
 /-- `#informalize c₁ c₂ ...`: the readings of the declarations by a RunInformath
@@ -270,12 +477,12 @@ elab "#informalize" ids:(ppSpace ident)* : command => do
     else ids.mapM fun id => liftCoreM <| realizeGlobalConstNoOverloadWithInfo id
   if names.isEmpty then
     throwError "no declarations to informalize"
-  let (dk, hide) ← Informalize.exportDecls' names
+  let (dk, hide) ← liftCoreM <| Informalize.exportDecls' names
   if (dk.splitOn "NOT EXPORTED").length > 1 then
     logWarning m!"some declarations could not be exported to Dedukti:\n{dk}"
   let dk := Informalize.statementsOnly env dk
   let opts ← getOptions
-  let hide := hide ++ (← Informalize.userEntries opts)
+  let hide := hide ++ (← Informalize.userEntries opts) ++ Informalize.envEntries env
   let body ← Informalize.ask dk hide opts
   let ms ← Informalize.macros hide opts
   let rs := Informalize.readings (informalize.lang.get opts) body
@@ -290,9 +497,54 @@ elab "#informalize" ids:(ppSpace ident)* : command => do
   let md := "\n\n".intercalate (items.map fun (l, r) => s!"**`{l}`**. {Informalize.markdownLists r}")
   let html := Html.ofComponent MarkdownDisplay { contents := md } #[]
   logInfo (← liftCoreM <| MessageData.ofHtml html text)
-  -- the constants of the declarations without entries: drafts, for the file of informalize.entries
-  let ds ← Informalize.drafts dk hide opts
+  -- the constants of the declarations without entries: drafts, as `informal` lines
+  -- to put before the command (Try this), the others (no constant of Lean) as text
+  -- (the server drafts the constants that its input declares: the others that
+  -- the statements use are exported too, for the drafts only)
+  let words := (String.ofList (dk.toList.map fun c =>
+    if c.isAlphanum || c == '_' || c == '\'' || c == '!' || c == '?' then c else ' ')).splitOn " "
+  let used := words.foldl (fun (acc : Array Name) w =>
+      -- (not the names of the binders, which may be those of constants too)
+      let bound := (dk.splitOn s!"({w} :").length > 1 || (dk.splitOn s!" {w} =>").length > 1 ||
+        (dk.splitOn s!"\n  {w} =>").length > 1 || (dk.splitOn s!"({w} =>").length > 1
+      match (if bound then none else Informalize.leanName env w) with
+      | some n => if names.contains n || acc.contains n then acc else acc.push n
+      | none => acc) #[]
+  let dkUsed ← if used.isEmpty then pure "" else do
+    let (d, _) ← liftCoreM <| Informalize.exportDecls' used
+    pure (Informalize.statementsOnly env d)
+  let ds ← Informalize.drafts (dk ++ "\n" ++ dkUsed) hide opts
   let lines := (ds.splitOn "\n").filter fun l => !(strip l).isEmpty
-  if !lines.isEmpty then
-    logInfo m!"Constants without entries: drafts to edit and put in the file of informalize.entries \
-      (the # lines are the types, and drafts that the grammar cannot parse):\n{"\n".intercalate lines}"
+  let mut suggestions : Array (String × Bool) := #[]
+  let mut others : Array String := #[]
+  for l in lines do
+    let unparsed := (l.splitOn "<- edit").length > 1
+    let l' := if unparsed then strip (((l.drop 1).toString.splitOn "<- edit").headD "") else l
+    if l.startsWith "#" && !unparsed then continue
+    match l'.splitOn " : " with
+    | d :: rest@(_ :: _) =>
+      match Informalize.leanName env (strip d) with
+      | some n =>
+        let short ← liftCoreM <| unresolveNameGlobal n
+        suggestions := suggestions.push
+          (s!"informal {short} {Informalize.entryStrings (" : ".intercalate rest)}", unparsed)
+      | none => others := others.push l
+    | _ => others := others.push l
+  if !suggestions.isEmpty then
+    let stx ← getRef
+    let src := (← getFileMap).source
+    let at_ := Informalize.insertionPoint src (stx.getPos?.getD 0)
+    let span := Syntax.ofRange ⟨at_, at_⟩
+    let mk := fun (text : String) (post : Option String) =>
+      ({ suggestion := .string (text ++ "\n"), postInfo? := post, messageData? := some m!"{text}",
+         toCodeActionTitle? := some fun _ => s!"Insert: {(text.splitOn "\n").headD text}" } :
+        Lean.Meta.Tactic.TryThis.Suggestion)
+    let each := suggestions.map fun (t, unparsed) =>
+      mk t (if unparsed then some "  (the grammar cannot parse this draft: edit it)" else none)
+    let all := if suggestions.size > 1
+      then #[mk ("\n".intercalate (suggestions.map (·.1)).toList) (some "  (all of them)")] else #[]
+    liftCoreM <| Lean.Meta.Tactic.TryThis.addSuggestions stx (all ++ each) (origSpan? := span)
+      (header := "Constants without entries: drafts of entries to insert before the command and edit:")
+  if !others.isEmpty then
+    logInfo m!"Drafts of entries for the file of informalize.entries \
+      (the # lines are the types, and drafts that the grammar cannot parse):\n{"\n".intercalate others.toList}"

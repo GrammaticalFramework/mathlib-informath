@@ -33,11 +33,46 @@ A prototype (`../Informalize.lean`). The examples are in `Example.lean`.
 3. The LaTeX macros of the tables are asked from the server (`/macros`) and
    expanded, so that the text has `\mathbb{N}`, not `\Natural`.
 4. For the constants without entries, the server drafts entries
-   (`/draft-entries`), shown in a second message: edit them and put them in a
-   file of your own, given by `informalize.entries`.
+   (`/draft-entries`), shown as "Try this" suggestions: a click inserts the
+   `informal` line before the command, where you edit it (see below).
 
 No Lean source is sent, so the server's checks of Lean source do not apply, and
 the declarations of the file being edited work as well as Mathlib's.
+
+## Entries in Lean: `informal`
+
+A constant of your own gets its words by an entry, given in Lean, after the
+declaration or as its attribute:
+
+```lean
+def IsSquare' (n : ℕ) : Prop := ∃ m, m * m = n
+informal IsSquare' "#1 is a square"
+
+@[informal "#1 is a twin prime"]
+def Twin (p : ℕ) : Prop := p.Prime ∧ (p + 2).Prime
+
+theorem four_isSquare : IsSquare' 4 := ⟨2, rfl⟩
+#informalize four_isSquare    -- four_isSquare. $4$ is a square.
+```
+
+- The name is Lean's, resolved as in any command (`open`, namespaces); its
+  Dedukti name (`Nat__Prime`) is made as the export makes it.
+- `#1`, `#2`, ... are the shown arguments, the implicit ones and the instances
+  being hidden, as in the `.dkgf` tables. They are checked: `informal addTo "the
+  sum of #1 and #3"` is an error, "addTo has 2 shown arguments ... so there is no #3".
+- If `informalize.check` (the default), the server's `/check-entries` parses the
+  entry with the grammar, and an entry that does not parse is an error at its
+  string. Without a server, the entry is kept with a warning.
+- More strings give more forms, as `|` in a `.dkgf`: a string that begins with
+  `$` or `\` is a notation, best written as a raw string:
+  `informal addTo "the sum of #1 and #2" r"$#1 + #2$"`.
+- The entries are kept in the environment, as docstrings are: the files that
+  import a module have its entries, and `#informalize` sends them all.
+- The drafts of `#informalize` are such lines: "Try this" puts them before the
+  command (and before its `set_option ... in`), one or all of them; a draft
+  that the grammar cannot parse is marked, and is an error until edited.
+
+`informalize.entries`, a `.dkgf` file of entries, still works as well.
 
 ## Running it
 
@@ -64,7 +99,8 @@ Options:
 | `informalize.server` | `http://localhost:8080` |
 | `informalize.lang` | `Eng` (`Fre`, `Ger`, `Swe`, ...) |
 | `informalize.flags` | `-bullet-lists` (any flags of RunInformath) |
-| `informalize.entries` | none: a `.dkgf` file of entries of your own, e.g. `informalize/example.dkgf` |
+| `informalize.entries` | none: a `.dkgf` file of entries of your own (`informal` does this in Lean) |
+| `informalize.check` | `true`: `informal` asks the server whether the grammar parses the entry |
 | `informalize.dir` | `.`: the directory of this project (mapping, binders, tables) |
 
 Without a server: `no answer from http://localhost:8080 (curl: 7); is RunInformath -server running?`
