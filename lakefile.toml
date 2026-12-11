@@ -11,3 +11,8 @@ path = "../mathlib4"
 name = "export"
 root = "Export"
 supportInterpreter = true
+
+# #informalize (Informalize.lean): the reading of a declaration by a RunInformath server
+[[lean_lib]]
+name = "Informalize"
+roots = ["Informalize", "Export"]
