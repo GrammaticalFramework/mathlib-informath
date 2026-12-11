@@ -1,5 +1,7 @@
 # `#informalize`: readings in the editor
 
+![#informalize in VS Code: Lean on the left, the readings typeset in the infoview on the right](vsleaninformath.png)
+
 `#informalize c` shows Informath's reading of the declaration `c` in Lean's
 infoview, in VS Code or any editor with Lean's language server:
 
