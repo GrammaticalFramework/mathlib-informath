@@ -1,0 +1,16 @@
+name = "HundredInformath"
+defaultTargets = ["export"]
+packagesDir = "../../../../mathlib4/.lake/packages"
+
+[[require]]
+name = "mathlib"
+path = "../../../../mathlib4"
+
+[[lean_exe]]
+name = "export"
+root = "Export"
+supportInterpreter = true
+
+# two files of Mathlib newer than the checkout of mathlib4
+[[lean_lib]]
+name = "MathlibNewer"

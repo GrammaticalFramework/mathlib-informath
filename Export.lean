@@ -550,7 +550,7 @@ partial def app (c : Name) (args : Array Expr) (whole : Expr) : M String := do
     if let some ci := (← getEnv).find? c then
       if let some v := ci.value? then
         let v ← instantiateValueLevelParams ci whole.getAppFn.constLevels!
-        return ← tr (mkAppN v args).headBeta
+        return ← tr (← Core.betaReduce (mkAppN v args))
   -- pattern matching on a conjunction or an existential (fun δ ⟨δ_pos, Hf⟩ => t,
   -- match h with | ⟨w, hw⟩ => t), which Lean compiles to a matcher: the matcher
   -- unfolded to casesOn, and that to the elimination rules, And.left and
@@ -996,6 +996,17 @@ def kindOf : ConstantInfo → String
   | .recInfo _ => "recursor"
   | .quotInfo _ => "quot"
 
+/-- The declarations to export, if not all of a module: the Lean names in the
+file $ONLY_DECLS, one per line (examples/100theorems). A declaration named
+there is exported even if it is an instance. Empty without $ONLY_DECLS. -/
+initialize onlyDecls : IO.Ref (Std.HashSet String) ← IO.mkRef {}
+
+def readOnlyDecls : IO Unit := do
+  if let some f := (← IO.getEnv "ONLY_DECLS") then
+    for l in (← IO.FS.lines f) do
+      let l := strip l
+      if !l.isEmpty then onlyDecls.modify (·.insert l)
+
 /-- Declarations worth a reading: not internal, not auxiliary, not instances. -/
 def wanted (env : Environment) (n : Name) (ci : ConstantInfo) : Bool :=
   !n.isInternal && !n.isInternalDetail && !isAuxRecursor env n && !isNoConfusion env n &&
@@ -1029,14 +1040,58 @@ def readMapping (dir : System.FilePath := ".") : IO (Std.HashMap Name String × 
     | _ => pure ()
   return (m, all)
 
+/-- The #HIDE and #COERCION lines of constants, the implicit arguments that the
+readings hide, with those of the derived constants and their entries. -/
+def hideLines (env : Environment) (mapping : Std.HashMap Name String) (consts : List Name)
+    (derived : Std.HashMap String String) (derivedHide : Std.HashMap String (Array Nat)) : IO String := do
+  let ctx : Core.Context := { fileName := "<export>", fileMap := default, maxHeartbeats := 0,
+                              options := {} }
+  let st : Core.State := { env }
+  let mut hide := ""
+  let consts := consts.toArray.qsort (·.toString < ·.toString)
+  let mut seen : Std.HashSet Name := {}
+  for c in consts do
+    -- not the constants that tr writes otherwise (Eq as Eq or Eqt, Exists as exists);
+    -- OfNat.ofNat is a numeral when applied to a literal, else a constant
+    if seen.contains c || mapping.contains c || [``Eq, ``Exists, `DFunLike.coe, ``outParam,
+        ``semiOutParam].contains c then continue
+    seen := seen.insert c
+    let some ci := env.find? c | continue
+    let r ← (((do
+        forallTelescope ci.type fun xs _ => do
+          let mut hidden := #[]
+          let mut firstExpl : Option Nat := none
+          let mut i := 0
+          for x in xs do
+            let bi ← x.fvarId!.getBinderInfo
+            if bi == .instImplicit then continue
+            i := i + 1
+            if bi == .default then
+              if firstExpl.isNone then firstExpl := some i
+            else hidden := hidden.push i
+          return (hidden, firstExpl) : MetaM (Array Nat × Option Nat))).run' {} {}).toIO ctx st |>.toBaseIO
+    match r with
+    | .ok ((hidden, firstExpl), _) =>
+      if !hidden.isEmpty then
+        hide := hide ++ s!"#HIDE {mangle c} {" ".intercalate (hidden.toList.map toString)}\n"
+      if coercions.contains c then
+        if let some k := firstExpl then hide := hide ++ s!"#COERCION {mangle c} {k}\n"
+    | .error _ => pure ()
+  for (nm, hidden) in derivedHide.toList.toArray.qsort (·.1 < ·.1) do
+    if !hidden.isEmpty then
+      hide := hide ++ s!"#HIDE {nm} {" ".intercalate (hidden.toList.map toString)}\n"
+  return hide ++ (← appEntries derived)
+
 /-- Export the declarations `names` of a module `mod`, whose source is `src`,
 to `outDir`/<mod>.dk, .json and -deps.dk. -/
 def exportDecls (env : Environment) (mapping : Std.HashMap Name String)
     (keepAll binders : Std.HashSet Name) (mod : Name) (names : Array Name) (src : Array String)
     (outDir : String := "out") : IO Unit := do
+  let only ← onlyDecls.get
   let decls := names.toList.filterMap fun n =>
     match env.find? n with
-    | some ci => if wanted env n ci then some (n, ci) else none
+    | some ci =>
+      if (if only.isEmpty then wanted env n ci else only.contains n.toString) then some (n, ci) else none
     | none => none
   let ctx : Core.Context := { fileName := "<export>", fileMap := default, maxHeartbeats := 0,
                               options := {} }
@@ -1153,42 +1208,10 @@ def exportDecls (env : Environment) (mapping : Std.HashMap Name String)
   -- (#HIDE c i j: the i'th and j'th arguments, counting those Dedukti has, which
   -- are all but the instances), and the coercions (#COERCION c k: c is read as
   -- its k'th argument)
-  let mut hide := s!"# {mod}: the implicit arguments of its constants and the coercions (Export.lean)\n"
-  let consts := (exported.toList ++ used.toList).toArray.qsort (·.toString < ·.toString)
-  let mut seen : Std.HashSet Name := {}
-  for c in consts do
-    -- not the constants that tr writes otherwise (Eq as Eq or Eqt, Exists as exists);
-    -- OfNat.ofNat is a numeral when applied to a literal, else a constant
-    if seen.contains c || mapping.contains c || [``Eq, ``Exists, `DFunLike.coe, ``outParam,
-        ``semiOutParam].contains c then continue
-    seen := seen.insert c
-    let some ci := env.find? c | continue
-    let r ← (((do
-        forallTelescope ci.type fun xs _ => do
-          let mut hidden := #[]
-          let mut firstExpl : Option Nat := none
-          let mut i := 0
-          for x in xs do
-            let bi ← x.fvarId!.getBinderInfo
-            if bi == .instImplicit then continue
-            i := i + 1
-            if bi == .default then
-              if firstExpl.isNone then firstExpl := some i
-            else hidden := hidden.push i
-          return (hidden, firstExpl) : MetaM (Array Nat × Option Nat))).run' {} {}).toIO ctx st |>.toBaseIO
-    match r with
-    | .ok ((hidden, firstExpl), _) =>
-      if !hidden.isEmpty then
-        hide := hide ++ s!"#HIDE {mangle c} {" ".intercalate (hidden.toList.map toString)}\n"
-      if coercions.contains c then
-        if let some k := firstExpl then hide := hide ++ s!"#COERCION {mangle c} {k}\n"
-    | .error _ => pure ()
+  let hide := s!"# {mod}: the implicit arguments of its constants and the coercions (Export.lean)\n"
+    ++ (← hideLines env mapping (exported.toList ++ used.toList) derived derivedHide)
   IO.FS.createDirAll outDir
   IO.FS.writeFile s!"{outDir}/{mod}.dk" dk
-  for (nm, hidden) in derivedHide.toList.toArray.qsort (·.1 < ·.1) do
-    if !hidden.isEmpty then
-      hide := hide ++ s!"#HIDE {nm} {" ".intercalate (hidden.toList.map toString)}\n"
-  hide := hide ++ (← appEntries derived)
   IO.FS.writeFile s!"{outDir}/{mod}-hide.dkgf" hide
   IO.FS.writeFile s!"{outDir}/{mod}-deps.dk" deps
   IO.FS.writeFile s!"{outDir}/{mod}.json" ("[\n" ++ ",\n".intercalate json.toList ++ "\n]\n")
@@ -1942,6 +1965,12 @@ a tactic proof (a tactic of a tactic sequence, written in the source), its
 position and text, the main goal before it and the goals after it, each with
 its hypotheses and target translated to Dedukti. -/
 
+/-- The constants that the goals of the steps use, with their derived constants:
+their #HIDE lines go to out/<Module>-tactics-hide.dkgf, since the statements of
+the modules need not have them. -/
+initialize goalConstants : IO.Ref (Std.HashSet Name × Std.HashMap String String × Std.HashMap String (Array Nat)) ←
+  IO.mkRef ({}, {}, {})
+
 open Lean.Elab in
 /-- The goal as JSON: its hypotheses (name and Dedukti type) and target;
 translated by `to_additive` as many times as `translate` says, for the
@@ -1963,8 +1992,12 @@ def goalJson (ci : ContextInfo) (mctx : MetavarContext) (g : MVarId)
         -- β-reduced: a goal often has (fun x => P x) a after a rewrite
         let tgt ← tr (← Core.betaReduce (← instantiateMVars target))
         return s!"\{\"hyps\": [{", ".intercalate hs.toList}], \"target\": {jsonStr tgt}}"
-      let run (ds : Array LocalDecl) (target : Expr) : MetaM String :=
-        (m ds target).run' {mapping, binders, keepAll, proofMode := true, keepImplicit := true}
+      let run (ds : Array LocalDecl) (target : Expr) : MetaM String := do
+        let (out, st) ← (m ds target).run {mapping, binders, keepAll, proofMode := true, keepImplicit := true}
+        goalConstants.modify fun (used, derived, hidden) =>
+          (st.used.fold (·.insert ·) used, st.derived.fold (·.insert · ·) derived,
+           st.derivedHide.fold (·.insert · ·) hidden)
+        return out
       if translate == 0 then run locals decl.type else
       let mut e ← instantiateMVars (← mkForallFVars (locals.map (·.toExpr)) decl.type)
       for _ in [0:translate] do
@@ -2029,6 +2062,8 @@ def elaborate (path : System.FilePath) (mapping : Std.HashMap Name String)
                 Mathlib.Tactic.ToAdditive.data decls.back! with
         | some t => decls := decls.push t
         | none => break
+      let only ← onlyDecls.get
+      if !only.isEmpty && !decls.any (only.contains ·.toString) then continue
       for k in [0:decls.size] do
         let before ← match ti.goalsBefore with
           | g :: _ => goalJson ci ti.mctxBefore g mapping keepAll binders k
@@ -2048,8 +2083,13 @@ def exportTactics (mod : Name) (mapping : Std.HashMap Name String)
     (keepAll binders : Std.HashSet Name) : IO Unit := do
   let mathlib := (← IO.getEnv "MATHLIB").getD "../mathlib4"
   let path : System.FilePath := mathlib ++ "/" ++ (mod.toString.replace "." "/") ++ ".lean"
-  let (_, _, steps) ← elaborate path mapping keepAll binders
+  goalConstants.set ({}, {}, {})
+  let (env, _, steps) ← elaborate path mapping keepAll binders
   writeTactics "out" mod steps
+  let (used, derived, derivedHide) ← goalConstants.get
+  IO.FS.writeFile s!"out/{mod}-tactics-hide.dkgf"
+    (s!"# {mod}: the implicit arguments of the constants of its tactic steps (Export.lean)\n"
+      ++ (← hideLines env mapping used.toList derived derivedHide))
 
 /-! ## Any Lean file
 
@@ -2081,6 +2121,7 @@ unsafe def main (args : List String) : IO UInt32 := do
   initSearchPath (← findSysroot)
   enableInitializersExecution
   readEntryArities
+  readOnlyDecls
   if args.head? == some "--file" then
     let [path, outDir] := args.tail | do
       IO.eprintln "usage: lake exe export --file <File.lean> <outDir>"; return 1

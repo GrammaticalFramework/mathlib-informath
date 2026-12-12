@@ -12,6 +12,10 @@ beside the article *Navier–Stokes lost in translation*.
 Alpöge's Lean submission claiming the Riemann hypothesis: the claimed
 statements, the statement the proof proves, the hypotheses of its last step
 and the notions they use.
+[examples/100theorems](examples/100theorems/README.md) reads the statements of
+the [100 theorems](https://leanprover-community.github.io/100.html) proved in
+Lean, from Mathlib and from the repositories that the list links to:
+[the page](https://aarneranta.github.io/mathlib-informath/examples/100theorems/).
 
 [mathlib-informath.html](mathlib-informath.html) is a table of contents, with
 one page in `pages/` for each part of Mathlib in `modules.txt`: 82 modules,

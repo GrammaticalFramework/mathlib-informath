@@ -382,7 +382,9 @@ def main():
     modules = read_modules()
     # the implicit arguments and coercions of the modules' constants, which
     # the readings hide (#HIDE, #COERCION: Export.lean writes them)
-    hides = [OUT + '/%s-hide.dkgf' % m for m in modules]
+    # those of the constants that only the tactic steps use come first: they
+    # are the same lines where a statement uses the constant too
+    hides = [OUT + '/%s%s-hide.dkgf' % (m, t) for t in ('-tactics', '') for m in modules]
     TABLE = write('table.dkgf', ''.join(open(t).read() + '\n' for t in TABLES + hides if os.path.exists(t)))
     decls, blocks, stmts, base = [], {}, [], []
     root = os.environ['INFORMATH_ROOT']

@@ -1,0 +1,451 @@
+# Informath symbol table for the theorems of the list of 100, after
+# mathlib-informath's definitions.dkgf, mathlib.dkgf and structures.dkgf.
+# Each entry is written from the Lean definition.  #k counts the explicit
+# arguments of the Lean constant.
+
+# statements that are abbreviations: the name is replaced by what it stands for
+#UNFOLD_STATEMENT FermatLastTheorem FourColor__FourColorTheorem
+#UNFOLD FermatLastTheoremFor FermatLastTheoremWith Stirling__stirlingSeq Theorems100__disc
+#UNFOLD Theorems100__Friendship Theorems100__ExistsPolitician
+#UNFOLD Function__onFun
+#UNFOLD Theorem87__IntersectsIn Theorem87__UniqueIntersection
+# the names of a type (abbrev): shown as the type
+#UNFOLD Isoperimetric__Plane Theorem87__Plane LeanEval__Geometry__PlatonicClassification__E
+#UNFOLD LeanEval__Geometry__PlatonicClassification__ConvexPolytope__Isom
+
+# constants whose hidden type argument the reading needs: the type ℝ of the
+# universal set, the type of x in {x | p x}.  (These #HIDE lines replace those of
+# the export, scripts/read-modules.py.)
+#HIDE Set__univ
+#HIDE Finset__univ
+#HIDE Set__ofPred
+Set__univ : $#1$
+Finset__univ : $#1$
+Set__ofPred : \SetOfType
+#MACRO \newcommand{\SetOfType}[3]{\{#2 \in #1 \mid #3\}}
+
+# [Fact p]: the proposition p, as an instance
+#COERCION Fact 1
+# coercions between types of numbers: ℝ≥0 → ℝ, ℝ≥0 → ℝ≥0∞, ℝ → ℂ, positive natural numbers → ℕ
+#COERCION NNReal__toReal 1
+#COERCION ENNReal__ofNNReal 1
+#COERCION Complex__ofReal 1
+#COERCION PNat__val 1
+#COERCION Sylow__toSubgroup 3
+
+# numbers, functions
+HasDerivAt : ${#1}'(#3) = #2$
+deriv : "the derivative of #1 at #2" | ${#1}'(#2)$
+Real__pi : $\pi$
+NNReal__pi : $\pi$
+Complex__I : $i$
+Complex__cos : "the cosine of #1" | $\cos #1$
+Complex__sin : "the sine of #1" | $\sin #1$
+Real__cos : "the cosine of #1" | $\cos #1$
+Real__arcsin : "the arcsine of #1" | $\arcsin(#1)$
+Complex__exp : "the exponential of #1" | $e^{#1}$
+Real__log : "the logarithm of #1" | $\log(#1)$
+Complex__re : "the real part of #1" | $\mathrm{Re}(#1)$
+Complex__im : "the imaginary part of #1" | $\mathrm{Im}(#1)$
+Complex__arg : "the argument of #1" | $\arg(#1)$
+RCLike__re__app : "the real part of #1" | $\mathrm{Re}(#1)$
+Norm__norm : $\|#1\|$
+Nat__floor : $\lfloor #1 \rfloor$
+id : $\mathrm{id}$
+ENNReal__toReal : $\operatorname{toReal}(#1)$
+Real__toNNReal : $#1$
+ENat : $\mathbb{N} \cup \{\infty\}$
+WithTop : $#1 \cup \{\infty\}$
+Neq : $#1 \neq #2$
+
+# number theory
+# gcdA x y and gcdB x y: the coefficients of Bézout's identity, by the extended Euclidean algorithm
+Nat__gcdA : $\operatorname{gcdA}(#1, #2)$
+Nat__gcdB : $\operatorname{gcdB}(#1, #2)$
+Nat__digits : $\operatorname{digits}_{#1}(#2)$
+List__sum : "the sum of #1" | $\sum #1$
+List__prod : "the product of #1" | $\prod #1$
+List__Perm : "#1 is a permutation of #2"
+Nat__Partition__odds : $\operatorname{odds}(#1)$
+Nat__Partition__distincts : $\operatorname{distincts}(#1)$
+bernoulli : $B_{#1}$
+bernoulli' : $B'_{#1}$
+# mersenne p := 2^p - 1
+mersenne : $(2^{#1} - 1)$
+# xn, yn: the solutions of Pell's equation x² - (a² - 1) y² = 1 (a1 : 1 < a)
+Pell__xn : $x_{#2}$
+Pell__yn : $y_{#2}$
+jacobiSym : "the Jacobi symbol of #1 and #2" | $\left(\frac{#1}{#2}\right)$
+# legendreSym p a: (a/p)
+legendreSym : "the Legendre symbol of #2 and #1" | $\left(\frac{#2}{#1}\right)$
+# PythagoreanTriple x y z := x * x + y * y = z * z
+#UNFOLD PythagoreanTriple
+Liouville : "#1 is a Liouville number"
+ArithmeticFunction__vonMangoldt__app : $\Lambda(#1)$
+numDerangements : $D_{#1}$
+derangements : $\operatorname{derangements}(#1)$
+Multiset__countP : \MultisetCountP
+Polynomial__signVariations : "the sign variation of #1" | $\mathrm{signVariations}(#1)$
+
+# analysis
+# HasSum f a L, the sum of f is a (L the unconditional summation filter by default)
+HasSum : \HasSumUncond
+#MACRO \newcommand{\HasSumUncond}[4]{\sum_{#1} #2 = #3}
+#HIDE SummationFilter__unconditional 1
+SummationFilter__unconditional : $\mathrm{unconditional}$
+Summable : "#1 is summable"
+Set__indicator : $\mathbf{1}_{#1} \cdot #2$
+ContDiffOn : $#3 \in C^{#2}(#4)$
+ContDiffAt : $#3 \in C^{#2} \text{ at } #4$
+iteratedDerivWithin : ${#2}^{(#1)}(#4)$
+# taylorWithinEval f n s x₀ x: the Taylor polynomial of order n of f at x₀ (derivatives within s), at x
+taylorWithinEval : $T_{#2, #4}#1(#5)$
+# iteratedFDeriv 𝕜 n f x v: the n-th derivative of f at x, applied to n vectors v
+iteratedFDeriv__app : $D^{#2}#3(#4)(#5)$
+fderiv__app : $D#2(#3)(#4)$
+intervalIntegral : \IntervalIntegral
+#MACRO \newcommand{\IntervalIntegral}[5]{\int_{#3}^{#4} #2 \, d#1}
+MeasureTheory__integral : \BochnerIntegral
+#MACRO \newcommand{\BochnerIntegral}[3]{\int #3 \, d#1(#2)}
+MeasureTheory__MeasureSpace__volume : $\mathrm{vol}$
+MeasureTheory__MeasureSpace__volume__app : "the volume of #1" | $\mathrm{vol}(#1)$
+MeasureTheory__Measure : "measure on #1"
+MeasureTheory__Measure__restrict : $#1|_{#2}$
+IntervalIntegrable : $#1 \in L^1([#3, #4], #2)$
+MeasureTheory__Integrable : $#1 \in L^1(#2)$
+MeasureTheory__IntegrableOn : $#1 \in L^1(#2, #3)$
+MeasureTheory__MemLp : $#1 \in L^{#2}(#3)$
+MeasureTheory__Lp : $L^{#2}(#3)$
+MeasureTheory__ae : $\mathrm{ae}(#1)$
+nhdsWithin : $#1,\, #2$
+StronglyMeasurableAtFilter : $\operatorname{StronglyMeasurable}_{#3}(#1, #2)$
+MeasureTheory__Measure__IsAddHaarMeasure : "#1 is an additive Haar measure"
+MeasureTheory__IsAddFundamentalDomain : "#2 is a fundamental domain of #1 with respect to #3"
+MeasureTheory__SimpleFunc : "simple function from #1 to #2"
+MeasureTheory__SimpleFunc__lintegral : $\int #1 \, d#2$
+MeasureTheory__lintegral : $\int #2 \, d#1$
+Inner__inner : $\langle #2, #3 \rangle$
+InnerProductSpace : "#2 is an inner product space over #1"
+NormedAddTorsor : "#2 is a normed additive torsor over #1"
+Module__finrank : "the dimension of #2 over #1" | $\dim_{#1}(#2)$
+FiniteDimensional : $\dim_{#1}(#2) < \infty$
+# f =O[l] g
+Asymptotics__IsBigO : $#2 = O_{#1}(#3)$
+AddCircle : $\mathbb{R}/#1\mathbb{Z}$
+AddCircle__haarAddCircle : $\mathrm{haar}$
+# fourier n x = exp (2 π i n x / T)
+fourier__app : $e_{#1}(#2)$
+fourierLp : $e_{#2}$
+fourierCoeff : "the Fourier coefficient of #1 at #2" | $\widehat{#1}(#2)$
+MeasureTheory__AEEqFun__cast : $#1$
+MeasureTheory__AEEqFun : $L^0(#3)$
+AbsolutelyContinuousOnInterval : "#1 is absolutely continuous on the interval from #2 to #3"
+BoundedVariationOn : $#1 \in \mathrm{BV}(#2)$
+eVariationOn : "the total variation of #1 on #2" | $\mathrm{Var}_{#2}(#1)$
+
+# probability
+ProbabilityTheory__HasLaw : $\operatorname{law}_{#3}(#1) = #2$
+ProbabilityTheory__gaussianReal : $\mathcal{N}(#1, #2)$
+ProbabilityTheory__variance : $\operatorname{Var}_{#2}(#1)$
+ProbabilityTheory__IndepFun : "#1 and #2 are independent with respect to #3"
+ProbabilityTheory__iIndepFun : "#1 is independent with respect to #2"
+# IdentDistrib f g μ ν: f (under μ) and g (under ν) have the same distribution
+ProbabilityTheory__IdentDistrib : $(#1, #3) \sim (#2, #4)$
+MeasureTheory__TendstoInDistribution : $#1 \xrightarrow[#2]{\mathrm{dist}} #3$
+ProbabilityTheory__uniformOn__app : $P_{#1}(#2)$
+MeasureTheory__pdf__IsUniform : $#1 \sim \operatorname{Uniform}(#2)$
+MeasureTheory__StronglyAdapted : $#2 \in \operatorname{Adapted}(#1)$
+MeasureTheory__Submartingale : $#1 \in \operatorname{Submartingale}(#2, #3)$
+MeasureTheory__Filtration : "filtration indexed by #1"
+MeasureTheory__stoppedValue : $#1_{#2}(#3)$
+
+# algebra, linear algebra
+Matrix__mulVec : $#1\, #2$
+Matrix__cramer__app : $\operatorname{cramer}(#1)(#2)$
+Matrix__charpoly : "the characteristic polynomial of #1" | $\chi_{#1}$
+Polynomial__aeval__app : "the value of #2 at #1" | $#2(#1)$
+IsPrimitiveRoot : "#1 is a primitive root of order #2"
+solvableByRad : $\operatorname{solvableByRad}(#1, #2)$
+integralClosure : "the integral closure of #1 in #2" | $\overline{#1}^{#2}$
+Sylow : $\operatorname{Syl}_{#1}(#2)$
+MulAction__IsPretransitive : "#1 is transitive on #2"
+Multiset__Rel : $#2 \mathrel{\mathrm{Rel}(#1)} #3$
+EuclideanDomain__gcd : "the greatest common divisor of #1 and #2" | $\gcd(#1, #2)$
+EuclideanDomain__on : "Euclidean domain structure on #1"
+Denumerable__on : "enumeration of #1"
+Denumerable__ofEncodableOfInfinite : $\operatorname{enum}(#1)$
+Matrix : $#3^{#1 \times #2}$
+
+# finite sets
+Finset__powerset : "the power set of #1" | $\mathcal{P}(#1)$
+Finset__powersetCard : $\mathcal{P}_{#1}(#2)$
+Finset__biUnion : \FinsetUnion
+Finset__inf : \FinsetInter
+#HIDE Finset__inf' 1 2 4
+Finset__inf' : \FinsetInter
+#MACRO \newcommand{\FinsetInter}[3]{\bigcap_{#2 \in #1} #3}
+#MACRO \newcommand{\FinsetUnion}[3]{\bigcup_{#2 \in #1} #3}
+Set__encard : "the cardinality of #1" | $|#1|$
+Set__ncard : "the cardinality of #1" | $|#1|$
+Nat__card : "the cardinality of #1" | $|#1|$
+Set__Elem : $#1$
+Function__Embedding : $(#1 \hookrightarrow #2)$
+
+# geometry
+EuclideanGeometry__angle : $\angle #1 #2 #3$
+EuclideanGeometry__Cospherical : $\operatorname{cospherical}(#1)$
+EuclideanGeometry__Sphere__IsExtTangent : "#1 is externally tangent to #2"
+EuclideanGeometry__Sphere__IsIntTangent : "#1 is internally tangent to #2"
+Affine__Simplex__ninePointCircle : $\operatorname{ninePointCircle}(#1)$
+Affine__Simplex__insphere : $\operatorname{incircle}(#1)$
+Affine__Simplex__exsphere : $\operatorname{excircle}_{#2}(#1)$
+Affine__Simplex__points : $#1_{#2}$
+Affine__Simplex__volume : "the area of #1"
+Affine__Triangle : "triangle in #2"
+affineSpan : "the affine span of #2" | $\mathrm{aff}(#2)$
+AffineSubspace : "affine subspace of #2"
+vectorSpan : "the vector span of #2" | $\mathrm{span}_{#1}(#2)$
+Collinear : "#2 is collinear"
+EuclideanGeometry__Sphere : "sphere in #1"
+Metric__sphere : $\{x \mid d(x, #1) = #2\}$
+convexHull__app : "the convex hull of #2" | $\mathrm{conv}(#2)$
+Set__extremePoints : $\operatorname{ext}(#2)$
+IsExtreme : "#3 is an extreme subset of #2"
+IsExposed : "#3 is an exposed subset of #2"
+AffineIsometryEquiv : "affine isometry from #2 to #3"
+connectedComponentIn : "the connected component of #2 in #1" | $\mathrm{comp}_{#1}(#2)$
+List__Pairwise : "#2 is pairwise related by #1"
+Set__uIcc : $[#1, #2]$
+Set__uIoo : $(#1, #2)$
+
+# ---- definitions of the Archive (Archive/Wiedijk100Theorems) ----
+# countedSequence p q: the lists of p times 1 and q times -1; staysPositive: the
+# lists of integers whose nonempty suffixes have a positive sum
+Ballot__countedSequence : $\operatorname{counted}(#1, #2)$
+Ballot__staysPositive : $\operatorname{staysPositive}$
+# N l B: 1 if the needle of length l at position B crosses a line, else 0
+BuffonsNeedle__N : $N_{#1, #2}(#3)$
+Theorems100__82__Cube : $\operatorname{Cube}(#1)$
+Theorems100__82__Cube__toSet : $\operatorname{toSet}(#1)$
+Theorems100__82__Cube__side : $\operatorname{side}_{#2}(#1)$
+Theorems100__82__Cube__b : $b_{#2}(#1)$
+Theorems100__82__Cube__unitCube : "the unit cube" | $\mathrm{unitCube}$
+Theorems100__82__Cube__w : "the width of #1" | $w(#1)$
+Konigsberg__Verts : "vertex" | $\mathrm{Verts}$
+Konigsberg__graph : $G$
+
+# ---- the linked repositories (exporter/external) ----
+# 5
+PNT__cumsum : $\sum_{n < #2} #1(n)$
+PNT__ChebyshevPsi : $\psi(#1)$
+# 8
+EuclideanGeometry__ConstructiblePoint : "#2 is constructible from #1"
+EuclideanGeometry__ConstructibleLine : "#2 is constructible from #1"
+EuclideanGeometry__ConstructibleCircle : "#2 is constructible from #1"
+# 12: a plane H has its points P and lines L, and the relations lies, btw, segCong, angCong
+Hilbert__HilbertPlane : $\operatorname{HilbertPlane}(#1, #2)$
+Hilbert__HilbertPlane__lies : "#2 lies on #3" | $#2 \in #3$
+Hilbert__HilbertPlane__btw : $#2 \ast #3 \ast #4$
+Hilbert__HilbertPlane__segCong : $#2 #3 \cong #4 #5$
+Hilbert__HilbertPlane__angCong : $\angle #2 #3 #4 \cong \angle #5 #6 #7$
+Hilbert__Collinear : "#2 is collinear with #3 and #4"
+Hilbert__OnRay : $#4 \in \overrightarrow{#2 #3}$
+Hilbert__SameSide : $#4 \sim_{#3} #5$
+Hilbert__HilbertPlane__Parallel : "#2 is parallel to #3"
+Hilbert__HilbertPlane__Playfair : $\operatorname{Playfair}(#1)$
+Hilbert__HilbertPlane__Archimedes : $\operatorname{Archimedes}(#1)$
+Hilbert__HilbertPlane__Dedekind : $\operatorname{Dedekind}(#1)$
+# 13
+EulersGem__affDim : "the affine dimension of #1" | $\dim(#1)$
+EulersGem__IsPolytope : "#1 is a polytope"
+EulersGem__IsFaceOf : "#2 is a face of #1" | $#2 \preceq #1$
+# 21
+TauCeti__filledHull : $\operatorname{hull}(#1)$
+TauCeti__Contour__cauchyPVAt : $\operatorname{PV}_{#5}\!\int_{#1|[#2, #3]} #4$
+TauCeti__Contour__windingNumber : $\operatorname{wind}_{#4}(#1|_{[#2, #3]})$
+TauCeti__Green__circulationFun : $\operatorname{circ}_{#1, #2, #3}(#4)$
+TauCeti__Green__curl : $\operatorname{curl}_{#1, #2}(#3)$
+Filter__limUnder : $\lim_{#1} #2$
+# 31: rset r m, the sets of r elements of m
+Ramsey__rset : $#2^{(#1)}$
+# 32
+FourColor__Point : $\mathbb{R}^2$
+FourColor__Region : "region" | $\mathcal{P}(\mathbb{R}^2)$
+FourColor__PlaneMap : "plane map"
+FourColor__Rect : "open rectangle"
+FourColor__Rect__toRegion : "the region of #1"
+FourColor__Rect__x_u2080_ : $x_0(#1)$
+FourColor__Rect__x_u2081_ : $x_1(#1)$
+FourColor__Rect__y_u2080_ : $y_0(#1)$
+FourColor__Rect__y_u2081_ : $y_1(#1)$
+FourColor__IsOpenRegion : "#1 is open" | $\mathrm{open}(#1)$
+FourColor__IsConnectedRegion : "#1 is connected"
+FourColor__regionClosure : "the closure of #1" | $\overline{#1}$
+FourColor__PlainMap : $\mathrm{plain}(#1)$
+FourColor__SimpleMap : "#1 is a simple map"
+FourColor__cover : "the cover of #1"
+FourColor__Submap : $#1 \sqsubseteq #2$
+FourColor__AtMostRegions : $\operatorname{regions}(#2) \leq #1$
+FourColor__border : $\operatorname{border}_{#1}(#2, #3)$
+FourColor__cornerMap : "the corner map of #1 at #2" | $\mathrm{cornerMap}_{#2}(#1)$
+FourColor__notCorner : $\operatorname{notCorner}(#1)$
+FourColor__Adjacent : "#2 is adjacent to #3 in #1"
+FourColor__Coloring : "#2 is a coloring of #1"
+FourColor__ColorableWith : $\operatorname{colorable}_{#1}(#2)$
+FourColor__RealPlane__ColorableWith : $\operatorname{colorable}_{#1}(#2)$
+FourColor__RealPlane__Map : "map of the real plane"
+FourColor__RealPlane__SimpleMap : "#1 is a simple map"
+# 41
+HahnSeries : $#2[\![t^{#1}]\!]$
+LaurentSeries : $#1(\!(t)\!)$
+LaurentSeries__toHahn : $(t \mapsto t^{1/#2})$
+PuiseuxSeries__subfield : $#1\langle\!\langle t \rangle\!\rangle$
+PuiseuxSeries : $#1\langle\!\langle t \rangle\!\rangle$
+RingHom__fieldRange : "the range of #1"
+IsAlgClosure : "#2 is an algebraic closure of #1"
+Algebra__on : "algebra structure on #2 over #1"
+# 43
+Isoperimetric__trace : "the trace of #1" | $\mathrm{trace}(#1)$
+Isoperimetric__enclosed : $\operatorname{enclosed}(#1)$
+Isoperimetric__length : "the length of #1"
+Isoperimetric__area : $\operatorname{area}(#1)$
+# 50
+LeanEval__Geometry__PlatonicClassification__ConvexPolytope : $\operatorname{Polytope}(#1)$
+LeanEval__Geometry__PlatonicClassification__ConvexPolytope__vertices : $\operatorname{vertices}(#1)$
+LeanEval__Geometry__PlatonicClassification__ConvexPolytope__toSet : $\operatorname{toSet}(#1)$
+LeanEval__Geometry__PlatonicClassification__ConvexPolytope__dim : "the affine dimension of #1"
+LeanEval__Geometry__PlatonicClassification__ConvexPolytope__IsFullDim : $\operatorname{fullDimensional}(#1)$
+LeanEval__Geometry__PlatonicClassification__ConvexPolytope__IsFace : "#2 is a face of #1"
+LeanEval__Geometry__PlatonicClassification__ConvexPolytope__faceDim : "the affine dimension of #1"
+LeanEval__Geometry__PlatonicClassification__ConvexPolytope__Flag : "flag of #1"
+LeanEval__Geometry__PlatonicClassification__ConvexPolytope__Flag__face : $#1_{#2}$
+LeanEval__Geometry__PlatonicClassification__ConvexPolytope__isSymmetry : "#2 is a symmetry of #1"
+LeanEval__Geometry__PlatonicClassification__ConvexPolytope__IsRegular : "#1 is regular" | $\mathrm{regular}(#1)$
+LeanEval__Geometry__PlatonicClassification__ConvexPolytope__Similar : "#1 is similar to #2"
+LeanEval__Geometry__PlatonicClassification__regularPolytopes : $\operatorname{Reg}(#1)$
+LeanEval__Geometry__PlatonicClassification__regularSimilar : $#2 \sim #3$
+LeanEval__Geometry__PlatonicClassification__platonicCount : $\operatorname{platonicCount}(#1)$
+# 84: raggio, "ray"; trisettore, "trisector" (the names of the Lean file are in Italian)
+raggio : $\operatorname{ray}(#1, #2)$
+trisettore : $\operatorname{trisector}(#1, #2, #3)$
+# 92
+Polygon : $\operatorname{Polygon}_{#2}(#1)$
+Polygon__mk : $#1$
+Polygon__boundary : "the boundary of #2" | $\partial #2$
+Polygon__edgeSet : "the edge of #2 from #3"
+Polygon__vertices : $#1_{#2}$
+Polygon__HasNondegenerateEdges : "#1 has nondegenerate edges"
+finRotate__app : $(#2 + 1 \bmod #1)$
+LeanEval__Geometry__PicksTheorem__toPlane : $#1$
+LeanEval__Geometry__PicksTheorem__latPoly : $\operatorname{polygon}(#1)$
+LeanEval__Geometry__PicksTheorem__inside : "the interior of #1" | $\mathrm{interior}(#1)$
+LeanEval__Geometry__PicksTheorem__area : $\operatorname{area}(#1)$
+LeanEval__Geometry__PicksTheorem__Adjacent : "#1 is adjacent to #2"
+LeanEval__Geometry__PicksTheorem__IsSimple : "#1 is simple"
+LeanEval__Geometry__PicksTheorem__boundaryPts : $\operatorname{boundaryPts}(#1)$
+LeanEval__Geometry__PicksTheorem__interiorPts : $\operatorname{interiorPts}(#1)$
+
+# the second formalization of 32, in the namespace RealPlane: regions are functions from points to propositions
+FourColor__RealPlane__Point : "point" | $\mathbb{R}^2$
+FourColor__RealPlane__Point__mk : $(#1, #2)$
+FourColor__RealPlane__Point__x : $x(#1)$
+FourColor__RealPlane__Point__y : $y(#1)$
+FourColor__RealPlane__Region : "region"
+FourColor__RealPlane__Interval : "interval"
+FourColor__RealPlane__Interval__mk : $(#1, #2)$
+FourColor__RealPlane__Interval__lo : $\operatorname{lo}(#1)$
+FourColor__RealPlane__Interval__hi : $\operatorname{hi}(#1)$
+FourColor__RealPlane__Rectangle : "rectangle"
+FourColor__RealPlane__Rectangle__mk : $#1 \times #2$
+FourColor__RealPlane__Rectangle__hspan : $\operatorname{hspan}(#1)$
+FourColor__RealPlane__Rectangle__vspan : $\operatorname{vspan}(#1)$
+FourColor__RealPlane__inInterval : "#2 is an element of #1" | $#2 \in #1$
+FourColor__RealPlane__inRectangle : "the region of #1" | $\mathrm{region}(#1)$
+FourColor__RealPlane__union : "the union of #1 and #2" | $#1 \cup #2$
+FourColor__RealPlane__intersect : "the intersection of #1 and #2" | $#1 \cap #2$
+FourColor__RealPlane__NonemptyRegion : "#1 is nonempty"
+FourColor__RealPlane__Subregion : $#1 \subseteq #2$
+FourColor__RealPlane__Meet : $#1 \cap #2 \neq \emptyset$
+FourColor__RealPlane__Open : "#1 is open"
+FourColor__RealPlane__closure : "the closure of #1" | $\overline{#1}$
+FourColor__RealPlane__Connected : "#1 is connected"
+FourColor__RealPlane__PlainMap : $\mathrm{plain}(#1)$
+FourColor__RealPlane__cover : "the cover of #1" | $\mathrm{cover}(#1)$
+FourColor__RealPlane__Submap : $#1 \sqsubseteq #2$
+FourColor__RealPlane__AtMostRegions : $\operatorname{regions}(#2) \leq #1$
+FourColor__RealPlane__border : $\operatorname{border}_{#1}(#2, #3)$
+FourColor__RealPlane__cornerMap : "the corner map of #1 at #2" | $\mathrm{cornerMap}_{#2}(#1)$
+FourColor__RealPlane__notCorner : $\operatorname{notCorner}(#1)$
+FourColor__RealPlane__Adjacent : "#2 is adjacent to #3 in #1"
+FourColor__RealPlane__Coloring : "#2 is a coloring of #1"
+
+# ---- constants that stand inside formulas ----
+# (\mathrm and not \operatorname, which build-index.py leaves out where an entry has words)
+#HIDE Membership__mem 1 2
+#MACRO \newcommand{\MultisetCountP}[3]{|\{#1 \in #3 \mid #2\}|}
+prime : prime_Adj | $#1 \in \mathbb{P}$
+Nat__Prime : "#1 is prime" | $#1 \in \mathbb{P}$
+Real__sin : "the sine of #1" | $\sin #1$
+Function__Injective : "#1 is injective" | $\mathrm{injective}(#1)$
+Set__Nonempty : "#1 is nonempty" | $#1 \neq \emptyset$
+Finset__Nonempty : "#1 is nonempty" | $#1 \neq \emptyset$
+Bornology__IsBounded : "#1 is bounded" | $\mathrm{bounded}(#1)$
+AffineSubspace__direction : "the direction of #1" | $\mathrm{dir}(#1)$
+DifferentiableAt : "#2 is differentiable at #3" | $\mathrm{differentiable}_{#1}(#2, #3)$
+List__nil : $[\,]$
+List__cons : $#1 :: #2$
+List__count : $\operatorname{count}_{#1}(#2)$
+List__IsSuffix : "#1 is a suffix of #2" | $\mathrm{suffix}(#1, #2)$
+SimpleGraph__Adj : "#2 is adjacent to #3 in #1" | $#2 \sim_{#1} #3$
+SimpleGraph__commonNeighbors : $N_{#1}(#2) \cap N_{#1}(#3)$
+# the index type is shown: the union over c : Cube and over h : c ∈ s
+#HIDE Set__iUnion 1
+Set__iUnion : \SetIUnion
+#MACRO \newcommand{\SetIUnion}[3]{\bigcup_{#2 : #1} #3}
+Set__PairwiseDisjoint : $\mathrm{pairwiseDisjoint}_{#1}(#2)$
+MeasureTheory__SigmaFiniteFiltration : $\operatorname{sigmaFinite}(#1, #2)$
+IsAlgClosed : "#1 is algebraically closed"
+RingHom__codRestrict : "the codomain restriction of #1 to #2" | $#1$
+RingHom__toAlgebra : $\operatorname{algebra}(#1)$
+AddMonoidHom__mk' : $#1$
+Bool : $\mathrm{Bool}$
+Bool__or : $#1 \lor #2$
+Bool__true : $\mathrm{true}$
+Decidable__decide : $#1$
+
+# structures given by their components, without the proofs of their axioms
+EuclideanDomain__mk : $\langle #1, #3, #5 \rangle$
+SimpleGraph__mk : $\langle #1 \rangle$
+Theorems100__82__Cube__mk : $\langle #1, #2 \rangle$
+FourColor__Rect__mk : $(#1, #2) \times (#3, #4)$
+Hilbert__HilbertPlane__mk : $\langle #1, #2, #3, #4 \rangle$
+LeanEval__Geometry__PlatonicClassification__ConvexPolytope__mk : $\operatorname{conv}(#1)$
+LeanEval__Geometry__PlatonicClassification__ConvexPolytope__Flag__mk : $\langle #1 \rangle$
+
+# names of definitions and of instances
+FermatLastTheorem : $\mathrm{FermatLastTheorem}$
+FourColor__FourColorTheorem : $\mathrm{FourColorTheorem}$
+Int__euclideanDomain : $\mathrm{euclideanDomain}_{\mathbb{Z}}$
+Rat__instDenumerable : $\mathrm{denumerable}_{\mathbb{Q}}$
+PuiseuxSeries__algebraLaurentSeries : $\operatorname{algebra}(#1)$
+BuffonsNeedle__needleProjX : $\operatorname{needleProjX}_{#1}(#2, #3)$
+BuffonsNeedle__needleCrossesIndicator : $\operatorname{crosses}_{#1}(#2)$
+Isoperimetric__Plane : $\mathrm{Plane}$
+Theorem87__Plane : $\mathrm{Plane}$
+Theorem87__IntersectsIn : $#1 #2 \cap #3 #4 \ni #5$
+Theorem87__UniqueIntersection : $#1 #2 \cap #3 #4 = \{#5\}$
+LeanEval__Geometry__PlatonicClassification__E : $\mathrm{E}(#1)$
+LeanEval__Geometry__PlatonicClassification__ConvexPolytope__Isom : $\operatorname{Isom}(#1)$
+Konigsberg__edges : $E$
+Konigsberg__adj : $\operatorname{adj}(#1, #2)$
+Konigsberg__Verts__B1 : $B_1$
+Konigsberg__Verts__B2 : $B_2$
+Konigsberg__Verts__B3 : $B_3$
+Konigsberg__Verts__B4 : $B_4$
+Konigsberg__Verts__B5 : $B_5$
+Konigsberg__Verts__B6 : $B_6$
+Konigsberg__Verts__B7 : $B_7$
+Konigsberg__Verts__V1 : $V_1$
+Konigsberg__Verts__V2 : $V_2$
+Konigsberg__Verts__V3 : $V_3$
+Konigsberg__Verts__V4 : $V_4$

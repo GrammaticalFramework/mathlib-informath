@@ -1,0 +1,6 @@
+LaurentSeries.toHahn
+PuiseuxSeries.subfield
+PuiseuxSeries
+PuiseuxSeries.algebraLaurentSeries
+PuiseuxSeries.mem_subfield_iff_support
+PuiseuxSeries.isAlgClosure
