@@ -1,7 +1,7 @@
 # The 100 theorems informalized
 
 [index.html](index.html)
-([as a web page](https://aarneranta.github.io/mathlib-informath/examples/100theorems/))
+([as a web page](https://grammaticalframework.github.io/mathlib-informath/examples/100theorems/))
 shows the theorems of [the list of 100 theorems proved in
 Lean](https://leanprover-community.github.io/100.html), after Freek Wiedijk's
 [Formalizing 100 Theorems](https://www.cs.ru.nl/~freek/100/), in the format of

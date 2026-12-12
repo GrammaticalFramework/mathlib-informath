@@ -5,17 +5,31 @@ and read in English, French and as formulas by
 [Informath](https://github.com/GrammaticalFramework/informath). Czech, German
 and Swedish are postponed until the English and French readings stabilize.
 
-[examples/navier-stokes](examples/navier-stokes/README.md) applies the same
-tools to OpenAI's Lean formalization of finite-time blowup for Navier–Stokes,
-beside the article *Navier–Stokes lost in translation*.
-[examples/riemann](examples/riemann/README.md) reads the top of Levent
-Alpöge's Lean submission claiming the Riemann hypothesis: the claimed
-statements, the statement the proof proves, the hypotheses of its last step
-and the notions they use.
-[examples/100theorems](examples/100theorems/README.md) reads the statements of
-the [100 theorems](https://leanprover-community.github.io/100.html) proved in
-Lean, from Mathlib and from the repositories that the list links to:
-[the page](https://aarneranta.github.io/mathlib-informath/examples/100theorems/).
+## The pages
+
+Read them on the web:
+
+* **[Mathlib informalized](https://grammaticalframework.github.io/mathlib-informath/mathlib-informath.html)**:
+  the table of contents of the informalized modules, with their theorems and proofs
+* **[The definitions of Mathlib](https://grammaticalframework.github.io/mathlib-informath/definitions.html)**:
+  all its 38,667 definitions, with their wordings and readings
+* **[The 100 theorems informalized](https://grammaticalframework.github.io/mathlib-informath/examples/100theorems/)**:
+  the [100 theorems](https://leanprover-community.github.io/100.html) proved in Lean, after Freek Wiedijk's
+  [list](https://www.cs.ru.nl/~freek/100/), from Mathlib and from the repositories
+  that the list links to ([about](examples/100theorems/README.md))
+* **[Navier–Stokes](https://grammaticalframework.github.io/mathlib-informath/examples/navier-stokes/)**:
+  OpenAI's Lean formalization of finite-time blowup, and
+  [a comparison](https://grammaticalframework.github.io/mathlib-informath/examples/navier-stokes/comparison.html)
+  with the article *Navier–Stokes lost in translation* ([about](examples/navier-stokes/README.md))
+* **[Riemann](https://grammaticalframework.github.io/mathlib-informath/examples/riemann/)**:
+  the top of Levent Alpöge's Lean submission claiming the Riemann hypothesis: the claimed
+  statements, the statement the proof proves, the hypotheses of its last step
+  and the notions they use, with
+  [a comparison](https://grammaticalframework.github.io/mathlib-informath/examples/riemann/comparison.html)
+  and [The Generalized Riemann Hypothesis](https://grammaticalframework.github.io/mathlib-informath/examples/riemann/book/),
+  its proof in the format of a book ([about](examples/riemann/README.md))
+
+## What the Mathlib pages show
 
 [mathlib-informath.html](mathlib-informath.html) is a table of contents, with
 one page in `pages/` for each part of Mathlib in `modules.txt`: 82 modules,
