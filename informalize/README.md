@@ -143,8 +143,8 @@ A definition by cases or by recursion is shown by its equations, which are Lean'
 equation lemmas (`Nat.factorial.eq_1`, ...), sent as rewrite rules of Dedukti:
 
 > Nat.factorial. Let $x \in \mathbb{N}$. Then $x!$ is a natural number. By cases:
-> - $0!$ is $1$.
-> - for $n$, $(n + 1)!$ is $(n + 1) \times n!$.
+> - $0! = 1$.
+> - for $n$, $(n + 1)! = (n + 1) \times n!$.
 
 If a case overlaps an earlier one, or the definition is of a proposition, the equations
 are stated one by one, with their conditions. A definition whose content
