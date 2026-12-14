@@ -75,13 +75,24 @@ def sourceLines (n : Name) : CoreM (Name × Array String) := do
   | none => return (env.mainModule, ((← getFileMap).source.splitOn "\n").toArray)
   | some idx =>
     let mod := env.header.moduleNames[idx.toNat]!
-    -- next to its .olean: <package>/.lake/build/lib/lean/M.olean has <package>/M.lean
+    -- from its .olean: <package>/.lake/build/lib/lean/M.olean has <package>/M.lean,
+    -- and Lean's own <toolchain>/lib/lean/M.olean has <toolchain>/src/lean/M.lean
+    -- (Init, Std, Lean; Lake's are in src/lean/lake)
     let olean ← try (some <$> findOLean mod) catch _ => pure none
-    let path : System.FilePath := match olean with
-      | some o => ((o.toString.replace "/.lake/build/lib/lean/" "/").dropEnd 6).toString ++ ".lean"
-      | none => ""
-    let src ← if ← path.pathExists then IO.FS.lines path else pure #[]
-    return (mod, src)
+    let paths : List System.FilePath := match olean with
+      | some o =>
+        let file := (o.toString.dropEnd 6).toString ++ ".lean"
+        if (file.splitOn "/.lake/build/lib/lean/").length > 1 then
+          [file.replace "/.lake/build/lib/lean/" "/"]
+        else
+          [file.replace "/lib/lean/" "/src/lean/", file.replace "/lib/lean/" "/src/lean/lake/"]
+      | none => []
+    for path in paths do
+      if ← path.pathExists then return (mod, ← IO.FS.lines path)
+    -- without the source, the export leaves out the definiens: not silently
+    if (env.find? n).any (· matches .defnInfo _) then
+      logWarning m!"the source of {mod} was not found: the definitions of this module are read without their definientia"
+    return (mod, #[])
 
 /-- The Dedukti of the declarations `ns` and the #HIDE lines of their constants,
 by `exportDecls`, a call for the declarations of each module. -/
