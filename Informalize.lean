@@ -89,9 +89,6 @@ def sourceLines (n : Name) : CoreM (Name × Array String) := do
       | none => []
     for path in paths do
       if ← path.pathExists then return (mod, ← IO.FS.lines path)
-    -- without the source, the export leaves out the definiens: not silently
-    if (env.find? n).any (· matches .defnInfo _) then
-      logWarning m!"the source of {mod} was not found: the definitions of this module are read without their definientia"
     return (mod, #[])
 
 /-- The Dedukti of the declarations `ns` and the #HIDE lines of their constants,
@@ -120,7 +117,7 @@ def exportDecls' (ns : Array Name) : CoreM (String × String) := do
     let dir : System.FilePath := tmp ++ s!"/informalize-{← IO.monoNanosNow}"
     -- (exportDecls prints a line of statistics: kept out of the infoview)
     let (_, ()) ← IO.FS.withIsolatedStreams (isolateStderr := false) <|
-      exportDecls env mapping keepAll binders mod names src dir.toString
+      exportDecls env mapping keepAll binders mod names src dir.toString (withEquations := true)
     dk := dk ++ (← IO.FS.readFile (dir / s!"{mod}.dk")) ++ "\n"
     hide := hide ++ (← IO.FS.readFile (dir / s!"{mod}-hide.dkgf")) ++ "\n"
     IO.FS.removeDirAll dir
@@ -140,6 +137,19 @@ def statementsOnly (env : Environment) (dk : String) : String :=
         | _ => block
       else block
     | _ => block
+
+/-- The definitions among the declarations of `dk` that are exported without their
+definiens and without equations, and the inductive ones, whose constructors are not
+shown: their readings do not say what they are. -/
+def undefinedOnes (env : Environment) (dk : String) : List Name :=
+  (dk.splitOn "(; //LEAN:").drop 1 |>.filterMap fun block =>
+    match block.splitOn " ;)\n" with
+    | lean :: rest :: _ =>
+      let n := String.toName (strip lean)
+      if (env.find? n).any (fun ci => ci matches .defnInfo _ || ci matches .inductInfo _) && !isClass env n
+          && (env.getProjectionFnInfo? n).isNone && !rest.startsWith "def " && !rest.startsWith "(;"
+      then some n else none
+    | _ => none
 
 /-- The entries of the file of `informalize.entries`, if any. -/
 def userEntries (opts : Options) : IO String := do
@@ -257,14 +267,21 @@ partial def expand (ms : List (String × String)) (fuel : Nat) (s : String) : St
   String.ofList (go [] s.toList)
 
 
-/-- The readings of a -json answer: Dedukti name and reading (without its label). -/
+/-- Whether the name of a reading is that of an equation of a definition (c__eq_1). -/
+def isEquation (d : String) : Bool :=
+  match (d.splitOn "__eq_").reverse with
+  | k :: _ :: _ => !k.isEmpty && k.all Char.isDigit
+  | _ => false
+
+/-- The readings of a -json answer: Dedukti name (`[` for the equations of a definition as
+rewrite rules) and reading (without its label). -/
 def readings (lang body : String) : List (String × String) :=
   (body.splitOn "\n").filterMap fun l =>
     match Json.parse l with
     | .ok j => do
       let orig ← (j.getObjValAs? String "originalDedukti").toOption
       let ws := (orig.splitOn " ").filter (· != "")
-      let name ← if ws.head? == some "def" then ws[1]? else ws.head?
+      let name ← if orig.startsWith "[" then some "[" else if ws.head? == some "def" then ws[1]? else ws.head?
       let first ← ((j.getObjValD "nlgResults").getObjValD ("Informath" ++ lang) |>.getArrVal? 0).toOption
       let lin : String ← (first.getObjValAs? String "lin").toOption
       -- the label: the first word, up to ". "
@@ -326,7 +343,9 @@ def arrows (t : String) : Nat := Id.run do
 export, less the hidden ones of its #HIDE line. `none` if it is not exported. -/
 def shownArguments (n : Name) : CoreM (Option Nat) := do
   let (dk, hide) ← exportDecls' #[n]
-  let d := mangle n
+  let dir : System.FilePath := (informalize.dir.get (← getOptions) : String)
+  let mapped := (← readMapping dir).1.getD n (mangle n)
+  let d := if (dk.splitOn s!"\ndef {mapped} : ").length > 1 then mapped else mangle n
   let decl := (dk.splitOn "\n\n").findSome? fun block =>
     (block.splitOn "\n").findSome? fun l =>
       let l := if l.startsWith "def " then l.drop 4 |>.toString else l
@@ -468,11 +487,26 @@ elab "#informalize" ids:(ppSpace ident)* : command => do
   let body ← Informalize.ask dk hide opts
   let ms ← Informalize.macros hide opts
   let rs := Informalize.readings (informalize.lang.get opts) body
-  let lean : Std.HashMap String Name := names.foldl (fun m n => m.insert (mangle n) n) {}
+  let (mapping, _) ← readMapping (informalize.dir.get opts : String)
+  -- (a definition by equations is declared by the name that mapping.tsv gives it)
+  let lean : Std.HashMap String Name := names.foldl (fun m n =>
+    m.insert (mangle n) n |>.insertIfNew (mapping.getD n (mangle n)) n) {}
+  let missing := Informalize.undefinedOnes env dk
+  unless missing.isEmpty do
+    logWarning m!"the reading does not show the definition of {", ".intercalate (missing.map toString)}"
   -- in the order of the answer, which is that of the source; Lean's names as labels
-  let items := rs.map fun (d, r) =>
+  -- the equations of a definition follow it, as a part of its reading
+  let items := (rs.foldl (init := (#[] : Array (String × String))) fun acc (d, r) =>
+    let r := Informalize.expand ms 5 r
     let label := (lean.get? d).map toString |>.getD d
-    (label, Informalize.expand ms 5 r)
+    match acc.back? with
+    | some (l, r0) =>
+      if d == "[" then acc.pop.push (l, s!"{r0} {r}")
+      else if Informalize.isEquation d && !lean.contains d then
+        acc.pop.push (l, s!"{r0} \\begin\{itemize} \\item {r} \\end\{itemize}")
+      else acc.push (label, r)
+    | none => acc.push (label, r)).toList.map fun (l, r) =>
+      (l, r.replace "\\end{itemize} \\begin{itemize} " "")
   if items.isEmpty then
     throwError "no readings in the answer:\n{body}"
   let text := "\n".intercalate (items.map fun (l, r) => s!"{l}. {r}")
@@ -485,10 +519,15 @@ elab "#informalize" ids:(ppSpace ident)* : command => do
   -- the statements use are exported too, for the drafts only)
   let words := (String.ofList (dk.toList.map fun c =>
     if c.isAlphanum || c == '_' || c == '\'' || c == '!' || c == '?' then c else ' ')).splitOn " "
+  let ruleVars := (dk.splitOn "\n").foldl (init := ({} : Std.HashSet String)) fun acc l =>
+    if l.startsWith "[" then
+      (((l.drop 1).toString.splitOn "]").headD "").splitOn ", " |>.foldl (·.insert ·) acc
+    else acc
   let used := words.foldl (fun (acc : Array Name) w =>
       -- (not the names of the binders, which may be those of constants too)
       let bound := (dk.splitOn s!"({w} :").length > 1 || (dk.splitOn s!" {w} =>").length > 1 ||
         (dk.splitOn s!"\n  {w} =>").length > 1 || (dk.splitOn s!"({w} =>").length > 1
+        || ruleVars.contains w || Informalize.isEquation w
       match (if bound then none else Informalize.leanName env w) with
       | some n => if names.contains n || acc.contains n then acc else acc.push n
       | none => acc) #[]

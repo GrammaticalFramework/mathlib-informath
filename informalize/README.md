@@ -139,6 +139,20 @@ changes, step 4 also when `Informalize.lean` or `Export.lean` does.
    (`/draft-entries`), shown as "Try this" suggestions: a click inserts the
    `informal` line before the command, where you edit it (see below).
 
+A definition by cases or by recursion is shown by its equations, which are Lean's own
+equation lemmas (`Nat.factorial.eq_1`, ...), sent as rewrite rules of Dedukti:
+
+> Nat.factorial. Let $x \in \mathbb{N}$. Then $x!$ is a natural number. By cases:
+> - $0!$ is $1$.
+> - for $n$, $(n + 1)!$ is $(n + 1) \times n!$.
+
+If a case overlaps an earlier one, or the definition is of a proposition, the equations
+are stated one by one, with their conditions. A definition whose content
+cannot be shown (an inductive type, a term that the export cannot translate) gets a
+warning. The implicit arguments in the equations are hidden by `RunInformath` from 14
+December 2026 on: an older server shows them. The index of Mathlib (`build-index.py`) does
+not have the equations.
+
 No Lean source is sent, so the server's checks of Lean source do not apply, and
 the declarations of the file being edited work as well as Mathlib's.
 

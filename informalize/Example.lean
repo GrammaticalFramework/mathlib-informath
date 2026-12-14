@@ -4,6 +4,7 @@
 
 with a RunInformath server that has the project's tables in its menu (Informalize.lean). -/
 import Mathlib.Data.Nat.Prime.Basic
+import Mathlib.Data.Nat.Factorial.Basic
 import Mathlib.Algebra.Group.Basic
 import Mathlib.Algebra.BigOperators.Intervals
 import Informalize
@@ -47,6 +48,14 @@ theorem twin_three : Twin 3 := ⟨Nat.prime_three, Nat.prime_five⟩
 def addTo {α : Type} [Add α] (a b : α) : α := a + b
 informal addTo : "the sum of #1 and #2" | $#1 \oplus #2$
 #informalize addTo
+
+-- definitions by cases and by recursion, by their equations
+def half : ℕ → ℕ
+  | 0 => 0
+  | 1 => 0
+  | n + 2 => half n + 1
+informal half : "the half of #1"
+#informalize half Nat.factorial Nat.gcd
 
 -- drafts for the constants without entries: Try this inserts them before the command
 def Cube (n : ℕ) : Prop := ∃ m, m * m * m = n

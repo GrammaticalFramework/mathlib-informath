@@ -958,6 +958,110 @@ def value (type v : Expr) : M String := do
   set { s0 with givenKeys := keys }
   valueGo (!(← isProp type)) type v
 
+/-- Text with compiled pattern matching or recursion (match_ functions, recursors),
+which is not an expression of the source. -/
+def compiledText (s : String) : Bool :=
+  ["UNSUPPORTED", "match_", "casesOn", "brecOn", "__rec ", "_private", "_proof_"].any
+    fun w => (s.splitOn w).length > 1
+
+/-- Text with recursion compiled to well-foundedness (Nat.gcd), shown by its equations. -/
+def wellFoundedText (s : String) : Bool :=
+  ["WellFounded", "___unary", "___binary", "___mutual", "___proof"].any fun w => (s.splitOn w).length > 1
+
+/-- An equation ∀ xs, c ps = e as a rewrite rule of Dedukti, `[xs] c ps --> e`;
+`none` if it has a hypothesis (the equation of an overlapping case, which holds
+only where the earlier cases do not apply: a rule cannot say that) or if it is
+between propositions (they are equivalent, rather than equal). -/
+partial def ruleGo (t : Expr) (vars : Array String := #[]) : M (Option String) := do
+  match t with
+  | .forallE n ty b bi =>
+    let prop ← isProp ty
+    if prop && bi != .instImplicit then return none
+    let nm ← freshName n prop (sortish ty)
+    withLocalDecl (Name.mkSimple nm) bi ty fun y =>
+      ruleGo (b.instantiate1 y) (if bi == .instImplicit then vars else vars.push nm)
+  | _ =>
+    let some (ty, lhs, rhs) := t.eq? | return none
+    if ty.isProp then return none
+    let l ← tr lhs
+    let r ← tr rhs
+    return some s!"[{", ".intercalate vars.toList}] {l} --> {r}"
+
+/-- An equation between propositions as an equivalence, under its hypotheses. -/
+partial def eqToIff (t : Expr) : Expr :=
+  match t with
+  | .forallE n ty b bi => .forallE n ty (eqToIff b) bi
+  | _ => match t.eq? with
+    | some (.sort .zero, l, r) => mkIff l r
+    | _ => t
+
+/-- An equation lemma as a textbook would write it: n + 2 for succ (succ n), ¬ P for
+P → False, if-then-else for a dite whose branches do not use their hypothesis, and
+the names that Lean numbers (n_1) without the number. -/
+partial def readableEquation (t : Expr) : Expr := t.replace fun e =>
+  match e with
+  | .app (.const ``Nat.succ _) _ =>
+    let rec peel : Nat → Expr → Nat × Expr
+      | k, .app (.const ``Nat.succ _) a => peel (k + 1) a
+      | k, a => (k, a)
+    let (k, a) := peel 0 e
+    some (mkNatAdd (readableEquation a) (mkNatLit k))
+  | .forallE n ty b bi =>
+    if b.isConstOf ``False then some (mkNot (readableEquation ty)) else
+    let s := n.eraseMacroScopes.toString
+    match (s.splitOn "_").reverse with
+    | k :: rest@(_ :: _) =>
+      if !n.hasMacroScopes && !k.isEmpty && k.all Char.isDigit then
+        some (.forallE (Name.mkSimple ("_".intercalate rest.reverse)) (readableEquation ty) (readableEquation b) bi)
+      else none
+    | _ => none
+  | _ =>
+    if e.isAppOfArity ``dite 5 then
+      match e.getAppArgs with
+      | #[ty, c, inst, .lam _ _ a _, .lam _ _ b _] =>
+        if a.hasLooseBVar 0 || b.hasLooseBVar 0 then none else
+        some (mkAppN (.const ``ite e.getAppFn.constLevels!) (#[ty, c, inst, a.lowerLooseBVars 1 1, b.lowerLooseBVars 1 1].map readableEquation))
+      | _ => none
+    else none
+
+/-- The right-hand side of an equation ∀ xs, c xs = e, without cases nor recursion,
+as a definiens, fun xs => e. -/
+def plainDefiniens (n : Name) (t : Expr) : MetaM (Option Expr) :=
+  forallTelescope t fun xs body => do
+    let some (_, lhs, rhs) := body.eq? | return none
+    if lhs.getAppArgs == xs && !(rhs.getUsedConstants.contains n) then
+      return some (← mkLambdaFVars xs rhs)
+    return none
+
+/-- The equations of a definition by cases or by recursion (Lean's equation
+lemmas c.eq_1, c.eq_2, ...), in Dedukti, and whether they are just a definiens
+(one equation, without cases nor recursion: a definition by tactics). Otherwise a block of rewrite rules, "by cases: ...",
+if there are several and each is a rule (ruleGo), else a statement for each.
+`none` if there are none, or some equation does not translate to an expression
+of the source: then the definition is not shown in part. -/
+def equations (n : Name) : M (Option (Bool × String)) := do
+  let some eqs ← getEqnsFor? n | return none
+  if eqs.isEmpty then return none
+  let s0 ← get
+  -- each equation has its own variables; the constants used are collected
+  let fresh : M Unit := modify fun st => { st with
+    names := s0.names, givenKeys := s0.givenKeys, namedLocals := s0.namedLocals, opers := s0.opers }
+  let types ← eqs.mapM fun e => return readableEquation (← getConstInfo e).type
+  if let #[t] := types then
+    if let some v ← plainDefiniens n t then
+      let text ← value (← getConstInfo n).type v
+      return if compiledText text || wellFoundedText text then none else some (true, text)
+  if eqs.size > 1 then
+    let rules ← types.mapM fun t => do fresh; ruleGo t
+    if rules.all (·.isSome) then
+      let text := "\n".intercalate (rules.filterMap id).toList
+      return if compiledText text || wellFoundedText text then none else some (false, text ++ ".")
+  let stmts ← (eqs.zip types).mapM fun (e, t) => do
+    fresh
+    return s!"{mangle e} : {← statement (eqToIff t)}."
+  let text := "\n\n".intercalate stmts.toList
+  return if compiledText text || wellFoundedText text then none else some (false, text)
+
 /-- The text after the top-level := of a declaration, from its name on (so
 that neither its docstring nor its attributes count), or none for a
 definition by equations. -/
@@ -1083,10 +1187,12 @@ def hideLines (env : Environment) (mapping : Std.HashMap Name String) (consts : 
   return hide ++ (← appEntries derived)
 
 /-- Export the declarations `names` of a module `mod`, whose source is `src`,
-to `outDir`/<mod>.dk, .json and -deps.dk. -/
+to `outDir`/<mod>.dk, .json and -deps.dk. With `withEquations`, a definition
+whose definiens is not shown (by cases, by recursion, by tactics) is followed by
+its equations (`equations`); the index does not ask for them. -/
 def exportDecls (env : Environment) (mapping : Std.HashMap Name String)
     (keepAll binders : Std.HashSet Name) (mod : Name) (names : Array Name) (src : Array String)
-    (outDir : String := "out") : IO Unit := do
+    (outDir : String := "out") (withEquations : Bool := false) : IO Unit := do
   let only ← onlyDecls.get
   let decls := names.toList.filterMap fun n =>
     match env.find? n with
@@ -1174,14 +1280,30 @@ def exportDecls (env : Environment) (mapping : Std.HashMap Name String)
             -- expression of the source: such a definiens is not kept
             let compiled := ["UNSUPPORTED", "match_", "casesOn", "__rec ", "_private"].any
                               fun w => (vs.splitOn w).length > 1
-            if compiled then pure () else
+            if compiled || (withEquations && wellFoundedText vs) then pure () else
             -- (6000: the implicit arguments, which the readings hide, are counted too)
             if vs.length ≤ 6000 then
               defn := vs
               used := vst.used.fold (fun acc c => acc.insert c) used
               derived := vst.derived.fold (fun acc k v => acc.insert k v) derived
               derivedHide := vst.derivedHide.fold (fun acc k v => acc.insert k v) derivedHide
-      dk := dk ++ (if defn.isEmpty then s!"(; //LEAN:{n} ;)\n{mangle n} : {asPredicate env n s}.\n\n"
+      let mut eqs := ""
+      if withEquations && defn.isEmpty && ci matches .defnInfo _ && !isClass env n then
+        let eres ← (((equations n).run {mapping, binders, keepAll, keepImplicit := true}).run' {} {}).toIO ctx st |>.toBaseIO
+        if (← IO.getEnv "EXPORT_DEBUG").isSome then
+          match eres with
+          | .ok ((e, _), _) => IO.eprintln s!"EQUATIONS {n}: {e}"
+          | .error e => IO.eprintln s!"EQUATIONS {n}: ERROR {e}"
+        if let .ok ((some (plain, e), est), _) := eres then
+          if plain then defn := e else eqs := e
+          used := est.used.fold (fun acc c => acc.insert c) used
+          derived := est.derived.fold (fun acc k v => acc.insert k v) derived
+          derivedHide := est.derivedHide.fold (fun acc k v => acc.insert k v) derivedHide
+      if !eqs.isEmpty then
+        -- by the name that the equations have for it (Nat.factorial is factorial, mapping.tsv)
+        dk := dk ++ s!"(; //LEAN:{n} ;)\ndef {mapping.getD n (mangle n)} : {asPredicate env n s}.\n\n{eqs}\n\n"
+      else
+       dk := dk ++ (if defn.isEmpty then s!"(; //LEAN:{n} ;)\n{mangle n} : {asPredicate env n s}.\n\n"
                    else s!"(; //LEAN:{n} ;)\ndef {mangle n} : {asPredicate env n s} :=\n  {defn}.\n\n")
       json := json.push s!"\{\"lean\": {jsonStr n.toString}, \"dk\": {jsonStr (mangle n)}, \"kind\": {jsonStr (kindOf ci)}, \"doc\": {jsonStr (doc.getD "")}, \"statement\": {jsonStr ppStr}, \"line\": {r.range.pos.line}, \"nameLine\": {r.selectionRange.pos.line}, \"endLine\": {r.range.endPos.line}, \"definiens\": {if defn.isEmpty then "false" else "true"}{if unfoldedStr.isEmpty then "" else s!", \"unfolded\": {jsonStr unfoldedStr}"}{if orig != n then s!", \"additiveOf\": {jsonStr orig.toString}" else ""}}"
     | .error e =>
