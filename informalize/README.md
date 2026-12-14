@@ -38,7 +38,7 @@ Informath's README).
 ```
 mkdir informalize-work && cd informalize-work
 git clone https://github.com/leanprover-community/mathlib4.git
-git clone https://github.com/aarneranta/mathlib-informath.git
+git clone https://github.com/GrammaticalFramework/mathlib-informath.git
 git clone https://github.com/GrammaticalFramework/informath.git
 ```
 
@@ -53,6 +53,10 @@ git checkout 15cf10d19dfd4cdee9602318e271fa3ce99c454d
 lake exe cache get
 cd ..
 ```
+
+If you already have a `mathlib4` there, run `git fetch` in it before the
+`git checkout`; the checkout leaves it on a detached HEAD (`git checkout master`
+to go back). Elan fetches the new Lean toolchain by itself.
 
 **3. Informath.** Either put the ready-made `RunInformath` on your `PATH` and
 the `.pgf` files of the grammar package in `informath/share/`, or build it:
@@ -111,6 +115,14 @@ quit VS Code (Cmd+Q), remove
 (on Linux `~/.config/Code/...`), and start it again. After `lake build
 Informalize` again (a new version of this project), the infoview says that the
 imports are out of date: Cmd+Shift+P → "Lean 4: Server: Restart File".
+
+If VS Code says that elan is outdated, this can be ignored for a first test (elan
+3.1.1 installed the toolchain). To update it: `brew upgrade elan-init` if it was
+installed with Homebrew, otherwise `elan self update`; then restart VS Code.
+
+**Later on,** only the server (step 5) and VS Code (step 6) are needed. Steps 2
+and 4 are to be repeated when `lean-toolchain` or the Mathlib commit above
+changes, step 4 also when `Informalize.lean` or `Export.lean` does.
 
 ## How it works
 
