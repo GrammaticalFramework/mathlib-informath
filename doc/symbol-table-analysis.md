@@ -139,14 +139,14 @@ The syntactic functions that German and Swedish miss are `DepNoun`,
 `composition_Noun`, `lift_Noun`, `left_Adj`, `right_Adj`, `identity_Noun`,
 `quotient_Noun`, ...
 
-**German and Swedish also lack about 150 sentence-level functions.** These go
-beyond the tables: `AdjPred`, `KindProp`, `VerbPred`, `HaveProp`,
-`NotKindProp`, the definition judgements, `ApposTermExp`, ... Most of them are
-defined in functors (`MathExtensionsFunctor` has `AdjPred adj = mkVP adj`), yet the
-German and Swedish linearizations come out empty. That points to a build or
-instantiation problem rather than missing work, and it must be fixed before the
-German and Swedish readings of statements are usable. French and Czech have all of
-them except the proof-text and document functions.
+**German and Swedish also lacked about 150 sentence-level functions**, such as
+`AdjPred`, `KindProp`, `DepNoun` and the definition judgements. The cause was
+missing modules, not missing work: German and Swedish had no instances of the
+functors `GodementSyntax`, `Mizar` and `UtilitiesGodement`, and only partial
+`GodementExamples`. **Fixed on 16 December** (informath 887e098), together with
+the word order of German "derart, dass". German and Swedish now miss the same
+few proof-text and document functions as French. The words remain: about 860
+German and about 1,010 Swedish words used by the tables.
 
 Having a word does not make it correct. Many French and Czech words were
 written by Claude (marked `---Claude` in the French lexicons; the Czech ones
