@@ -1,0 +1,345 @@
+dk	wanted entry	word	gf category	note
+NonUnitalAlgHom	non-unital algebra homomorphism from #2 to #3 | $#2 \to_{na[#1]} #3$	non-unital	Adj	also nonunital
+NonUnitalSubalgebra	non-unital subalgebra of #2 over #1	non-unital	Adj	
+AlgCat	category of algebras over #1	category of algebras	Noun	lexicalized plural; with a preposition argument
+CommAlgCat	category of commutative algebras over #1	category of commutative algebras	Noun	lexicalized plural
+CoalgCat	category of coalgebras over #1	category of coalgebras	Noun	lexicalized plural
+ModuleCat	category of modules over #1	category of modules	Noun	lexicalized plural (Wikidata has category_of_modules without English)
+SemimoduleCat	category of semimodules over #1	category of semimodules	Noun	lexicalized plural
+TopModuleCat	category of topological modules over #1	category of topological modules	Noun	lexicalized plural
+FGModuleCat	category of finitely generated modules over #1	category of finitely generated modules	Noun	lexicalized plural
+Ab	category of abelian groups	category of abelian groups	Noun	lexicalized plural (Wikidata has it without English)
+AddCommGrpCat	category of abelian groups	category of abelian groups	Noun	lexicalized plural
+AddGrpCat	category of additive groups	category of additive groups	Noun	lexicalized plural
+CommGrpCat	category of commutative groups	category of commutative groups	Noun	lexicalized plural
+GrpCat	category of groups	category of groups	Noun	lexicalized plural (Wikidata has it without English)
+MonCat	category of monoids	category of monoids	Noun	lexicalized plural
+AddMonCat	category of additive monoids	category of additive monoids	Noun	lexicalized plural
+CommMonCat	category of commutative monoids	category of commutative monoids	Noun	lexicalized plural
+AddCommMonCat	category of additive commutative monoids	category of additive commutative monoids	Noun	lexicalized plural
+SemiRingCat	category of semirings	category of semirings	Noun	lexicalized plural
+PresheafOfModules	presheaf of modules over #1	presheaf of modules	Noun	lexicalized plural
+SheafOfModules	sheaf of modules over #1	sheaf of modules	Noun	lexicalized plural
+SheafOfModules__free	the free sheaf of modules on #1	sheaf of modules	Noun	lexicalized plural
+ModuleCat__restrictScalars	the restriction of scalars along #1	restriction of scalars	Noun	lexicalized plural; along_Prep
+CharZero	#1 has characteristic zero	characteristic zero	Noun	bare noun phrase complement of "has"
+CharP	#1 has characteristic #2	characteristic	Noun2	has characteristic n without article
+ExpChar	#1 has exponential characteristic #2	exponential characteristic	Noun2	without article
+GenContFract	generalized continued fraction over #1	continued fraction	Noun	and generalized_Adj
+Finset__expect	the average of #2 over #1	average	Noun	
+GCDMonoid	#1 is a GCD monoid	GCD	Noun	abbreviation, also NormalizedGCDMonoid
+ZeroHom	zero-preserving map from #1 to #2	zero-preserving	Adj	also one-preserving for OneHom
+AddAction	#1 acts additively on #2	act	Verb	intransitive with on; also "acts faithfully", "acts pretransitively" for FaithfulSMul, MulAction.IsPretransitive
+SMulCommClass	the actions of #1 and #2 on #3 commute	act	Verb	or a construction for three-argument commuting; also VAddCommClass
+IsScalarTower	#1, #2 and #3 form a scalar tower	scalar tower	Noun	collective predicate of three arguments
+ModuleCat__isFG	the property of being finitely generated	property of being finitely generated	Noun	
+NoZeroDivisors	#1 has no zero divisors	no	Det	negative determiner, or lexicalized "no zero divisors"
+nonZeroDivisors	the submonoid of non-zero-divisors of #1	non-zero-divisor	Noun	plural after "of" does not parse; one word avoids "non-zero divisor" ambiguity
+HomologicalComplex__opcycles	the opcycles of #1 at #2	opcycles	Noun	Mathlib term, dual of cycles
+HomologicalComplex__cycles	the cycles of #1 at #2	cycles	Noun	plural noun as object of a functional preposition
+DistribMulAction	#1 acts distributively on #2	act	Verb	verb "act on" missing; also adverb distributively
+DistribMulAction	#1 acts distributively on #2	distributively	Adv	
+CategoryTheory__Functor__mapHomologicalComplex	the prolongation of #1 to complexes of shape #2	prolongation	Noun	
+HomologicalComplex	homological complex in #1 of shape #2	of shape	Prep	also for HomotopyCategory, HomologicalComplex₂, mapHomologicalComplex
+CochainComplex__HomComplex__Cochain	cochain of degree #3 from #1 to #2	of degree	Prep	Kind with three prepositions does not parse; of_degree_Prep exists for Fun
+CategoryTheory__Abelian__Ext	Ext group of degree #3 from #1 to #2	Ext group	Noun	three-place Kind also needed
+HomologicalComplex__homology	the homology of #1 in degree #2	in degree	Prep	standard wording; also HasHomology, X, Hom.f
+HomologicalComplex__extend	the extension of #1 along #2	along	Prep	also restriction
+WithZero	#1 with zero adjoined	with zero adjoined	Adv	or a Kind construction "#1 with zero"
+CategoryTheory__ShortComplex__HasHomology	#1 has homology	homology	Noun	mass-noun use after "has"
+IsLeftCancelAdd	#1 is additively left cancellative	additively	Adv	also "left cancellative" as predicate adjective
+SMulZeroClass	#1 has a zero-preserving scalar multiplication on #2	zero-preserving	Adj	
+ComplexShape__Embedding__IsTruncGE	#1 is closed under successors	successor	Noun	plural after "under" does not parse
+CategoryTheory__ShortComplex__cycles	the cycles of #1	cycles	Noun	plurale tantum (object of cycles); "the cycles of #1" does not parse
+CategoryTheory__ShortComplex__opcycles	the opcycles of #1	opcycles	Noun	plurale tantum, dual of cycles; also for RightHomologyData.Q and SpectralObject.opcycles
+CategoryTheory__ShortComplex__ShortExact	#1 is short exact	short exact	Adj	compound adjective; only "short exact sequence" parses
+CategoryTheory__ShortComplex__HasLeftHomology	#1 has left homology	homology	Noun	mass-noun use without article after "has"
+LieAlgebra__IsKilling	#2 is Killing	Killing	Adj	Mathlib term: Killing form non-singular
+LieModule__IsTriangularizable	#3 is triangularizable	triangularizable	Adj	
+LieModule__Weight	weight of #3	weight	Noun	only weight_Verb exists
+LieModule__genWeightSpace	the generalized weight space of #1 for #2	weight space	Noun	or weight_Noun for the compound
+Module__IsTorsionFree	#2 is torsion-free	torsion-free	Adj	
+Finset__HasAntidiagonal__antidiagonal	the antidiagonal of #1	antidiagonal	Noun	only antidiagonal_Adj exists; also gives HasAntidiagonal "#1 has an antidiagonal"
+Module__Relations	system of relations over #1	system of relations	Noun	lexicalized plural
+MvPolynomial__rename	the renaming of variables along #1	renaming	Noun	
+MvPolynomial__X	the variable #1	variable	Noun	apposition "the Noun #1" construction
+AddMonoidAlgebra__single	the monomial #1 with coefficient #2	with coefficient	Prep	or construction Noun with Noun #k
+Pi__single	the function with value #2 at #1 and 0 elsewhere	elsewhere	Adverb	
+VAdd	#1 acts additively on #2	act	Verb2	act_on Verb2 (with adverb additively)
+IsBotZeroClass	zero is the least element of #1	least element	Noun2	constant zero as subject of a predicate
+MulPosMono	#1 has monotone right multiplication by nonnegative elements	right multiplication	Noun	family of granular monotonicity classes
+AddLeftReflectLE	#1 has an order-reflecting left addition	order-reflecting	Adj	current entry says left cancellative
+Polynomial__natDegree	the degree of #1 as a natural number	as a natural number	Adv	or a construction "Exp as Noun"
+ZeroLEOneClass	zero is at most one in #1	at most	Adj2	zero is less than or equal to one in #1 also fails; entry is symbolic only
+Rack	#1 is a rack	rack	Noun	
+Rack	#1 is a shelf	shelf	Noun	for Shelf
+Squarefree	#1 is squarefree	squarefree	Adj	only squarefree_Noun exists
+AlgebraicGeometry__QuasiCompact	#1 is quasi-compact	quasi-compact	Adj	
+AlgebraicGeometry__LocallyOfFiniteType	#1 is locally of finite type	locally of finite type	Adj	lexicalized
+AlgebraicGeometry__Scheme__affineOpens	the set of affine open subsets of #1	set of affine open subsets	Noun	lexicalized plural, like set of prime factors
+AlgebraicGeometry__Scheme__Modules	sheaf of modules on #1	sheaf of modules	Noun	lexicalized plural
+AlgebraicGeometry__Scheme__basicOpen	the basic open subset of #1 defined by #2	basic	Adj	entry is symbolic only, D(#2)
+AlgebraicGeometry__IsOpenImmersion	the class of open immersions	class of open immersions	Noun	lexicalized plural
+TopPair__HomologyPretheory	homology pretheory on #1 for #2	pretheory	Noun	
+HomotopicalAlgebra__weakEquivalences	the class of weak equivalences of #1	class of weak equivalences	Noun	lexicalized plural
+HomotopicalAlgebra__PrepathObject	prepath object for #1	prepath	Adj	or Noun prepath object
+HomotopicalAlgebra__CategoryWithCofibrations	#1 is a category with cofibrations	category with cofibrations	Noun	lexicalized plural; same for fibrations, weak equivalences
+MaxTropical	max-tropical semiring of #1	max-tropical	Adj	and min-tropical for MinTropical
+TrivSqZeroExt	trivial square-zero extension of #1 by #2	square-zero	Adj	now parsed as square zero
+NonAssocRing	#1 is a non-associative ring	non-associative	Adj	hyphenated forms non-unital, non-associative fail
+toIocMod	the reduction of #3 to the interval starting at #2	starting at	Prep	current entry "relative to #2" is vague
+QuadraticAlgebra	quadratic algebra over #1 with parameters #2 and #3	with parameters	Prep	no construction for several trailing arguments
+DifferentiableWithinAt	#2 is differentiable within #3 at #4	within	Prep	Mathlib's "within a set"; "relative to" used for now (also derivWithin, fderivWithin, HasFDerivWithinAt)
+ContDiffWithinAt	#3 is continuously differentiable up to order #2 within #4 at #5	up to order	Prep	also needs an adjective with three prepositions (Adj4) or within_Prep; "of order" used for ContDiff/ContDiffAt/ContDiffOn
+iteratedFDerivWithin	the iterated derivative of #3 of order #2 within #4 at #5	within	Prep	also needs a Fun with four prepositions
+iteratedDerivWithin	the iterated derivative of #2 of order #1 within #3 at #4	within	Prep	also needs a Fun with four prepositions
+Asymptotics__IsBigO	#2 is big O of #3 along #1	big O	Noun	along a filter also needs along_Prep
+Asymptotics__IsTheta	#2 is big Theta of #3 along #1	big Theta	Noun	
+Asymptotics__IsEquivalent	#2 is asymptotically equivalent to #3 along #1	asymptotically	Adverb	
+Asymptotics__IsEquivalent	#2 is asymptotically equivalent to #3 along #1	along	Prep	filters: "along l" (also IsBigO, IsBigOWith, IsTheta)
+HasFPowerSeriesOnBall	#1 has the power series #2 on the ball of radius #4 around #3	around	Prep	also needs a construction with four arguments; current entry drops the radius
+BoxIntegral__Box	box indexed by #1	box	Noun	
+BoxIntegral__BoxAdditiveMap	box additive map on #3 with values in #2	box additive	Adj	also "with values in" as a Prep
+BoxIntegral__TaggedPrepartition	tagged prepartition of #1	tagged	Adj	
+CStarRing	#1 is a C*-ring	C*-ring	Noun	
+CStarAlgebra	#1 is a C*-algebra	C*-algebra	Noun	
+NonUnitalCStarAlgebra	#1 is a non-unital C*-algebra	non-unital	Adj	also NonUnitalContinuousFunctionalCalculus
+NonUnitalContinuousFunctionalCalculus	#2 has a non-unital continuous functional calculus over #1	non-unital	Adj	
+Sbtw	#3 is strictly between #2 and #4	between	Adj3	between_Prep + and_Prep as an adjective; with strictly/weakly adverbs
+Wbtw	#3 is weakly between #2 and #4	between	Adj3	
+SSet__nonDegenerate	the set of nondegenerate simplices of #1 of dimension #2	set of nondegenerate simplices	Noun	lexicalized plural
+SSet__Subcomplex__N	nondegenerate simplex outside #1	outside	Prep	relative to used for now
+Bornology__IsVonNBounded	#2 is von Neumann bounded	von Neumann bounded	Adj	bounded used for now
+PiLp	L^p product of #2	L^p product	Noun	or "with the L^p norm"
+WithLp	#2 with the L^p norm	L^p norm	Noun	needs a with-construction for Kind
+TemperedDistribution	tempered distribution on #1 with values in #2	with values in	Prep	from ... to used for now; also TestFunction, rank function
+SSet__Subcomplex__Pairing__RankFunction	rank function for #1 with values in #2	with values in	Prep	
+NonUnitalNormedRing	#1 is a non-unital normed ring	non-unital	Adj	hyphenated; "non unital" parses via non_Adverb
+NonUnitalSeminormedRing	#1 is a non-unital seminormed ring	non-unital	Adj	same word
+Real__pi	pi | $\pi$	pi	Name	the number pi
+CategoryTheory__LaxFunctor	lax functor from #1 to #2	lax	Adj	oplax exists as Noun
+CategoryTheory__FreeBicategory__Hom_u2082_	2-morphism from #1 to #2	2-morphism	Noun	also 1-morphism
+CategoryTheory__Cat	category of categories	category of categories	Noun	lexicalized plural
+Bipointed	category of bipointed types	category of bipointed types	Noun	lexicalized plural
+Pointed	category of pointed types	category of pointed types	Noun	lexicalized plural
+CategoryTheory__Under	coslice category under #1	coslice	Adj	or Noun for compound
+CategoryTheory__Adjunction__homEquiv	the hom-set bijection of #1 at #2 and #3	hom-set	Noun	
+CategoryTheory__ComposableArrows	sequence of #2 composable arrows in #1	sequence of composable arrows	Noun	lexicalized plural
+CategoryTheory__CommSq	#1, #2, #3 and #4 form a commutative square	commutative square	Noun	needs a construction for 4 arguments, or Verb form "form"
+NormOneClass	the norm of 1 in #1 is 1	norm one	Adj	e.g. "#1 has norm one", Adj "norm-one"
+CategoryTheory__Dial	Dialectica category of #1	Dialectica category	Noun	proper-name compound
+CategoryTheory__Subgroupoid	subgroupoid of #1	subgroupoid	Noun	exists only as Adj
+CategoryTheory__TwoSquare	2-square of #1, #2, #3 and #4	2-square	Noun	also a 4-argument list "of #1, #2, #3 and #4"
+FintypeCat	category of finite types | $\mathbf{FinType}$	category of finite types	Noun	lexicalized plural
+CategoryTheory__Functor__Elements	object of the category of elements of #1	category of elements	Noun2	category_of_elements_Q exists in a lexicon but not in the grammar
+CategoryTheory__Functor__IsHomLift	#3 lifts #2 through #1	through	Prep	
+CategoryTheory__Functor__LeftExtension	left extension of #2 along #1	along	Prep	standard for Kan extensions
+CategoryTheory__Functor__IsLeftKanExtension	#2 exhibits #1 as a left Kan extension	exhibit as	Verb3	
+CategoryTheory__Limits__colimit___u3b9_	the coprojection of #1 at #2	coprojection	Noun	
+CategoryTheory__Functor__associator	the associator of #1, #2 and #3	associator of _, _ and _	Noun	3-argument list
+CategoryTheory__GlueData	gluing datum in #1	datum	Noun	singular of data
+CategoryTheory__DifferentialObject	differential object in #2 graded by #1	graded by	Prep	
+CategoryTheory__Limits__HasColimitsOfSize	#1 has colimits of every size	size	Noun	exists only as Adj
+CategoryTheory__EnrichedCategory	#2 is a category enriched over #1	enriched over	Prep	postmodifier participle
+CategoryTheory__Limits__HasFiniteLimits	#1 has finite limits | "#1 is finitely complete"	finitely complete	Adj	docstring synonym
+CategoryTheory__Limits__HasFiniteColimits	#1 has finite colimits | "#1 is finitely cocomplete"	finitely cocomplete	Adj	docstring synonym
+CategoryTheory__Limits__IsInitial	proof that #1 is initial	proof that	Kind construction (Prop -> Kind)	data-carrying Is... structures need a kind formed from a proposition
+CategoryTheory__Limits__IsTerminal	proof that #1 is terminal	proof that	Kind construction (Prop -> Kind)	same as IsInitial
+CategoryTheory__IsPullback	#1, #2, #3 and #4 form a pullback square	form a pullback square	Verb4 / 4-place predicate	grammar has predicates of at most 3 places
+CategoryTheory__IsPushout	#1, #2, #3 and #4 form a pushout square	form a pushout square	Verb4 / 4-place predicate	grammar has predicates of at most 3 places
+CategoryTheory__Limits__CategoricalPullback__CatCommSqOver	categorical commutative square over #1 and #2 with apex #3	apex	Noun3 kind (Dep3)	kinds take at most 2 arguments
+CategoryTheory__Limits__CatCospanTransform	cospan transform from #1 and #2 to #3 and #4	cospan transform	Dep4 kind	kinds take at most 2 arguments
+CategoryTheory__ChosenPullbacksAlong	#1 has chosen pullbacks along it / "pullbacks along #1 are chosen"	choose	Verb (passive, plural subject)	written entry "#1 has chosen pullbacks" loses "along"
+CategoryTheory__MonoidalCategoryStruct__associator	the associator of #1, #2 and #3	of #1, #2 and #3	Fun3 with list conjunction	only "of #1 and #2 and #3" parses
+CategoryTheory__MonoidalCategory__tensorLeft	tensoring on the left with #1	tensoring on the left	Noun (Fun)	written "the left tensoring functor of #1"
+CategoryTheory__MonoidalCategory__tensorRight	tensoring on the right with #1	tensoring on the right	Noun (Fun)	written "the right tensoring functor of #1"
+CategoryTheory__Functor__LaxMonoidal	#1 is lax monoidal	lax monoidal	Adj	lexicalized; also lax_Adj
+CategoryTheory__LaxMonoidalFunctor	lax monoidal functor from #1 to #2	lax	Adj	
+CategoryTheory__Functor__OplaxMonoidal	#1 is oplax monoidal	oplax	Adj	exists only as Noun
+CategoryTheory__MonoidalClosed	#1 is monoidal closed	monoidal closed	Adj	lexicalized
+CategoryTheory__Functor__OplaxMonoidal___u3b4_	the cotensorator of #1 at #2 and #3	cotensorator	Noun	
+CategoryTheory__MonoidalCategory__DayConvolution	the Day convolution of #1 and #2 exists	Day convolution	Noun	lexicalized
+CategoryTheory__MorphismProperty__IsInvertedBy	#2 inverts #1	invert	Verb	
+CategoryTheory__MorphismProperty__RespectsIso	#1 respects isomorphisms	respect	Verb	
+CategoryTheory__ObjectProperty__IsClosedUnderIsomorphisms	#1 is closed under isomorphisms	closed under isomorphisms	Adj	lexicalized like closed under unions
+CategoryTheory__ObjectProperty__IsClosedUnderColimitsOfShape	#1 is closed under colimits of shape #2	closed under colimits of shape	Adj2	lexicalized
+CategoryTheory__ObjectProperty__IsClosedUnderLimitsOfShape	#1 is closed under limits of shape #2	closed under limits of shape	Adj2	lexicalized
+CategoryTheory__MorphismProperty	class of morphisms of #1	class of morphisms	Noun	lexicalized plural
+CategoryTheory__ObjectProperty	property of objects of #1	property of objects	Noun	lexicalized plural
+CategoryTheory__MorphismProperty__monomorphisms	the class of monomorphisms of #1	class of monomorphisms	Noun	lexicalized plural
+CategoryTheory__Presieve__FamilyOfElements	family of elements of #1 for #2	family of elements	Noun	lexicalized plural
+CategoryTheory__Functor__sheafPushforwardContinuous	the sheaf pushforward along #1	pushforward	Noun	
+CategoryTheory__Functor__IsDenseSubsite	#3 exhibits #1 as a dense subsite of #2	subsite	Noun	
+CategoryTheory__Sheaf	sheaf on #1 with values in #2	with values in	Prep	
+CategoryTheory__MorphismProperty__Over	over category of #3	over category	Noun	
+CategoryTheory__MorphismProperty__HasPullbacksAgainst	#1 has pullbacks along #2	along	Prep	has pullbacks along does not parse
+CategoryTheory__Triangulated__TStructure	t-structure on #1	t-structure	Noun	
+CategoryTheory__WithInitial	category obtained from #1 by adjoining an initial object	adjoin	Verb	or a lexicalized Noun2 "category with an adjoined initial object"
+CategoryTheory__WithTerminal	category obtained from #1 by adjoining a terminal object	adjoin	Verb	same as WithInitial
+YoungDiagram	Young diagram	Young	ProperName	or Young diagram as Noun
+Primcodable	#1 is primitively encodable	primitively encodable	Adj	
+Primrec	#1 is primitive recursive	primitive recursive	Adj	only "primitive recursive function" parses now
+Multiset__Nodup	#1 has no duplicates	duplicate	Noun	or Adj duplicate-free
+SimpleGraph__Reachable	#3 is reachable from #2 in #1	reachable	Adj2	with from; "connected to" used now
+Finsupp__mapDomain	the pushforward of #2 along #1	pushforward	Noun	only pushforward_Adj exists
+Quiver__Hom__unop	the unopposite of #1	unopposite	Noun	
+CategoryTheory__Functor__sections	the set of sections of #1	set of sections	Noun	lexicalized plural; "section set" used now
+CategoryTheory__Pretriangulated__distinguishedTriangles	the class of distinguished triangles	class of distinguished triangles	Noun	lexicalized plural; singular used now
+SimpleGraph__Walk__edges	the list of edges of #1	list of edges	Noun	lexicalized plural; "edge list" used now
+SimpleGraph__Walk__support	the list of vertices of #1	list of vertices	Noun	lexicalized plural
+CategoryTheory__Square__X_u2081_	the top-left object of #1	top-left	Adj	
+Turing__TM1__Stmt	Turing machine statement over #1	Turing	ProperName	also for Turing.ToPartrec.Code
+Graph	multigraph with vertices in #1 and edges in #2	vertices in, edges in	Noun	needs plural noun + prep modifier on a Kind
+Bundle__TotalSpace	total space of #2 with fiber #1	fiber	Noun	construction "with fiber #k" (Noun + name) missing
+MvPFunctor	multivariate polynomial functor in #1 variables	variable	Noun	plural with a number argument
+Nat__Partrec__Code	code for partial recursive functions	partial recursive function	Noun	lexicalized plural
+CategoryTheory__Pretriangulated__Triangle__mk	the triangle of #1, #2 and #3	triangle	Noun	three-term "of #1, #2 and #3" not parsed
+Part__Dom	#1 is defined	defined	Adj	predicative "defined"
+Stream'__Seq	possibly infinite sequence of #1	possibly infinite	Adj	adverb+adjective
+SetSemiring	semiring of subsets of #1	semiring of subsets	Noun	lexicalized plural
+TypeVec	tuple of types of length #1	tuple of types	Noun	lexicalized plural; also "of length" Prep
+List__Vector	vector of #1 of length #2	of length	Prep	
+Set__powersetCard	the set of subsets of #1 of cardinality #2	of cardinality	Prep	also needs "set of subsets" lexicalized
+PerfectRing	#1 is a perfect ring of characteristic #2	of characteristic	Prep	
+MeasureTheory__MeasurePreserving	#1 is measure-preserving with respect to #2 and #3	measure-preserving	Adj	
+IsPGroup	#2 is a #1-group	p-group	Noun2	p bound to the argument
+OreLocalization__OreSet	#1 is a left Ore set	Ore	ProperName	
+OreLocalization	Ore localization of #2 at #1	Ore	ProperName	
+ModelWithCorners	model with corners from #3 to #2	model with corners	Noun	lexicalized plural
+modelWithCornersSelf	the trivial model with corners of #2 over #1	model with corners	Noun	lexicalized plural
+ChartedSpace	#2 is a charted space modelled on #1	modelled on	Prep	
+ContMDiffWithinAt	#4 is continuously differentiable of order #3 within #5 at #6	within	Prep	also needs a four-place adjective construction (AdjPrepAdj4)
+MDifferentiableWithinAt	#3 is differentiable within #4 at #5	within	Prep	
+ContMDiffMap	continuously differentiable map of order #5 from #3 to #4	of order	Prep	NounPrepDep3 (three prepositions on a Kind)
+ContMDiffVectorBundle	#3 is a vector bundle of class #1 with fibre #2	of class	Prep	of order exists; "with fibre" not as Prep
+IsManifold	#3 is a manifold of class #2 with respect to #1	of class	Prep	
+Subgroup__FiniteIndex	#1 has finite index	finite index	Noun	have + bare noun phrase; "is of finite index" parses only as Adv
+Equiv__Perm__cycleFactorsFinset	the set of cycle factors of #1	set of cycle factors	Noun	lexicalized plural
+Localization__Away	localization away from #1	away from	Prep	
+Matrix__PosSemidef	#1 is positive semidefinite	positive semidefinite	Adj	compound adjective
+MeasureTheory__StronglyMeasurable	#1 is strongly measurable	strongly measurable	Adj	compound adjective
+MeasureTheory__AEStronglyMeasurable	#1 is almost everywhere strongly measurable with respect to #2	strongly measurable	Adj	with almost_everywhere_Adverb
+SecondCountableTopologyEither	#1 or #2 is second countable	second countable	Adj	also needs disjunctive subject
+MeasurableSpace__CountablyGenerated	#1 is countably generated	countably generated	Adj	compound adjective
+MeasurableSpace__CountableOrCountablyGenerated	#1 is countable or #2 is countably generated	countably generated	Adj	also needs disjunction of predications
+MeasureTheory__DominatedFinMeasAdditive	#2 is dominated by #1 with constant #3	dominated	Adj2	with by; "finitely additive" Adj also missing
+RootPairing__IsValuedIn	#1 is valued in #2	valued in	Adj2	
+MeasureTheory__Measure__rnDeriv	the Radon-Nikodym derivative of #1 with respect to #2 at #3	Radon-Nikodym derivative	Noun	proper-name compound
+MeasureTheory__AEEqFun	almost everywhere equivalence class from #1 to #2	almost everywhere equivalence class	Noun	
+MeasureTheory__eLpNorm	the Lp seminorm of #1 of order #2 with respect to #3	Lp seminorm	Noun	
+MeasureTheory__Lp__simpleFunc	the subgroup of simple functions of #1 of order #2	subgroup of simple functions	Noun	lexicalized plural
+Pairwise	#1 holds pairwise	hold pairwise	Verb	intransitive verb with adverb
+SameRay	#2 and #3 are in the same ray	in the same ray	Adj	
+Affine__Simplex	simplex of dimension #3 in #2	of dimension	Prep	
+Matrix	matrix over #3 with rows indexed by #1 and columns indexed by #2	matrix with rows indexed by	Noun3	
+MeasureTheory__SigmaFinite	#1 is σ-finite	σ-finite	Adj	also sigma-finite as input form
+MeasureTheory__SFinite	#1 is s-finite	s-finite	Adj	current entry "#1 is finite" is wrong
+MeasureTheory__ae	the almost everywhere filter of #1	almost everywhere filter	Noun	compound with the adverb
+MeasureTheory__NullMeasurableSet	#1 is null measurable with respect to #2	null measurable	Adj	
+MeasureTheory__QuasiMeasurePreserving	#1 is quasi-measure-preserving with respect to #2 and #3	quasi-measure-preserving	Adj	nonsingular used now
+MeasureTheory__Measure__trim	the trim of #1	trim	Noun	restriction to a sub-σ-algebra
+MeasureTheory__Measure__map	the pushforward of #2 under #1	pushforward	Noun	only the Adj exists
+MeasureTheory__Measure__withDensity	the measure with density #2 with respect to #1	measure with density	Noun	or with_density_Prep
+MeasureTheory__VectorMeasure	vector measure on #1 with values in #2	with values in	Prep	like with_coefficients_in
+ArithmeticFunction	arithmetic function with values in #1	with values in	Prep	
+DirichletCharacter	Dirichlet character modulo #2 with values in #1	with values in	Prep	
+FirstOrder__Language	first-order language	first-order	Adj	
+FirstOrder__Language__Embedding	first-order embedding from #2 to #3	first-order	Adj	structure embedding used now
+FirstOrder__Language__Functions	function symbol of #1 of arity #2	of arity	Prep	like of_degree
+FirstOrder__Language__Relations	relation symbol of #1 of arity #2	of arity	Prep	
+FirstOrder__Language__BoundedFormula	bounded formula of #1 over #2 with #3 bound variables	with bound variables	Prep	takes the number as argument
+ModularForm	modular form for #1 of weight #2	of weight	Prep	like of_degree; weight is only a Verb
+SlashInvariantForm	slash-invariant form for #1 of weight #2	slash-invariant	Adj	plus of_weight Prep
+NumberField__RingOfIntegers	ring of integers of #1	ring of integers	Noun	lexicalized plural
+PadicInt	#1-adic integer	#1-adic	Adj	parametrized adjective; "p-adic integer for #1" used now
+Zsqrtd	ring of integers adjoined with the square root of #1	quadratic integer ring	Noun	or just keep the formula
+IsCoatom	#1 is a coatom	coatom	Noun	dual atom used now
+BooleanAlgebra	#1 is a Boolean algebra	Boolean	Adj	capitalized; boolean_Adj is lowercase
+lowerBounds	the set of lower bounds of #1	set of lower bounds	Noun	lexicalized plural
+upperBounds	the set of upper bounds of #1	set of upper bounds	Noun	lexicalized plural
+PartOrd	category of partial orders	category of partial orders	Noun	lexicalized plural
+PartOrdEmb	category of partial orders and order embeddings	category of partial orders and order embeddings	Noun	lexicalized plural
+WCovBy	#2 weakly covers #1	weakly cover	Verb2	adverb + verb
+IsCodirectedOrder	#1 is codirected	codirected	Adj	
+Codisjoint	#1 and #2 are codisjoint	codisjoint	Adj	
+Filter__IsCountablyGenerated	#1 is countably generated	countably generated	Adj	
+Filter__IsBoundedUnder	#3 is eventually bounded with respect to #1 along #2	along	Prep	along_Prep exists but not in the AdjPrepAdj3 construction for English
+Filter__HasBasis	#1 has the basis #3 indexed by #2	indexed by	Prep	three-argument have-construction
+Filter__Germ	germ at #1 with values in #2	with values in	Prep	
+CoheytingAlgebra	#1 is a co-Heyting algebra	co-Heyting	Adj	dual Heyting used now
+Set__OrdConnected	#1 is order-connected	order-connected	Adj	
+Set__uIoc	the half-open interval between #1 and #2	half-open	Adj	hyphenated form
+Filter__liminf	the limit inferior of #1 along #2	limit inferior	Noun	also liminf
+Filter__liminf	the limit inferior of #1 along #2	along	Prep	
+Filter__limsup	the limit superior of #1 along #2	limit superior	Noun	
+NoMaxOrder	#1 has no maximal element	no	Det	negative determiner in "has no N"
+NoMinOrder	#1 has no minimal element	no	Det	as NoMaxOrder
+Antivary	#1 antivaries with #2	antivary with	Verb2	
+AntivaryOn	#1 antivaries with #2 on #3	antivary with	Verb2	
+Monovary	#1 monovaries with #2	monovary with	Verb2	
+MonovaryOn	#1 monovaries with #2 on #3	monovary with	Verb2	
+OmegaCompletePartialOrder	#1 is an omega-complete partial order	omega-complete	Adj	
+WellFoundedGT	#1 satisfies the ascending chain condition	ascending	Adj	
+IsWellOrder	#2 is a well-order on #1	well-order	Noun	
+IsSuccArchimedean	#1 is succ-archimedean	succ-archimedean	Adj	
+Order__IsSuccPrelimit	#1 is a successor prelimit	prelimit	Noun	
+WithBot	extension of #1 by a bottom element	extension of by	Noun3	or allow an indefinite NP complement after of-dependent noun
+Set__IsPWO	#1 is partially well-ordered	partially well-ordered	Adj	
+ProbabilityTheory__IsSFiniteKernel	#1 is an s-finite kernel	s-finite	Adj	
+Rep__res	the restriction of #2 along #1	along	Prep	
+IsAdicComplete	#2 is adically complete with respect to #1	adically complete	Adj	
+Algebra__EssFiniteType	#2 is essentially of finite type over #1	essentially of finite type	Adj	with over complement
+Algebra__FiniteType	#2 is of finite type over #1	of finite type	Adj	
+Module__Finite	#2 is finitely generated over #1	finitely generated	Adj	
+Submodule__FG	#1 is finitely generated	finitely generated	Adj	
+HomogeneousLocalization__Away	homogeneous localization of #1 away from #2	away from	Prep	
+IsLocalization__Away	#2 is a localization away from #1	away from	Prep	
+KaehlerDifferential	module of Kähler differentials of #2 over #1	module of Kähler differentials	Noun	lexicalized plural
+PrimeSpectrum__basicOpen	the basic open set of #1	basic	Adj	
+ZFSet	ZFC set	ZFC set	Noun	
+PSet	pre-set	pre-set	Noun	
+IsSemitopologicalRing	#1 is a semitopological ring	semitopological	Adj	
+IsSemitopologicalSemiring	#1 is a semitopological semiring	semitopological	Adj	
+ContinuousSMul	#1 acts continuously on #2	act	Verb	with on_Prep (Verb2)
+ContinuousConstSMul	#1 acts continuously on #2	act	Verb	with on_Prep (Verb2)
+ContinuousInv_u2080_	#1 has a continuous inversion away from zero	away from	Prep	
+Multipliable	#1 is multipliable	multipliable	Adj	
+NonUnitalSubring	non-unital subring of #1	non-unital	Adj	hyphenated form
+NonUnitalSubsemiring	non-unital subsemiring of #1	non-unital	Adj	hyphenated form
+ProfiniteGrp	category of profinite groups	category of profinite groups	Noun	lexicalized plural
+ProfiniteAddGrp	category of profinite additive groups	category of profinite additive groups	Noun	lexicalized plural
+MvPowerSeries__coeff	the coefficient of index #1	of index	Prep	like of_degree_Prep
+Valued	#1 is a valued ring with values in #2	valued	Adj	
+TopCat	category of topological spaces	category of topological spaces	Noun	lexicalized plural, like category of commutative rings
+CompHaus	category of compact Hausdorff spaces	category of compact Hausdorff spaces	Noun	lexicalized plural
+Profinite	category of profinite spaces	category of profinite spaces	Noun	lexicalized plural
+LightProfinite	category of light profinite spaces	category of light profinite spaces	Noun	lexicalized plural
+Topology__RelCWComplex	#1 is a CW complex relative to #2	CW complex	Noun	
+Topology__RelCWComplex__cell	cell of #1 of dimension #2	cell of dimension	Noun2	or support for apposition "dimension #2"
+FirstCountableTopology	#1 is first countable	first countable	Adj	also first-countable
+SecondCountableTopology	#1 is second countable	second countable	Adj	
+IsClopen	#1 is clopen	clopen	Adj	only a noun now
+Specializes	#1 specializes to #2	specialize	Verb	with to_Prep
+Topology__IsInducing	#1 is inducing	inducing	Adj	
+IsUniformInducing	#1 is uniform inducing	uniform inducing	Adj	
+T0Space	#1 is a T0 space	T0 space	Noun	
+T1Space	#1 is a T1 space	T1 space	Noun	T1_N exists in some grammar but does not parse here
+T2Space	#1 is Hausdorff	Hausdorff	Adj	
+R1Space	#1 is an R1 space	R1 space	Noun	
+OnePoint	one-point compactification of #1	one-point compactification	Noun	one point parses as two nouns
+LipschitzWith	#2 is Lipschitz with constant #1	Lipschitz with constant	Adj2	or Lipschitz Adj plus "with constant #1"
+LipschitzOnWith	#2 is Lipschitz with constant #1 on #3	Lipschitz with constant	Adj2	
+AntilipschitzWith	#2 is antilipschitz with constant #1	antilipschitz with constant	Adj2	
+Metric__closedBall	the closed ball with centre #1 and radius #2	closed ball with centre and radius	Fun2	or apposition "centre #1"
+Metric__sphere	the sphere with centre #1 and radius #2	sphere with centre and radius	Fun2	
+Metric__eball	the ball with centre #1 and radius #2	ball with centre and radius	Fun2	
+Bundle__Trivialization	local trivialization of #2 with fiber #1	trivialization with fiber	Noun2	apposition "fiber #1" does not parse
+Bundle__Pretrivialization	pretrivialization of #2 with fiber #1	pretrivialization with fiber	Noun2	
+FiberBundle	#2 is a fiber bundle with fiber #1	fiber bundle with fiber	Noun2	
+TopologicalSpace__PositiveCompacts	compact subset of #1 with nonempty interior	with nonempty interior	Adj	postmodifier
+CompactlySupportedContinuousMap	compactly supported continuous function from #1 to #2	compactly supported	Adj	
+ZeroAtInftyContinuousMap	continuous function from #1 to #2 vanishing at infinity	vanishing at infinity	Adj	
+UniformFun	function from #1 to #2 with the uniform structure	uniform function space	Noun	
+IsBoundedSMul	#1 acts boundedly on #2	act	Verb	with on_Prep and adverb boundedly
+TopCat__isEmbedding	the class of embeddings	class of embeddings	Noun	lexicalized plural
+TendstoUniformlyOn	#1 converges uniformly to #2 on #4 along #3	converge uniformly	Verb	along_Prep also needed

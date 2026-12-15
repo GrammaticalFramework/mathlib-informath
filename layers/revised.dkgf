@@ -1,0 +1,3076 @@
+# Revised entries for frequently used Mathlib definitions (15-16 December 2026),
+# written from docstrings and Lean types and checked by scripts/check-layer.py;
+# they override definitions.dkgf.  See doc/revised-layer-diff.md.  To be reviewed.
+
+# DFunLike.coe (58296): DFunLike.coe: function application
+DFunLike__coe : "the value of #1 at #2" | $#1(#2)$
+# Quiver.Hom (43963): Quiver.Hom: arrows from a to b
+Quiver__Hom : "morphism from #1 to #2" | $#1 \to #2$
+# CategoryTheory.Functor (28861): CategoryTheory.Functor: as in mathlib.dkgf
+CategoryTheory__Functor : "functor from #1 to #2" | $#1 \rightarrow #2$
+# CategoryTheory.CategoryStruct.comp (19176): CategoryStruct.comp: f ≫ g is g ∘ f
+CategoryTheory__CategoryStruct__comp : "the composition of #1 and #2" | $#2 \circ #1$
+# MeasureTheory.Measure (12682): MeasureTheory.Measure: measure on a space
+MeasureTheory__Measure : "measure on #1"
+# LinearMap (12270): LinearMap: M →ₛₗ[σ] M₂
+LinearMap : "linear map from #2 to #3" | $#2 \to_{l[#1]} #3$
+# ENNReal (10782): ENNReal: extended nonnegative reals
+ENNReal : "extended nonnegative real number" | $[0, \infty]$
+# CategoryTheory.Functor.comp (9388): CategoryTheory.Functor.comp: F ⋙ G = G ∘ F
+CategoryTheory__Functor__comp : "the composition of #1 and #2" | $#2 \circ #1$
+# Top.top (9152)
+Top__top : "the top element" | $\top$
+# CategoryTheory.Functor.map (8568): CategoryTheory.Functor.map: action on morphisms, like Functor.obj
+CategoryTheory__Functor__map : "the image of #2 under #1" | $#1(#2)$
+# CategoryTheory.Iso.hom (7333): CategoryTheory.Iso.hom: forward direction; not a homomorphism
+CategoryTheory__Iso__hom : "the underlying morphism of #1"
+# CategoryTheory.Iso (7241): CategoryTheory.Iso: from-to
+CategoryTheory__Iso : "isomorphism from #1 to #2" | $#1 \cong #2$
+# Complex (6557): Complex: the type of complex numbers
+Complex : "complex number" | $\mathbb{C}$
+# ContinuousLinearMap (6364)
+ContinuousLinearMap : "continuous linear map from #2 to #3" | $#2 \to_{L[#1]} #3$
+# ENat (6167): ENat: extended natural numbers (the current "natural number" is wrong)
+ENat : "extended natural number" | $\mathbb{N}_{\infty}$
+# CategoryTheory.Iso.inv (5919): CategoryTheory.Iso.inv: symbolic added
+CategoryTheory__Iso__inv : "the inverse of #1" | $#1^{-1}$
+# Opposite.op (5776): Opposite.op: the canonical map to the opposite
+Opposite__op : "the opposite of #1" | $#1^{op}$
+# Matrix (5611): Matrix m n R
+Matrix : "matrix over #3" | $\mathrm{Mat}_{#1 \times #2}(#3)$
+# IsScalarTower (5305): IsScalarTower M N α: the actions of M on N and on α and of N on α are compatible
+IsScalarTower : "#3 is a scalar tower over #1 and #2"
+# NNReal (4939): NNReal: nonnegative reals
+NNReal : "nonnegative real number" | $\mathbb{R}_{\geq 0}$
+# TopCat.carrier (4886): TopCat.carrier: the underlying type
+TopCat__carrier : "underlying type of #1"
+# WithTop (4813)
+WithTop : "extension by a top element of #1" | $#1 \cup \{\top\}$
+# AddMonoid (4616)
+AddMonoid : "#1 is an additive monoid"
+# InnerProductSpace (4317): InnerProductSpace
+InnerProductSpace : "#2 is an inner product space over #1"
+# CategoryTheory.Functor.id (4316): CategoryTheory.Functor.id: identity functor
+CategoryTheory__Functor__id : "the identity functor on #1" | $\mathrm{id}_{#1}$
+# Bot.bot (4116)
+Bot__bot : "the bottom element" | $\bot$
+# LinearEquiv (4079): LinearEquiv: M ≃ₛₗ[σ] M₂
+LinearEquiv : "linear equivalence from #2 to #3" | $#2 \simeq_{l[#1]} #3$
+# SimpleGraph (4031): SimpleGraph: simple graph with vertex type V
+SimpleGraph : "simple graph on #1"
+# AlgHom (3871): AlgHom: A →ₐ[R] B
+AlgHom : "algebra homomorphism from #2 to #3" | $#2 \to_{a[#1]} #3$
+# Fact (3850): Fact: wrapper for a proposition
+Fact : "#1 holds" | $#1$
+# CategoryTheory.ConcreteCategory.hom (3780)
+CategoryTheory__ConcreteCategory__hom : "the underlying function of #1" | $#1$
+# CategoryTheory.MonoidalCategoryStruct.tensorObj (3686): tensorObj: tensor product of objects
+CategoryTheory__MonoidalCategoryStruct__tensorObj : "the tensor product of #1 and #2" | $#1 \otimes #2$
+# Set.range (3654): Set.range: add the standard notation
+Set__range : "the range of #1" | $\operatorname{range}(#1)$
+# SimplexCategory (3559): SimplexCategory: add the standard symbol
+SimplexCategory : "simplex category" | $\Delta$
+# TopCat (3555): TopCat: category of topological spaces; mostly used as X : TopCat
+TopCat : "topological space" | $\mathbf{Top}$
+# CategoryTheory.Discrete (3518): CategoryTheory.Discrete: type promoted to a discrete category
+CategoryTheory__Discrete : "discrete category on #1"
+# ContinuousMap (3445): ContinuousMap: C(X, Y)
+ContinuousMap : "continuous map from #1 to #2" | $C(#1, #2)$
+# ModelWithCorners (3436): ModelWithCorners: "model with corners" lacks a plural compound
+ModelWithCorners : "model of #3 in #2"
+# ChartedSpace (3348): ChartedSpace: "modelled on" missing
+ChartedSpace : "#2 is a charted space over #1"
+# Algebra.algebraMap (3271): algebraMap R A: the structure map R ->+* A
+Algebra__algebraMap : "the algebra map from #1 to #2" | "the structure map from #1 to #2"
+# TensorProduct (3263): TensorProduct R M N: notation M ⊗[R] N
+TensorProduct : "tensor product of #2 and #3" | $#2 \otimes_{#1} #3$
+# CategoryTheory.Abelian (2944): CategoryTheory.Abelian: abelian category
+CategoryTheory__Abelian : "#1 is an abelian category"
+# SMulCommClass (2919): SMulCommClass M N α: the actions of M and N on α commute
+SMulCommClass : "#1 and #2 commute"
+# IsStrictOrderedRing (2908)
+IsStrictOrderedRing : "#1 is a strictly ordered semiring"
+# ComplexShape (2796)
+ComplexShape : "complex shape on #1"
+# CategoryTheory.ShortComplex (2761)
+CategoryTheory__ShortComplex : "short complex in #1"
+# AlgebraicGeometry.PresheafedSpace.carrier (2744)
+AlgebraicGeometry__PresheafedSpace__carrier : "the underlying topological space of #1"
+# TopologicalSpace.Opens (2729): TopologicalSpace.Opens
+TopologicalSpace__Opens : "open subset of #1"
+# Equiv.symm (2626): Equiv.symm
+Equiv__symm : "the inverse of #1" | $#1^{-1}$
+# HomologicalComplex (2616)
+HomologicalComplex : "homological complex in #1 with #2"
+# CategoryTheory.GrothendieckTopology (2615)
+CategoryTheory__GrothendieckTopology : "Grothendieck topology on #1"
+# CategoryTheory.HasShift (2525)
+CategoryTheory__HasShift : "#1 has a shift by #2"
+# ModuleCat (2463): ModuleCat R: category of R-modules
+ModuleCat : "module category over #1" | $\mathbf{Mod}_{#1}$
+# MvPolynomial (2430): MvPolynomial σ R: variables indexed by σ, coefficients in R
+MvPolynomial : "multivariate polynomial over #2 in #1"
+# SSet (2320): SSet: the current "set" is wrong
+SSet : "simplicial set"
+# FiniteDimensional (2271): FiniteDimensional K V
+FiniteDimensional : "#2 is finite-dimensional over #1"
+# CategoryTheory.Limits.HasZeroObject (2270): CategoryTheory.Limits.HasZeroObject: docstring "has a zero object"
+CategoryTheory__Limits__HasZeroObject : "#1 has a zero object"
+# HomologicalComplex.X (2232)
+HomologicalComplex__X : "the object of #1 at #2" | $#1_{#2}$
+# AddTorsor (2211)
+AddTorsor : "#2 is an additive torsor over #1"
+# AlgEquiv (2198): AlgEquiv: A ≃ₐ[R] B
+AlgEquiv : "algebra isomorphism from #2 to #3" | $#2 \simeq_{a[#1]} #3$
+# CategoryTheory.shiftFunctor (2194)
+CategoryTheory__shiftFunctor : "the shift functor of #1 by #2" | $[#2]$
+# IsOrderedAddMonoid (2175)
+IsOrderedAddMonoid : "#1 is an ordered additive monoid"
+# LieAlgebra (1893): LieAlgebra R L
+LieAlgebra : "#2 is a Lie algebra over #1"
+# Disjoint (1878): Disjoint: symmetric
+Disjoint : "#1 and #2 are disjoint" | "#1 is disjoint from #2"
+# ComplexShape.up (1816)
+ComplexShape__up : "the cohomological complex shape on #1"
+# CategoryTheory.Presheaf.IsSheaf (1811)
+CategoryTheory__Presheaf__IsSheaf : "#2 is a sheaf for #1"
+# SummationFilter.unconditional (1806)
+SummationFilter__unconditional : "the unconditional summation filter on #1"
+# CategoryTheory.IsIso (1755): CategoryTheory.IsIso: article fixed
+CategoryTheory__IsIso : "#1 is an isomorphism"
+# NonUnitalNonAssocSemiring (1744)
+NonUnitalNonAssocSemiring : "#1 is a non unital nonassociative semiring"
+# MulEquiv (1730)
+MulEquiv : "multiplicative isomorphism from #1 to #2" | $#1 \simeq_{*} #2$
+# AddZeroClass (1727): AddZeroClass: 0 is a two-sided identity, as MulOneClass is a unital magma
+AddZeroClass : "#1 is an additive unital magma"
+# WithBot (1700)
+WithBot : "extension by a bottom element of #1" | $#1 \cup \{\bot\}$
+# T2Space (1691): T2Space: Hausdorff space
+T2Space : "#1 is a Hausdorff space"
+# CategoryTheory.ObjectProperty.FullSubcategory.obj (1684)
+CategoryTheory__ObjectProperty__FullSubcategory__obj : "the underlying object of #1"
+# Subalgebra (1660): Subalgebra R A
+Subalgebra : "subalgebra of #2 over #1"
+# NormedAddTorsor (1647): NormedAddTorsor: P is a torsor over V
+NormedAddTorsor : "#2 is a normed additive torsor over #1"
+# Prefunctor.obj (1618): Prefunctor.obj: action on objects
+Prefunctor__obj : "the value of #1 at #2" | $#1(#2)$
+# AddEquiv (1608)
+AddEquiv : "additive isomorphism from #1 to #2" | $#1 \simeq_{+} #2$
+# CategoryTheory.Limits.Cocone.pt (1592): CategoryTheory.Limits.Cocone.pt: cocone point
+CategoryTheory__Limits__Cocone__pt : "the vertex of #1"
+# nhdsWithin (1590): nhdsWithin: 𝓝[s] x
+nhdsWithin : "the neighbourhood filter of #1 in #2" | $\mathcal{N}_{#2}(#1)$
+# CochainComplex (1586)
+CochainComplex : "cochain complex in #1 indexed by #2"
+# ProbabilityTheory.Kernel (1583)
+ProbabilityTheory__Kernel : "kernel from #1 to #2"
+# CategoryTheory.Limits.Cone.pt (1572): CategoryTheory.Limits.Cone.pt: cone point
+CategoryTheory__Limits__Cone__pt : "the vertex of #1"
+# TypeCat.Fun (1558): TypeCat.Fun: a function between types
+TypeCat__Fun : "function from #1 to #2" | $#1 \to #2$
+# CategoryTheory.Over (1551): Over X: the slice category
+CategoryTheory__Over : "slice category over #1"
+# CategoryTheory.Limits.IsColimit (1534): CategoryTheory.Limits.IsColimit: data making a cocone a colimit
+CategoryTheory__Limits__IsColimit : "colimit structure on #1"
+# OrderBot (1534): OrderBot: has a least element
+OrderBot : "#1 has a least element"
+# OrderTopology (1521): OrderTopology: a mixin saying the topology is the order topology
+OrderTopology : "#1 has the order topology"
+# PseudoEMetricSpace (1489): PseudoEMetricSpace
+PseudoEMetricSpace : "#1 is an extended pseudometric space"
+# CategoryTheory.Sheaf (1488)
+CategoryTheory__Sheaf : "sheaf of #2 on #1"
+# CategoryTheory.Functor.const (1475): CategoryTheory.Functor.const: X maps to the constant functor J => C
+CategoryTheory__Functor__const : "the diagonal functor of #1"
+# Real.pi (1472): Real.pi: "the product" was wrong; no word for pi
+Real__pi : $\pi$
+# RingEquiv (1469)
+RingEquiv : "ring isomorphism from #1 to #2" | $#1 \simeq_{+*} #2$
+# CommRingCat.carrier (1467)
+CommRingCat__carrier : "underlying set of #1"
+# MeasureTheory.Measure.restrict (1434): MeasureTheory.Measure.restrict: restriction to a set
+MeasureTheory__Measure__restrict : "the restriction of #1 to #2" | $#1|_{#2}$
+# AlgebraicGeometry.Scheme.Opens (1429)
+AlgebraicGeometry__Scheme__Opens : "open subset of #1"
+# Matroid (1427): Matroid: a matroid on a ground type
+Matroid : "matroid on #1"
+# CategoryTheory.Equivalence.functor (1400): CategoryTheory.Equivalence.functor: forward direction
+CategoryTheory__Equivalence__functor : "the underlying functor of #1"
+# CategoryTheory.Cat (1390)
+CategoryTheory__Cat : "category" | $\mathbf{Cat}$
+# CategoryTheory.ShortComplex.X₂ (1373)
+CategoryTheory__ShortComplex__X_u2082_ : "the second object of #1"
+# CategoryTheory.BraidedCategory (1349): CategoryTheory.BraidedCategory: docstring "braided monoidal category"
+CategoryTheory__BraidedCategory : "#1 is a braided monoidal category"
+# CategoryTheory.Limits.IsLimit (1341): CategoryTheory.Limits.IsLimit: data making a cone a limit
+CategoryTheory__Limits__IsLimit : "limit structure on #1"
+# ContinuousSMul (1322)
+ContinuousSMul : "#2 has a continuous scalar multiplication by #1"
+# NormedAlgebra (1315): NormedAlgebra
+NormedAlgebra : "#2 is a normed algebra over #1"
+# ContinuousConstSMul (1315)
+ContinuousConstSMul : "#2 has a continuous scalar multiplication by the elements of #1"
+# OrderIso (1294): OrderIso: α ≃o β
+OrderIso : "order isomorphism from #1 to #2" | $#1 \simeq_o #2$
+# Rep (1292)
+Rep : "representation of #2 over #1"
+# AlgebraicGeometry.PresheafedSpace.presheaf (1287)
+AlgebraicGeometry__PresheafedSpace__presheaf : "the structure presheaf of #1"
+# VAdd (1281): VAdd: notation class for +ᵥ
+VAdd : "#1 has an additive action on #2"
+# ModuleCat.carrier (1274)
+ModuleCat__carrier : "underlying set of #1"
+# IntermediateField (1264): IntermediateField: field tower L / S / K
+IntermediateField : "intermediate field between #1 and #2"
+# OrderHom (1242): OrderHom: bundled monotone function, α →o β
+OrderHom : "monotone function from #1 to #2" | $#1 \to_o #2$
+# MeasureTheory.Integrable (1240): Integrable f μ
+MeasureTheory__Integrable : "#1 is integrable with respect to #2"
+# Multiplicative (1228)
+Multiplicative : "multiplicative version of #1"
+# ContinuousMultilinearMap (1193)
+ContinuousMultilinearMap : "continuous multilinear map from #2 to #3"
+# AlgebraicGeometry.PresheafedSpace.Hom.base (1191)
+AlgebraicGeometry__PresheafedSpace__Hom__base : "the underlying continuous map of #1"
+# CategoryTheory.Equivalence.inverse (1190): CategoryTheory.Equivalence.inverse: backward direction is a functor
+CategoryTheory__Equivalence__inverse : "the inverse functor of #1"
+# CharZero (1189): CharZero R: the verbal "#1 has the characteristic zero" parses only with characteristic_Adj
+CharZero : $\operatorname{char}(#1) = 0$
+# Prefunctor.map (1189): Prefunctor.map: action on arrows
+Prefunctor__map : "the image of #2 under #1" | $#1(#2)$
+# LinearMap.comp (1185): LinearMap.comp
+LinearMap__comp : "the composition of #1 and #2" | $#1 \circ #2$
+# Function.Embedding (1181): Function.Embedding: notation α ↪ β
+Function__Embedding : "embedding from #1 into #2" | $#1 \hookrightarrow #2$
+# SimpleGraph.Adj (1177): SimpleGraph.Adj: adjacency
+SimpleGraph__Adj : "#2 is adjacent to #3 in #1"
+# ContinuousAdd (1171)
+ContinuousAdd : "#1 has a continuous addition"
+# CategoryTheory.Equivalence (1170): CategoryTheory.Equivalence: from-to; Mathlib notation C ≌ D
+CategoryTheory__Equivalence : "equivalence from #1 to #2" | $#1 \simeq #2$
+# FirstOrder.Language.Structure (1160): FirstOrder.Language.Structure: M is an L-structure
+FirstOrder__Language__Structure : "#2 is a structure for #1"
+# CategoryTheory.SmallCategory (1145): SmallCategory C: a category structure with small hom-sets
+CategoryTheory__SmallCategory : "small category structure on #1"
+# NonAssocSemiring (1144)
+NonAssocSemiring : "#1 is a nonassociative semiring"
+# Module.Finite (1144)
+Module__Finite : "#2 is finite over #1"
+# CategoryTheory.ShortComplex.X₃ (1134)
+CategoryTheory__ShortComplex__X_u2083_ : "the third object of #1"
+# AddAction (1133): AddAction G P
+AddAction : "#1 has an additive action on #2"
+# CategoryTheory.ShortComplex.X₁ (1129)
+CategoryTheory__ShortComplex__X_u2081_ : "the first object of #1"
+# Valuation (1113)
+Valuation : "valuation from #1 to #2"
+# LieRingModule (1099): LieRingModule L M
+LieRingModule : "#2 is a Lie ring module over #1"
+# modelWithCornersSelf (1098): modelWithCornersSelf: 𝓘(𝕜, E)
+modelWithCornersSelf : "the trivial model of #2 over #1" | $\mathcal{I}(#1, #2)$
+# MeasureTheory.AEEqFun (1092): AEEqFun: a.e.-equivalence classes; notation α →ₘ[μ] β
+MeasureTheory__AEEqFun : "equivalence class from #1 to #2" | $#1 \to_{m[#3]} #2$
+# AffineSubspace (1084): AffineSubspace k P
+AffineSubspace : "affine subspace of #2 over #1"
+# SimpleGraph.Walk (1082): SimpleGraph.Walk: walks from u to v (the graph is inferred)
+SimpleGraph__Walk : "walk from #2 to #3"
+# Star.star (1078): Star.star: e.g. complex conjugate
+Star__star : "the star of #1" | $#1^*$
+# WithTop.some (1075)
+WithTop__some : "the canonical image of #1"
+# CategoryTheory.Arrow (1073): Arrow: the arrow category
+CategoryTheory__Arrow : "arrow category of #1" | $#1^{\to}$
+# SecondCountableTopology (1065): SecondCountableTopology: a space with a countable basis
+SecondCountableTopology : "#1 is a second countable space" | "#1 has a countable basis"
+# CategoryTheory.Adjunction (1055): Adjunction: F left adjoint to G
+CategoryTheory__Adjunction : "adjunction between #1 and #2" | $#1 \dashv #2$
+# IsFractionRing (1054)
+IsFractionRing : "#2 is a fraction ring of #1"
+# DistribMulAction (1045)
+DistribMulAction : "#1 has a distributive action on #2"
+# RootPairing (1013): RootPairing ι R M N
+RootPairing : "root pairing between #3 and #4"
+# Homeomorph (1013): Homeomorph: X ≃ₜ Y
+Homeomorph : "homeomorphism from #1 to #2" | $#1 \simeq_{t} #2$
+# CategoryTheory.ObjectProperty.FullSubcategory (1006)
+CategoryTheory__ObjectProperty__FullSubcategory : "full subcategory defined by #1"
+# AddCommGrpCat (988)
+AddCommGrpCat : "abelian group category" | $\mathbf{Ab}$
+# nonZeroDivisors (981)
+nonZeroDivisors : "the non-zero divisor submonoid of #1" | $#1^{0}$
+# PowerSeries (981)
+PowerSeries : "power series over #1" | $#1[[X]]$
+# Polynomial.C (969)
+Polynomial__C : "the constant polynomial homomorphism" | $C$
+# CategoryTheory.Bundled.α (952): CategoryTheory.Bundled.α: underlying type of a bundled structure
+CategoryTheory__Bundled___u3b1_ : "underlying type of #1"
+# Star (950): Star: notation class for a star operation
+Star : "#1 has a star operation"
+# IsOrderedRing (949): IsOrderedRing: the docstring defines an ordered semiring
+IsOrderedRing : "#1 is an ordered semiring"
+# CategoryTheory.Epi (940): Epi: article fixed
+CategoryTheory__Epi : "#1 is an epimorphism"
+# LinearEquiv.symm (936): LinearEquiv.symm
+LinearEquiv__symm : "the inverse of #1" | $#1^{-1}$
+# EReal (933): EReal: extended real numbers [-∞, ∞]
+EReal : "extended real number" | $\overline{\mathbb{R}}$
+# CategoryTheory.PreZeroHypercover.I₀ (932)
+CategoryTheory__PreZeroHypercover__I_u2080_ : "index set of #1"
+# tsum (924)
+tsum : "the sum of #1 with respect to #2"
+# Matrix.GeneralLinearGroup (923): GL n R
+Matrix__GeneralLinearGroup : "general linear group of degree #1 over #2" | $GL_{#1}(#2)$
+# ComplexShape.down (922)
+ComplexShape__down : "the homological complex shape on #1"
+# AddMonoidAlgebra.coeff (918): AddMonoidAlgebra.coeff: the coefficients M →₀ R
+AddMonoidAlgebra__coeff : "the coefficient function of #1"
+# MonoidWithZeroHom (914)
+MonoidWithZeroHom : "monoid with zero homomorphism from #1 to #2" | $#1 \to_{*0} #2$
+# CategoryTheory.Pseudofunctor (913)
+CategoryTheory__Pseudofunctor : "pseudofunctor from #1 to #2"
+# ContinuousLinearEquiv (909)
+ContinuousLinearEquiv : "continuous linear equivalence from #2 to #3" | $#2 \simeq_{L[#1]} #3$
+# SupSet.sSup (907): SupSet.sSup
+SupSet__sSup : "the supremum of #1" | $\sup #1$
+# LinearIsometryEquiv (896): LinearIsometryEquiv: semilinear isometric equivalence
+LinearIsometryEquiv : "linear isometric equivalence from #2 to #3" | $#2 \simeq_{\mathrm{sli}[#1]} #3$
+# CategoryTheory.Pretriangulated.Triangle (890): CategoryTheory.Pretriangulated.Triangle: triangles in C
+CategoryTheory__Pretriangulated__Triangle : "triangle in #1"
+# MeasureTheory.lintegral (889): lintegral: lower Lebesgue integral ∫⁻ a, f a ∂μ
+MeasureTheory__lintegral : "the lower Lebesgue integral of #2 with respect to #1" | $\int^{-} #2 \, d#1$
+# CategoryTheory.Functor.fromPUnit (884)
+CategoryTheory__Functor__fromPUnit : "the functor from the point to #1"
+# MeasureTheory.Lp (882): Lp E p μ
+MeasureTheory__Lp : "the Lebesgue space of #1 of order #2 with respect to #3" | $L^{#2}(#3; #1)$
+# AddMonoidAlgebra (870): AddMonoidAlgebra R M: R[M]
+AddMonoidAlgebra : "additive monoid algebra of #2 over #1" | $#1[#2]$
+# CategoryTheory.MonoidalCategoryStruct.whiskerRight (869): whiskerRight: Mathlib notation f ▷ Y
+CategoryTheory__MonoidalCategoryStruct__whiskerRight : "the right whiskering of #1 by #2" | $#1 \triangleright #2$
+# CategoryTheory.MonoidalCategoryStruct.whiskerLeft (865): whiskerLeft: Mathlib notation X ◁ f
+CategoryTheory__MonoidalCategoryStruct__whiskerLeft : "the left whiskering of #2 by #1" | $#1 \triangleleft #2$
+# CategoryTheory.ComposableArrows (863): ComposableArrows C n: functors [n] ⥤ C
+CategoryTheory__ComposableArrows : $#1^{[#2]}$
+# Inner.inner (859): Inner.inner
+Inner__inner : "the inner product of #2 and #3" | $\langle #2, #3 \rangle$
+# InfSet.sInf (859): InfSet.sInf
+InfSet__sInf : "the infimum of #1" | $\inf #1$
+# DFinsupp (852): DFinsupp: dependent functions with finite support, Π₀ i, β i
+DFinsupp : "finitely supported dependent function of #1"
+# CategoryTheory.Discrete.functor (850): CategoryTheory.Discrete.functor: functor Discrete I => C from a function
+CategoryTheory__Discrete__functor : "the functor induced by #1"
+# Module.End (848): Module.End R M
+Module__End : "linear endomorphism of #2 over #1" | $\operatorname{End}_{#1}(#2)$
+# CategoryTheory.CostructuredArrow (846): (Co)structured arrows: S Y ⟶ T and S ⟶ T Y
+CategoryTheory__CostructuredArrow : "costructured arrow from #1 to #2" | $(#1 \downarrow #2)$
+# Unique (833): Unique: a type with a unique element
+Unique : "#1 has a unique element"
+# Rep.V (829)
+Rep__V : "underlying module of #1"
+# AffineMap (815): AffineMap: map inducing a linear map; Mathlib notation P1 →ᵃ[k] P2
+AffineMap : "affine map from #2 to #3" | $#2 \to_{a[#1]} #3$
+# MvPowerSeries (815)
+MvPowerSeries : "multivariate power series in #1 over #2" | $#2[[#1]]$
+# TensorProduct.tmul (805): TensorProduct.tmul: notation m ⊗ₜ[R] n
+TensorProduct__tmul : "the tensor product of #2 and #3" | $#2 \otimes_{#1} #3$
+# Ideal.span (804)
+Ideal__span : "the ideal generated by #1" | $(#1)$
+# CategoryTheory.Limits.pair (800): CategoryTheory.Limits.pair: the diagram on the walking pair
+CategoryTheory__Limits__pair : "the pair diagram of #1 and #2"
+# HomologicalComplex.Hom.f (799)
+HomologicalComplex__Hom__f : "the component of #1 at #2" | $#1_{#2}$
+# WithZero (798)
+WithZero : "adjunction of zero to #1" | $#1 \cup \{0\}$
+# MonoidAlgebra (796): MonoidAlgebra R M: R[M]
+MonoidAlgebra : "monoid algebra of #2 over #1" | $#1[#2]$
+# LinearOrderedCommGroupWithZero (795): LinearOrderedCommGroupWithZero: "linearly ordered"
+LinearOrderedCommGroupWithZero : "#1 is a linearly ordered commutative group with zero"
+# CategoryTheory.InducedCategory.Hom.hom (791): CategoryTheory.InducedCategory.Hom.hom: docstring
+CategoryTheory__InducedCategory__Hom__hom : "the underlying morphism of #1"
+# ENNReal.ofNNReal (789): ENNReal.ofNNReal: coercion
+ENNReal__ofNNReal : $#1$
+# Cardinal.mk (789)
+Cardinal__mk : "the cardinality of #1" | $\# #1$
+# StarModule (784)
+StarModule : "#2 is a star module over #1"
+# OrderEmbedding (783): OrderEmbedding: α ↪o β
+OrderEmbedding : "order embedding from #1 to #2" | $#1 \hookrightarrow_o #2$
+# OpenPartialHomeomorph (783): OpenPartialHomeomorph X Y
+OpenPartialHomeomorph : "open partial homeomorphism from #1 to #2"
+# CategoryTheory.SimplicialObject (777): SimplicialObject: objects valued in C
+CategoryTheory__SimplicialObject : "simplicial object in #1"
+# CategoryTheory.Comma (768): Comma: the comma category (L ↓ R)
+CategoryTheory__Comma : "comma category of #1 and #2" | $(#1 \downarrow #2)$
+# AddCommGrpCat.carrier (763)
+AddCommGrpCat__carrier : "underlying set of #1"
+# WellFoundedLT (757)
+WellFoundedLT : "#1 is well-founded" | "#1 satisfies the descending chain condition"
+# AddLeftMono (753)
+AddLeftMono : "#1 has a monotone left addition"
+# CategoryTheory.PreZeroHypercover.X (747)
+CategoryTheory__PreZeroHypercover__X : "the object of #1 indexed by #2"
+# OpensMeasurableSpace (732): OpensMeasurableSpace: open sets are measurable
+OpensMeasurableSpace : "#1 has measurable open sets"
+# NNReal.toReal (717): NNReal.toReal: coercion
+NNReal__toReal : $#1$
+# CategoryTheory.ShortComplex.g (716)
+CategoryTheory__ShortComplex__g : "the second morphism of #1"
+# ContinuousStar (716)
+ContinuousStar : "#1 has a continuous involution"
+# OrderTop (715): OrderTop: has a greatest element
+OrderTop : "#1 has a greatest element"
+# CategoryTheory.ShortComplex.f (714)
+CategoryTheory__ShortComplex__f : "the first morphism of #1"
+# CategoryTheory.Functor.IsLocalization (709): CategoryTheory.Functor.IsLocalization: L is a localization functor for W
+CategoryTheory__Functor__IsLocalization : "#1 is a localization functor for #2"
+# IsOrderedMonoid (707)
+IsOrderedMonoid : "#1 is an ordered monoid"
+# AlgebraicGeometry.IsOpenImmersion (707): IsOpenImmersion: a MorphismProperty, used applied to a morphism
+AlgebraicGeometry__IsOpenImmersion : "the open immersion property"
+# QuadraticForm (707): QuadraticForm R M
+QuadraticForm : "quadratic form on #2 over #1"
+# Lex (705)
+Lex : "lexicographic order on #1"
+# SSet.stdSimplex (704): SSet.stdSimplex: the functor n |-> Delta[n]
+SSet__stdSimplex : "the standard simplex functor"
+# Archimedean (699): Archimedean: adjective
+Archimedean : "#1 is Archimedean"
+# SetRel (699): SetRel: a relation from alpha to beta
+SetRel : "relation from #1 to #2"
+# MeasureTheory.Measure.map (698): MeasureTheory.Measure.map: pushforward of a measure
+MeasureTheory__Measure__map : "the pushforward measure of #2 under #1" | "the image of #2 under #1" | $#1_{*} #2$
+# TangentSpace (697)
+TangentSpace : "tangent space at #2 with respect to #1"
+# Summable (695)
+Summable : "#1 is summable"
+# Real.log (693): Real.log: add the symbol
+Real__log : "the logarithm of #1" | $\log #1$
+# Module.Dual (692): Module.Dual R M
+Module__Dual : "dual space of #2 over #1" | $#2^{*}$
+# RingHomInvPair (688)
+RingHomInvPair : "#1 is inverse to #2"
+# MulSemiringAction (687)
+MulSemiringAction : "#1 has a semiring action on #2"
+# IsLocalization (682)
+IsLocalization : "#2 is a localization at #1"
+# CategoryTheory.Mon (681)
+CategoryTheory__Mon : "monoid object in #1"
+# ModuleCat.of (680): ModuleCat.of R X: the bundled object
+ModuleCat__of : "the module associated with #2 over #1"
+# CategoryTheory.ConcreteCategory (676): ConcreteCategory: the category is #1, not #2
+CategoryTheory__ConcreteCategory : "#1 is a concrete category"
+# NonAssocRing (675)
+NonAssocRing : "#1 is a nonassociative ring"
+# Metric.closedBall (670): Metric.closedBall x ε; no verbal "ball with centre and radius" parses
+Metric__closedBall : $\bar{B}(#1, #2)$
+# HahnSeries (668)
+HahnSeries : "Hahn series over #1 with coefficients in #2" | $#2[[#1]]$
+# CategoryTheory.eqToHom (660): CategoryTheory.eqToHom: morphism X -> Y from a proof of X = Y
+CategoryTheory__eqToHom : "the morphism induced by #1"
+# PrimeSpectrum (659)
+PrimeSpectrum : "prime spectrum of #1" | $\operatorname{Spec}(#1)$
+# CategoryTheory.Sieve (658)
+CategoryTheory__Sieve : "sieve on #1"
+# Ideal.map (654)
+Ideal__map : "the extension of #2 under #1"
+# BoundedContinuousFunction (650): BoundedContinuousFunction: α →ᵇ β
+BoundedContinuousFunction : "bounded continuous function from #1 to #2" | $C_b(#1, #2)$
+# CategoryTheory.MonoidalCategoryStruct.associator (646): CategoryTheory.MonoidalCategoryStruct.associator: α_ X Y Z
+CategoryTheory__MonoidalCategoryStruct__associator : "the associator of #1 and #2 and #3" | $\alpha_{#1, #2, #3}$
+# CategoryTheory.Presieve (644)
+CategoryTheory__Presieve : "presieve on #1"
+# RingHom.comp (639)
+RingHom__comp : "the composition of #1 and #2" | $#1 \circ #2$
+# TopologicalSpace.Opens.map (638): TopologicalSpace.Opens.map: preimage under f as a functor on open sets
+TopologicalSpace__Opens__map : "the preimage functor of #1"
+# CharP (634): CharP R p
+CharP : "#1 has the characteristic #2" | $\operatorname{char}(#1) = #2$
+# NonUnitalNonAssocRing (632)
+NonUnitalNonAssocRing : "#1 is a non unital nonassociative ring"
+# CategoryTheory.MonoidalCategoryStruct.tensorHom (628): tensorHom: tensor product of morphisms
+CategoryTheory__MonoidalCategoryStruct__tensorHom : "the tensor product of #1 and #2" | $#1 \otimes #2$
+# Filter.HasBasis (627): Filter.HasBasis l p s: the index predicate p is left out
+Filter__HasBasis : "#1 has the basis #3"
+# CategoryTheory.Bicategory.whiskerLeft (624): whiskering, Mathlib notation f ◁ η and η ▷ h
+CategoryTheory__Bicategory__whiskerLeft : "the left whiskering of #2 by #1" | $#1 \triangleleft #2$
+# ModelProd (623): ModelProd: same as H x H'
+ModelProd : "model product of #1 and #2" | $#1 \times #2$
+# CategoryTheory.Bicategory.whiskerRight (621)
+CategoryTheory__Bicategory__whiskerRight : "the right whiskering of #1 by #2" | $#1 \triangleright #2$
+# Module.Free (621): Module.Free R M
+Module__Free : "#2 is free over #1"
+# Representation (620)
+Representation : "representation of #2 on #3"
+# CategoryTheory.Abelian.SpectralObject (613): Abelian.SpectralObject: in C indexed by ι
+CategoryTheory__Abelian__SpectralObject : "spectral object in #1 indexed by #2"
+# CategoryTheory.Functor.whiskeringLeft (611): CategoryTheory.Functor.whiskeringLeft: the functor (C ⥤ D) ⥤ ((D ⥤ E) ⥤ (C ⥤ E))
+CategoryTheory__Functor__whiskeringLeft : "the left whiskering functor into #3"
+# Bracket.bracket (605): Bracket.bracket: ⁅x, y⁆
+Bracket__bracket : "the bracket of #1 and #2" | $[#1, #2]$
+# LieSubmodule (604): LieSubmodule R L M
+LieSubmodule : "Lie submodule of #3 over #2"
+# CategoryTheory.Limits.HasColimitsOfShape (604): CategoryTheory.Limits.HasColimitsOfShape: docstring
+CategoryTheory__Limits__HasColimitsOfShape : "#2 has colimits of shape #1"
+# LinearMap.BilinForm (602): LinearMap.BilinForm R M
+LinearMap__BilinForm : "bilinear form on #2 over #1"
+# GradedRing (602)
+GradedRing : "#1 is a grading"
+# ComplexShape.Rel (601)
+ComplexShape__Rel : "#2 is related to #3 in #1"
+# HomologicalComplex.d (601)
+HomologicalComplex__d : "the differential of #1 from #2 to #3" | $d_{#2 #3}$
+# FormalMultilinearSeries (599): FormalMultilinearSeries: from E to F
+FormalMultilinearSeries : "formal multilinear series from #2 to #3"
+# LieModule (598): LieModule R L M
+LieModule : "#3 is a Lie module over #2"
+# DirectSum (595): DirectSum ι β: ⨁ i, β i
+DirectSum : "direct sum of #2 indexed by #1" | $\bigoplus_{#1} #2$
+# CategoryTheory.Limits.HasPullback (591): CategoryTheory.Limits.HasPullback: a property of two morphisms
+CategoryTheory__Limits__HasPullback : "#1 and #2 have a pullback"
+# ChainComplex (590)
+ChainComplex : "chain complex in #1 indexed by #2"
+# LieSubalgebra (589): LieSubalgebra R L
+LieSubalgebra : "Lie subalgebra of #2 over #1"
+# AbsoluteValue (587): AbsoluteValue R S: absolute values on R with values in S
+AbsoluteValue : "absolute value from #1 to #2"
+# CategoryTheory.Over.left (586)
+CategoryTheory__Over__left : "the underlying object of #1"
+# CategoryTheory.StructuredArrow (585)
+CategoryTheory__StructuredArrow : "structured arrow from #1 to #2" | $(#1 \downarrow #2)$
+# ComplexShape.Embedding (583)
+ComplexShape__Embedding : "embedding of #1 into #2"
+# MeasureTheory.VectorMeasure (577): MeasureTheory.VectorMeasure: M-valued σ-additive function ("with values in" does not parse)
+MeasureTheory__VectorMeasure : "vector measure on #1 with coefficients in #2"
+# Function.onFun (574): Function.onFun f g x y = f (g x) (g y)
+Function__onFun : $#1(#2(#3), #2(#4))$
+# Additive (573)
+Additive : "additive version of #1"
+# Affine.Simplex (569): Affine.Simplex k P n: n+1 affinely independent points
+Affine__Simplex : "simplex of order #3 in #2"
+# TopCat.Presheaf (569): TopCat.Presheaf C X: C-valued presheaves on X
+TopCat__Presheaf : "presheaf of #1 on #2"
+# OpenPartialHomeomorph.toFun' (568): OpenPartialHomeomorph.toFun': coercion to a function, applied
+OpenPartialHomeomorph__toFun' : "the value of #1 at #2" | $#1(#2)$
+# Matrix.vecCons (566): Matrix.vecCons: the vector with head h and tail t, at x
+Matrix__vecCons : "the extension of #2 by #1 at #3"
+# ContinuousLinearMap.comp (564)
+ContinuousLinearMap__comp : "the composition of #1 and #2" | $#1 \circ #2$
+# TopologicalSpace.Compacts (563): TopologicalSpace.Compacts
+TopologicalSpace__Compacts : "compact subset of #1"
+# MeasureTheory.SigmaFinite (562): MeasureTheory.SigmaFinite: σ-finite; "σ-finite" is not in the lexicon
+MeasureTheory__SigmaFinite : "#1 is finite on a countable cover"
+# EDist.edist (562): EDist.edist
+EDist__edist : "the extended distance between #1 and #2"
+# CategoryTheory.LocallyDiscrete (558): LocallyDiscrete: a category as a bicategory
+CategoryTheory__LocallyDiscrete : "locally discrete bicategory of #1"
+# starRingEnd (557): starRingEnd: star as a ring endomorphism, notation conj
+starRingEnd : "the conjugation of #1" | $\operatorname{conj}$
+# CategoryTheory.PreZeroHypercover.f (556)
+CategoryTheory__PreZeroHypercover__f : "the morphism of #1 indexed by #2"
+# NumberField.RingOfIntegers (552): NumberField.RingOfIntegers: "ring of integers" does not parse
+NumberField__RingOfIntegers : $\mathcal{O}_{#1}$
+# WeierstrassCurve (550)
+WeierstrassCurve : "Weierstrass curve over #1"
+# FaithfulSMul (542)
+FaithfulSMul : "#1 has a faithful action on #2"
+# AddSubmonoidClass (537)
+AddSubmonoidClass : "#1 is an additive submonoid class of #2"
+# RelIso (535)
+RelIso : "relation isomorphism from #1 to #2" | $#1 \simeq_r #2$
+# CategoryTheory.Limits.colimit (530): CategoryTheory.Limits.colimit: symbolic added
+CategoryTheory__Limits__colimit : "the colimit of #1" | $\mathrm{colim}\, #1$
+# CategoryTheory.yoneda (524): CategoryTheory.yoneda: the Yoneda embedding
+CategoryTheory__yoneda : "the Yoneda embedding"
+# ContinuousMul (521)
+ContinuousMul : "#1 has a continuous multiplication"
+# CategoryTheory.Limits.HasLimitsOfShape (520): CategoryTheory.Limits.HasLimitsOfShape: docstring
+CategoryTheory__Limits__HasLimitsOfShape : "#2 has limits of shape #1"
+# RingCat.carrier (518)
+RingCat__carrier : "underlying set of #1"
+# LieHom (518): LieHom: L₁ →ₗ⁅R⁆ L₂
+LieHom : "Lie algebra homomorphism from #2 to #3"
+# Cardinal.aleph0 (518)
+Cardinal__aleph0 : "the smallest infinite cardinal" | $\aleph_{0}$
+# MeasureTheory.Filtration (517)
+MeasureTheory__Filtration : "filtration of #2 indexed by #1"
+# HomologicalComplex.HasHomology (516)
+HomologicalComplex__HasHomology : "#1 has a homology at #2"
+# Polynomial.degree (515)
+Polynomial__degree : "the degree of #1" | $\deg(#1)$
+# Filter.atBot (514): Filter.atBot: the limit → -∞
+Filter__atBot : "the filter at minus infinity" | $-\infty$
+# SummationFilter (514)
+SummationFilter : "summation filter on #1"
+# CategoryTheory.HasWeakSheafify (512)
+CategoryTheory__HasWeakSheafify : "#1 has weak sheafifications in #2"
+# MultilinearMap (512): MultilinearMap R M₁ M₂
+MultilinearMap : "multilinear map from #2 to #3"
+# Matrix.vecEmpty (511): Matrix.vecEmpty: the empty vector, applied to x
+Matrix__vecEmpty : "the value of the empty vector at #1"
+# OrderClosedTopology (508): OrderClosedTopology
+OrderClosedTopology : "#1 has an order closed topology"
+# CategoryTheory.Comma.hom (506)
+CategoryTheory__Comma__hom : "the underlying morphism of #1"
+# SimplexCategory.Truncated (505): SimplexCategory.Truncated: n-truncated simplex category
+SimplexCategory__Truncated : "truncated simplex category of order #1" | $\Delta_{\leq #1}$
+# ENNReal.ofReal (505): ENNReal.ofReal: x if nonnegative, 0 otherwise
+ENNReal__ofReal : "the positive part of #1" | $\max(#1, 0)$
+# Finset.map (505): Finset.map: image under an embedding
+Finset__map : "the image of #2 under #1" | $#1[#2]$
+# AlgebraicGeometry.Scheme.Opens.toScheme (503)
+AlgebraicGeometry__Scheme__Opens__toScheme : "the open subscheme defined by #1"
+# Set.indicator (501): Set.indicator s f a: f a on s, 0 elsewhere
+Set__indicator : "the indicator of #2 on #1"
+# FractionalIdeal (498)
+FractionalIdeal : "fractional ideal of #2 with respect to #1"
+# Asymptotics.IsBigO (496): Asymptotics.IsBigO: f =O[l] g (symbolic only, like IsLittleO in mathlib.dkgf)
+Asymptotics__IsBigO : $#2 = O_{#1}(#3)$
+# Complex.I (496): Complex.I: the imaginary unit
+Complex__I : "the imaginary unit" | $i$
+# AlgebraicGeometry.Scheme.precoverage (494)
+AlgebraicGeometry__Scheme__precoverage : "the precoverage induced by #1"
+# CategoryTheory.Limits.PreservesLimit (493): CategoryTheory.Limits.PreservesLimit: docstring
+CategoryTheory__Limits__PreservesLimit : "#2 preserves limits of #1"
+# ModelWithCorners.prod (489)
+ModelWithCorners__prod : "the product of #1 and #2" | $#1 \times #2$
+# Matrix.SpecialLinearGroup (489): SpecialLinearGroup n R
+Matrix__SpecialLinearGroup : "special linear group of degree #1 over #2" | $SL_{#1}(#2)$
+# SheafOfModules (487): SheafOfModules R
+SheafOfModules : "module sheaf over #1"
+# ContinuousAlternatingMap (484)
+ContinuousAlternatingMap : "continuous alternating map from #2 to #3" | $#2 [\bigwedge^{#4}] \to_{L[#1]} #3$
+# ContinuousWithinAt (483): ContinuousWithinAt f s x
+ContinuousWithinAt : "#1 is continuous at #3 in #2"
+# CommRingCat.of (481)
+CommRingCat__of : "the commutative ring associated with #1"
+# CategoryTheory.Bicategory.associator (480): associator alpha_{f,g,h}
+CategoryTheory__Bicategory__associator : "the associator of #1 and #2 and #3" | $\alpha_{#1, #2, #3}$
+# Algebra.adjoin (477): Algebra.adjoin R s: R[s]
+Algebra__adjoin : "the subalgebra generated by #2 over #1" | $#1[#2]$
+# SSet.Truncated (477): SSet.Truncated: n-truncated simplicial sets
+SSet__Truncated : "truncated simplicial set of order #1"
+# Matroid.E (475): Matroid.E: the ground set
+Matroid__E : "the ground set of #1" | $E(#1)$
+# CategoryTheory.MonoidalCategoryStruct.leftUnitor (474): CategoryTheory.MonoidalCategoryStruct.leftUnitor: λ_ X
+CategoryTheory__MonoidalCategoryStruct__leftUnitor : "the left unitor of #1" | $\lambda_{#1}$
+# CategoryTheory.Functor.CommShift (472)
+CategoryTheory__Functor__CommShift : "#1 commutes with the shift by #2"
+# CategoryTheory.Functor.whiskerRight (472): CategoryTheory.Functor.whiskerRight: whiskering a natural transformation by F
+CategoryTheory__Functor__whiskerRight : "the right whiskering of #1 by #2"
+# spectrum (471): spectrum R a: σ notation
+spectrum : "the spectrum of #2 over #1" | $\sigma_{#1}(#2)$
+# MeasureTheory.IntegrableOn (470): IntegrableOn f s μ (current entry used the wrong arguments)
+MeasureTheory__IntegrableOn : "#1 is integrable on #2 with respect to #3"
+# RingHomClass.toRingHom (469)
+RingHomClass__toRingHom : "the underlying ring homomorphism of #1"
+# CategoryTheory.Functor.whiskerLeft (466): CategoryTheory.Functor.whiskerLeft: whiskering a natural transformation by F
+CategoryTheory__Functor__whiskerLeft : "the left whiskering of #2 by #1"
+# MulLeftMono (461)
+MulLeftMono : "#1 has a monotone left multiplication"
+# ENNReal.toReal (461): ENNReal.toReal: x if finite, 0 otherwise
+ENNReal__toReal : "the real value of #1"
+# CategoryTheory.Limits.HasColimit (456): CategoryTheory.Limits.HasColimit: existence of a colimit of one functor
+CategoryTheory__Limits__HasColimit : "#1 has a colimit"
+# MonoidHom.comp (455)
+MonoidHom__comp : "the composition of #1 and #2" | $#1 \circ #2$
+# PresheafOfModules (454): PresheafOfModules R
+PresheafOfModules : "module presheaf over #1"
+# MeasureTheory.SimpleFunc (454): SimpleFunc: notation α →ₛ β
+MeasureTheory__SimpleFunc : "simple function from #1 to #2" | $#1 \to_{s} #2$
+# intervalIntegral (454): intervalIntegral: ∫ x in a..b, f x ∂μ
+intervalIntegral : "the integral of #1 from #2 to #3" | $\int_{#2}^{#3} #1 \, d#4$
+# Nat.AtLeastTwo (453): Nat.AtLeastTwo: n ≥ 2
+Nat__AtLeastTwo : "#1 is greater than or equal to two" | $#1 \geq 2$
+# MeasureTheory.MemLp (453): MemLp f p μ
+MeasureTheory__MemLp : "#1 is integrable of order #2 with respect to #3" | $#1 \in L^{#2}(#3)$
+# HasSum (453)
+HasSum : "#1 has the sum #2"
+# CategoryTheory.Limits.PreservesColimit (452): CategoryTheory.Limits.PreservesColimit: docstring
+CategoryTheory__Limits__PreservesColimit : "#2 preserves colimits of #1"
+# UniformContinuous (450): UniformContinuous
+UniformContinuous : "#1 is uniformly continuous"
+# CategoryTheory.homOfLE (447): homOfLE: the morphism x ⟶ y given by x ≤ y
+CategoryTheory__homOfLE : "the morphism induced by #1"
+# CategoryTheory.OplaxFunctor (445): OplaxFunctor, Pseudofunctor: between bicategories
+CategoryTheory__OplaxFunctor : "oplax functor from #1 to #2"
+# CategoryTheory.Under (445)
+CategoryTheory__Under : "category under #1"
+# IsManifold (445): IsManifold: the current entry took n for M
+IsManifold : "#3 is a smooth manifold of order #2 with respect to #1"
+# CategoryTheory.Limits.limit (443): CategoryTheory.Limits.limit: symbolic added
+CategoryTheory__Limits__limit : "the limit of #1" | $\lim #1$
+# ClosureOperator (443): ClosureOperator
+ClosureOperator : "closure operator on #1"
+# Submodule.map (442): Submodule.map: pushforward by f
+Submodule__map : "the image of #2 under #1" | $#1(#2)$
+# Ideal.Quotient.mk (442)
+Ideal__Quotient__mk : "the quotient map modulo #1"
+# StrongDual (442)
+StrongDual : "strong dual of #2 over #1"
+# CategoryTheory.CommaMorphism.left (441)
+CategoryTheory__CommaMorphism__left : "the left component of #1"
+# MulHom (440)
+MulHom : "multiplicative homomorphism from #1 to #2" | $#1 \to_{n*} #2$
+# LinearMap.id (439): LinearMap.id
+LinearMap__id : "the identity linear map" | $\mathrm{id}$
+# NonUnitalNormedRing (438): NonUnitalNormedRing: hyphen not in the lexicon, "non unital" parses
+NonUnitalNormedRing : "#1 is a non unital normed ring"
+# CategoryTheory.Limits.prod (438): CategoryTheory.Limits.prod: Mathlib notation X ⨯ Y
+CategoryTheory__Limits__prod : "the product of #1 and #2" | $#1 \times #2$
+# CategoryTheory.Precoverage (438)
+CategoryTheory__Precoverage : "precoverage on #1"
+# Function.support (434): Function.support
+Function__support : "the support of #1" | $\operatorname{supp}(#1)$
+# Polynomial.aeval (430)
+Polynomial__aeval : "the evaluation homomorphism at #1"
+# CoalgebraStruct (430)
+CoalgebraStruct : "#2 has a coalgebra structure over #1"
+# CategoryTheory.Iso.refl (422): CategoryTheory.Iso.refl: docstring
+CategoryTheory__Iso__refl : "the identity isomorphism of #1"
+# MeasureTheory.Measure.real (422): MeasureTheory.Measure.real: μ.real s = (μ s).toReal
+MeasureTheory__Measure__real : "the real measure of #2 with respect to #1"
+# MeasureTheory.NullMeasurableSet (420): MeasureTheory.NullMeasurableSet: measurable for the completion of the measure
+MeasureTheory__NullMeasurableSet : "#1 is measurable with respect to the completion of #2"
+# Filter.comap (420): Filter.comap: inverse image of a filter
+Filter__comap : "the inverse image of #2 under #1"
+# CategoryTheory.Limits.PreservesColimitsOfShape (419): CategoryTheory.Limits.PreservesColimitsOfShape: singular "shape"
+CategoryTheory__Limits__PreservesColimitsOfShape : "#2 preserves colimits of shape #1"
+# OrderDual.toDual (418)
+OrderDual__toDual : "the canonical map to the order dual"
+# Derivation (418)
+Derivation : "derivation from #2 to #3"
+# Part (417): Part: partial values
+Part : "partial value in #1"
+# AddHom (416)
+AddHom : "additive homomorphism from #1 to #2" | $#1 \to_{n+} #2$
+# CochainComplex.HomComplex.Cochain (413)
+CochainComplex__HomComplex__Cochain : "cochain from #1 to #2"
+# CategoryTheory.Arrow.mk (413)
+CategoryTheory__Arrow__mk : $#1$
+# CategoryTheory.Limits.biprod (413): CategoryTheory.Limits.biprod: symbolic added (Mathlib ⊞)
+CategoryTheory__Limits__biprod : "the biproduct of #1 and #2" | $#1 \oplus #2$
+# CategoryTheory.MonoidalCategoryStruct.rightUnitor (410): rightUnitor: add standard symbol
+CategoryTheory__MonoidalCategoryStruct__rightUnitor : "the right unitor of #1" | $\rho_{#1}$
+# WithBot.some (410)
+WithBot__some : "the canonical image of #1"
+# ValuativeRel (409)
+ValuativeRel : "#1 has a valuative relation"
+# DifferentiableWithinAt (408): DifferentiableWithinAt
+DifferentiableWithinAt : "#2 is differentiable at #4 relative to #3"
+# AlgebraicGeometry.PresheafedSpace (407)
+AlgebraicGeometry__PresheafedSpace : "presheafed space over #1"
+# PartialEquiv (406): PartialEquiv
+PartialEquiv : "partial equivalence from #1 to #2"
+# AlgEquiv.symm (405): AlgEquiv.symm: add the inverse notation
+AlgEquiv__symm : "the inverse of #1" | $#1^{-1}$
+# IsMax (405)
+IsMax : "#1 is a maximal element"
+# AddRightMono (395)
+AddRightMono : "#1 has a monotone right addition"
+# CategoryTheory.Limits.sigmaObj (395): CategoryTheory.Limits.sigmaObj: the coproduct of a family, Mathlib ∐ f
+CategoryTheory__Limits__sigmaObj : "the coproduct of #1" | $\coprod #1$
+# AlternatingMap (395): AlternatingMap: notation M [⋀^ι]→ₗ[R] N
+AlternatingMap : "alternating map from #2 to #3" | $#2 [\bigwedge^{#4}]\to_{l[#1]} #3$
+# ContDiff (394): ContDiff: C^n functions
+ContDiff : "#3 is continuously differentiable of order #2" | $#3 \in C^{#2}$
+# CategoryTheory.Bicategory.rightUnitor (393)
+CategoryTheory__Bicategory__rightUnitor : "the right unitor of #1" | $\rho_{#1}$
+# Metric.sphere (393): Metric.sphere x ε
+Metric__sphere : $S(#1, #2)$
+# Finset.sup (391): Finset.sup: supremum over a finite set
+Finset__sup : "the supremum of #2 over #1" | $\sup_{i \in #1} #2(i)$
+# RatFunc (390): RatFunc: field of rational functions K(X)
+RatFunc : "rational function over #1" | $#1(X)$
+# minpoly (389): minpoly
+minpoly : "the minimal polynomial of #2 over #1"
+# Convexity.ConvexSpace (388): Convexity.ConvexSpace
+Convexity__ConvexSpace : "#2 is a convex space over #1"
+# CategoryTheory.Bicategory.leftUnitor (387)
+CategoryTheory__Bicategory__leftUnitor : "the left unitor of #1" | $\lambda_{#1}$
+# CategoryTheory.ComposableArrows.mk₁ (387)
+CategoryTheory__ComposableArrows__mk_u2081_ : $#1$
+# Orientation (387): Orientation R M ι
+Orientation : "orientation of #2 over #1"
+# CategoryTheory.Limits.HasBinaryBiproduct (384): CategoryTheory.Limits.HasBinaryBiproduct: docstring
+CategoryTheory__Limits__HasBinaryBiproduct : "#1 and #2 have a biproduct"
+# Rep.ρ (380)
+Rep___u3c1_ : "the underlying representation of #1" | $\rho_{#1}$
+# IsIntegral (378)
+IsIntegral : "#2 is integral over #1"
+# CategoryTheory.CommaMorphism.right (376)
+CategoryTheory__CommaMorphism__right : "the right component of #1"
+# Complex.exp (375): Complex.exp
+Complex__exp : "the exponential of #1" | $e^{#1}$
+# LieIdeal (374): LieIdeal R L
+LieIdeal : "Lie ideal of #2 over #1"
+# List.Vector (374): List.Vector: lists of length n; no verbal wording parses
+List__Vector : $#1^{#2}$
+# QuadraticMap (373): QuadraticMap R M N
+QuadraticMap : "quadratic map from #2 to #3"
+# SchwartzMap (372): SchwartzMap: Mathlib notation 𝓢(E, F)
+SchwartzMap : "Schwartz function from #1 to #2" | $\mathcal{S}(#1, #2)$
+# CategoryTheory.MonoidalCategory.MonoidalLeftAction (372): CategoryTheory.MonoidalCategory.MonoidalLeftAction: C acts on D from the left
+CategoryTheory__MonoidalCategory__MonoidalLeftAction : "#1 has a left action on #2"
+# Affine.Simplex.points (372): Affine.Simplex.points: the vertices
+Affine__Simplex__points : "the vertex of #1 indexed by #2" | $#1_{#2}$
+# Path (372): Path x y
+Path : "path from #1 to #2"
+# Unitization (371): Unitization R A
+Unitization : "unitization of #2 over #1"
+# ZeroLEOneClass (371): ZeroLEOneClass: no verbal reading parses ("zero is at most one in #1")
+ZeroLEOneClass : $0_{#1} \leq 1_{#1}$
+# LocallyConstant (371): LocallyConstant X Y
+LocallyConstant : "locally constant function from #1 to #2"
+# AddChar (370): AddChar A M: maps A -> M turning addition into multiplication
+AddChar : "additive character from #1 to #2"
+# AddSubgroupClass (370)
+AddSubgroupClass : "#1 is an additive subgroup class of #2"
+# AlgHom.comp (369): AlgHom.comp: add the composition notation
+AlgHom__comp : "the composition of #1 and #2" | $#1 \circ #2$
+# SMulZeroClass (369)
+SMulZeroClass : "#1 has a scalar multiplication preserving zero on #2"
+# CategoryTheory.Iso.symm (369): CategoryTheory.Iso.symm: symbolic added
+CategoryTheory__Iso__symm : "the inverse of #1" | $#1^{-1}$
+# CategoryTheory.MorphismProperty.RespectsIso (369): RespectsIso: "respect" missing; stable under composition with isomorphisms
+CategoryTheory__MorphismProperty__RespectsIso : "#1 is invariant under isomorphism"
+# CategoryTheory.GrothendieckTopology.Cover (369)
+CategoryTheory__GrothendieckTopology__Cover : "covering sieve of #2 with respect to #1"
+# CategoryTheory.Arrow.hom (368)
+CategoryTheory__Arrow__hom : "the underlying morphism of #1"
+# CategoryTheory.Limits.HasLimit (368): CategoryTheory.Limits.HasLimit: existence of a limit of one functor
+CategoryTheory__Limits__HasLimit : "#1 has a limit"
+# ArithmeticFunction (367): ArithmeticFunction: functions ℕ → R ("with values in" does not parse)
+ArithmeticFunction : "arithmetic function with coefficients in #1"
+# CategoryTheory.Pretriangulated.distinguishedTriangles (366): CategoryTheory.Pretriangulated.distinguishedTriangles: a class of triangles, not one triangle
+CategoryTheory__Pretriangulated__distinguishedTriangles : "the class of distinguished triangle"
+# Representation.IntertwiningMap (366)
+Representation__IntertwiningMap : "intertwining map from #1 to #2"
+# IsPrimitiveRoot (366)
+IsPrimitiveRoot : "#1 is a primitive root of unity of order #2"
+# ContinuousFunctionalCalculus (365): ContinuousFunctionalCalculus
+ContinuousFunctionalCalculus : "#2 has a continuous functional calculus over #1"
+# CategoryTheory.GradedObject (365): CategoryTheory.GradedObject: beta-graded objects in C
+CategoryTheory__GradedObject : "graded object in #2 indexed by #1"
+# CategoryTheory.Limits.IsZero (365): CategoryTheory.Limits.IsZero: docstring "X is a zero object"
+CategoryTheory__Limits__IsZero : "#1 is a zero object"
+# Seminorm (362): Seminorm
+Seminorm : "seminorm on #2 over #1"
+# ExistsAddOfLE (361): ExistsAddOfLE: a <= b -> exists c, b = a + c
+ExistsAddOfLE : "#1 has differences of comparable elements"
+# CategoryTheory.PrelaxFunctorStruct.map₂ (360): PrelaxFunctorStruct.map2: action on 2-morphisms
+CategoryTheory__PrelaxFunctorStruct__map_u2082_ : "the action of #1 on #2" | $#1(#2)$
+# MeasurableEquiv (358): MeasurableEquiv: notation α ≃ᵐ β
+MeasurableEquiv : "measurable equivalence from #1 to #2" | $#1 \simeq_{m} #2$
+# ContinuousAffineMap (358)
+ContinuousAffineMap : "continuous affine map from #2 to #3" | $#2 \to_{A[#1]} #3$
+# IsCompl (357): IsCompl x y
+IsCompl : "#2 is a complement of #1"
+# RingHomIsometric (356): RingHomIsometric: the ring homomorphism is isometric
+RingHomIsometric : "#1 is isometric"
+# CategoryTheory.Idempotents.Karoubi (356): CategoryTheory.Idempotents.Karoubi: standard names
+CategoryTheory__Idempotents__Karoubi : "Karoubi envelope of #1" | "idempotent completion of #1"
+# ContinuousLinearEquiv.toContinuousLinearMap (356)
+ContinuousLinearEquiv__toContinuousLinearMap : "the underlying continuous linear map of #1"
+# CategoryTheory.Over.hom (355)
+CategoryTheory__Over__hom : "the structure morphism of #1"
+# OrderDual.ofDual (352)
+OrderDual__ofDual : "the canonical map from the order dual"
+# Graph (351): Graph: multigraph with vertex type α and edge type β
+Graph : "multigraph on #1 and #2"
+# LipschitzWith (351): LipschitzWith K f
+LipschitzWith : "#2 has the Lipschitz constant #1" | "#2 is a Lipschitz function"
+# Submonoid.powers (350)
+Submonoid__powers : "the submonoid generated by #1" | $\langle #1 \rangle$
+# IntermediateField.adjoin (350): IntermediateField.adjoin: F(S)
+IntermediateField__adjoin : "the extension of #1 generated by #2" | $#1(#2)$
+# LocallyFiniteOrderBot (350)
+LocallyFiniteOrderBot : "#1 is a locally finite order with a bottom element"
+# CategoryTheory.Mon.X (349)
+CategoryTheory__Mon__X : "the underlying object of #1"
+# WittVector (349)
+WittVector : "Witt vector over #2 with respect to #1"
+# CategoryTheory.Iso.trans (347): CategoryTheory.Iso.trans: symbolic added; diagrammatic order
+CategoryTheory__Iso__trans : "the composition of #1 and #2" | $#2 \circ #1$
+# T1Space (347): T1Space: also called accessible space ("T1" does not parse)
+T1Space : "#1 is an accessible space"
+# Pi.single (346): Pi.single i x j: x at i, 0 elsewhere
+Pi__single : "the single function of #2 at #1"
+# CategoryTheory.LocalizerMorphism (346): CategoryTheory.LocalizerMorphism: a functor C₁ ⥤ C₂ sending W₁ into W₂
+CategoryTheory__LocalizerMorphism : "localizer morphism from #1 to #2"
+# EuclideanSpace (345): EuclideanSpace
+EuclideanSpace : "Euclidean space over #1 indexed by #2"
+# ContMDiff (345): ContMDiff: models inferable
+ContMDiff : "#4 is continuously differentiable of order #3"
+# GrpCat (344)
+GrpCat : "group category" | $\mathbf{Grp}$
+# MonoidHomClass (344)
+MonoidHomClass : "#1 is a monoid homomorphism class from #2 to #3"
+# CategoryTheory.Linear (344): CategoryTheory.Linear: "C is R-linear"
+CategoryTheory__Linear : "#2 is linear over #1"
+# HasFDerivAt (343): HasFDerivAt: f' is a derivative of f at x
+HasFDerivAt : "#2 is a derivative of #1 at #3" | $D#1(#3) = #2$
+# Set.Pairwise (343): Set.Pairwise s r
+Set__Pairwise : "#2 is pairwise on #1"
+# CategoryTheory.Functor.IsEquivalence (342): CategoryTheory.Functor.IsEquivalence: article fixed
+CategoryTheory__Functor__IsEquivalence : "#1 is an equivalence"
+# RingHom.ker (342)
+RingHom__ker : "the kernel of #1" | $\ker(#1)$
+# Real.cos (341): Real.cos
+Real__cos : "the cosine of #1" | $\cos #1$
+# Module.Flat (340)
+Module__Flat : "#2 is flat over #1"
+# MeasureTheory.OuterMeasure (339): MeasureTheory.OuterMeasure
+MeasureTheory__OuterMeasure : "outer measure on #1"
+# fderiv (338): fderiv: the derivative of f at x
+fderiv : "the derivative of #2 at #3" | $D#2(#3)$
+# HasDerivedCategory (337)
+HasDerivedCategory : "derived category structure on #1"
+# Real.sin (337): Real.sin
+Real__sin : "the sine of #1" | $\sin #1$
+# Set.pi (337): Set.pi: product of a family of sets over an index set
+Set__pi : "the product of #2 over #1" | $\prod_{i \in #1} #2(i)$
+# RelEmbedding (336)
+RelEmbedding : "relation embedding from #1 to #2" | $#1 \hookrightarrow_r #2$
+# AddMonoidHomClass (335)
+AddMonoidHomClass : "#1 is an additive monoid homomorphism class from #2 to #3"
+# NonnegSpectrumClass (334): NonnegSpectrumClass: nonnegative elements have nonnegative quasispectrum (approximate)
+NonnegSpectrumClass : "#2 has a nonnegative spectrum over #1"
+# MonCat (334)
+MonCat : "monoid category" | $\mathbf{Mon}$
+# CategoryTheory.Functor.sections (334): CategoryTheory.Functor.sections: the set of sections of F
+CategoryTheory__Functor__sections : "the section set of #1"
+# RingCon (334)
+RingCon : "ring congruence on #1"
+# MvPolynomial.X (333): MvPolynomial.X n: the variable X_n
+MvPolynomial__X : "the variable indexed by #1" | $X_{#1}$
+# CategoryTheory.Limits.PreservesLimitsOfShape (331): CategoryTheory.Limits.PreservesLimitsOfShape: singular "shape"
+CategoryTheory__Limits__PreservesLimitsOfShape : "#2 preserves limits of shape #1"
+# CategoryTheory.coherentTopology (331)
+CategoryTheory__coherentTopology : "the coherent topology on #1"
+# StrongRankCondition (331): StrongRankCondition R
+StrongRankCondition : "#1 satisfies the strong rank condition"
+# CanonicallyOrderedAdd (329): CanonicallyOrderedAdd: a <= b iff b = a + c
+CanonicallyOrderedAdd : "#1 is canonically ordered"
+# Ideal.LiesOver (327)
+Ideal__LiesOver : "#1 lies over #2"
+# CategoryTheory.Limits.HasInitial (326): CategoryTheory.Limits.HasInitial: docstring "has an initial object"
+CategoryTheory__Limits__HasInitial : "#1 has an initial object"
+# SignType (323): SignType: the type of signs
+SignType : "sign" | $\{-1, 0, 1\}$
+# HomotopyCategory (322)
+HomotopyCategory : "homotopy category of #1 with #2"
+# Bundle.TotalSpace.mk' (321): Bundle.TotalSpace.mk': the point y of the fiber over x
+Bundle__TotalSpace__mk' : "the point of #3 over #2" | $(#2, #3)$
+# MeasureTheory.eLpNorm (320): eLpNorm f p μ
+MeasureTheory__eLpNorm : "the norm of #1 of order #2 with respect to #3" | $\|#1\|_{L^{#2}(#3)}$
+# Localization.AtPrime (319)
+Localization__AtPrime : "localization at #1"
+# PFun (318): PFun: partial functions, α →. β
+PFun : "partial function from #1 to #2" | $#1 \rightharpoonup #2$
+# MulZeroClass (317)
+MulZeroClass : "#1 is a magma with zero"
+# MeasureTheory.Measure.prod (317): MeasureTheory.Measure.prod: product measure, notation μ.prod ν
+MeasureTheory__Measure__prod : "the product measure of #1 and #2" | $#1 \times #2$
+# ExpChar (315): ExpChar R q
+ExpChar : "#1 has the exponential characteristic #2"
+# CategoryTheory.Sieve.arrows (314)
+CategoryTheory__Sieve__arrows : "the underlying presieve of #1"
+# Localization (314)
+Localization : "localization at #1"
+# EuclideanGeometry.Sphere (313): EuclideanGeometry.Sphere
+EuclideanGeometry__Sphere : "sphere in #1"
+# MeasureTheory.Measure.AbsolutelyContinuous (313): Measure.AbsolutelyContinuous: notation μ ≪ ν
+MeasureTheory__Measure__AbsolutelyContinuous : "#1 is absolutely continuous with respect to #2" | $#1 \ll #2$
+# Set.uIcc (313)
+Set__uIcc : "the closed interval between #1 and #2" | $[[#1, #2]]$
+# Ab (310): Ab: category of abelian groups
+Ab : "abelian group category" | $\mathbf{Ab}$
+# TotalComplexShape (310)
+TotalComplexShape : "#3 is a total complex shape for #1 and #2"
+# Polynomial.Splits (310)
+Polynomial__Splits : "#1 splits"
+# CategoryTheory.End (310): CategoryTheory.End: "end" is a different notion
+CategoryTheory__End : "endomorphism of #1"
+# Ordnode (310): Ordnode: finite sets as balanced trees
+Ordnode : "binary search tree over #1"
+# FirstOrder.Language.Substructure (310): FirstOrder.Language.Substructure
+FirstOrder__Language__Substructure : "substructure of #2 over #1"
+# QuadraticAlgebra (309): QuadraticAlgebra R a b: the coefficients a b cannot be named in a parsing wording
+QuadraticAlgebra : "quadratic algebra over #1"
+# Real.Angle.coe (309): Real.Angle.coe: the class of a real number modulo 2 pi
+Real__Angle__coe : "the class of #1" | $#1 \bmod 2\pi$
+# Finsupp.sum (308): Finsupp.sum f g: sum of g a (f a) over the support of f
+Finsupp__sum : "the sum of #2 over #1"
+# CategoryTheory.Abelian.SpectralObject.H (308): SpectralObject.H: the n-th homology functor
+CategoryTheory__Abelian__SpectralObject__H : "the homology functor of #1 of degree #2"
+# CategoryTheory.Functor.whiskeringRight (308): CategoryTheory.Functor.whiskeringRight: the functor (D ⥤ E) ⥤ ((C ⥤ D) ⥤ (C ⥤ E))
+CategoryTheory__Functor__whiskeringRight : "the right whiskering functor into #3"
+# Matroid.Indep (308): Matroid.Indep: independent sets of M
+Matroid__Indep : "#2 is independent in #1"
+# FirstOrder.Language.BoundedFormula (307): FirstOrder.Language.BoundedFormula: number of bound variables left out
+FirstOrder__Language__BoundedFormula : "bounded formula of #1 over #2"
+# NormedAddGroupHom (305): NormedAddGroupHom: bounded group homomorphisms
+NormedAddGroupHom : "bounded additive group homomorphism from #1 to #2"
+# MeasureTheory.AEEqFun.cast (304): AEEqFun.cast: coercion to functions
+MeasureTheory__AEEqFun__cast : "the value of #1 at #2" | $#1(#2)$
+# GaloisConnection (303): GaloisConnection l u
+GaloisConnection : "#1 and #2 form a Galois connection" | "#1 is a left adjoint of #2"
+# Circle (302): Circle: the unit circle in C
+Circle : "unit circle"
+# CategoryTheory.Functor.LaxMonoidal.μ (302)
+CategoryTheory__Functor__LaxMonoidal___u3bc_ : "the tensorator of #1 at #2 and #3" | $\mu^{#1}_{#2, #3}$
+# MulZeroOneClass (301)
+MulZeroOneClass : "#1 is a unital magma with zero"
+# CategoryTheory.ShortComplex.ShortExact (301): ShortComplex.ShortExact: "short exact" as adjective does not parse
+CategoryTheory__ShortComplex__ShortExact : "#1 is a short exact sequence"
+# DirectedSystem (301): DirectedSystem F f
+DirectedSystem : "#1 is a directed system with respect to #2"
+# CategoryTheory.Functor.rightOp (300)
+CategoryTheory__Functor__rightOp : "the opposite of #1"
+# quasispectrum (299): quasispectrum R a
+quasispectrum : "the quasispectrum of #2 over #1"
+# MulRightMono (298)
+MulRightMono : "#1 has a monotone right multiplication"
+# MeasurableSingletonClass (298): MeasurableSingletonClass
+MeasurableSingletonClass : "#1 has measurable singletons"
+# NonUnitalStarAlgHom (297)
+NonUnitalStarAlgHom : "non unital star algebra homomorphism from #2 to #3" | $#2 \to_{\star n a[#1]} #3$
+# T0Space (297): T0Space: Kolmogorov space
+T0Space : "#1 is a Kolmogorov space"
+# HasFDerivWithinAt (296): HasFDerivWithinAt: symbolic only, like HasDerivWithinAt in mathlib.dkgf
+HasFDerivWithinAt : $D#1(#4) = #2 \text{ within } #3$
+# CategoryTheory.AddMonObj (296)
+CategoryTheory__AddMonObj : "#1 is an additive monoid object"
+# Bot (296)
+Bot : "#1 has a bottom element"
+# StarMul (295)
+StarMul : "#1 is a star magma"
+# IsUltrametricDist (295): IsUltrametricDist: the distance is ultrametric
+IsUltrametricDist : "#1 is an ultrametric space"
+# AddSemigroup (294)
+AddSemigroup : "#1 is an additive semigroup"
+# CategoryTheory.Limits.colimit.ι (294): CategoryTheory.Limits.colimit.ι: coprojection F j -> colim F; "coprojection" missing
+CategoryTheory__Limits__colimit___u3b9_ : "the canonical morphism of #1 at #2"
+# CategoryTheory.MorphismProperty.ContainsIdentities (294)
+CategoryTheory__MorphismProperty__ContainsIdentities : "#1 contains the identity morphisms"
+# Bornology (294): Bornology: a structure on the type, not the type itself
+Bornology : "#1 is equipped with a bornology"
+# CategoryTheory.MorphismProperty.IsStableUnderBaseChange (293)
+CategoryTheory__MorphismProperty__IsStableUnderBaseChange : "#1 is stable under base change"
+# RootPairing.root (293): RootPairing.root: family of roots
+RootPairing__root : "the root embedding of #1"
+# MeasureTheory.Measure.IsAddHaarMeasure (293): Measure.IsAddHaarMeasure
+MeasureTheory__Measure__IsAddHaarMeasure : "#1 is an additive Haar measure"
+# BialgHom (293)
+BialgHom : "bialgebra homomorphism from #2 to #3" | $#2 \to_{ac[#1]} #3$
+# WithLp.ofLp (292): WithLp.ofLp: identity coercion
+WithLp__ofLp : "the underlying element of #1"
+# EMetricSpace (292): EMetricSpace: extended metric space
+EMetricSpace : "#1 is an extended metric space"
+# WeierstrassCurve.Projective (291)
+WeierstrassCurve__Projective : "projective Weierstrass curve over #1"
+# CategoryTheory.Monad (291): CategoryTheory.Monad: a monad on C
+CategoryTheory__Monad : "monad on #1"
+# IsOpenMap (290): IsOpenMap: article
+IsOpenMap : "#1 is an open map"
+# AddMonoidHom.comp (288)
+AddMonoidHom__comp : "the composition of #1 and #2" | $#1 \circ #2$
+# ContinuousENorm (288): ContinuousENorm
+ContinuousENorm : "#1 has a continuous extended norm"
+# Submodule.HasOrthogonalProjection (286): Submodule.HasOrthogonalProjection: singular
+Submodule__HasOrthogonalProjection : "#1 has an orthogonal projection"
+# CategoryTheory.Limits.HasPushout (286): CategoryTheory.Limits.HasPushout: a property of two morphisms
+CategoryTheory__Limits__HasPushout : "#1 and #2 have a pushout"
+# ComplexShape.Embedding.f (285)
+ComplexShape__Embedding__f : "the image of #2 under #1" | $#1(#2)$
+# LinearIsometry (285): LinearIsometry: semilinear isometric embedding, from E to E2
+LinearIsometry : "linear isometry from #2 to #3" | $#2 \to_{\mathrm{sli}[#1]} #3$
+# CategoryTheory.Functor.FullyFaithful (285): CategoryTheory.Functor.FullyFaithful: data witnessing full faithfulness
+CategoryTheory__Functor__FullyFaithful : "fully faithful structure on #1"
+# RingHomCompTriple (284): RingHomCompTriple: sigma23 . sigma12 = sigma13
+RingHomCompTriple : "#3 is equal to the composition of #2 and #1" | $#2 \circ #1 = #3$
+# Set.PairwiseDisjoint (284): Set.PairwiseDisjoint: images under f pairwise disjoint
+Set__PairwiseDisjoint : "#1 is pairwise disjoint under #2"
+# CategoryTheory.Limits.piObj (283): CategoryTheory.Limits.piObj: the product of a family, Mathlib ∏ᶜ f
+CategoryTheory__Limits__piObj : "the product of #1" | $\prod #1$
+# LatticeHom (283): LatticeHom
+LatticeHom : "lattice homomorphism from #1 to #2"
+# Algebra.IsSeparable (281): Algebra.IsSeparable
+Algebra__IsSeparable : "#2 is a separable extension of #1"
+# CategoryTheory.Abelian.Ext (280)
+CategoryTheory__Abelian__Ext : "extension group from #1 to #2" | $\operatorname{Ext}^{#3}(#1, #2)$
+# WeierstrassCurve.Affine (280)
+WeierstrassCurve__Affine : "affine Weierstrass curve over #1"
+# IsLocalRing.maximalIdeal (280)
+IsLocalRing__maximalIdeal : "the maximal ideal of #1" | $\mathfrak{m}_{#1}$
+# Topology.IsOpenEmbedding (279): Topology.IsOpenEmbedding: article
+Topology__IsOpenEmbedding : "#1 is an open embedding"
+# Isometry (279): Isometry: article
+Isometry : "#1 is an isometry"
+# WeierstrassCurve.Jacobian (278)
+WeierstrassCurve__Jacobian : "Jacobian Weierstrass curve over #1"
+# CovBy (278): CovBy a b: b covers a, a ⋖ b
+CovBy : "#2 covers #1" | $#1 \lessdot #2$
+# Top (278)
+Top : "#1 has a top element"
+# CategoryTheory.Functor.leftOp (277): leftOp, rightOp: "in informal mathematics no distinction is made"
+CategoryTheory__Functor__leftOp : "the opposite of #1"
+# TypeCat.ofHom (277): TypeCat.ofHom: a function as a morphism in Type
+TypeCat__ofHom : "the morphism defined by #1"
+# IntervalIntegrable (277): IntervalIntegrable f μ a b
+IntervalIntegrable : "#1 is integrable on the interval from #3 to #4"
+# InfSet (277): InfSet: class for the sInf operator
+InfSet : "#1 has an infimum operator"
+# ContDiffOn (276): ContDiffOn
+ContDiffOn : "#3 is continuously differentiable of order #2 on #4"
+# CategoryTheory.coyoneda (276): CategoryTheory.coyoneda: the co-Yoneda embedding
+CategoryTheory__coyoneda : "the Coyoneda embedding"
+# Bialgebra (275)
+Bialgebra : "#2 is a bialgebra over #1"
+# OrderIso.symm (274): OrderIso.symm
+OrderIso__symm : "the inverse of #1" | $#1^{-1}$
+# Cardinal.ord (274)
+Cardinal__ord : "the initial ordinal of #1"
+# NonUnitalStarSubalgebra (273)
+NonUnitalStarSubalgebra : "non unital star subalgebra of #2 over #1"
+# HasStrictFDerivAt (272): HasStrictFDerivAt
+HasStrictFDerivAt : "#2 is a strict derivative of #1 at #3"
+# SimpleGraph.neighborSet (272): SimpleGraph.neighborSet: vertices adjacent to v
+SimpleGraph__neighborSet : "the neighbor set of #2 in #1" | $N_{#1}(#2)$
+# StarAlgHom (271)
+StarAlgHom : "star algebra homomorphism from #2 to #3" | $#2 \to_{\star a[#1]} #3$
+# BoundedLatticeHom (271): BoundedLatticeHom
+BoundedLatticeHom : "bounded lattice homomorphism from #1 to #2"
+# IsMin (271)
+IsMin : "#1 is a minimal element"
+# KaehlerDifferential (271)
+KaehlerDifferential : "differential module of #2 over #1" | $\Omega_{#2/#1}$
+# Subgroup.map (270)
+Subgroup__map : "the image of #2 under #1" | $#1(#2)$
+# CategoryTheory.Square (269): CategoryTheory.Square: the category of commutative squares in C
+CategoryTheory__Square : "commutative square in #1"
+# MeasureTheory.MeasurePreserving (269): MeasurePreserving: f with measures mu_a, mu_b
+MeasureTheory__MeasurePreserving : "#1 is a measure preserving map with respect to #2 and #3"
+# CompHausLike (269): CompHausLike: compact Hausdorff spaces with an extra property P
+CompHausLike : "compact Hausdorff space with #1"
+# AddCommSemigroup (268)
+AddCommSemigroup : "#1 is an additive commutative semigroup"
+# HomologicalComplex.HasHomotopyCofiber (268)
+HomologicalComplex__HasHomotopyCofiber : "#1 has a homotopy cofiber"
+# IsLocalizedModule (267): IsLocalizedModule S f: f is the localization map
+IsLocalizedModule : "#2 is a localization map at #1"
+# CategoryTheory.Over.Hom.left (267)
+CategoryTheory__Over__Hom__left : "the underlying morphism of #1"
+# OnePoint (267): OnePoint: the one-point (Alexandroff) extension
+OnePoint : "Alexandroff compactification of #1"
+# Submodule.subtype (266): Submodule.subtype: the embedding into M
+Submodule__subtype : "the inclusion of #1"
+# MvPolynomial.C (266): MvPolynomial.C: the constant polynomials
+MvPolynomial__C : "the constant polynomial map" | $C$
+# LinearPMap (266): LinearPMap: linear map from a submodule of E to F
+LinearPMap : "partial linear map from #2 to #3"
+# IsNoetherian (265)
+IsNoetherian : "#2 is a Noetherian module over #1"
+# Submodule.comap (264): Submodule.comap: pullback along f
+Submodule__comap : "the preimage of #2 under #1" | $#1^{-1}(#2)$
+# CategoryTheory.AddMon (263)
+CategoryTheory__AddMon : "additive monoid object in #1"
+# CategoryTheory.MorphismProperty.IsStableUnderComposition (263)
+CategoryTheory__MorphismProperty__IsStableUnderComposition : "#1 is stable under composition"
+# DirectedOn (263): DirectedOn r s: the set is directed, not the relation
+DirectedOn : "#2 is directed with respect to #1"
+# OrderedSub (262)
+OrderedSub : "#1 has an ordered subtraction"
+# Set.domRestrict (262): Set.domRestrict: the value of the restriction at a
+Set__domRestrict : "the value of the restriction of #2 to #1 at #3" | $#2|_{#1}(#3)$
+# CategoryTheory.ShortComplex.Hom.τ₂ (261)
+CategoryTheory__ShortComplex__Hom___u3c4__u2082_ : "the middle component of #1"
+# Filter.IsCountablyGenerated (261): Filter.IsCountablyGenerated: equivalent to having a countable basis
+Filter__IsCountablyGenerated : "#1 has a countable basis"
+# TrivSqZeroExt (260)
+TrivSqZeroExt : "trivial square zero extension of #1 by #2"
+# AlgebraicGeometry.Scheme.IdealSheafData (260)
+AlgebraicGeometry__Scheme__IdealSheafData : "ideal sheaf on #1"
+# CategoryTheory.Limits.HasTerminal (260): CategoryTheory.Limits.HasTerminal: docstring "has a terminal object"
+CategoryTheory__Limits__HasTerminal : "#1 has a terminal object"
+# Stream' (260): Stream': infinite sequence
+Stream' : "infinite sequence of #1" | $#1^{\mathbb{N}}$
+# CategoryTheory.ShortComplex.LeftHomologyData.H (259): LeftHomologyData.H: the left homology object
+CategoryTheory__ShortComplex__LeftHomologyData__H : "the left homology of #1"
+# DistribSMul (258)
+DistribSMul : "#1 has a distributive scalar multiplication on #2"
+# Nonneg (258): Nonneg: the subtype of nonnegative elements
+Nonneg : "nonnegative element of #1" | $#1_{\geq 0}$
+# WithConv (258): WithConv: type synonym carrying the convolution product
+WithConv : "convolution algebra of #1"
+# ContDiffAt (258): ContDiffAt
+ContDiffAt : "#3 is continuously differentiable of order #2 at #4"
+# CategoryTheory.GrothendieckTopology.over (258)
+CategoryTheory__GrothendieckTopology__over : "the topology induced by #1 over #2"
+# NonUnitalRingHom (257)
+NonUnitalRingHom : "non unital ring homomorphism from #1 to #2" | $#1 \to_{n+*} #2$
+# StarSubalgebra (257)
+StarSubalgebra : "star subalgebra of #2 over #1"
+# CategoryTheory.MonoidalCategory.tensorLeft (257): CategoryTheory.MonoidalCategory.tensorLeft: tensoring on the left with X
+CategoryTheory__MonoidalCategory__tensorLeft : "the left tensoring functor of #1" | $#1 \otimes -$
+# CategoryTheory.Subobject.underlying (257): CategoryTheory.Subobject.underlying: functor picking an underlying object
+CategoryTheory__Subobject__underlying : "the underlying object functor"
+# AffineEquiv (257)
+AffineEquiv : "affine equivalence from #2 to #3" | $#2 \simeq^{a}_{#1} #3$
+# PiTensorProduct (257): PiTensorProduct: notation ⨂[R] i, s i
+PiTensorProduct : "tensor product of #2 over #1" | $\bigotimes_{#1} #2$
+# PadicInt (257): PadicInt: ℤ_[p]
+PadicInt : "p-adic integer for #1" | $\mathbb{Z}_{#1}$
+# LightProfinite (257): LightProfinite: second countable profinite spaces
+LightProfinite : "light profinite space"
+# Associates (256): the quotient by the Associated relation
+Associates : "associate class of #1"
+# QuaternionAlgebra (254)
+QuaternionAlgebra : "quaternion algebra over #1" | $\mathbb{H}[#1, #2, #3, #4]$
+# IsCyclotomicExtension (254): IsCyclotomicExtension S A B
+IsCyclotomicExtension : "#3 is a cyclotomic extension of #2 for #1"
+# AlgebraicGeometry.SheafedSpace (253)
+AlgebraicGeometry__SheafedSpace : "sheafed space over #1"
+# Finpartition (253)
+Finpartition : "finite partition of #1"
+# CategoryTheory.Comonad (252): CategoryTheory.Comonad: a comonad on C
+CategoryTheory__Comonad : "comonad on #1"
+# Topology.RelCWComplex (252): Topology.RelCWComplex: "CW complex" does not parse; cell complex is the nearest wording
+Topology__RelCWComplex : "#1 is a cell complex relative to #2"
+# HomologicalComplex.homology (251)
+HomologicalComplex__homology : "the homology of #1 at #2" | $H_{#2}(#1)$
+# fderivWithin (251): fderivWithin
+fderivWithin : "the derivative of #2 at #4 relative to #3"
+# CategoryTheory.Limits.HasKernel (251): CategoryTheory.Limits.HasKernel: one morphism, one kernel
+CategoryTheory__Limits__HasKernel : "#1 has a kernel"
+# ModelWithCorners.toFun' (251): toFun': coercion to a function
+ModelWithCorners__toFun' : "the value of #1 at #2" | $#1(#2)$
+# extChartAt (251)
+extChartAt : "the extended chart at #2 with respect to #1"
+# CategoryTheory.MonoidalClosed (250): MonoidalClosed: "monoidal closed" adjective missing, noun phrase used
+CategoryTheory__MonoidalClosed : "#1 is a monoidal closed category"
+# Convexity.StdSimplex (250): Convexity.StdSimplex
+Convexity__StdSimplex : "standard simplex on #2 over #1"
+# R1Space (250): R1Space: preregular space
+R1Space : "#1 is a preregular space"
+# AddLeftStrictMono (249)
+AddLeftStrictMono : "#1 has a strictly monotone left addition"
+# ContinuousMapZero (249): ContinuousMapZero: C(X, R)₀, continuous maps sending 0 to 0
+ContinuousMapZero : "pointed continuous map from #1 to #2" | $C(#1, #2)_0$
+# Colex (247)
+Colex : "colexicographic order on #1"
+# Coalgebra (247)
+Coalgebra : "#2 is a coalgebra over #1"
+# nhdsSet (247): nhdsSet: 𝓝ˢ s
+nhdsSet : "the neighbourhood filter of #1"
+# CategoryTheory.MonObj.mul (246)
+CategoryTheory__MonObj__mul : "the multiplication morphism" | $\mu$
+# MonomialOrder (246): MonomialOrder: a monomial order on σ →₀ ℕ
+MonomialOrder : "monomial order on #1"
+# IsIdempotentElem (245)
+IsIdempotentElem : "#1 is idempotent"
+# CauSeq (245): CauSeq β abv
+CauSeq : "Cauchy sequence in #1 with respect to #2"
+# TopCat.of (245): TopCat.of: the bundled topological space of a type
+TopCat__of : "the topological space of #1"
+# unitary (244)
+unitary : "the unitary submonoid of #1"
+# CategoryTheory.Limits.HasColimitsOfSize (244): CategoryTheory.Limits.HasColimitsOfSize: universe size not expressible
+CategoryTheory__Limits__HasColimitsOfSize : "#1 has colimits"
+# finprod (242): finprod: product over the multiplicative support
+finprod : "the finite product of #1"
+# Matrix.diagonal (241): Matrix.diagonal: the diagonal matrix
+Matrix__diagonal : "the diagonal matrix of #1" | $\operatorname{diag}(#1)$
+# MulChar (241): MulChar: from R to R', not "characteristic"
+MulChar : "multiplicative character from #1 to #2"
+# Rep.res (241)
+Rep__res : "the restriction of #2 by #1"
+# ComplexShape.next (240)
+ComplexShape__next : "the successor of #2 in #1"
+# CategoryTheory.ShortComplex.cycles (240): ShortComplex.cycles: "cycles" in the plural does not parse
+CategoryTheory__ShortComplex__cycles : "the cycle object of #1"
+# CategoryTheory.MonoidalCategory.MonoidalLeftActionStruct.actionObj (240): CategoryTheory.MonoidalCategory.MonoidalLeftActionStruct.actionObj: c ⊙ₗ d
+CategoryTheory__MonoidalCategory__MonoidalLeftActionStruct__actionObj : "the left action of #1 on #2" | $#1 \odot_l #2$
+# Matroid.closure (240): Matroid.closure: closure of X in M
+Matroid__closure : "the closure of #2 in #1" | $\operatorname{cl}_{#1}(#2)$
+# NNRat.cast (240): NNRat.cast: the canonical map to a division semiring
+NNRat__cast : "the canonical image of #1" | $\uparrow #1$
+# Computation (240): Computation: unbounded computations
+Computation : "unbounded computation of #1"
+# IsometryEquiv (240): IsometryEquiv: α ≃ᵢ β
+IsometryEquiv : "isometric equivalence from #1 to #2" | $#1 \simeq_{i} #2$
+# RingHomClass (239)
+RingHomClass : "#1 is a ring homomorphism class from #2 to #3"
+# HomotopicalAlgebra.CategoryWithWeakEquivalences (239)
+HomotopicalAlgebra__CategoryWithWeakEquivalences : "#1 has weak equivalences"
+# CategoryTheory.Limits.HasColimits (239): CategoryTheory.Limits.HasColimits: docstring: all (small) colimits
+CategoryTheory__Limits__HasColimits : "#1 has small colimits"
+# Filter.Germ (239): Filter.Germ l β: germs at l of functions to β
+Filter__Germ : "germ at #1 into #2"
+# AdjoinRoot (239)
+AdjoinRoot : "extension by a root of #1"
+# Set.image2 (238): Set.image2: image under a binary function
+Set__image2 : "the image of #2 and #3 under #1" | $\{#1(a, b) \mid a \in #2, b \in #3\}$
+# PowerSeries.coeff (238)
+PowerSeries__coeff : "the coefficient of degree #1"
+# MulDistribMulAction (237)
+MulDistribMulAction : "#1 has a multiplicative distributive action on #2"
+# CategoryTheory.ShortComplex.LeftHomologyData.K (237): LeftHomologyData.K: the chosen kernel of g, i.e. the cycles
+CategoryTheory__ShortComplex__LeftHomologyData__K : "the cycle object of #1"
+# SSet.Subcomplex.N (237): SSet.Subcomplex.N: nondegenerate simplices not in the subcomplex
+SSet__Subcomplex__N : "nondegenerate simplex relative to #1"
+# CategoryTheory.Limits.HasBinaryProduct (237): CategoryTheory.Limits.HasBinaryProduct: a property of two objects
+CategoryTheory__Limits__HasBinaryProduct : "#1 and #2 have a product"
+# WithVal (237)
+WithVal : "ring with the topology induced by #1"
+# CategoryTheory.Functor.mapHomologicalComplex (236)
+CategoryTheory__Functor__mapHomologicalComplex : "the functor induced by #1 on #2"
+# RingHomSurjective (236)
+RingHomSurjective : "#1 is surjective"
+# Submodule.orthogonal (236): Submodule.orthogonal: K^⊥
+Submodule__orthogonal : "the orthogonal complement of #1" | $#1^{\perp}$
+# Con (236)
+Con : "congruence relation on #1"
+# Quaternion (235)
+Quaternion : "quaternion over #1" | $\mathbb{H}[#1]$
+# CategoryTheory.GrothendieckTopology.Cover.index (234)
+CategoryTheory__GrothendieckTopology__Cover__index : "the diagram of #2 over #1"
+# Profinite (234): Profinite: category of profinite spaces; objects read as profinite spaces
+Profinite : "profinite space"
+# CategoryTheory.ihom (233): ihom: internal hom functor
+CategoryTheory__ihom : "the internal hom of #1" | $[#1, -]$
+# AddCommute (232)
+AddCommute : "#1 commutes with #2" | $#1 + #2 = #2 + #1$
+# IsAbsoluteValue (232): IsAbsoluteValue: article
+IsAbsoluteValue : "#1 is an absolute value"
+# CategoryTheory.MonoidalOpposite (232)
+CategoryTheory__MonoidalOpposite : "monoidal opposite of #1" | $#1^{\mathrm{mop}}$
+# SupSet (232): SupSet: class for the sSup operator
+SupSet : "#1 has a supremum operator"
+# Ultrafilter (232): Ultrafilter
+Ultrafilter : "ultrafilter on #1"
+# CategoryTheory.Precoverage.coverings (231)
+CategoryTheory__Precoverage__coverings : "the set of the covering presieves of #2 for #1"
+# PerfectRing (230): PerfectRing: p is the characteristic; "of characteristic" missing
+PerfectRing : "#1 is a perfect ring"
+# Filter.IsBoundedUnder (230): Filter.IsBoundedUnder r f u: "along" does not parse in this construction
+Filter__IsBoundedUnder : "#3 is eventually bounded with respect to #1 at #2"
+# MonoidHom.ofClass (229)
+MonoidHom__ofClass : "the underlying monoid homomorphism of #1"
+# LinearOrderedCommMonoidWithZero (229): LinearOrderedCommMonoidWithZero: "linearly ordered"
+LinearOrderedCommMonoidWithZero : "#1 is a linearly ordered commutative monoid with zero"
+# lp (229): lp: the little ℓ^p space
+lp : "the sequence space of order #2 over #1" | $\ell^{#2}(#1)$
+# CategoryTheory.Grp (229)
+CategoryTheory__Grp : "group object in #1"
+# ConvexOn (228): ConvexOn: the function is #3, the set #2 (current entry has them swapped)
+ConvexOn : "#3 is convex on #2"
+# CategoryTheory.Limits.HasCoproduct (228): CategoryTheory.Limits.HasCoproduct: one family, one coproduct
+CategoryTheory__Limits__HasCoproduct : "#1 has a coproduct"
+# PointedCone (228): PointedCone
+PointedCone : "pointed cone over #1 in #2"
+# ContMDiffOn (228)
+ContMDiffOn : "#4 is continuously differentiable of order #3 on #5"
+# GrpCat.carrier (226)
+GrpCat__carrier : "underlying set of #1"
+# Action.V (226): Action.V: the object acted on
+Action__V : "the underlying object of #1"
+# CategoryTheory.Functor.LaxMonoidal.ε (226)
+CategoryTheory__Functor__LaxMonoidal___u3b5_ : "the unit morphism of #1" | $\varepsilon_{#1}$
+# FreeGroup (226)
+FreeGroup : "free group on #1"
+# ContMDiffMap (224): ContMDiffMap: C^n(I, M; I', M')
+ContMDiffMap : "smooth map from #3 to #4" | $C^{#5}(#1, #3; #2, #4)$
+# Algebra.Extension (222)
+Algebra__Extension : "extension of #2 over #1"
+# IsAddUnit (221)
+IsAddUnit : "#1 is an additive unit"
+# Stream'.WSeq (221): Stream'.WSeq: weak sequences
+Stream'__WSeq : "weak sequence of #1"
+# TwoSidedIdeal (221)
+TwoSidedIdeal : "two-sided ideal of #1"
+# tprod (221)
+tprod : "the product of #1 with respect to #2"
+# MulAut (220)
+MulAut : "multiplicative automorphism of #1" | $\operatorname{Aut}(#1)$
+# derivWithin (220): derivWithin: "within" is not in the grammar, "relative to" is used
+derivWithin : "the derivative of #1 at #3 relative to #2"
+# Matrix.mulVec (220): Matrix.mulVec: matrix-vector product, at index x
+Matrix__mulVec : "the product of #1 and #2" | $(#1 #2)_{#3}$
+# Submodule.FG (220)
+Submodule__FG : "#1 has a finite generating set"
+# IsOrderedModule (219): IsOrderedModule
+IsOrderedModule : "#2 is an ordered module over #1"
+# StarAlgEquiv (219)
+StarAlgEquiv : "star algebra isomorphism from #2 to #3" | $#2 \simeq_{\star a[#1]} #3$
+# UniqueDiffWithinAt (219): UniqueDiffWithinAt
+UniqueDiffWithinAt : "#2 is a set of unique differentiability at #3"
+# NormOneClass (219): NormOneClass: the axiom ||1|| = 1
+NormOneClass : $\|1_{#1}\| = 1$
+# CategoryTheory.Grothendieck (219): CategoryTheory.Grothendieck: docstring notation ∫ F
+CategoryTheory__Grothendieck : "Grothendieck construction of #1" | $\int #1$
+# CategoryTheory.evaluation (219)
+CategoryTheory__evaluation : "the evaluation functor for #1 and #2"
+# Algebra.Generators (219)
+Algebra__Generators : "generating family of #2 over #1"
+# HomologicalComplex.sc (218)
+HomologicalComplex__sc : "the short complex of #1 at #2"
+# CategoryTheory.ShortComplex.opcycles (218): ShortComplex.opcycles: the cokernel of f; "opcycles" is not in the lexicon
+CategoryTheory__ShortComplex__opcycles : "the cokernel object of #1"
+# CategoryTheory.Over.isMono (218): CategoryTheory.Over.isMono: the structure morphism is a monomorphism
+CategoryTheory__Over__isMono : "the monomorphism property over #1"
+# SimpleGraph.Subgraph.verts (218): SimpleGraph.Subgraph.verts: vertices of the subgraph
+SimpleGraph__Subgraph__verts : "the vertex set of #1"
+# Fin.succAbove (218): Fin.succAbove: the embedding Fin n → Fin (n+1) skipping p (coface map)
+Fin__succAbove : "the coface map of #1 at #2" | $\delta_{#1}(#2)$
+# AddCon (218)
+AddCon : "additive congruence relation on #1"
+# Padic (218): Padic: ℚ_[p]
+Padic : "p-adic number for #1" | $\mathbb{Q}_{#1}$
+# CategoryTheory.ShortComplex.Hom.τ₃ (217)
+CategoryTheory__ShortComplex__Hom___u3c4__u2083_ : "the right component of #1"
+# CategoryTheory.Cat.of (216)
+CategoryTheory__Cat__of : $#1$
+# CategoryTheory.GlueData.J (216): CategoryTheory.GlueData.J: docstring
+CategoryTheory__GlueData__J : "index type of #1"
+# CategoryTheory.Functor.OplaxMonoidal.δ (216): δ: "cotensorator" missing
+CategoryTheory__Functor__OplaxMonoidal___u3b4_ : "the comultiplication of #1 at #2 and #3" | $\delta^{#1}_{#2, #3}$
+# Real.toEReal (216): Real.toEReal: the canonical inclusion
+Real__toEReal : "the canonical inclusion of #1"
+# cfc (215): cfc: f(a) by the continuous functional calculus
+cfc : "the value of #1 at #2" | $#1(#2)$
+# CategoryTheory.LocalizerMorphism.functor (215): CategoryTheory.LocalizerMorphism.functor: the underlying functor
+CategoryTheory__LocalizerMorphism__functor : "the underlying functor of #1"
+# CategoryTheory.FreeMonoidalCategory (215)
+CategoryTheory__FreeMonoidalCategory : "free monoidal category over #1"
+# AdicCompletion (215)
+AdicCompletion : "adic completion of #2 with respect to #1"
+# CompactlySupportedContinuousMap (215): CompactlySupportedContinuousMap: C_c(α, β); no verbal wording parses with a clean tree
+CompactlySupportedContinuousMap : $C_c(#1, #2)$
+# WeakPseudoEMetricSpace (215): WeakPseudoEMetricSpace
+WeakPseudoEMetricSpace : "#1 is a weak extended pseudometric space"
+# IsMulCommutative (214)
+IsMulCommutative : "#1 has a commutative multiplication"
+# CategoryTheory.ShortComplex.Hom.τ₁ (214)
+CategoryTheory__ShortComplex__Hom___u3c4__u2081_ : "the left component of #1"
+# Homeomorph.symm (214): Homeomorph.symm
+Homeomorph__symm : "the inverse of #1" | $#1^{-1}$
+# NNDist.nndist (214): NNDist.nndist
+NNDist__nndist : "the nonnegative distance between #1 and #2" | $d(#1, #2)$
+# CommRingCat.ofHom (213)
+CommRingCat__ofHom : "the morphism induced by #1"
+# HImp.himp (213)
+HImp__himp : "the Heyting implication from #1 to #2" | $#1 \Rightarrow #2$
+# ComplexShape.prev (212)
+ComplexShape__prev : "the predecessor of #2 in #1"
+# SSet.horn (212): SSet.horn: the i-th horn of the n-th standard simplex
+SSet__horn : "the horn of #1 at #2" | $\Lambda[#1, #2]$
+# OrthonormalBasis (212): OrthonormalBasis: indexed by I
+OrthonormalBasis : "orthonormal basis of #3 indexed by #1"
+# CategoryTheory.HasSheafify (212)
+CategoryTheory__HasSheafify : "#1 has sheafifications in #2"
+# ExteriorAlgebra (212): ExteriorAlgebra R M
+ExteriorAlgebra : "exterior algebra of #2 over #1" | $\bigwedge_{#1} #2$
+# CategoryTheory.ShortComplex.SnakeInput (211): ShortComplex.SnakeInput: in an abelian category
+CategoryTheory__ShortComplex__SnakeInput : "snake input in #1"
+# CategoryTheory.EnrichedOrdinaryCategory (211): CategoryTheory.EnrichedOrdinaryCategory: docstring
+CategoryTheory__EnrichedOrdinaryCategory : "#2 is an enriched ordinary category over #1"
+# CategoryTheory.Limits.HasCokernel (211): CategoryTheory.Limits.HasCokernel: one morphism, one cokernel
+CategoryTheory__Limits__HasCokernel : "#1 has a cokernel"
+# Sym2.mk (211): Sym2.mk: unordered pair, Mathlib s(a, b)
+Sym2__mk : "the unordered pair of #1 and #2" | $s(#1, #2)$
+# Module.Oriented (211): Module.Oriented: class fixing an orientation
+Module__Oriented : "#2 is oriented over #1"
+# LinearMap.rTensor (210): LinearMap.rTensor M f = f ⊗ id_M
+LinearMap__rTensor : "the right tensor product of #2 with #1" | $#2 \otimes \mathrm{id}_{#1}$
+# Homotopy (209)
+Homotopy : "homotopy from #1 to #2"
+# CategoryTheory.Monad.Algebra (209): CategoryTheory.Monad.Algebra: Eilenberg-Moore algebra for T
+CategoryTheory__Monad__Algebra : "algebra for #1"
+# PFunctor (209): PFunctor: polynomial functor, not any functor
+PFunctor : "polynomial functor"
+# Filter.limsup (208)
+Filter__limsup : "the upper limit of #1 with respect to #2" | "the limsup of #1 with respect to #2" | $\limsup_{#2} #1$
+# FractionRing (208)
+FractionRing : "fraction ring of #1" | $\operatorname{Frac}(#1)$
+# CompHaus (208): CompHaus: category; objects read as compact Hausdorff spaces
+CompHaus : "compact Hausdorff space"
+# AddGrpCat (207)
+AddGrpCat : "additive group category" | $\mathbf{AddGrp}$
+# UniqueDiffOn (207): UniqueDiffOn: the standard term
+UniqueDiffOn : "#2 is a set of unique differentiability"
+# CategoryTheory.ToType (207): CategoryTheory.ToType: underlying type of an object of a concrete category
+CategoryTheory__ToType : "underlying type of #1"
+# CategoryTheory.MonoOver (207): CategoryTheory.MonoOver: monomorphisms into X
+CategoryTheory__MonoOver : "monomorphism into #1"
+# ModuleCat.Hom.hom (206): ModuleCat.Hom.hom: a morphism as a linear map
+ModuleCat__Hom__hom : "the underlying linear map of #1"
+# CategoryTheory.Comonad.Coalgebra (206): CategoryTheory.Comonad.Coalgebra: Eilenberg-Moore coalgebra for T
+CategoryTheory__Comonad__Coalgebra : "coalgebra for #1"
+# CategoryTheory.Mon.Hom.hom (206)
+CategoryTheory__Mon__Hom__hom : "the underlying morphism of #1"
+# ContMDiffAt (206)
+ContMDiffAt : "#4 is continuously differentiable of order #3 at #5"
+# MeasureTheory.Measure.withDensity (206): MeasureTheory.Measure.withDensity: s ↦ ∫⁻ a in s, f a ∂μ, written f · μ
+MeasureTheory__Measure__withDensity : "the indefinite integral of #2 with respect to #1" | $#2 \cdot #1$
+# MonCat.carrier (205)
+MonCat__carrier : "underlying set of #1"
+# CategoryTheory.ShortComplex.map (205)
+CategoryTheory__ShortComplex__map : "the image of #1 under #2" | $#2(#1)$
+# RCLike.ofReal (205): RCLike.ofReal: coercion R -> K
+RCLike__ofReal : $#1$
+# Algebra.Extension.Ring (205)
+Algebra__Extension__Ring : "underlying ring of #1"
+# Quiver.Hom.toLoc (204): Quiver.Hom.toLoc: the same morphism in LocallyDiscrete C
+Quiver__Hom__toLoc : $#1$
+# CategoryTheory.MonObj.one (204)
+CategoryTheory__MonObj__one : "the unit morphism" | $\eta$
+# IsLocalization.Away (204)
+IsLocalization__Away : "#2 is a localization at the powers of #1"
+# FreeAddMonoid (203)
+FreeAddMonoid : "free additive monoid on #1"
+# FreeMonoid (203)
+FreeMonoid : "free monoid on #1" | $#1^{*}$
+# CategoryTheory.Comon (203)
+CategoryTheory__Comon : "comonoid object in #1"
+# Num (203): Num: nonnegative binary numbers
+Num : "nonnegative binary number"
+# Matrix.map (203): Matrix.map: apply f to each entry
+Matrix__map : "the entrywise image of #1 under #2"
+# ZeroAtInftyContinuousMap (203): ZeroAtInftyContinuousMap: C₀(α, β); no verbal wording parses with a clean tree
+ZeroAtInftyContinuousMap : $C_0(#1, #2)$
+# CategoryTheory.MonoidalCategory.MonoidalRightAction (202): CategoryTheory.MonoidalCategory.MonoidalRightAction: C acts on D from the right
+CategoryTheory__MonoidalCategory__MonoidalRightAction : "#1 has a right action on #2"
+# Matroid.IsBase (202): Matroid.IsBase: bases of M
+Matroid__IsBase : "#2 is a base of #1"
+# Fin2 (202): Fin2: inductive variant of Fin n, written as Fin is in mathlib.dkgf
+Fin2 : $\{0, \dots, #1 - 1\}$
+# Multiset.count (202): Multiset.count: multiplicity of a in s
+Multiset__count : "the multiplicity of #1 in #2"
+# Orientation.oangle (201): Orientation.oangle: orientation inferable
+Orientation__oangle : "the oriented angle from #2 to #3" | $\measuredangle(#2, #3)$
+# Equiv.trans (201): Equiv.trans e₁ e₂ = e₂ ∘ e₁
+Equiv__trans : "the composition of #2 and #1" | $#2 \circ #1$
+# MeasureTheory.condExp (201): condExp: notation μ[f|m]
+MeasureTheory__condExp : "the conditional expectation of #3 with respect to #1 at #4" | $#2[#3 \mid #1](#4)$
+# TopologicalSpace.Closeds (201): TopologicalSpace.Closeds
+TopologicalSpace__Closeds : "closed subset of #1"
+# CategoryTheory.Pretriangulated.Triangle.mk (200): CategoryTheory.Pretriangulated.Triangle.mk: the triangle (X,Y,Z,f,g,h)
+CategoryTheory__Pretriangulated__Triangle__mk : "the triangle of #1 and #2 with #3" | $(#1, #2, #3)$
+# Shrink (200): Shrink: a small model of the type
+Shrink : "small model of #1"
+# Directed (200): Directed r f
+Directed : "#2 is directed with respect to #1"
+# DirectLimit (200): DirectLimit F f
+DirectLimit : "direct limit of #1 under #2"
+# AddSubmonoid.closure (199)
+AddSubmonoid__closure : "the submonoid generated by #1" | $\langle #1 \rangle$
+# CategoryTheory.Subfunctor.obj (199): CategoryTheory.Subfunctor.obj: the sections of G on U
+CategoryTheory__Subfunctor__obj : "the section set of #1 over #2" | $#1(#2)$
+# DividedPowers (199)
+DividedPowers : "divided power structure on #1"
+# AnalyticOnNhd (198): AnalyticOnNhd: analytic around every point of s
+AnalyticOnNhd : "#2 is analytic on a neighbourhood of #3"
+# CategoryTheory.EnrichedCategory (198): CategoryTheory.EnrichedCategory: V-category
+CategoryTheory__EnrichedCategory : "#2 is enriched over #1"
+# CoxeterMatrix (198)
+CoxeterMatrix : "Coxeter matrix indexed by #1"
+# Quiver.Path (197): Quiver.Path: paths from a to b
+Quiver__Path : "path from #1 to #2"
+# PosNum (197): PosNum: positive binary numbers
+PosNum : "positive binary number"
+# EuclideanGeometry.oangle (197): EuclideanGeometry.oangle: angle at p2
+EuclideanGeometry__oangle : "the oriented angle at #2 between #1 and #3" | $\measuredangle #1 #2 #3$
+# DirichletCharacter (197): DirichletCharacter R n: characters of level n with values in R
+DirichletCharacter : "Dirichlet character modulo #2 with coefficients in #1"
+# MvPolynomial.aeval (196): MvPolynomial.aeval f
+MvPolynomial__aeval : "the evaluation homomorphism at #1"
+# CategoryTheory.Functor.prod (196)
+CategoryTheory__Functor__prod : "the product of #1 and #2" | $#1 \times #2$
+# MulActionHom (196)
+MulActionHom : "equivariant function from #2 to #3" | $#2 \to_{#1} #3$
+# HasCompactSupport (196)
+HasCompactSupport : "#1 has a compact support"
+# IsClopen (196): IsClopen: "clopen" is only a noun in the lexicon
+IsClopen : "#1 is a clopen set" | "#1 is a closed and open set"
+# MonoidWithZeroHom.ValueGroup₀ (195): the smallest subgroup with zero of the codomain containing the range
+MonoidWithZeroHom__ValueGroup_u2080_ : "value group with zero of #1"
+# HomologicalComplex₂ (195)
+HomologicalComplex_u2082_ : "bicomplex in #1"
+# TypeVec.Arrow (195): TypeVec.Arrow: arrow in the category of type vectors
+TypeVec__Arrow : "arrow from #1 to #2" | $#1 \Longrightarrow #2$
+# Multipliable (195)
+Multipliable : "#1 has a product"
+# RestrictedProduct (194)
+RestrictedProduct : "restricted product of #1 with respect to #2"
+# FirstOrder.Language.Term (193): FirstOrder.Language.Term: term with variables in α
+FirstOrder__Language__Term : "term of #1 over #2"
+# Function.locallyFinsuppWithin (193): Function.locallyFinsuppWithin U Y: support in U, locally finite in U
+Function__locallyFinsuppWithin : "locally finitely supported function from #1 to #2"
+# TopologicalSpace.NonemptyCompacts (193): TopologicalSpace.NonemptyCompacts
+TopologicalSpace__NonemptyCompacts : "nonempty compact subset of #1"
+# SMulWithZero (192)
+SMulWithZero : "#1 has a scalar multiplication with zero on #2"
+# IsIntegralClosure (192)
+IsIntegralClosure : "#1 is an integral closure of #2 in #3"
+# HomologicalComplex.cycles (191)
+HomologicalComplex__cycles : "the cycle object of #1 at #2" | $Z_{#2}(#1)$
+# MonoidAlgebra.single (191): MonoidAlgebra.single m r
+MonoidAlgebra__single : $\operatorname{single}(#1, #2)$
+# CategoryTheory.Bicategory.Adj (191): Bicategory.Adj: the bicategory of adjunctions
+CategoryTheory__Bicategory__Adj : "adjunction bicategory of #1" | $\operatorname{Adj}(#1)$
+# CategoryTheory.Limits.MultispanShape.L (191): CategoryTheory.Limits.MultispanShape.L: the left index type
+CategoryTheory__Limits__MultispanShape__L : "left index of #1"
+# CategoryTheory.MorphismProperty.Comma (191): Comma: P, Q, W left out
+CategoryTheory__MorphismProperty__Comma : "comma category of #1 and #2"
+# CategoryTheory.ObjectProperty.IsClosedUnderIsomorphisms (191)
+CategoryTheory__ObjectProperty__IsClosedUnderIsomorphisms : "#1 is closed under the isomorphisms"
+# Finset.inf (191): Finset.inf: infimum over a finite set
+Finset__inf : "the infimum of #2 over #1" | $\inf_{i \in #1} #2(i)$
+# ContMDiffWithinAt (191): ContMDiffWithinAt: four-place adjective does not parse, order dropped
+ContMDiffWithinAt : "#4 is continuously differentiable on #5 at #6"
+# MDifferentiableWithinAt (191)
+MDifferentiableWithinAt : "#3 is differentiable on #4 at #5"
+# SubMulAction (191)
+SubMulAction : "invariant subset of #2 under #1"
+# CommAlgCat (190): CommAlgCat: category of commutative R-algebras
+CommAlgCat : "commutative algebra category over #1" | $\mathbf{CAlg}_{#1}$
+# AffineMap.lineMap (190): AffineMap.lineMap: affine map k → P sending 0, 1 to p0, p1
+AffineMap__lineMap : "the line map from #1 to #2"
+# Function.Exact (189): Function.Exact f g
+Function__Exact : "#1 and #2 form an exact pair"
+# CategoryTheory.ShortComplex.RightHomologyData.Q (189): RightHomologyData.Q: the chosen cokernel of f (opcycles)
+CategoryTheory__ShortComplex__RightHomologyData__Q : "the cokernel object of #1"
+# CategoryTheory.Limits.Cofan (189): CategoryTheory.Limits.Cofan: docstring "cofan over f"
+CategoryTheory__Limits__Cofan : "cofan over #1"
+# Matroid.IsBasis (189): Matroid.IsBasis: I is a maximal independent subset of X
+Matroid__IsBasis : "#2 is a basis of #3 in #1"
+# Sym (189): Sym: nth symmetric power
+Sym : "symmetric power of #1 of order #2" | $\operatorname{Sym}^{#2}(#1)$
+# PrimeSpectrum.asIdeal (189)
+PrimeSpectrum__asIdeal : "the prime ideal of #1"
+# Multiplicative.ofAdd (188)
+Multiplicative__ofAdd : "the canonical bijection"
+# WellFoundedGT (188)
+WellFoundedGT : "#1 is well-founded with respect to the reverse order"
+# RingCon.Quotient (188)
+RingCon__Quotient : "quotient by #1"
+# ContinuousMonoidHom (188)
+ContinuousMonoidHom : "continuous monoid homomorphism from #1 to #2"
+# ContinuousNeg (188)
+ContinuousNeg : "#1 has a continuous negation"
+# UniformOnFun (188): UniformOnFun: α →ᵤ[𝔖] β
+UniformOnFun : $#1 \to_{u[#3]} #2$
+# AddSubgroup.map (187)
+AddSubgroup__map : "the image of #2 under #1" | $#1(#2)$
+# CategoryTheory.SimplicialObject.δ (187): SimplicialObject.δ: face maps
+CategoryTheory__SimplicialObject___u3b4_ : "the face map of #1 at #2" | $\delta_{#2}$
+# CategoryTheory.Pseudofunctor.mapComp (187)
+CategoryTheory__Pseudofunctor__mapComp : "the composition isomorphism of #1 at #2 and #3"
+# Complex.cos (186): Complex.cos
+Complex__cos : "the cosine of #1" | $\cos #1$
+# Function.swap (186): Function.swap f y x = f x y
+Function__swap : "the value of #1 at #3 and #2" | $#1(#3, #2)$
+# ProbabilityTheory.IndepFun (186)
+ProbabilityTheory__IndepFun : "#1 is independent of #2 with respect to #3"
+# CategoryTheory.GlueData.U (185): CategoryTheory.GlueData.U: U i
+CategoryTheory__GlueData__U : "the object of #1 at #2"
+# CategoryTheory.Limits.kernel.ι (185): CategoryTheory.Limits.kernel.ι: the map from kernel f to the source of f
+CategoryTheory__Limits__kernel___u3b9_ : "the kernel inclusion of #1"
+# CategoryTheory.Limits.pushout.inr (185): CategoryTheory.Limits.pushout.inr: the second inclusion into the pushout
+CategoryTheory__Limits__pushout__inr : "the second injection into the pushout of #1 and #2"
+# IsGalois (185): IsGalois
+IsGalois : "#2 is a Galois extension of #1"
+# IsAlgClosed (185): IsAlgClosed
+IsAlgClosed : "#1 is algebraically closed"
+# MeasureTheory.FiniteMeasure (185): MeasureTheory.FiniteMeasure: measures with finite total mass on a space
+MeasureTheory__FiniteMeasure : "finite measure on #1"
+# NonemptyInterval (185): NonemptyInterval
+NonemptyInterval : "nonempty closed interval in #1"
+# CategoryTheory.Abelian.SpectralObject.E (184): SpectralObject.E: E^{n1}(f1, f2, f3), a homology
+CategoryTheory__Abelian__SpectralObject__E : "the homology of #1 of degree #6" | $E^{#6}(#2, #3, #4)$
+# CategoryTheory.MonoidalCategory.tensorRight (184): CategoryTheory.MonoidalCategory.tensorRight: tensoring on the right with X
+CategoryTheory__MonoidalCategory__tensorRight : "the right tensoring functor of #1" | $- \otimes #1$
+# StructureGroupoid (184)
+StructureGroupoid : "structure groupoid on #1"
+# CommGrpCat (183)
+CommGrpCat : "commutative group category" | $\mathbf{CommGrp}$
+# CategoryTheory.Discrete.as (183): CategoryTheory.Discrete.as: unwraps an object of a discrete category
+CategoryTheory__Discrete__as : "the underlying element of #1"
+# Filter.liminf (183)
+Filter__liminf : "the lower limit of #1 with respect to #2" | $\liminf_{#2} #1$
+# CategoryTheory.ShortComplex.RightHomologyData.H (182): RightHomologyData.H: the right homology object
+CategoryTheory__ShortComplex__RightHomologyData__H : "the right homology of #1"
+# CategoryTheory.Pseudofunctor.mapId (182)
+CategoryTheory__Pseudofunctor__mapId : "the identity isomorphism of #1 at #2"
+# SeparatelyContinuousMul (182)
+SeparatelyContinuousMul : "#1 has a separately continuous multiplication"
+# OrderMonoidIso (181): OrderMonoidIso: α ≃*o β
+OrderMonoidIso : "ordered monoid isomorphism from #1 to #2" | $#1 \simeq_{*o} #2$
+# cfcₙ (181): cfcₙ: f(a) by the non-unital continuous functional calculus
+cfc_u2099_ : "the value of #1 at #2" | $#1(#2)$
+# CategoryTheory.CommSq (181): CommSq: h ∘ f = i ∘ g
+CategoryTheory__CommSq : $#3 \circ #1 = #4 \circ #2$
+# MeasureTheory.Measure.rnDeriv (181): rnDeriv: Radon-Nikodym derivative dμ/dν
+MeasureTheory__Measure__rnDeriv : "the density of #1 with respect to #2 at #3" | $\frac{d#1}{d#2}(#3)$
+# Finset.Ioo (181)
+Finset__Ioo : "the open interval from #1 to #2" | $(#1, #2)$
+# CategoryTheory.MonoidalCategory.MonoidalRightActionStruct.actionObj (180): CategoryTheory.MonoidalCategory.MonoidalRightActionStruct.actionObj: d ⊙ᵣ c
+CategoryTheory__MonoidalCategory__MonoidalRightActionStruct__actionObj : "the right action of #2 on #1" | $#1 \odot_r #2$
+# CategoryTheory.SingleObj (180)
+CategoryTheory__SingleObj : "single object category of #1"
+# CategoryTheory.ShortComplex.HasLeftHomology (179): ShortComplex.HasLeftHomology: "has left homology"
+CategoryTheory__ShortComplex__HasLeftHomology : "#1 has left homology data"
+# CategoryTheory.Limits.cokernel.π (179): CategoryTheory.Limits.cokernel.π: the map from the target of f to cokernel f
+CategoryTheory__Limits__cokernel___u3c0_ : "the cokernel projection of #1"
+# PNat.val (179): PNat.val: the underlying natural number
+PNat__val : "the underlying natural number of #1" | $\uparrow #1$
+# FreeAddGroup (179)
+FreeAddGroup : "free additive group on #1"
+# DomMulAct (179)
+DomMulAct : "domain multiplicative action of #1" | $#1^{\mathrm{dma}}$
+# MeasurableAdd₂ (179): MeasurableAdd₂: uncurried addition measurable
+MeasurableAdd_u2082_ : "#1 has a jointly measurable addition"
+# ContRepresentation (179)
+ContRepresentation : "continuous representation of #2 on #3"
+# IsDedekindDomain.HeightOneSpectrum.adicCompletion (179)
+IsDedekindDomain__HeightOneSpectrum__adicCompletion : "completion of #1 at #2"
+# PresheafOfModules.obj (178): PresheafOfModules.obj M X
+PresheafOfModules__obj : "the value of #1 at #2" | $#1(#2)$
+# Subgroup.closure (178)
+Subgroup__closure : "the subgroup generated by #1" | $\langle #1 \rangle$
+# CategoryTheory.Limits.HasImage (178)
+CategoryTheory__Limits__HasImage : "#1 has an image"
+# CategoryTheory.Limits.pushout.inl (178): CategoryTheory.Limits.pushout.inl: the first inclusion into the pushout
+CategoryTheory__Limits__pushout__inl : "the first injection into the pushout of #1 and #2"
+# CategoryTheory.Functor.CommShift.commShiftIso (178)
+CategoryTheory__Functor__CommShift__commShiftIso : "the shift commutation isomorphism of #1 at #2"
+# CategoryTheory.sheafToPresheaf (178)
+CategoryTheory__sheafToPresheaf : "the inclusion functor of the sheaves for #1 in #2"
+# Prefunctor (178): Prefunctor: morphism of quivers
+Prefunctor : "prefunctor from #1 to #2" | $#1 \to_{q} #2$
+# SimpleGraph.Hom (178): SimpleGraph.Hom: graph homomorphisms, notation G →g G'
+SimpleGraph__Hom : "graph homomorphism from #1 to #2" | $#1 \to_{g} #2$
+# IsWellOrder (178)
+IsWellOrder : "#2 is a well-founded linear order on #1"
+# Metric.eball (178): Metric.eball x ε; no verbal "ball with centre and radius" parses
+Metric__eball : $B(#1, #2)$
+# CategoryTheory.Functor.mapCone (177): CategoryTheory.Functor.mapCone: image of a cone under a functor
+CategoryTheory__Functor__mapCone : "the image of #2 under #1"
+# MDifferentiable (177)
+MDifferentiable : "#3 is differentiable"
+# toLex (177)
+toLex : "the canonical map to the lexicographic order"
+# DenseRange (177): DenseRange: the range of f is dense
+DenseRange : "#1 has a dense range"
+# ClosedIciTopology (177): ClosedIciTopology: every Ici a = [a, ∞) is closed
+ClosedIciTopology : "#1 has closed upper rays"
+# AlgHom.id (176): AlgHom.id R A
+AlgHom__id : "the identity map of #2 over #1" | $\mathrm{id}_{#2}$
+# Projectivization (176): Projectivization: notation ℙ K V
+Projectivization : "projectivization of #2 over #1" | $\mathbb{P}_{#1}(#2)$
+# AddRightStrictMono (175)
+AddRightStrictMono : "#1 has a strictly monotone right addition"
+# iteratedFDeriv (175): iteratedFDeriv: n-th derivative as a multilinear map
+iteratedFDeriv : "the iterated derivative of #3 of order #2 at #4" | $D^{#2} #3(#4)$
+# Multiset.cons (175): Multiset.cons: s plus one more a
+Multiset__cons : "the insertion of #1 into #2" | $\{#1\} + #2$
+# Submonoid.LocalizationMap (175)
+Submonoid__LocalizationMap : "localization map for #1 into #2"
+# MeasureTheory.Measure.IsAddLeftInvariant (175): Measure.IsAddLeftInvariant
+MeasureTheory__Measure__IsAddLeftInvariant : "#1 is invariant under left translation"
+# OmegaCompletePartialOrder (175)
+OmegaCompletePartialOrder : "#1 is an omega complete partial order"
+# CategoryTheory.HasForget₂ (174): CategoryTheory.HasForget₂: docstring: forgetful functor forget2 C D
+CategoryTheory__HasForget_u2082_ : "#1 has a forgetful functor to #2"
+# CochainComplex.HomComplex.Cocycle (173)
+CochainComplex__HomComplex__Cocycle : "cocycle from #1 to #2"
+# iteratedDeriv (173): iteratedDeriv: f^(n)(x)
+iteratedDeriv : "the iterated derivative of #2 of order #1 at #3" | $#2^{(#1)}(#3)$
+# Complex.arg (173): Complex.arg: add the symbol
+Complex__arg : "the argument of #1" | $\arg #1$
+# CategoryTheory.Limits.MultispanShape.R (173): CategoryTheory.Limits.MultispanShape.R: the right index type
+CategoryTheory__Limits__MultispanShape__R : "right index of #1"
+# CoalgHom (173)
+CoalgHom : "coalgebra homomorphism from #2 to #3" | $#2 \to_{lc[#1]} #3$
+# CategoryTheory.ShortComplex.HasRightHomology (172): ShortComplex.HasRightHomology
+CategoryTheory__ShortComplex__HasRightHomology : "#1 has right homology data"
+# CategoryTheory.End.asHom (172): CategoryTheory.End.asHom: docstring
+CategoryTheory__End__asHom : "the underlying morphism of #1"
+# CategoryTheory.Idempotents.Karoubi.X (172): CategoryTheory.Idempotents.Karoubi.X: docstring
+CategoryTheory__Idempotents__Karoubi__X : "the underlying object of #1"
+# CategoryTheory.Limits.HasProduct (172): CategoryTheory.Limits.HasProduct: one family, one product
+CategoryTheory__Limits__HasProduct : "#1 has a product"
+# EInt (172)
+EInt : "extended integer"
+# SemimoduleCat (171)
+SemimoduleCat : "semimodule category over #1"
+# AddZero (171): AddZero: no axioms, an addition and a zero
+AddZero : "#1 is an additive magma with zero"
+# CategoryTheory.CostructuredArrow.mk (171)
+CategoryTheory__CostructuredArrow__mk : $#1$
+# Equiv.Perm.support (171)
+Equiv__Perm__support : "the support of #1" | $\operatorname{supp}(#1)$
+# selfAdjoint (170)
+selfAdjoint : "the self-adjoint part of #1"
+# ESeminormedAddMonoid (170): ESeminormedAddMonoid
+ESeminormedAddMonoid : "#1 is an extended seminormed additive monoid"
+# CategoryTheory.Over.mk (170)
+CategoryTheory__Over__mk : $#1$
+# CategoryTheory.MorphismProperty.Over (170): Over: Q left out
+CategoryTheory__MorphismProperty__Over : "subcategory of the slice category over #3 defined by #1"
+# AffineIndependent (170): AffineIndependent
+AffineIndependent : "#2 is affinely independent over #1"
+# PowerSeries.X (170)
+PowerSeries__X : "the variable" | $X$
+# AddMonoidHom.ofClass (169)
+AddMonoidHom__ofClass : "the underlying additive monoid homomorphism of #1"
+# LieModuleHom (169): LieModuleHom: M →ₗ⁅R,L⁆ N
+LieModuleHom : "Lie module homomorphism from #3 to #4"
+# Module.Relations (169): Module.Relations A: a family of relations in a free module
+Module__Relations : "relation family over #1"
+# Complex.sin (169): Complex.sin
+Complex__sin : "the sine of #1" | $\sin #1$
+# CategoryTheory.CostructuredArrow.hom (169)
+CategoryTheory__CostructuredArrow__hom : "the underlying morphism of #1"
+# ClosedSubmodule (169)
+ClosedSubmodule : "closed submodule of #2 over #1"
+# Specializes (169): Specializes x y: y ∈ closure {x}, i.e. y is a specialization of x; notation x ⤳ y
+Specializes : "#2 is a specialization of #1" | $#1 \rightsquigarrow #2$
+# AlgCat (168): AlgCat: category of R-algebras
+AlgCat : "algebra category over #1" | $\mathbf{Alg}_{#1}$
+# MulLeftStrictMono (168)
+MulLeftStrictMono : "#1 has a strictly monotone left multiplication"
+# CategoryTheory.Limits.ConeMorphism.hom (168): CategoryTheory.Limits.ConeMorphism.hom: morphism between cone points
+CategoryTheory__Limits__ConeMorphism__hom : "the underlying morphism of #1"
+# OreLocalization.OreSet (168): OreSet: Ore condition plus cancellation, i.e. a left denominator set
+OreLocalization__OreSet : "#1 is a left denominator set"
+# FirstOrder.Language.Embedding (168): FirstOrder.Language.Embedding: embedding of L-structures
+FirstOrder__Language__Embedding : "structure embedding from #2 to #3"
+# Submonoid.map (167)
+Submonoid__map : "the image of #2 under #1" | $#1(#2)$
+# CategoryTheory.FreeBicategory (167): FreeBicategory: free bicategory over a quiver
+CategoryTheory__FreeBicategory : "free bicategory over #1"
+# CategoryTheory.Limits.MulticospanIndex (167): CategoryTheory.Limits.MulticospanIndex: shape #1, values in the category #2
+CategoryTheory__Limits__MulticospanIndex : "multicospan index of #1 in #2"
+# CategoryTheory.Limits.MultispanIndex (167): CategoryTheory.Limits.MultispanIndex: shape #1, values in the category #2
+CategoryTheory__Limits__MultispanIndex : "multispan index of #1 in #2"
+# CategoryTheory.Functor.IsContinuous (167)
+CategoryTheory__Functor__IsContinuous : "#1 is continuous with respect to #2 and #3"
+# Matrix.submatrix (167): Matrix.submatrix: reindexing of rows and columns
+Matrix__submatrix : "the submatrix of #1 by #2 and #3"
+# AddMonCat (166)
+AddMonCat : "additive monoid category" | $\mathbf{AddMon}$
+# Function.Periodic (166)
+Function__Periodic : "#2 is a period of #1"
+# HomotopicalAlgebra.CategoryWithCofibrations (166)
+HomotopicalAlgebra__CategoryWithCofibrations : "#1 has cofibrations"
+# HomotopicalAlgebra.CategoryWithFibrations (166)
+HomotopicalAlgebra__CategoryWithFibrations : "#1 has fibrations"
+# CategoryTheory.Limits.MulticospanShape.R (166): CategoryTheory.Limits.MulticospanShape.R: the right index type
+CategoryTheory__Limits__MulticospanShape__R : "right index of #1"
+# CategoryTheory.Functor.OplaxMonoidal.η (166)
+CategoryTheory__Functor__OplaxMonoidal___u3b7_ : "the counit morphism of #1" | $\eta_{#1}$
+# MeasureTheory.VectorMeasure.integral (166): MeasureTheory.VectorMeasure.integral: the pairing B is inferable
+MeasureTheory__VectorMeasure__integral : "the integral of #2 with respect to #1"
+# PrimeSpectrum.comap (166)
+PrimeSpectrum__comap : "the preimage of #2 under #1" | $#1^{-1}(#2)$
+# Nat.floor (165): Nat.floor: ⌊a⌋₊
+Nat__floor : "the natural floor of #1" | $\lfloor #1 \rfloor_{+}$
+# Real.toNNReal (165): Real.toNNReal: r if nonnegative, 0 otherwise
+Real__toNNReal : "the positive part of #1" | $\max(#1, 0)$
+# PFunctor.B (165): PFunctor.B: the child family over a shape
+PFunctor__B : "child type of #1 at #2"
+# MvPowerSeries.coeff (165)
+MvPowerSeries__coeff : "the coefficient at #1"
+# ContinuousConstVAdd (165)
+ContinuousConstVAdd : "#2 has a continuous translation by the elements of #1"
+# LieDerivation (164): LieDerivation R L M: from L to M
+LieDerivation : "Lie derivation from #2 to #3"
+# Polynomial.eval₂ (164): eval2 f x p: evaluate p at x after applying the ring hom f to the coefficients
+Polynomial__eval_u2082_ : "the evaluation of #3 at #2 under #1"
+# WeierstrassCurve.Affine.Point (164)
+WeierstrassCurve__Affine__Point : "nonsingular point on #1"
+# CategoryTheory.SimplicialObject.Augmented (164): SimplicialObject.Augmented
+CategoryTheory__SimplicialObject__Augmented : "augmented simplicial object in #1"
+# CategoryTheory.PreOneHypercover.I₁ (164)
+CategoryTheory__PreOneHypercover__I_u2081_ : "index set of #2 and #3"
+# Equiv.refl (164): Equiv.refl
+Equiv__refl : "the identity equivalence of #1" | $\mathrm{id}_{#1}$
+# Subgroup.FiniteIndex (163)
+Subgroup__FiniteIndex : "#1 is a subgroup of finite index"
+# MeasureTheory.Measure.bind (163): MeasureTheory.Measure.bind: Mathlib writes it as composition f ∘ₘ μ
+MeasureTheory__Measure__bind : "the composition of #2 with #1" | $#2 \circ_m #1$
+# OrderRingHom (162): OrderRingHom: α →+*o β
+OrderRingHom : "ordered ring homomorphism from #1 to #2" | $#1 \to_{+*o} #2$
+# CategoryTheory.Functor.IsHomLift (162): CategoryTheory.Functor.IsHomLift: "through #1" would be better
+CategoryTheory__Functor__IsHomLift : "#3 is a lift of #2 with respect to #1"
+# CategoryTheory.Limits.PreservesColimitsOfSize (162): CategoryTheory.Limits.PreservesColimitsOfSize: universe size not expressible
+CategoryTheory__Limits__PreservesColimitsOfSize : "#1 preserves colimits"
+# CategoryTheory.Limits.HasBinaryCoproduct (162): CategoryTheory.Limits.HasBinaryCoproduct: a property of two objects
+CategoryTheory__Limits__HasBinaryCoproduct : "#1 and #2 have a coproduct"
+# CategoryTheory.Limits.MulticospanShape.L (162): CategoryTheory.Limits.MulticospanShape.L: the left index type
+CategoryTheory__Limits__MulticospanShape__L : "left index of #1"
+# CategoryTheory.Limits.Sigma.ι (162): CategoryTheory.Limits.Sigma.ι: the b-th inclusion f b ⟶ ∐ f
+CategoryTheory__Limits__Sigma___u3b9_ : "the inclusion of #1 at #2" | $\iota_{#2}$
+# CategoryTheory.ObjectProperty.ι (162)
+CategoryTheory__ObjectProperty___u3b9_ : "the inclusion functor of #1"
+# IsAdicComplete (162)
+IsAdicComplete : "#2 is complete with respect to #1"
+# ONote (162)
+ONote : "ordinal notation"
+# Bornology.cobounded (162): Bornology.cobounded: the filter of cobounded sets
+Bornology__cobounded : "the cobounded filter on #1"
+# Subgroup.subtype (161)
+Subgroup__subtype : "the inclusion homomorphism of #1"
+# ContDiffMapSupportedIn (161): ContDiffMapSupportedIn: C^n maps vanishing outside K
+ContDiffMapSupportedIn : "test function on #4 of order #3" | $\mathcal{D}^{#3}_{#4}(#1, #2)$
+# CategoryTheory.CostructuredArrow.proj (161)
+CategoryTheory__CostructuredArrow__proj : "the projection functor of #1 and #2"
+# CategoryTheory.Limits.Cofan.inj (161): CategoryTheory.Limits.Cofan.inj: the j-th injection
+CategoryTheory__Limits__Cofan__inj : "the injection of #1 at #2"
+# MeasurableNeg (161): MeasurableNeg
+MeasurableNeg : "#1 has a measurable negation"
+# LocallyFiniteOrderTop (161)
+LocallyFiniteOrderTop : "#1 is a locally finite order with a top element"
+# GradedAlgebra (161)
+GradedAlgebra : "graded algebra structure of #1"
+# AddMonoidAlgebra.single (160): AddMonoidAlgebra.single m r: the element r m; no verbal reading parses
+AddMonoidAlgebra__single : $\operatorname{single}(#1, #2)$
+# AlgebraicTopology.AlternatingFaceMapComplex.obj (160)
+AlgebraicTopology__AlternatingFaceMapComplex__obj : "the alternating face map complex of #1"
+# ConcaveOn (160): ConcaveOn: the function is #3, the set #2 (current entry has them swapped)
+ConcaveOn : "#3 is concave on #2"
+# CategoryTheory.ComposableArrows.map' (160)
+CategoryTheory__ComposableArrows__map' : "the morphism from #2 to #3 in #1" | $#1(#2 \to #3)$
+# CategoryTheory.Functor.sheafPushforwardContinuous (160): sheafPushforwardContinuous: precomposition with F.op, Sheaf K A to Sheaf J A; "pushforward" missing
+CategoryTheory__Functor__sheafPushforwardContinuous : "the sheaf restriction functor of #1"
+# ContinuousMap.comp (160): ContinuousMap.comp: composition, as a continuous map
+ContinuousMap__comp : "the composition of #1 and #2" | $#1 \circ #2$
+# AlgHom.toLinearMap (159): AlgHom.toLinearMap: forgetful
+AlgHom__toLinearMap : "the underlying linear map of #1"
+# MonoidAlgebra.coeff (159): MonoidAlgebra.coeff
+MonoidAlgebra__coeff : "the coefficient function of #1"
+# Bornology.IsVonNBounded (159): Bornology.IsVonNBounded: "bounded" in the sense of topological vector spaces
+Bornology__IsVonNBounded : "#2 is bounded"
+# LinearMap.lTensor (159): LinearMap.lTensor M f = id_M ⊗ f
+LinearMap__lTensor : "the left tensor product of #2 with #1" | $\mathrm{id}_{#1} \otimes #2$
+# MeasureTheory.ProbabilityMeasure (159): MeasureTheory.ProbabilityMeasure: measures of total mass one
+MeasureTheory__ProbabilityMeasure : "probability measure on #1"
+# Zsqrtd (159): Zsqrtd: ℤ[√d]
+Zsqrtd : "quadratic integer ring of #1" | $\mathbb{Z}[\sqrt{#1}]$
+# UniformEquiv (159): UniformEquiv: α ≃ᵤ β
+UniformEquiv : "uniform isomorphism from #1 to #2" | $#1 \simeq_{u} #2$
+# SSet.Truncated.Edge (158): SSet.Truncated.Edge
+SSet__Truncated__Edge : "edge from #1 to #2"
+# CategoryTheory.Limits.HasBiproduct (158): CategoryTheory.Limits.HasBiproduct: one family, one biproduct
+CategoryTheory__Limits__HasBiproduct : "#1 has a biproduct"
+# MeasureTheory.QuasiMeasurePreserving (158): MeasureTheory.QuasiMeasurePreserving: a.k.a. non-singular (docstring)
+MeasureTheory__QuasiMeasurePreserving : "#1 is nonsingular with respect to #2 and #3"
+# Order.Ideal (158): Order.Ideal: order ideal
+Order__Ideal : "order ideal in #1"
+# TopCat.Sheaf (158): TopCat.Sheaf C X
+TopCat__Sheaf : "sheaf of #1 on #2"
+# HasDistribNeg (157)
+HasDistribNeg : "#1 has a distributive negation"
+# CStarMatrix (157): CStarMatrix: matrices with entries in a C*-algebra
+CStarMatrix : "matrix indexed by #1 and #2"
+# IsDedekindDomain.HeightOneSpectrum.valuation (157)
+IsDedekindDomain__HeightOneSpectrum__valuation : "the valuation on #1 at #2"
+# Valued.v (157)
+Valued__v : "the valuation" | $v$
+# Inseparable (157): Inseparable: topologically indistinguishable
+Inseparable : "#1 and #2 are inseparable" | "#1 is inseparable from #2"
+# CategoryTheory.Functor.mapCocone (156): CategoryTheory.Functor.mapCocone: image of a cocone under a functor
+CategoryTheory__Functor__mapCocone : "the image of #2 under #1"
+# MeasurableMul₂ (156): MeasurableMul₂
+MeasurableMul_u2082_ : "#1 has a jointly measurable multiplication"
+# MeasureTheory.SMulInvariantMeasure (156): SMulInvariantMeasure M α μ
+MeasureTheory__SMulInvariantMeasure : "#3 is invariant under #1"
+# MeasureTheory.Measure.dirac (156): Measure.dirac
+MeasureTheory__Measure__dirac : "the Dirac measure at #1" | $\delta_{#1}$
+# ArchimedeanClass.mk (155): ArchimedeanClass.mk a
+ArchimedeanClass__mk : "the archimedean class of #1"
+# PosSMulStrictMono (155): PosSMulStrictMono: b1 < b2 -> a*b1 < a*b2 for 0 < a
+PosSMulStrictMono : "#2 has a strictly monotone multiplication by positive elements of #1"
+# IsSMulRegular (155)
+IsSMulRegular : "#2 is regular on #1"
+# AffineIsometryEquiv (155): AffineIsometryEquiv: P ≃ᵃⁱ[𝕜] P₂
+AffineIsometryEquiv : "affine isometric equivalence from #2 to #3" | $#2 \simeq^{ai}_{#1} #3$
+# CategoryTheory.Bicategory.Adj.obj (155)
+CategoryTheory__Bicategory__Adj__obj : "the underlying object of #1"
+# Language (155): Language: set of strings over an alphabet
+Language : "language over #1"
+# IsGaloisGroup (155)
+IsGaloisGroup : "#1 is a Galois group of #3 over #2"
+# LipschitzOnWith (155): LipschitzOnWith K f s: the constant cannot be expressed together with the set
+LipschitzOnWith : "#2 is a Lipschitz function on #3"
+# Algebra.algebraMapSubmonoid (154): Algebra.algebraMapSubmonoid: image of a submonoid of R in S under algebraMap
+Algebra__algebraMapSubmonoid : "the image of #2 in #1"
+# HomologicalComplex.extend (154)
+HomologicalComplex__extend : "the extension of #1 to #2"
+# CategoryTheory.NatIso.ofComponents (154): ofComponents: #2 is the naturality proof
+CategoryTheory__NatIso__ofComponents : "the natural isomorphism defined by #1 and #2"
+# Ordinal.omega0 (154)
+Ordinal__omega0 : "the first infinite ordinal" | $\omega$
+# Filter.cocompact (154): Filter.cocompact
+Filter__cocompact : "the cocompact filter on #1"
+# CategoryTheory.Limits.colim (153): CategoryTheory.Limits.colim: colimit as a functor
+CategoryTheory__Limits__colim : "the colimit functor"
+# MvPFunctor (153): MvPFunctor: multivariate polynomial functors
+MvPFunctor : "multivariate polynomial functor of #1"
+# PFunctor.A (153): PFunctor.A: the head type (shapes)
+PFunctor__A : "head type of #1"
+# CoxeterSystem (153)
+CoxeterSystem : "Coxeter system on #2 for #1"
+# RootPairing.IsValuedIn (153): RootPairing.IsValuedIn: "valued in" does not parse
+RootPairing__IsValuedIn : "#1 has values in #2"
+# ComplexShape.Embedding.IsRelIff (152)
+ComplexShape__Embedding__IsRelIff : "#1 reflects relations"
+# AlgebraicGeometry.Scheme.Cover (152)
+AlgebraicGeometry__Scheme__Cover : "cover of #2 in #1"
+# CategoryTheory.CosimplicialObject.δ (152): CosimplicialObject.δ: coface maps
+CategoryTheory__CosimplicialObject___u3b4_ : "the coface map of #1 at #2" | $\delta^{#2}$
+# CategoryTheory.Limits.Fork (152): CategoryTheory.Limits.Fork: docstring "fork on f and g"
+CategoryTheory__Limits__Fork : "fork on #1 and #2"
+# Ideal.ResidueField (152)
+Ideal__ResidueField : "residue field at #1" | $\kappa(#1)$
+# CompactIccSpace (152): CompactIccSpace: all closed intervals are compact
+CompactIccSpace : "#1 has compact closed intervals"
+# Set.mulIndicator (151): Set.mulIndicator s f a: f a on s, 1 elsewhere
+Set__mulIndicator : "the multiplicative indicator of #2 on #1"
+# WeakDual (151)
+WeakDual : "weak dual of #2 over #1"
+# LieEquiv (150): LieEquiv: L₁ ≃ₗ⁅R⁆ L₂
+LieEquiv : "Lie algebra equivalence from #2 to #3"
+# LocalizedModule (150): LocalizedModule S M
+LocalizedModule : "localization of #2 at #1" | $#1^{-1} #2$
+# CategoryTheory.Limits.Bicone (150): CategoryTheory.Limits.Bicone: cones over a family
+CategoryTheory__Limits__Bicone : "bicone over #1"
+# Rep.Hom.hom (150)
+Rep__Hom__hom : "the underlying intertwining map of #1"
+# SDiv.sdiv (149): SDiv.sdiv: a /ₛ b
+SDiv__sdiv : "the quotient of #1 by #2" | $#1 /_{s} #2$
+# CategoryTheory.CosimplicialObject (149): CosimplicialObject: objects valued in C
+CategoryTheory__CosimplicialObject : "cosimplicial object in #1"
+# SSet.Edge (149): SSet.Edge: an edge from x0 to x1
+SSet__Edge : "edge from #1 to #2"
+# CategoryTheory.AddGrp (149)
+CategoryTheory__AddGrp : "additive group object in #1"
+# CategoryTheory.AddMonObj.add (149)
+CategoryTheory__AddMonObj__add : "the addition morphism" | $\sigma$
+# SMulMemClass (149)
+SMulMemClass : "#1 is closed under scalar multiplication by #2"
+# Equiv.invFun (149): Equiv.invFun: backward map
+Equiv__invFun : "the inverse of #1 at #2" | $#1^{-1}(#2)$
+# TopPair (149): TopPair: a pair of spaces A ⊆ X
+TopPair : "topological pair"
+# TopCat.Presheaf.germ (149): TopCat.Presheaf.germ F U x hx: the germ map F(U) ⟶ F_x
+TopCat__Presheaf__germ : "the germ map of #1 at #3"
+# TopModuleCat (148)
+TopModuleCat : "topological module category over #1"
+# TemperedDistribution (148): TemperedDistribution: Mathlib notation 𝓢'(E, F)
+TemperedDistribution : "tempered distribution from #1 to #2" | $\mathcal{S}'(#1, #2)$
+# CategoryTheory.Functor.EssSurj (148): CategoryTheory.Functor.EssSurj: adjective, docstring
+CategoryTheory__Functor__EssSurj : "#1 is essentially surjective"
+# CategoryTheory.Limits.HasLimitsOfSize (148): CategoryTheory.Limits.HasLimitsOfSize: universe size not expressible
+CategoryTheory__Limits__HasLimitsOfSize : "#1 has limits"
+# Complex.log (147): Complex.log: add the symbol
+Complex__log : "the logarithm of #1" | $\log #1$
+# CategoryTheory.Limits.MulticospanIndex.left (147): CategoryTheory.Limits.MulticospanIndex.left: the left map J.L → C, applied
+CategoryTheory__Limits__MulticospanIndex__left : "the left object of #1 at #2"
+# CategoryTheory.Functor.empty (147)
+CategoryTheory__Functor__empty : "the empty functor into #1"
+# SimpleGraph.Walk.edges (147): SimpleGraph.Walk.edges: list of edges visited
+SimpleGraph__Walk__edges : "the edge list of #1"
+# CircleDeg1Lift (147): CircleDeg1Lift: lift of a degree one circle map
+CircleDeg1Lift : "lift of a circle map of degree one"
+# CoheytingAlgebra (147): CoheytingAlgebra: also called dual Heyting algebra
+CoheytingAlgebra : "#1 is a dual Heyting algebra"
+# rootsOfUnity (147)
+rootsOfUnity : "the group of the roots of unity of order #1 in #2" | $\mu_{#1}(#2)$
+# PresheafOfModules.presheaf (146)
+PresheafOfModules__presheaf : "the underlying presheaf of #1"
+# AddSubgroup.closure (146)
+AddSubgroup__closure : "the subgroup generated by #1" | $\langle #1 \rangle$
+# Multiplicative.toAdd (146)
+Multiplicative__toAdd : "the canonical bijection"
+# ComplexShape.π (146)
+ComplexShape___u3c0_ : "the total index of #4"
+# Polynomial.comp (146)
+Polynomial__comp : "the composition of #1 with #2" | $#1 \circ #2$
+# AlgebraicGeometry.PrimeSpectrum.Top (146)
+AlgebraicGeometry__PrimeSpectrum__Top : "the prime spectrum of #1" | $\operatorname{Spec}(#1)$
+# CategoryTheory.CommMon (146)
+CategoryTheory__CommMon : "commutative monoid object in #1"
+# Additive.ofMul (145)
+Additive__ofMul : "the canonical bijection"
+# CategoryTheory.Limits.IsLimit.lift (145): CategoryTheory.Limits.IsLimit.lift: s.pt -> t.pt
+CategoryTheory__Limits__IsLimit__lift : "the induced morphism from #2 to #1"
+# HomRel (145)
+HomRel : "relation on the morphisms of #1"
+# ContMDiffMul (145): ContMDiffMul: C^n monoid
+ContMDiffMul : "#3 is a smooth monoid of order #2 with respect to #1"
+# HasProd (145)
+HasProd : "#1 has the product #2"
+# CategoryTheory.Limits.MultispanIndex.right (144): CategoryTheory.Limits.MultispanIndex.right: the right map J.R → C, applied
+CategoryTheory__Limits__MultispanIndex__right : "the right object of #1 at #2"
+# CategoryTheory.Functor.OplaxMonoidal (144): OplaxMonoidal: oplax is only a noun in the lexicon
+CategoryTheory__Functor__OplaxMonoidal : "#1 is an oplax monoidal functor"
+# AddSubmonoid.LocalizationMap (144)
+AddSubmonoid__LocalizationMap : "localization map for #1 into #2"
+# MeasureTheory.Measure.IsMulLeftInvariant (144): Measure.IsMulLeftInvariant
+MeasureTheory__Measure__IsMulLeftInvariant : "#1 is invariant under left translation"
+# MeasureTheory.SignedMeasure (144): MeasureTheory.SignedMeasure: real-valued vector measure
+MeasureTheory__SignedMeasure : "signed measure on #1"
+# PowerBasis (144)
+PowerBasis : "power basis of #2 over #1"
+# IsCancelAdd (143)
+IsCancelAdd : "#1 has a cancellative addition"
+# HomologicalComplex.HasMapBifunctor (143)
+HomologicalComplex__HasMapBifunctor : "#1 and #2 have a total complex"
+# TestFunction (143): TestFunction: Mathlib notation 𝓓^{n}(Ω, F)
+TestFunction : "test function from #1 to #2" | $\mathcal{D}^{#3}(#1, #2)$
+# ContinuousLinearMapWOT (143): ContinuousLinearMapWOT
+ContinuousLinearMapWOT : "continuous linear map with the weak operator topology from #2 to #3"
+# CategoryTheory.CartesianMonoidalCategory.lift (143): CategoryTheory.CartesianMonoidalCategory.lift: the morphism into the product
+CategoryTheory__CartesianMonoidalCategory__lift : "the morphism induced by #1 and #2" | $\langle #1, #2 \rangle$
+# Finset.biUnion (143): Finset.biUnion: union of t a over a ∈ s
+Finset__biUnion : "the union of #2 over #1" | $\bigcup_{i \in #1} #2(i)$
+# TensorAlgebra (143): TensorAlgebra R M
+TensorAlgebra : "tensor algebra of #2 over #1" | $T_{#1}(#2)$
+# TopCat.isEmbedding (143): TopCat.isEmbedding: the morphism property of being an embedding
+TopCat__isEmbedding : "the embedding class"
+# AddGrpCat.carrier (142)
+AddGrpCat__carrier : "underlying set of #1"
+# HomologicalComplex.mapBifunctor (142)
+HomologicalComplex__mapBifunctor : "the total complex of #1 and #2 under #3"
+# BoxIntegral.IntegrationParams (142): BoxIntegral.IntegrationParams
+BoxIntegral__IntegrationParams : "integration parameter"
+# CategoryTheory.OverClass (142): OverClass X S: a structure morphism X ⟶ S
+CategoryTheory__OverClass : "#1 lies over #2"
+# CategoryTheory.Limits.Cofork (142): CategoryTheory.Limits.Cofork: docstring "cofork on f and g"
+CategoryTheory__Limits__Cofork : "cofork on #1 and #2"
+# CategoryTheory.Limits.HasMultiequalizer (142): CategoryTheory.Limits.HasMultiequalizer: one index, one multiequalizer
+CategoryTheory__Limits__HasMultiequalizer : "#1 has a multiequalizer"
+# CategoryTheory.MonoidalCategory.tensor (142): CategoryTheory.MonoidalCategory.tensor: the tensor product as a functor
+CategoryTheory__MonoidalCategory__tensor : "the tensor product functor of #1"
+# CategoryTheory.AddMon.X (142)
+CategoryTheory__AddMon__X : "the underlying object of #1"
+# CategoryTheory.Paths (142)
+CategoryTheory__Paths : "path category of #1"
+# CategoryTheory.Subobject.arrow (142): CategoryTheory.Subobject.arrow: the morphism from the underlying object to the ambient one
+CategoryTheory__Subobject__arrow : "the inclusion morphism of #1"
+# Fin.cons (142): Fin.cons: the tuple with head x and tail p, at i
+Fin__cons : "the extension of #2 by #1 at #3"
+# ContMDiffVectorBundle (142)
+ContMDiffVectorBundle : "#3 is a smooth vector bundle of order #1"
+# OreLocalization (142)
+OreLocalization : "localization of #2 at #1" | $#2[#1^{-1}]$
+# MeasurableConstSMul (142): MeasurableConstSMul M α
+MeasurableConstSMul : "#1 has a measurable action on #2"
+# MeasureTheory.VAddInvariantMeasure (142): VAddInvariantMeasure M α μ
+MeasureTheory__VAddInvariantMeasure : "#3 is invariant under #1"
+# Algebra.Extension.Cotangent (142)
+Algebra__Extension__Cotangent : "cotangent space of #1"
+# Submodule.restrictScalars (141): Submodule.restrictScalars
+Submodule__restrictScalars : "the scalar restriction of #2 to #1"
+# CategoryTheory.Limits.CoconeMorphism.hom (141): CategoryTheory.Limits.CoconeMorphism.hom: morphism between cocone points
+CategoryTheory__Limits__CoconeMorphism__hom : "the underlying morphism of #1"
+# CategoryTheory.Limits.Pi.π (141): CategoryTheory.Limits.Pi.π: the b-th projection ∏ᶜ f ⟶ f b
+CategoryTheory__Limits__Pi___u3c0_ : "the projection of #1 at #2" | $\pi_{#2}$
+# CategoryTheory.PreZeroHypercover.Hom.s₀ (141)
+CategoryTheory__PreZeroHypercover__Hom__s_u2080_ : "the index map of #1 at #2"
+# CategoryTheory.uliftYoneda (141): CategoryTheory.uliftYoneda: Yoneda embedding with a universe lift
+CategoryTheory__uliftYoneda : "the lifted Yoneda embedding"
+# SubAddAction (141)
+SubAddAction : "invariant subset of #2 under #1"
+# SummationFilter.NeBot (141)
+SummationFilter__NeBot : "#1 is nontrivial"
+# EDist (141): EDist: the type carries an extended distance
+EDist : "#1 has an extended distance"
+# UniformFun (141): UniformFun: α →ᵤ β; no verbal wording parses
+UniformFun : $#1 \to_{u} #2$
+# CommMonCat (140)
+CommMonCat : "commutative monoid category" | $\mathbf{CommMon}$
+# VAddAssocClass (140)
+VAddAssocClass : "#3 is an additive scalar tower over #1 and #2"
+# CategoryTheory.Limits.MultispanShape.prod (140): CategoryTheory.Limits.MultispanShape.prod: a shape, not a product
+CategoryTheory__Limits__MultispanShape__prod : "the product multispan shape of #1"
+# CategoryTheory.Functor.IsDenseSubsite (140): IsDenseSubsite: "subsite" missing
+CategoryTheory__Functor__IsDenseSubsite : "#3 is dense for #1 and #2"
+# upperBounds (140): upperBounds: a set, not one bound
+upperBounds : "the set of all upper bounds of #1"
+# ContinuousAddMonoidHom (140)
+ContinuousAddMonoidHom : "continuous additive monoid homomorphism from #1 to #2"
+# AlgEquiv.toAlgHom (139): AlgEquiv.toAlgHom: forgetful
+AlgEquiv__toAlgHom : "the underlying algebra homomorphism of #1"
+# IsCentralScalar (139)
+IsCentralScalar : "#1 has a central action on #2"
+# AddLeftReflectLE (139): AddLeftReflectLE: a + b1 <= a + b2 -> b1 <= b2; "order-reflecting" missing
+AddLeftReflectLE : "#1 has a left cancellative addition"
+# CategoryTheory.GradedObject.HasMap (139): CategoryTheory.GradedObject.HasMap: docstring: coproducts of X i with p i = j exist
+CategoryTheory__GradedObject__HasMap : "#1 has coproducts over the fibres of #2"
+# MeasureTheory.IsFiniteMeasureOnCompacts (139): MeasureTheory.IsFiniteMeasureOnCompacts: μ K < ∞ for compact K
+MeasureTheory__IsFiniteMeasureOnCompacts : "#1 is finite on every compact set"
+# Height.AdmissibleAbsValues (139): Height.AdmissibleAbsValues: admissible family of absolute values
+Height__AdmissibleAbsValues : "#1 has an admissible family of absolute values"
+# CategoryTheory.Limits.PreservesLimitsOfSize (138): CategoryTheory.Limits.PreservesLimitsOfSize: universe size not expressible
+CategoryTheory__Limits__PreservesLimitsOfSize : "#1 preserves limits"
+# ZNum (138): ZNum: binary integers
+ZNum : "binary integer"
+# IsAtom (138): IsAtom: article fixed
+IsAtom : "#1 is an atom"
+# PMF (138)
+PMF : "probability mass function on #1"
+# IsAlgebraic (138)
+IsAlgebraic : "#2 is algebraic over #1"
+# IsRelPrime (137)
+IsRelPrime : "#1 and #2 are relatively prime"
+# CategoryTheory.Abelian.SpectralObject.SpectralSequenceDataCore (137): SpectralSequenceDataCore: recipe for a spectral sequence from page r0
+CategoryTheory__Abelian__SpectralObject__SpectralSequenceDataCore : "spectral sequence data over #1 from #3"
+# CategoryTheory.Bicategory.Adjunction (137): Bicategory.Adjunction: between 1-morphisms
+CategoryTheory__Bicategory__Adjunction : "adjunction between #1 and #2" | $#1 \dashv #2$
+# CategoryTheory.AddGrpObj (137)
+CategoryTheory__AddGrpObj : "#1 is an additive group object"
+# chartAt (137): chartAt
+chartAt : "the preferred chart at #2 with respect to #1"
+# Matrix.IsHermitian (137): Matrix.IsHermitian
+Matrix__IsHermitian : "#1 is Hermitian"
+# MeasureTheory.NullSingletonClass (137): MeasureTheory.NullSingletonClass: μ vanishes on singletons
+MeasureTheory__NullSingletonClass : "#1 vanishes on singletons"
+# MulOne (136): MulOne: no axioms, a multiplication and a one
+MulOne : "#1 is a magma with one"
+# Submonoid.closure (136)
+Submonoid__closure : "the submonoid generated by #1" | $\langle #1 \rangle$
+# CochainComplex.HomComplex.Cochain.v (136)
+CochainComplex__HomComplex__Cochain__v : "the component of #1 from #2 to #3"
+# MvPolynomial.eval (136): MvPolynomial.eval f
+MvPolynomial__eval : "the evaluation at #1" | $\operatorname{eval}_{#1}$
+# mabs (136): mabs: |a|ₘ
+mabs : "the multiplicative absolute value of #1" | $|#1|_m$
+# CategoryTheory.EffectiveEpi (136): CategoryTheory.EffectiveEpi: article fixed
+CategoryTheory__EffectiveEpi : "#1 is an effective epimorphism"
+# CategoryTheory.Limits.HasLimits (136): CategoryTheory.Limits.HasLimits: docstring: all (small) limits
+CategoryTheory__Limits__HasLimits : "#1 has small limits"
+# CategoryTheory.Limits.CokernelCofork.ofπ (136): CategoryTheory.Limits.CokernelCofork.ofπ: #2 is the proof of f ≫ π = 0
+CategoryTheory__Limits__CokernelCofork__of_u3c0_ : "the cokernel cofork induced by #1 and #2"
+# CategoryTheory.Limits.ChosenPullback₃ (136): CategoryTheory.Limits.ChosenPullback₃: wide pullback of f₁, f₂, f₃; the third pullback (of f₁, f₃) is inferable
+CategoryTheory__Limits__ChosenPullback_u2083_ : "chosen triple pullback of #1 and #2"
+# Set.powersetCard (136): Set.powersetCard: no verbal wording parses
+Set__powersetCard : $\binom{#1}{#2}$
+# FirstOrder.Language.Hom (136): FirstOrder.Language.Hom: homomorphism of L-structures
+FirstOrder__Language__Hom : "structure homomorphism from #2 to #3"
+# Set.uIoc (136)
+Set__uIoc : "the half open interval between #1 and #2"
+# ContinuousInv (136)
+ContinuousInv : "#1 has a continuous inversion"
+# MemTrivializationAtlas (136): MemTrivializationAtlas e
+MemTrivializationAtlas : "#1 is a trivialization in the atlas"
+# AlgebraicGeometry.Scheme.residueField (135)
+AlgebraicGeometry__Scheme__residueField : "the residue field of #1 at #2" | $\kappa(#2)$
+# SimpleGraph.Iso (135): SimpleGraph.Iso: graph isomorphisms, notation G ≃g G'
+SimpleGraph__Iso : "graph isomorphism from #1 to #2" | $#1 \simeq_{g} #2$
+# List.TFAE (135): List.TFAE: the propositions are equivalent
+List__TFAE : "#1 consists of equivalent propositions"
+# Ideal.under (135)
+Ideal__under : "the contraction of #2 to #1" | $#2 \cap #1$
+# FirstCountableTopology (135): FirstCountableTopology: every point has a countable neighbourhood basis
+FirstCountableTopology : "#1 is a first countable space"
+# ComplexShape.symm (134)
+ComplexShape__symm : "the reverse of #1"
+# HomologicalComplex.single (134): HomologicalComplex.single: complex supported in degree j
+HomologicalComplex__single : "the single functor of degree #3"
+# SkewPolynomial (134)
+SkewPolynomial : "skew polynomial over #1"
+# CategoryTheory.Adjunction.homEquiv (134): Adjunction.homEquiv: Hom(FX, Y) = Hom(X, GY)
+CategoryTheory__Adjunction__homEquiv : "the adjunction bijection of #1 at #2 and #3"
+# CategoryTheory.ChosenPullbacksAlong (134): CategoryTheory.ChosenPullbacksAlong: a functorial choice of pullbacks along f
+CategoryTheory__ChosenPullbacksAlong : "#1 has chosen pullbacks"
+# Finset.val (134): Finset.val: the underlying multiset
+Finset__val : "the underlying multiset of #1"
+# Sylow (134)
+Sylow : "Sylow subgroup of #2 for #1"
+# tsupport (134)
+tsupport : "the topological support of #1" | $\operatorname{supp}(#1)$
+# Finsupp.linearCombination (133): Finsupp.linearCombination R v
+Finsupp__linearCombination : "the linear combination map of #2 over #1"
+# BialgEquiv (133)
+BialgEquiv : "bialgebra equivalence from #2 to #3" | $#2 \simeq_{ac[#1]} #3$
+# AddCommMonCat (132)
+AddCommMonCat : "additive commutative monoid category" | $\mathbf{AddCommMon}$
+# CategoryTheory.Under.right (132)
+CategoryTheory__Under__right : "the underlying object of #1"
+# CategoryTheory.StructuredArrow.hom (132)
+CategoryTheory__StructuredArrow__hom : "the underlying morphism of #1"
+# Primrec (132): Primrec: f is primitive recursive
+Primrec : "#1 is a primitive recursive function"
+# IsChain (132)
+IsChain : "#2 is a chain with respect to #1"
+# IsArtinianRing (132)
+IsArtinianRing : "#1 is an Artinian ring"
+# Algebra.Generators.Ring (132)
+Algebra__Generators__Ring : "polynomial ring of #1"
+# HomotopyCategory.quotient (131)
+HomotopyCategory__quotient : "the quotient functor of #1 with #2"
+# Asymptotics.IsBigOWith (131): Asymptotics.IsBigOWith: eventually |f| <= c |g|
+Asymptotics__IsBigOWith : $#3 = O_{#2}(#4) \text{ with constant } #1$
+# Real.sinh (131): Real.sinh
+Real__sinh : "the hyperbolic sine of #1" | $\sinh #1$
+# CategoryTheory.Limits.IsColimit.desc (131): CategoryTheory.Limits.IsColimit.desc: t.pt -> s.pt
+CategoryTheory__Limits__IsColimit__desc : "the induced morphism from #1 to #2"
+# Set.Finite.toFinset (131): Set.Finite.toFinset: argument is the finiteness proof
+Set__Finite__toFinset : "the finite set associated with #1"
+# Diffeomorph (131): Diffeomorph: M ≃ₘ^n⟮I, I'⟯ M'
+Diffeomorph : "diffeomorphism from #3 to #4" | $#3 \simeq_{m}^{#5} #4$
+# GradedRingHom (131)
+GradedRingHom : "graded ring homomorphism from #1 to #2"
+# Polynomial.cyclotomic (131)
+Polynomial__cyclotomic : "the cyclotomic polynomial of order #1 over #2" | $\Phi_{#1}$
+# Asymptotics.IsTheta (130): Asymptotics.IsTheta: f =Θ[l] g
+Asymptotics__IsTheta : $#2 = \Theta_{#1}(#3)$
+# CategoryTheory.GlueData.V (130): CategoryTheory.GlueData.V: V i j, indexed by a pair
+CategoryTheory__GlueData__V : "the overlap of #1 at #2"
+# CategoryTheory.CommGrp (130): CommGrp: group object, not group
+CategoryTheory__CommGrp : "commutative group object in #1"
+# CategoryTheory.NatTrans.CommShift (130)
+CategoryTheory__NatTrans__CommShift : "#1 commutes with the shift by #2"
+# Normal (130): Normal
+Normal : "#2 is a normal extension of #1"
+# Matrix.SpecialLinearGroup.mapGL (130): SpecialLinearGroup.mapGL: SL n R → GL n S
+Matrix__SpecialLinearGroup__mapGL : "the canonical homomorphism into the general linear group over #1"
+# ProbabilityTheory.iIndepFun (130)
+ProbabilityTheory__iIndepFun : "#1 is independent with respect to #2"
+# OrderAddMonoidHom (129): OrderAddMonoidHom: α →+o β
+OrderAddMonoidHom : "ordered additive monoid homomorphism from #1 to #2" | $#1 \to_{+o} #2$
+# AlgebraicGeometry.Scheme.Hom.appLE (129)
+AlgebraicGeometry__Scheme__Hom__appLE : "the map induced by #1 from #2 to #3"
+# CategoryTheory.Functor.HasPointwiseLeftKanExtension (129): CategoryTheory.Functor.HasPointwiseLeftKanExtension: along L; "along" missing
+CategoryTheory__Functor__HasPointwiseLeftKanExtension : "#2 has a pointwise left Kan extension with respect to #1"
+# CategoryTheory.FreeMonoidalCategory.Hom (129)
+CategoryTheory__FreeMonoidalCategory__Hom : "formal morphism from #1 to #2"
+# CategoryTheory.MorphismProperty.monomorphisms (129)
+CategoryTheory__MorphismProperty__monomorphisms : "the class of the monomorphisms in #1"
+# CategoryTheory.Pseudofunctor.DescentData (129)
+CategoryTheory__Pseudofunctor__DescentData : "descent data of #1 for #2"
+# CategoryTheory.PreOneHypercover.Y (129)
+CategoryTheory__PreOneHypercover__Y : "the object of #1 indexed by #2"
+# Turing.PartrecToTM2.Λ' (129): Turing.PartrecToTM2.Λ': program positions
+Turing__PartrecToTM2___u39b_' : "program position"
+# InnerProductGeometry.angle (129): InnerProductGeometry.angle
+InnerProductGeometry__angle : "the angle between #1 and #2" | $\angle(#1, #2)$
+# AddActionHom (129)
+AddActionHom : "equivariant function from #2 to #3" | $#2 \to_{#1} #3$
+# Submodule.mkQ (129): Submodule.mkQ: M →ₗ M/p
+Submodule__mkQ : "the quotient map by #1"
+# ContinuousAlgEquiv (129)
+ContinuousAlgEquiv : "continuous algebra isomorphism from #2 to #3" | $#2 \simeq_{A[#1]} #3$
+# HomologicalComplex.eval (128)
+HomologicalComplex__eval : "the evaluation functor at #3"
+# HomologicalComplex.sc' (128)
+HomologicalComplex__sc' : "the short complex of #1 at #3"
+# LinearEquiv.trans (128): LinearEquiv.trans e₁ e₂ = e₂ ∘ e₁
+LinearEquiv__trans : "the composition of #2 and #1" | $#2 \circ #1$
+# CategoryTheory.EnrichedCategory.Hom (128): CategoryTheory.EnrichedCategory.Hom: object of morphisms X ->[V] Y
+CategoryTheory__EnrichedCategory__Hom : "the hom object from #1 to #2"
+# CategoryTheory.Square.X₃ (128): CategoryTheory.Square.X₃: the bottom-left object
+CategoryTheory__Square__X_u2083_ : "the bottom left object of #1"
+# ConvexCone (128): ConvexCone
+ConvexCone : "convex cone over #1 in #2"
+# lowerBounds (128): lowerBounds: a set, not one bound
+lowerBounds : "the set of all lower bounds of #1"
+# MulHomClass (127)
+MulHomClass : "#1 is a multiplicative homomorphism class from #2 to #3"
+# MulActionWithZero (127)
+MulActionWithZero : "#1 has an action with zero on #2"
+# IsStrictOrderedModule (127): IsStrictOrderedModule
+IsStrictOrderedModule : "#2 is a strictly ordered module over #1"
+# CategoryTheory.Functor.toCatHom (127)
+CategoryTheory__Functor__toCatHom : $#1$
+# CategoryTheory.IsMonHom (127)
+CategoryTheory__IsMonHom : "#1 is a monoid morphism"
+# slope (127): slope f a b on [a, b]
+slope : "the slope of #1 between #2 and #3"
+# GaloisInsertion (127): GaloisInsertion l u
+GaloisInsertion : "Galois insertion between #1 and #2"
+# GeneralizedCoheytingAlgebra (127): GeneralizedCoheytingAlgebra
+GeneralizedCoheytingAlgebra : "#1 is a generalized dual Heyting algebra"
+# TopRep (127)
+TopRep : "topological representation of #2 over #1"
+# ContinuousAffineEquiv (127)
+ContinuousAffineEquiv : "continuous affine equivalence from #2 to #3" | $#2 \simeq_{A[#1]} #3$
+# UniformSpace.Completion.coe' (127): UniformSpace.Completion.coe': the map into the completion
+UniformSpace__Completion__coe' : "the canonical image of #1"
+# CentroidHom (126)
+CentroidHom : "centroid homomorphism on #1"
+# SemiNormedGrp (126): SemiNormedGrp: category of seminormed abelian groups
+SemiNormedGrp : "seminormed abelian group"
+# CategoryTheory.Limits.KernelFork.ofι (126): CategoryTheory.Limits.KernelFork.ofι: #2 is the proof of ι ≫ f = 0
+CategoryTheory__Limits__KernelFork__of_u3b9_ : "the kernel fork induced by #1 and #2"
+# MeasurableInv (126): MeasurableInv
+MeasurableInv : "#1 has a measurable inversion"
+# Algebra.Presentation (126)
+Algebra__Presentation : "presentation of #2 over #1"
+# HomogeneousLocalization.Away (126)
+HomogeneousLocalization__Away : "homogeneous localization of #1 at #2"
+# emultiplicity (126)
+emultiplicity : "the multiplicity of #1 in #2"
+# HomologicalComplex₂.HasTotal (125): HomologicalComplex₂.HasTotal
+HomologicalComplex_u2082___HasTotal : "#1 has a total complex of shape #2"
+# MinTropical (125)
+MinTropical : "minimum tropical semiring of #1"
+# CategoryTheory.Functor.IsLeftKanExtension (125): CategoryTheory.Functor.IsLeftKanExtension: #2 is the unit alpha; "along"/"exhibits ... as" do not parse
+CategoryTheory__Functor__IsLeftKanExtension : "#1 is a left Kan extension with respect to #2"
+# CategoryTheory.Limits.IsTerminal.from (125): CategoryTheory.Limits.IsTerminal.from: the morphism into the terminal object
+CategoryTheory__Limits__IsTerminal__from : "the morphism from #2 induced by #1"
+# CategoryTheory.MonoidalCategory.externalProduct (125)
+CategoryTheory__MonoidalCategory__externalProduct : "the external product of #1 and #2" | $#1 \boxtimes #2$
+# CategoryTheory.IsCardinalFiltered (125)
+CategoryTheory__IsCardinalFiltered : "#1 is filtered with respect to #2"
+# mfderiv (125)
+mfderiv : "the derivative of #3 at #4"
+# Submodule.Quotient.mk (125): Submodule.Quotient.mk: class in M/p
+Submodule__Quotient__mk : "the class of #1" | $\overline{#1}$
+# HasCardinalLT (125)
+HasCardinalLT : $\# #1 < #2$
+# DirectSum.Decomposition (124)
+DirectSum__Decomposition : "#1 is a direct sum decomposition"
+# IsLeftCancelAdd (124)
+IsLeftCancelAdd : "#1 has a left cancellative addition"
+# IsRightCancelAdd (124)
+IsRightCancelAdd : "#1 has a right cancellative addition"
+# Subgroup.subgroupOf (124): H ⊓ K seen as a subgroup of K
+Subgroup__subgroupOf : "the restriction of #1 to #2"
+# CategoryTheory.ShortComplex.HomologyData.left (124)
+CategoryTheory__ShortComplex__HomologyData__left : "the left homology data of #1"
+# Module.Relations.Solution (124): Module.Relations.Solution: solutions in M
+Module__Relations__Solution : "solution of #1 in #2"
+# Squarefree (124): Squarefree: the grammar has squarefree only as a noun
+Squarefree : "#1 is a squarefree element"
+# CategoryTheory.Comon.X (124)
+CategoryTheory__Comon__X : "the underlying object of #1"
+# ExteriorAlgebra.exteriorPower (124): exteriorPower: notation ⋀[R]^n M
+ExteriorAlgebra__exteriorPower : "the exterior power of #3 of order #2" | $\bigwedge_{#1}^{#2} #3$
+# ClosedIicTopology (124): ClosedIicTopology: every Iic a = (-∞, a] is closed
+ClosedIicTopology : "#1 has closed lower rays"
+# AList (123): AList: association lists
+AList : "association list over #1"
+# Part.Dom (123): Part.Dom: the domain condition holds
+Part__Dom : "#1 has a value"
+# SameRay (123): SameRay
+SameRay : "#2 and #3 lie on the same ray"
+# MeasureTheory.Lp.simpleFunc (123): Lp.simpleFunc: subgroup of Lp of simple functions
+MeasureTheory__Lp__simpleFunc : "the simple function subgroup of #3 of order #2"
+# GCDMonoid.gcd (122)
+GCDMonoid__gcd : "the greatest common divisor of #1 and #2" | $\gcd(#1, #2)$
+# CochainComplex.plus (122)
+CochainComplex__plus : "the bounded below property of #1"
+# SuccAddOrder (122): SuccAddOrder: succ x = x + 1
+SuccAddOrder : "#1 has a successor function equal to addition of one"
+# IsRegular (122)
+IsRegular : "#1 is regular"
+# Int.negOnePow (122)
+Int__negOnePow : "the power of minus one to #1" | $(-1)^{#1}$
+# WeierstrassCurve.a₁ (122)
+WeierstrassCurve__a_u2081_ : "the first coefficient of #1" | $a_1(#1)$
+# CategoryTheory.Core (122): CategoryTheory.Core: the core groupoid
+CategoryTheory__Core : "core of #1"
+# CategoryTheory.GlueData (122): CategoryTheory.GlueData: docstring: gluing datum
+CategoryTheory__GlueData : "gluing data in #1"
+# CategoryTheory.Limits.lim (122): CategoryTheory.Limits.lim: limit as a functor
+CategoryTheory__Limits__lim : "the limit functor"
+# CategoryTheory.Limits.BinaryBicone.pt (122): CategoryTheory.Limits.BinaryBicone.pt: cone point
+CategoryTheory__Limits__BinaryBicone__pt : "the vertex of #1"
+# CategoryTheory.Monad.Algebra.A (122): CategoryTheory.Monad.Algebra.A: the underlying object
+CategoryTheory__Monad__Algebra__A : "the underlying object of #1"
+# CategoryTheory.ProjectiveResolution.complex (122)
+CategoryTheory__ProjectiveResolution__complex : "the chain complex of #1"
+# Finset.sup' (122): Finset.sup': supremum over a nonempty finite set
+Finset__sup' : "the supremum of #3 over #1" | $\sup_{i \in #1} #3(i)$
+# SeparatelyContinuousAdd (122)
+SeparatelyContinuousAdd : "#1 has a separately continuous addition"
+# PositiveLinearMap (121): PositiveLinearMap: ring left implicit in the reading
+PositiveLinearMap : "positive linear map from #2 to #3"
+# NonUnitalSeminormedRing (121)
+NonUnitalSeminormedRing : "#1 is a non unital seminormed ring"
+# CategoryTheory.FreeBicategory.Hom₂ (121): FreeBicategory.Hom2: 2-morphisms (no word "2-morphism")
+CategoryTheory__FreeBicategory__Hom_u2082_ : "morphism from #1 to #2" | $#1 \Rightarrow #2$
+# MvQPF (121): MvQPF: multivariate quotient of a polynomial functor
+MvQPF : "#1 is a multivariate quotient of a polynomial functor"
+# FreeAbelianGroup (121)
+FreeAbelianGroup : "free Abelian group on #1"
+# FirstOrder.Language.withConstants (121): FirstOrder.Language.withConstants: notation L[[α]]
+FirstOrder__Language__withConstants : "the extension of #1 by #2" | $#1[[#2]]$
+# Representation.tprod (121)
+Representation__tprod : "the tensor product of #1 and #2" | $#1 \otimes #2$
+# Bundle.Trivialization.toFun' (121): toFun': coercion to a function, applied
+Bundle__Trivialization__toFun' : "the value of #1 at #2" | $#1(#2)$
+# MulRightStrictMono (120)
+MulRightStrictMono : "#1 has a strictly monotone right multiplication"
+# MaxTropical (120)
+MaxTropical : "maximum tropical semiring of #1"
+# CategoryTheory.StructuredArrow.mk (120)
+CategoryTheory__StructuredArrow__mk : $#1$
+# Matrix.vecMul (120): Matrix.vecMul: vector-matrix product, at index x
+Matrix__vecMul : "the product of #1 and #2" | $(#1 #2)_{#3}$
+# IsDedekindDomain.HeightOneSpectrum.asIdeal (120)
+IsDedekindDomain__HeightOneSpectrum__asIdeal : "the underlying ideal of #1"
+# Algebra.FormallyUnramified (120)
+Algebra__FormallyUnramified : "#2 is formally unramified over #1"
+# MulAction.IsPretransitive (119)
+MulAction__IsPretransitive : "#1 has a pretransitive action on #2"
+# SubmonoidClass (119)
+SubmonoidClass : "#1 is a submonoid class of #2"
+# CochainComplex.HomComplex.cocycle (119)
+CochainComplex__HomComplex__cocycle : "the cocycle subgroup of degree #3 from #1 to #2"
+# Module.Relations.G (119): Module.Relations.G: the index type of the generators
+Module__Relations__G : "index set of the generators of #1"
+# Int.ceil (119): Int.ceil: ⌈a⌉
+Int__ceil : "the ceiling of #1" | $\lceil #1 \rceil$
+# AbsoluteValue.Completion (119): AbsoluteValue.Completion
+AbsoluteValue__Completion : "completion with respect to #1"
+# NormSMulClass (119): NormSMulClass: ‖r • x‖ = ‖r‖ * ‖x‖
+NormSMulClass : "#1 has a multiplicative norm action on #2"
+# PFunctor.M (119): PFunctor.M: final coalgebra
+PFunctor__M : "final coalgebra of #1"
+# StieltjesFunction (119): StieltjesFunction: monotone right-continuous functions
+StieltjesFunction : "Stieltjes function on #1"
+# FirstOrder.Language.LHom (119): FirstOrder.Language.LHom: notation L →ᴸ L'
+FirstOrder__Language__LHom : "language homomorphism from #1 to #2" | $#1 \to^{L} #2$
+# MeasureTheory.Measure.compProd (119)
+MeasureTheory__Measure__compProd : "the composition product of #1 and #2" | $#1 \otimes_m #2$
+# HahnSeries.SummableFamily (119)
+HahnSeries__SummableFamily : "summable family of Hahn series over #2 indexed by #3"
+# PrimeSpectrum.basicOpen (119)
+PrimeSpectrum__basicOpen : "the principal open set of #1" | $D(#1)$
+# BoundedVariationOn (119): BoundedVariationOn f s
+BoundedVariationOn : "#1 is a function of bounded variation on #2"
+# AddMonCat.carrier (118)
+AddMonCat__carrier : "underlying set of #1"
+# Polynomial.support (118)
+Polynomial__support : "the support of #1" | $\operatorname{supp}(#1)$
+# LaurentPolynomial (118)
+LaurentPolynomial : "Laurent polynomial over #1" | $#1[T;T^{-1}]$
+# InvolutiveStar (118)
+InvolutiveStar : "#1 has an involutive star operation"
+# AlgebraicGeometry.Scheme.Hom.app (118): Hom.app f U : Gamma(Y, U) --> Gamma(X, f^-1 U)
+AlgebraicGeometry__Scheme__Hom__app : "the map induced by #1 on #2"
+# AlgebraicGeometry.Scheme.basicOpen (118): basicOpen X f: where the section f does not vanish; no verbal reading parses
+AlgebraicGeometry__Scheme__basicOpen : $D(#2)$
+# CategoryTheory.Functor.LeftExtension (118): CategoryTheory.Functor.LeftExtension: along L; "along" missing
+CategoryTheory__Functor__LeftExtension : "left extension of #2 with respect to #1"
+# IsCoatom (118): IsCoatom: "coatom" is not in the lexicon; dual atom is the same notion
+IsCoatom : "#1 is a dual atom"
+# Order.IsNormal (118)
+Order__IsNormal : "#1 is a normal function"
+# TendstoUniformlyOn (118): TendstoUniformlyOn F f p s: the filter p is left out
+TendstoUniformlyOn : "#1 is uniformly convergent to #2 on #4"
+# AddCommGrpCat.of (117): AddCommGrpCat.of M: the bundled object
+AddCommGrpCat__of : "the abelian group associated with #1"
+# DerivedCategory.Q (117)
+DerivedCategory__Q : "the localization functor"
+# CategoryTheory.GlueData.f (117): CategoryTheory.GlueData.f: monomorphism V i j -> U i
+CategoryTheory__GlueData__f : "the inclusion of #1 at #2 and #3"
+# CategoryTheory.GradedObject.mapBifunctor (117): CategoryTheory.GradedObject.mapBifunctor: index types #2 #3 left out
+CategoryTheory__GradedObject__mapBifunctor : "the bifunctor induced by #1"
+# CategoryTheory.MonoidalOpposite.unmop (117)
+CategoryTheory__MonoidalOpposite__unmop : "the underlying object of #1"
+# CategoryTheory.Square.X₂ (117): CategoryTheory.Square.X₂: the top-right object
+CategoryTheory__Square__X_u2082_ : "the top right object of #1"
+# CategoryTheory.ReflQuiver (117): CategoryTheory.ReflQuiver: reflexive quiver
+CategoryTheory__ReflQuiver : "#1 is a reflexive quiver"
+# GroupExtension (117)
+GroupExtension : "group extension of #3 by #1"
+# ofLex (117)
+ofLex : "the canonical map from the lexicographic order"
+# HNot.hnot (117)
+HNot__hnot : "the Heyting negation of #1" | $\neg #1$
+# FractionalIdeal.coeToSubmodule (117)
+FractionalIdeal__coeToSubmodule : "the underlying submodule of #1"
+# CategoryTheory.Abelian.SpectralObject.opcycles (116): SpectralObject.opcycles: opZ^n(f, g), a cokernel
+CategoryTheory__Abelian__SpectralObject__opcycles : "the cokernel object of #1 of degree #4" | $\mathrm{op}Z^{#4}(#2, #3)$
+# LinearMap.restrictScalars (116): LinearMap.restrictScalars
+LinearMap__restrictScalars : "the scalar restriction of #2 to #1"
+# MvPolynomial.map (116): MvPolynomial.map f: coefficientwise
+MvPolynomial__map : "the coefficient map induced by #1"
+# AlgebraicGeometry.Scheme.PartialMap (116)
+AlgebraicGeometry__Scheme__PartialMap : "partial map from #1 to #2" | $#1 \dashrightarrow #2$
+# AlgebraicGeometry.PresheafedSpace.Hom.c (116)
+AlgebraicGeometry__PresheafedSpace__Hom__c : "the presheaf morphism of #1"
+# InfHom (116): InfHom: ⊓-preserving functions
+InfHom : "meet homomorphism from #1 to #2"
+# CoalgEquiv (116)
+CoalgEquiv : "coalgebra equivalence from #2 to #3" | $#2 \simeq_{lc[#1]} #3$
+# AddValuation (116)
+AddValuation : "additive valuation from #1 to #2"
+# AlgCat.carrier (115)
+AlgCat__carrier : "underlying set of #1"
+# DivisionCommMonoid (115)
+DivisionCommMonoid : "#1 is a commutative division monoid"
+# AffineIsometry (115): AffineIsometry: P →ᵃⁱ[𝕜] P₂
+AffineIsometry : "affine isometry from #2 to #3" | $#2 \to^{ai}_{#1} #3$
+# CategoryTheory.Over.map (115)
+CategoryTheory__Over__map : "the postcomposition functor of #1"
+# CategoryTheory.Limits.PreservesLimits (115): CategoryTheory.Limits.PreservesLimits: docstring: (small) limits
+CategoryTheory__Limits__PreservesLimits : "#1 preserves small limits"
+# CategoryTheory.MorphismProperty.HasLeftCalculusOfFractions (115): CategoryTheory.MorphismProperty.HasLeftCalculusOfFractions: plural "fractions"
+CategoryTheory__MorphismProperty__HasLeftCalculusOfFractions : "#1 has a left calculus of fractions"
+# LinearPMap.toFun' (115): LinearPMap.toFun': as a function on the domain
+LinearPMap__toFun' : "the value of #1 at #2" | $#1(#2)$
+# Equiv.swap (115): Equiv.swap: the transposition
+Equiv__swap : "the transposition of #1 and #2" | $(#1\ #2)$
+# MeasurableConstVAdd (115): MeasurableConstVAdd M α
+MeasurableConstVAdd : "#1 has a measurable additive action on #2"
+# AlgebraicIndependent (115)
+AlgebraicIndependent : "#2 is algebraically independent over #1"
+# Algebra.FiniteType (115)
+Algebra__FiniteType : "#2 is an algebra of finite type over #1"
+# HopfAlgebra (115)
+HopfAlgebra : "#2 is a Hopf algebra over #1"
+# CochainComplex.Plus (114)
+CochainComplex__Plus : "bounded below cochain complex in #1"
+# MvPolynomial.rename (114): MvPolynomial.rename f: renaming of variables
+MvPolynomial__rename : "the variable substitution induced by #1"
+# FundamentalGroupoid (114)
+FundamentalGroupoid : "fundamental groupoid of #1" | $\Pi_1(#1)$
+# SSet.Subcomplex.PairingCore (114): SSet.Subcomplex.PairingCore: helper structure for a pairing, distinguished from Pairing
+SSet__Subcomplex__PairingCore : "auxiliary pairing of #1"
+# CategoryTheory.Functor.uncurry (114): CategoryTheory.Functor.uncurry: docstring
+CategoryTheory__Functor__uncurry : "the uncurrying functor"
+# CategoryTheory.Idempotents.Karoubi.Hom.f (114): CategoryTheory.Idempotents.Karoubi.Hom.f: docstring
+CategoryTheory__Idempotents__Karoubi__Hom__f : "the underlying morphism of #1"
+# Bimod (114): Bimod: bimodule object over two monoid objects
+Bimod : "bimodule over #1 and #2"
+# CategoryTheory.Square.X₁ (114): CategoryTheory.Square.X₁: the top-left object
+CategoryTheory__Square__X_u2081_ : "the top left object of #1"
+# Finmap (114): Finmap: finite maps
+Finmap : "finite map over #1"
+# OpenPartialHomeomorph.extend (114)
+OpenPartialHomeomorph__extend : "the extended chart of #1 with respect to #2"
+# SSet.Subcomplex.Pairing.RankFunction (113): SSet.Subcomplex.Pairing.RankFunction: function from the type (II) simplices of #1 to #2
+SSet__Subcomplex__Pairing__RankFunction : "rank function from #1 to #2"
+# Real.logb (113): Real.logb: logarithm in base b
+Real__logb : "the logarithm of #2 in base #1" | $\log_{#1} #2$
+# Real.arctan (113): Real.arctan
+Real__arctan : "the arctangent of #1" | $\arctan #1$
+# CategoryTheory.Limits.MonoFactorisation.I (113): CategoryTheory.Limits.MonoFactorisation.I: the object through which f factors
+CategoryTheory__Limits__MonoFactorisation__I : "the intermediate object of #1"
+# CategoryTheory.Limits.HasIterationOfShape (113): CategoryTheory.Limits.HasIterationOfShape: docstring "C has iterations of shape J"
+CategoryTheory__Limits__HasIterationOfShape : "#2 has iterations of shape #1"
+# CategoryTheory.GrothendieckTopology.Point.fiber (113)
+CategoryTheory__GrothendieckTopology__Point__fiber : "the fiber functor of #1"
+# Turing.PartrecToTM2.Γ' (113): Turing.PartrecToTM2.Γ': the stack alphabet
+Turing__PartrecToTM2___u393_' : "stack alphabet"
+# Finsupp.mapDomain (113): Finsupp.mapDomain: pushforward of a finitely supported function
+Finsupp__mapDomain : "the image of #2 under #1" | $#1_{*}(#2)$
+# DomAddAct (113)
+DomAddAct : "domain additive action of #1" | $#1^{\mathrm{daa}}$
+# SupHom (113): SupHom: ⊔-preserving functions
+SupHom : "join homomorphism from #1 to #2"
+# SubtractionCommMonoid (112)
+SubtractionCommMonoid : "#1 is a commutative subtraction monoid"
+# CategoryTheory.ShortComplex.Homotopy (112): ShortComplex.Homotopy: between two morphisms
+CategoryTheory__ShortComplex__Homotopy : "homotopy between #1 and #2"
+# CategoryTheory.Limits.MultispanIndex.left (112): CategoryTheory.Limits.MultispanIndex.left: the left map J.L → C, applied
+CategoryTheory__Limits__MultispanIndex__left : "the left object of #1 at #2"
+# CategoryTheory.GrothendieckTopology.Point.presheafFiber (112)
+CategoryTheory__GrothendieckTopology__Point__presheafFiber : "the presheaf fiber functor of #1"
+# SimpleGraph.Reachable (112): SimpleGraph.Reachable: there is a walk between u and v
+SimpleGraph__Reachable : "#2 is connected to #3 in #1"
+# midpoint (112): midpoint R x y
+midpoint : "the midpoint of #2 and #3"
+# HomogeneousIdeal.toIdeal (112)
+HomogeneousIdeal__toIdeal : "the underlying ideal of #1"
+# IsLocalization.mk' (112)
+IsLocalization__mk' : "the quotient of #2 by #3" | $\frac{#2}{#3}$
+# ComplexShape.Embedding.IsTruncGE (111)
+ComplexShape__Embedding__IsTruncGE : "#1 is closed under successor"
+# CategoryTheory.Bicategory.Adj.Hom.l (111)
+CategoryTheory__Bicategory__Adj__Hom__l : "the left adjoint of #1"
+# CategoryTheory.Presheaf.IsLocallySurjective (111)
+CategoryTheory__Presheaf__IsLocallySurjective : "#2 is locally surjective with respect to #1"
+# ModelWithCorners.tangent (111)
+ModelWithCorners__tangent : "the tangent model of #1"
+# MeasureTheory.HasFiniteIntegral (111): HasFiniteIntegral f μ
+MeasureTheory__HasFiniteIntegral : "#1 has a finite integral with respect to #2"
+# MeasurableAdd (111): MeasurableAdd
+MeasurableAdd : "#1 has a measurable addition"
+# MeasureTheory.OuterMeasureClass (111): MeasureTheory.OuterMeasureClass: elements of F are outer measures on α
+MeasureTheory__OuterMeasureClass : "#1 is an outer measure class on #2"
+# Interval (111): Interval: closed intervals (or ⊥)
+Interval : "closed interval in #1"
+# ContIntertwiningMap (111)
+ContIntertwiningMap : "continuous intertwining map from #1 to #2"
+# ContinuousInv₀ (111)
+ContinuousInv_u2080_ : "#1 has a continuous inversion at nonzero elements"
+# Metric.ediam (111): Metric.ediam
+Metric__ediam : "the extended diameter of #1" | $\operatorname{diam}(#1)$
+# CategoryTheory.Pseudofunctor.StrongTrans.app (110): StrongTrans.app: components
+CategoryTheory__Pseudofunctor__StrongTrans__app : "the component of #1 at #2" | $#1_{#2}$
+# Monotone.functor (110): Monotone.functor: the functor of a monotone map
+Monotone__functor : "the functor induced by #1"
+# CategoryTheory.ComposableArrows.obj' (110)
+CategoryTheory__ComposableArrows__obj' : "the object of #1 at #2" | $#1_{#2}$
+# CategoryTheory.Limits.initial (110): CategoryTheory.Limits.initial: Mathlib notation ⊥_ C
+CategoryTheory__Limits__initial : "the initial object of #1" | $\bot_{#1}$
+# CategoryTheory.ObjectProperty.IsClosedUnderLimitsOfShape (110)
+CategoryTheory__ObjectProperty__IsClosedUnderLimitsOfShape : "#1 is closed under the limits indexed by #2"
+# CategoryTheory.Pretriangulated.TriangleMorphism.hom₁ (110): CategoryTheory.Pretriangulated.TriangleMorphism.hom₁: the first morphism
+CategoryTheory__Pretriangulated__TriangleMorphism__hom_u2081_ : "the first morphism of #1" | $#1_{1}$
+# SimpleGraph.Walk.Nil (110): SimpleGraph.Walk.Nil: the walk is empty
+SimpleGraph__Walk__Nil : "#1 is empty"
+# AddGroupExtension (110)
+AddGroupExtension : "additive group extension of #3 by #1"
+# Localization.Away (110)
+Localization__Away : "localization at the powers of #1"
+# CategoryTheory.ShortComplex.LeftHomologyData.i (109): LeftHomologyData.i: the inclusion of the cycles in X2
+CategoryTheory__ShortComplex__LeftHomologyData__i : "the inclusion of the cycles of #1"
+# CategoryTheory.Abelian.SpectralObject.cycles (109): SpectralObject.cycles: Z^n(f, g)
+CategoryTheory__Abelian__SpectralObject__cycles : "the cycle object of #1 of degree #4" | $Z^{#4}(#2, #3)$
+# Asymptotics.IsEquivalent (109): Asymptotics.IsEquivalent: u ~[l] v
+Asymptotics__IsEquivalent : "#2 is equivalent to #3 with respect to #1" | $#2 \sim_{#1} #3$
+# IsRCLikeNormedField (109): IsRCLikeNormedField: the field is R or C, as RCLike in mathlib.dkgf
+IsRCLikeNormedField : $#1 \in \{\mathbb{R}, \mathbb{C}\}$
+# CategoryTheory.EnoughInjectives (109)
+CategoryTheory__EnoughInjectives : "#1 has enough injectives"
+# CategoryTheory.Precoverage.ZeroHypercover (109)
+CategoryTheory__Precoverage__ZeroHypercover : "zero hypercover of #2 for #1"
+# CategoryTheory.Functor.whiskeringLeft₂ (109): CategoryTheory.Functor.whiskeringLeft₂: the two-variable version
+CategoryTheory__Functor__whiskeringLeft_u2082_ : "the binary left whiskering functor into #1"
+# FirstOrder.Language.Equiv (109): FirstOrder.Language.Equiv: isomorphism of L-structures
+FirstOrder__Language__Equiv : "structure isomorphism from #2 to #3"
+# Concept (109): Concept X Y r: formal concepts of the relation r
+Concept : "formal concept of #3"
+# IsCodirectedOrder (109): IsCodirectedOrder: directed for ≥
+IsCodirectedOrder : "#1 is a downward directed order"
+# FrameHom (109): FrameHom
+FrameHom : "frame homomorphism from #1 to #2"
+# IsSuccArchimedean (109)
+IsSuccArchimedean : "#1 is Archimedean for the successor"
+# Valuation.Compatible (109)
+Valuation__Compatible : "#1 is compatible with the valuative relation"
+# TopologicalSpace.Opens.toTopCat (109): TopologicalSpace.Opens.toTopCat: each open set as a subspace
+TopologicalSpace__Opens__toTopCat : "the subspace functor of #1"
+# CommGrpCat.carrier (108)
+CommGrpCat__carrier : "underlying set of #1"
+# ModuleCat.ofHom (108): ModuleCat.ofHom: a linear map as a morphism
+ModuleCat__ofHom : "the morphism induced by #1"
+# SemimoduleCat.carrier (108)
+SemimoduleCat__carrier : "underlying set of #1"
+# OneHom (108)
+OneHom : "unital map from #1 to #2"
+# PolynomialModule (108)
+PolynomialModule : "polynomial module of #2 over #1" | $#2[X]$
+# Real.cosh (108): Real.cosh
+Real__cosh : "the hyperbolic cosine of #1" | $\cosh #1$
+# NormMulClass (108): NormMulClass: strictly multiplicative norm
+NormMulClass : "#1 has a multiplicative norm" | $\|a b\| = \|a\| \|b\| \text{ in } #1$
+# CategoryTheory.Grp.X (108)
+CategoryTheory__Grp__X : "the underlying object of #1"
+# CategoryTheory.ObjectProperty.IsClosedUnderColimitsOfShape (108)
+CategoryTheory__ObjectProperty__IsClosedUnderColimitsOfShape : "#1 is closed under the colimits indexed by #2"
+# CategoryTheory.InjectiveResolution.cocomplex (108)
+CategoryTheory__InjectiveResolution__cocomplex : "the cochain complex of #1"
+# CategoryTheory.Presieve.ofArrows (108)
+CategoryTheory__Presieve__ofArrows : "the presieve generated by #1 and #2"
+# CategoryTheory.Pretriangulated.TriangleMorphism.hom₂ (108): CategoryTheory.Pretriangulated.TriangleMorphism.hom₂: the second morphism
+CategoryTheory__Pretriangulated__TriangleMorphism__hom_u2082_ : "the second morphism of #1" | $#1_{2}$
+# ZMod.val (108): ZMod.val: the least natural representative
+ZMod__val : "the canonical representative of #1"
+# QuadraticMap.Isometry (108): QuadraticMap.Isometry: notation Q₁ →qᵢ Q₂
+QuadraticMap__Isometry : "isometry from #1 to #2" | $#1 \to_{q_i} #2$
+# OmegaCompletePartialOrder.Chain (108)
+OmegaCompletePartialOrder__Chain : "chain in #1"
+# ProbabilityTheory.Kernel.comp (108)
+ProbabilityTheory__Kernel__comp : "the composition of #1 and #2" | $#1 \circ_k #2$
+# Metric.thickening (108): Metric.thickening δ E
+Metric__thickening : "the thickening of #2 by #1"
+# Finset.expect (107): Finset.expect: average over a finset
+Finset__expect : "the expectation of #2 over #1" | $\mathbb{E}_{#1} #2$
+# CommAlgCat.carrier (107)
+CommAlgCat__carrier : "underlying set of #1"
+# DirectSum.of (107): DirectSum.of β i: inclusion of the i-th summand
+DirectSum__of : "the canonical injection of #1 at #2"
+# Additive.toMul (107)
+Additive__toMul : "the canonical bijection"
+# HomologicalComplex.restriction (107)
+HomologicalComplex__restriction : "the restriction of #1 by #2"
+# CochainComplex.HomComplex.δ (107)
+CochainComplex__HomComplex___u3b4_ : "the differential of #3" | $\delta(#3)$
+# TrivialStar (107)
+TrivialStar : "#1 has a trivial star operation"
+# HasFPowerSeriesOnBall (107): HasFPowerSeriesOnBall: the radius #4 is left out of the verbal form
+HasFPowerSeriesOnBall : "#2 is a power series expansion of #1 at #3"
+# CategoryTheory.Limits.HasProductsOfShape (107): CategoryTheory.Limits.HasProductsOfShape: products indexed by #1
+CategoryTheory__Limits__HasProductsOfShape : "#2 has products of shape #1"
+# CategoryTheory.Comonad.Coalgebra.A (107): CategoryTheory.Comonad.Coalgebra.A: the underlying object
+CategoryTheory__Comonad__Coalgebra__A : "the underlying object of #1"
+# SimpleGraph.Subgraph.coe (107): SimpleGraph.Subgraph.coe: a subgraph as a simple graph on its vertices
+SimpleGraph__Subgraph__coe : "the simple graph of #1"
+# InitialSeg (107): InitialSeg r s: r ≼i s
+InitialSeg : "initial segment embedding from #1 to #2" | $#1 \preceq_i #2$
+# WittVector.coeff (107)
+WittVector__coeff : "the coefficient of #1 at #2"
+# Cauchy (107): Cauchy: a Cauchy filter
+Cauchy : "#1 is a Cauchy filter"
+# AddHomClass (106)
+AddHomClass : "#1 is an additive homomorphism class from #2 to #3"
+# AddMonoid.End (106)
+AddMonoid__End : "additive endomorphism of #1" | $\operatorname{End}(#1)$
+# Pi.mulSingle (106): Pi.mulSingle i x j: x at i, 1 elsewhere
+Pi__mulSingle : "the multiplicative single function of #2 at #1"
+# StarHomClass (106)
+StarHomClass : "#1 is a star homomorphism class from #2 to #3"
+# ProjectiveSpectrum (106)
+ProjectiveSpectrum : "projective spectrum of #1" | $\operatorname{Proj}(#1)$
+# HomotopicalAlgebra.Precylinder.I (106)
+HomotopicalAlgebra__Precylinder__I : "the underlying object of #1"
+# HomotopicalAlgebra.PrepathObject.P (106)
+HomotopicalAlgebra__PrepathObject__P : "the underlying object of #1"
+# WithCStarModule (106): WithCStarModule: E as a Hilbert C*-module over A
+WithCStarModule : "Hilbert module of #2 over #1"
+# DoubleCentralizer (106): DoubleCentralizer: the multiplier algebra M(k, A)
+DoubleCentralizer : "double centralizer of #2 over #1" | $\mathcal{M}(#1, #2)$
+# ENormedAddMonoid (106): ENormedAddMonoid
+ENormedAddMonoid : "#1 is an extended normed additive monoid"
+# AddGroupSeminorm (106): AddGroupSeminorm
+AddGroupSeminorm : "additive group seminorm on #1"
+# Pointed (106)
+Pointed : "pointed type"
+# CategoryTheory.DifferentialObject (106): CategoryTheory.DifferentialObject: #1 is the shift grading; "graded by" does not parse
+CategoryTheory__DifferentialObject : "differential object in #2 over #1"
+# CategoryTheory.IsAddMonHom (106)
+CategoryTheory__IsAddMonHom : "#1 is an additive monoid morphism"
+# CategoryTheory.Square.X₄ (106): CategoryTheory.Square.X₄: the bottom-right object
+CategoryTheory__Square__X_u2084_ : "the bottom right object of #1"
+# IsPurelyInseparable (106): IsPurelyInseparable
+IsPurelyInseparable : "#2 is a purely inseparable extension of #1"
+# DistribMulActionHom (106)
+DistribMulActionHom : "equivariant additive homomorphism from #2 to #3" | $#2 \to_{#1}^{+} #3$
+# Set.piecewise (106): Set.piecewise s f g i: the value at i (#4) is left out
+Set__piecewise : "the piecewise function of #2 and #3 on #1"
+# ContinuousMulEquiv (106)
+ContinuousMulEquiv : "continuous multiplicative isomorphism from #1 to #2"
+# Submodule.IsTopCompl (106)
+Submodule__IsTopCompl : "#1 is a topological complement of #2"
+# CoalgCat (105): CoalgCat: category of R-coalgebras
+CoalgCat : "coalgebra category over #1"
+# CategoryTheory.Comma.fst (105)
+CategoryTheory__Comma__fst : "the first projection of #1 and #2"
+# CategoryTheory.InducedCategory (105): CategoryTheory.InducedCategory: category structure on C pulled back along F
+CategoryTheory__InducedCategory : "category induced by #2 in #1"
+# CategoryTheory.Quotient (105)
+CategoryTheory__Quotient : "quotient category by #1"
+# CategoryTheory.Pretriangulated.TriangleMorphism.hom₃ (105): CategoryTheory.Pretriangulated.TriangleMorphism.hom₃: the third morphism
+CategoryTheory__Pretriangulated__TriangleMorphism__hom_u2083_ : "the third morphism of #1" | $#1_{3}$
+# Cycle (105): Cycle: lists up to cyclic permutation
+Cycle : "cyclic list over #1"
+# HasInfs.infs (105): HasInfs.infs: pointwise infimum of sets
+HasInfs__infs : "the pointwise infimum of #1 and #2" | $#1 \barwedge #2$
+# Subgroup.IsComplement (105)
+Subgroup__IsComplement : "#1 and #2 are complementary"
+# IsPGroup (105): IsPGroup: "p-group" missing
+IsPGroup : "#2 is a primary group for #1"
+# CliffordAlgebra.ι (105): CliffordAlgebra.ι: canonical linear map M →ₗ CliffordAlgebra Q
+CliffordAlgebra___u3b9_ : "the canonical linear map into the Clifford algebra of #1" | $\iota_{#1}$
+# Matrix.PosSemidef (105): Matrix.PosSemidef: "positive semidefinite" does not parse; symbolic only
+Matrix__PosSemidef : $#1 \succeq 0$
+# RootPairing.coroot (105): RootPairing.coroot: family of coroots
+RootPairing__coroot : "the coroot embedding of #1"
+# MeasurableMul (105): MeasurableMul
+MeasurableMul : "#1 has a measurable multiplication"
+# IsAntichain (105): IsAntichain r s
+IsAntichain : "#2 is an antichain with respect to #1"
+# PrincipalSeg (105): PrincipalSeg r s: r ≺i s
+PrincipalSeg : "principal segment embedding from #1 to #2" | $#1 \prec_i #2$
+# Finset.Ioi (105): Finset.Ioi: (a, ∞) as a finset
+Finset__Ioi : $(#1, \infty)$
+# Perfection (105)
+Perfection : "perfection of #1 with respect to #2"
+# IsSimpleModule (105)
+IsSimpleModule : "#2 is a simple module over #1"
+# ContinuousAlgHom (105)
+ContinuousAlgHom : "continuous algebra homomorphism from #2 to #3" | $#2 \to_{A[#1]} #3$
+# SheafOfModules.free (104)
+SheafOfModules__free : "the free module sheaf on #1"
+# SemiRingCat (104)
+SemiRingCat : "semiring category" | $\mathbf{SemiRing}$
+# OrderMonoidHom (104): OrderMonoidHom: α →*o β
+OrderMonoidHom : "ordered monoid homomorphism from #1 to #2" | $#1 \to_{*o} #2$
+# toIocMod (104): toIocMod: reduce b into (a, a + p]; #1 is the proof 0 < p
+toIocMod : "the reduction of #3 relative to #2"
+# SSet.N (104): SSet.N: nondegenerate simplices
+SSet__N : "nondegenerate simplex of #1"
+# CategoryTheory.Bicategory.Adj.Hom.r (104)
+CategoryTheory__Bicategory__Adj__Hom__r : "the right adjoint of #1"
+# CategoryTheory.CatCommSq.iso (104): CatCommSq.iso: T ⋙ R ≅ L ⋙ B
+CategoryTheory__CatCommSq__iso : "the commutativity isomorphism of #1 and #4"
+# CategoryTheory.Limits.MulticospanIndex.right (104): CategoryTheory.Limits.MulticospanIndex.right: the right map J.R → C, applied
+CategoryTheory__Limits__MulticospanIndex__right : "the right object of #1 at #2"
+# CategoryTheory.MorphismProperty.op (104)
+CategoryTheory__MorphismProperty__op : "the opposite of #1" | $#1^{\mathrm{op}}$
+# CategoryTheory.Presieve.IsSheafFor (104)
+CategoryTheory__Presieve__IsSheafFor : "#1 is a sheaf for #2"
+# Affine.Triangle (104): Affine.Triangle k P
+Affine__Triangle : "triangle in #2 over #1"
+# LinearMap.toMatrix (104): LinearMap.toMatrix: linear maps ≃ matrices w.r.t. two bases
+LinearMap__toMatrix : "the matrix representation with respect to #1 and #2"
+# Finset.Ici (104): Finset.Ici: [a, ∞) as a finset
+Finset__Ici : $[#1, \infty)$
+# Transcendental (104)
+Transcendental : "#2 is transcendental over #1"
+# LocallyConvexSpace (104)
+LocallyConvexSpace : "#2 is a locally convex space over #1"
+# Valued (104)
+Valued : "#1 has a valuation with values in #2"
+# PartialHomeomorph (104): PartialHomeomorph X Y
+PartialHomeomorph : "partial homeomorphism from #1 to #2"
+# ComplexShape.Embedding.IsTruncLE (103)
+ComplexShape__Embedding__IsTruncLE : "#1 is closed under predecessor"
+# IsOrderedCancelMonoid (103)
+IsOrderedCancelMonoid : "#1 is an ordered cancellative monoid"
+# AlgebraicGeometry.IsAffineHom (103)
+AlgebraicGeometry__IsAffineHom : "#1 is affine"
+# SetRel.comp (103): SetRel.comp: composition in diagrammatic order
+SetRel__comp : "the composition of #1 and #2" | $#2 \circ #1$
+# CategoryTheory.Limits.IsInitial.to (103): CategoryTheory.Limits.IsInitial.to: the morphism out of the initial object
+CategoryTheory__Limits__IsInitial__to : "the morphism to #2 induced by #1"
+# CategoryTheory.FreeMonoidalCategory.tensor (103)
+CategoryTheory__FreeMonoidalCategory__tensor : "the tensor product of #1 and #2" | $#1 \otimes #2$
+# SemidirectProduct (103)
+SemidirectProduct : "semidirect product of #1 and #2" | $#1 \rtimes_{#3} #2$
+# FirstOrder.Language.Theory.Model (103): FirstOrder.Language.Theory.Model: notation M ⊨ T
+FirstOrder__Language__Theory__Model : "#1 is a model of #2" | $#1 \models #2$
+# ConditionallyCompleteLinearOrderBot (103): ConditionallyCompleteLinearOrderBot: Bot is the least element
+ConditionallyCompleteLinearOrderBot : "#1 is a conditionally complete linear order with a least element"
+# UniqueFactorizationMonoid.normalizedFactors (103)
+UniqueFactorizationMonoid__normalizedFactors : "the normalized factorization of #1"
+# ContinuousMap.Homotopy (103): ContinuousMap.Homotopy f₀ f₁
+ContinuousMap__Homotopy : "homotopy from #1 to #2"
+# CochainComplex.HomComplex.Cochain.comp (102)
+CochainComplex__HomComplex__Cochain__comp : "the composition of #1 with #2"
+# LinearOrderedAddCommMonoidWithTop (102): LinearOrderedAddCommMonoidWithTop: "linearly ordered"
+LinearOrderedAddCommMonoidWithTop : "#1 is a linearly ordered additive commutative monoid with top"
+# CategoryTheory.SimplicialObject.σ (102): SimplicialObject.σ: degeneracy maps
+CategoryTheory__SimplicialObject___u3c3_ : "the degeneracy map of #1 at #2" | $\sigma_{#2}$
+# HasSolidNorm (102): HasSolidNorm: the norm is solid
+HasSolidNorm : "#1 has a solid norm"
+# CategoryTheory.MorphismProperty.MapFactorizationData (102): MapFactorizationData: the two classes left out
+CategoryTheory__MorphismProperty__MapFactorizationData : "factorization of #3"
+# CategoryTheory.SmallObject.SuccStruct (102): CategoryTheory.SmallObject.SuccStruct: structure on a category, not of it
+CategoryTheory__SmallObject__SuccStruct : "successor structure on #1"
+# CategoryTheory.Functor.isoWhiskerLeft (102): CategoryTheory.Functor.isoWhiskerLeft: whiskering a natural isomorphism by F
+CategoryTheory__Functor__isoWhiskerLeft : "the left whiskering of #2 by #1"
+# Nat.Partrec.Code (102): Nat.Partrec.Code: codes for partial recursive functions
+Nat__Partrec__Code : "partial recursive code"
+# Equiv.Perm.cycleFactorsFinset (102)
+Equiv__Perm__cycleFactorsFinset : "the cycle decomposition of #1"
+# alternatingGroup (102)
+alternatingGroup : "the alternating group of #1" | $A_{#1}$
+# Finset.affineCombination (102): Finset.affineCombination: barycenter with weights over s
+Finset__affineCombination : "the affine combination of #3 over #2"
+# MeasureTheory.AddContent (102): AddContent G C
+MeasureTheory__AddContent : "additive content on #2 in #1"
+# Unitization.inr (101): Unitization.inr: the canonical inclusion A -> Unitization R A
+Unitization__inr : "the canonical image of #1"
+# CategoryTheory.ShortComplex.HomologyData.right (101): HomologyData.right: the right half of a homology data
+CategoryTheory__ShortComplex__HomologyData__right : "the right homology data of #1"
+# SSet.S (101): SSet.S: simplices of X
+SSet__S : "simplex of #1"
+# CategoryTheory.Limits.FormalCoproduct.I (101): CategoryTheory.Limits.FormalCoproduct.I: docstring
+CategoryTheory__Limits__FormalCoproduct__I : "index type of #1"
+# CategoryTheory.MonoidalCategory.DayConvolution (101): DayConvolution: "Day" missing
+CategoryTheory__MonoidalCategory__DayConvolution : "#1 and #2 have a convolution"
+# CategoryTheory.MonoidalPreadditive (101)
+CategoryTheory__MonoidalPreadditive : "#1 is a monoidal preadditive category"
+# CategoryTheory.Subobject.mk (101): CategoryTheory.Subobject.mk: the subobject given by a monomorphism
+CategoryTheory__Subobject__mk : "the subobject defined by #1"
+# Finset.inf' (101): Finset.inf': infimum over a nonempty finite set
+Finset__inf' : "the infimum of #3 over #1" | $\inf_{i \in #1} #3(i)$
+# Finset.image₂ (101): Finset.image₂: image of a binary function
+Finset__image_u2082_ : "the image of #2 and #3 under #1"
+# HasSups.sups (101): HasSups.sups: pointwise supremum of sets
+HasSups__sups : "the pointwise supremum of #1 and #2" | $#1 \veebar #2$
+# TypeVec.append1 (101): TypeVec.append1: extension by one type
+TypeVec__append1 : "the extension of #1 by #2" | $#1 ::: #2$
+# MeasureTheory.Measure.HaveLebesgueDecomposition (101): HaveLebesgueDecomposition μ ν
+MeasureTheory__Measure__HaveLebesgueDecomposition : "#1 has a Lebesgue decomposition with respect to #2"
+# Polynomial.Chebyshev.T (101)
+Polynomial__Chebyshev__T : "the Chebyshev polynomial of the first kind of degree #2 over #1" | $T_{#2}$
+# IsLinearTopology (101)
+IsLinearTopology : "#2 has a linear topology over #1"
+# RingCat.Hom.hom (100)
+RingCat__Hom__hom : "the underlying ring homomorphism of #1"
+# AddSubmonoid.map (100)
+AddSubmonoid__map : "the image of #2 under #1" | $#1(#2)$
+# Bipointed (100): Bipointed, Pointed: categories of (bi)pointed types; plural not parsed
+Bipointed : "bipointed type"
+# CategoryTheory.MorphismProperty.HasPullbacksAgainst (100)
+CategoryTheory__MorphismProperty__HasPullbacksAgainst : "#1 has pullbacks with respect to #2"
+# CategoryTheory.MorphismProperty.IsStableUnderBaseChangeAgainst (100)
+CategoryTheory__MorphismProperty__IsStableUnderBaseChangeAgainst : "#1 is stable under base change with respect to #2"
+# CategoryTheory.Presieve.FamilyOfElements (100)
+CategoryTheory__Presieve__FamilyOfElements : "family of #1 over #2"
+# vectorSpan (100): vectorSpan: submodule spanned by differences of points
+vectorSpan : "the vector span of #2 over #1"
+# LinearMap.BilinMap (100): LinearMap.BilinMap R M N: M →ₗ M →ₗ N
+LinearMap__BilinMap : "bilinear map from #2 to #3"
+# MeasureTheory.Measure.MutuallySingular (100): MeasureTheory.Measure.MutuallySingular: notation μ ⟂ₘ ν
+MeasureTheory__Measure__MutuallySingular : "#1 and #2 are mutually singular" | $#1 \perp_m #2$
+# FirstOrder.Language.Formula (100): FirstOrder.Language.Formula: formula with free variables in α
+FirstOrder__Language__Formula : "formula of #1 over #2"
+# AntisymmRel (100): AntisymmRel r a b ↔ r a b ∧ r b a
+AntisymmRel : "#2 and #3 are mutually related by #1"
+# Metric.cthickening (100): Metric.cthickening δ E
+Metric__cthickening : "the closed thickening of #2 by #1"
+
+# "X of #i and #j" -> "X from #i to #j" for morphism types (scripts/from-to-rule.py)
+BotHom : "bottom homomorphism from #1 to #2"
+BoundedOrderHom : "bounded order homomorphism from #1 to #2"
+TopHom : "top homomorphism from #1 to #2"
+SupBotHom : "supremum bottom homomorphism from #1 to #2"
+InfTopHom : "infimum top homomorphism from #1 to #2"
+MulSemiringActionHom : "multiplicative semiring action homomorphism from #2 to #3"
+MulDistribMulActionHom : "multiplicative distributive multiplicative action homomorphism from #2 to #3"
+sInfHom : "infimum homomorphism from #1 to #2"
+sSupHom : "supremum homomorphism from #1 to #2"
+CompleteLatticeHom : "complete lattice homomorphism from #1 to #2"
+OmegaCompletePartialOrder__ContinuousHom : "continuous homomorphism from #1 to #2"
+OrderAddMonoidIso : "order additive monoid isomorphism from #1 to #2"
+OrderMonoidWithZeroHom : "order monoid with zero homomorphism from #1 to #2"
+OrderRingIso : "order ring isomorphism from #1 to #2"
+StarRingEquiv : "star ring isomorphism from #1 to #2"
+NonUnitalStarRingHom : "non unital star ring homomorphism from #1 to #2"
+TypeCat__Hom : "homomorphism from #1 to #2"
+CategoryTheory__RightExactFunctor : "right exact functor from #1 to #2"
+CategoryTheory__ExactFunctor : "exact functor from #1 to #2"
+CategoryTheory__LeftExactFunctor : "left exact functor from #1 to #2"
+CategoryTheory__AdditiveFunctor : "additive functor from #1 to #2"
+CategoryTheory__PrelaxFunctor : "prelax functor from #1 to #2"
+ContinuousAddEquiv : "continuous additive equivalence from #1 to #2"
+SpectralMap : "spectral map from #1 to #2"
+LieModuleEquiv : "Lie module equivalence from #3 to #4"
+LieRinehartAlgebra__Hom : "homomorphism from #2 to #3"
+LocallyBoundedMap : "locally bounded map from #1 to #2"
+Dilation : "dilation from #1 to #2"
+DilationEquiv : "dilation equivalence from #1 to #2"
+CocompactMap : "cocompact map from #1 to #2"
+StarMulEquiv : "star multiplicative equivalence from #1 to #2"
+StarMonoidHom : "star monoid homomorphism from #1 to #2"
+Convexity__ConvexSpace__AffineMap : "affine map from #2 to #3"
+ContinuousMap__HomotopyEquiv : "homotopy equivalence from #1 to #2"
+CategoryTheory__EnrichedFunctor : "enriched functor from #2 to #3"
+CompletelyPositiveMap : "completely positive map from #1 to #2"
+PositiveContinuousLinearMap : "positive continuous linear map from #2 to #3"
+PEquiv : "equivalence from #1 to #2"
+CategoryTheory__MonoidalCategory__DayFunctor : "day functor from #1 to #2"
+Turing__PointedMap : "pointed map from #1 to #2"
+FirstOrder__Language__ElementaryEmbedding : "elementary embedding from #2 to #3"
+FirstOrder__Language__PartialEquiv : "partial equivalence from #2 to #3"
+Order__PartialIso : "partial isomorphism from #1 to #2"
+WittVector__IsocrystalEquiv : "isocrystal equivalence from #3 to #4"
+WittVector__IsocrystalHom : "isocrystal homomorphism from #3 to #4"
+ContinuousOpenMap : "continuous open map from #1 to #2"
+ContinuousOrderHom : "continuous order homomorphism from #1 to #2"
+HeytingHom : "Heyting homomorphism from #1 to #2"
