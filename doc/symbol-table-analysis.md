@@ -97,6 +97,20 @@ pattern task.
 | `#IMPLICIT`, `#NEGATION`, `#EXCLUDE` | not used (`#HIDE` and `#COERCION` instead) | `#NEGATION` for `¬ a ≤ b`-style readings is cheap; `#VERBAL` for predicates such as `Continuous` |
 | entries checked against a source text (`-godement` variants closest to Godement's sentences) | not done | the docstrings can play this role: choose the variant closest to the docstring |
 
+One more Godement feature matters for the languages.
+`godement-index/rocq/dkgf-fre/ChapterN.dkgf` gives, for some constants, a French
+phrase in Godement's own words ("#1 est une partie de #2"). Then
+`build-symboltables-fre.py` parses each phrase with the French grammar and puts
+its GF tree in place of the English primary form. The French readings then use
+these trees, and every other constant falls back to linearizing the English
+tree. Mathlib could use the same layout:
+
+* per-language override layers, such as `layers/fre.dkgf` and `layers/ger.dkgf`;
+* written by contributors in their own language;
+* accepted only if they parse and show the same arguments as the English entry.
+
+This fits the synoptic view's language columns.
+
 The other recent developments carry over directly:
 
 * `informal c : ...` lines in Lean, checked by the server's `/check-entries`
