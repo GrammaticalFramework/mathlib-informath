@@ -180,3 +180,71 @@ Each line below lists the work, then what it gains, then its size.
      the changed files.
    * The alternative is `informal c : ...` lines in Lean files, which the
      Lean server already checks.
+
+## 7. The overnight run (15–16 December)
+
+**Targets.** `scripts/layer-targets.py` lists the Mathlib definitions used in at
+least 100 statements whose entry was made from the name or missing. There are
+2,042, used in 1.32 million statements.
+
+**Method.** 16 agents worked on batches of about 128 constants, grouped by Mathlib
+area. Each wrote entries from the docstring and the Lean type, following
+`out/layer-work/BRIEF.md`, and `scripts/check-layer.py` checked every entry.
+
+**Outcome.**
+
+| decision | constants |
+|---|---:|
+| new entry | 1,511 |
+| kept, because the current entry is fine | 405 |
+| skipped, as technical | 24 |
+| failed, because no wording parses | 102 |
+
+The new entries are in `layers/revised.dkgf`, together with 48 rule-based
+"from #i to #j" entries (`scripts/from-to-rule.py`). Every one of the 1,559
+entries passes the checker. Old and new entries side by side are in
+`doc/revised-layer-diff.md`, and the agents' comments are in
+`layers/revised-notes.tsv`.
+
+* **Coverage.** The revised entries cover 36.4 % of all uses of constants in
+  Mathlib statements. 533 of them are for constants that had no entry.
+* **Formulas.** 460 of the new entries have a symbolic form.
+* **Corrections.** Many old entries were not just clumsy but wrong:
+  * `ENat`, `TopCat`, `SFinite` and `IsPGroup` meant the wrong thing.
+  * `ConvexOn`, `IntegrableOn`, `IsLocalization` and `DirectedOn` had their
+    arguments swapped.
+  * `Real.pi` read "the product".
+* **Not yet used.** The layer is not in build-index.py's `TABLES`. To use it,
+  put it after `definitions.dkgf` and before `mathlib.dkgf`.
+
+**What the grammar lacks.** The agents recorded 344 wanted words or
+constructions (280 distinct) in `layers/wanted-words.tsv`. The systematic gaps,
+roughly by impact:
+
+1. **Plurals inside an example.** "category of topological spaces", "set
+   of lower bounds" and "sheaf of modules" do not parse unless they are
+   lexicalized. All the bundled categories (`TopCat`, `GrpCat`, `ModuleCat`, ...)
+   suffer from this.
+2. **Hyphenated and compound adjectives:**
+   * non-unital, torsion-free, s-finite and σ-finite;
+   * second countable, strongly measurable, finitely generated and countably generated;
+   * C*-algebra, lax and oplax.
+3. **Prepositions:**
+   * along, within, away from and with values in;
+   * of weight, of arity, of class and of length;
+   * through.
+4. **Constructions:**
+   * the verb "act" (on, faithfully);
+   * "has no N";
+   * lists of three ("of #1, #2 and #3");
+   * kinds with three prepositional arguments;
+   * predicates with four places;
+   * apposition ("the variable #1", "fiber #1");
+   * "#X as a Y";
+   * a kind formed from a proposition (`IsInitial` and `IsTerminal` carry data);
+   * mass nouns without an article ("has compact support").
+5. **Parser differences.** `-parse-example` accepts some examples that symbol
+   tables reject, such as quantifiers and "with values in".
+
+Together these account for most of the 102 failures, and for many of the
+approximations recorded in the notes.
