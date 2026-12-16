@@ -63,6 +63,7 @@ CWD_TAGS = [
   (re.compile(r'^~/claude/(NavierStokesAndEuler|navier-stokes-informath)\b'), 'navier'),
   (re.compile(r'^~/claude/(mathlib-informath|mathlib4)\b'), 'mathlib'),
   (re.compile(r'^~/papers/mathlib\b'), 'paper'),
+  (re.compile(r'^~/claude/papers/mathlib\b'), 'paper'),     # where the paper is since December
 ]
 # Informath: a response in a labelled turn that touches Informath (or runs in
 # it) and no labelled path is "Informath work made for" that label.
@@ -70,8 +71,8 @@ INFORMATH = re.compile(r'claude/informath\b')
 INFORMATH_CWD = re.compile(r'^~/claude/informath\b')
 # Paths of other projects (godement-index, gf-rgl, ~/papers/<other>, ...): a
 # turn whose responses touch these more often than labelled paths is "other".
-OTHER_PROJECT = re.compile(r'(?:~|' + re.escape(HOME) + r')/(?:claude/(?!informath\b|mathlib-informath\b|mathlib4\b|grh-lean\b|riemann-hypothesis-original\b|NavierStokesAndEuler\b|navier-stokes-informath\b)[\w.-]+|papers/(?!mathlib\b)[\w.-]+)|godement-index')
-OTHER_CWD = re.compile(r'^~/(claude/(?!informath\b|mathlib-informath\b|mathlib4\b|grh-lean\b|riemann-hypothesis-original\b|NavierStokesAndEuler\b|navier-stokes-informath\b)[\w.-]+|papers/(?!mathlib\b))')
+OTHER_PROJECT = re.compile(r'(?:~|' + re.escape(HOME) + r')/(?:claude/(?!informath\b|mathlib-informath\b|mathlib4\b|grh-lean\b|riemann-hypothesis-original\b|NavierStokesAndEuler\b|navier-stokes-informath\b|papers/mathlib\b)[\w.-]+|papers/(?!mathlib\b)[\w.-]+)|godement-index')
+OTHER_CWD = re.compile(r'^~/(claude/(?!informath\b|mathlib-informath\b|mathlib4\b|grh-lean\b|riemann-hypothesis-original\b|NavierStokesAndEuler\b|navier-stokes-informath\b|papers/mathlib\b)[\w.-]+|papers/(?!mathlib\b))')
 # A session's primary label wins a turn in which it has any tags (as in the
 # Godement script). decf0e55 is the session that wrote the paper in
 # ~/papers/mathlib: its turns that touch the paper read mathlib-informath and
@@ -110,6 +111,10 @@ REPO = os.path.join(HOME, 'claude/mathlib-informath')
 OUT = sys.argv[1] if len(sys.argv) > 1 else None
 
 def ts(s): return datetime.datetime.fromisoformat(s.replace('Z', '+00:00')).timestamp()
+# EFFORT_SINCE=2026-12-07T17:36Z: only what happened after that time (to add to an earlier snapshot,
+# when the transcripts it was measured from are gone); a session's cost is then the growth of its
+# counter after that time
+SINCE = ts(os.environ['EFFORT_SINCE']) if os.environ.get('EFFORT_SINCE') else None
 def iso(t): return datetime.datetime.fromtimestamp(t, tz=datetime.timezone.utc).strftime('%Y-%m-%d %H:%M UTC') if t else None
 def tilde(p): return (p or '').replace(HOME, '~')
 EXCL_FROM = {s: ts(t) for s, t in EXCLUDE_MAIN_FROM.items()}
@@ -146,7 +151,7 @@ def load(f):
     except ValueError: continue
     tsv = e.get('timestamp'); t = ts(tsv) if tsv else None
     typ = e.get('type')
-    if typ == 'cost-state': costs.append(e.get('totalCostUSD') or 0); continue
+    if typ == 'cost-state': costs.append((t, e.get('totalCostUSD') or 0)); continue
     if typ == 'assistant':
       m = e.get('message', {}); mid = m.get('id') or e.get('uuid')
       if mid not in msgs:
@@ -162,7 +167,11 @@ def load(f):
       if h is not None: evs.append(('h', t, h))
       elif typ == 'system' and e.get('subtype') == 'compact_boundary': evs.append(('compact', t, None))
       elif t is not None: evs.append(('o', t, None))
-  return evs, msgs, (max(costs) if costs else None)
+  if SINCE is None:
+    return evs, msgs, (max(c for _, c in costs) if costs else None)
+  before = max([c for t, c in costs if t is not None and t < SINCE] or [0])
+  after = [c for t, c in costs if t is None or t >= SINCE]
+  return evs, msgs, (max(after) - before if after else (0 if costs else None))
 
 TOKK = {'input': 'input_tokens', 'output': 'output_tokens', 'cache_creation': 'cache_creation_input_tokens', 'cache_read': 'cache_read_input_tokens'}
 def tokens(u): return {k: u.get(v, 0) for k, v in TOKK.items()}
@@ -175,6 +184,7 @@ session_weight = collections.defaultdict(collections.Counter)   # session -> lab
 session_cost = {}
 
 def credit(L, msg, sess, sub_id=None):
+  if SINCE is not None and msg['t'] is not None and msg['t'] < SINCE: return
   R = results[L]; tk = tokens(msg['usage'])
   R['msgs'] += 1; R['tok'].update(tk); R['models'][msg['model'] or 'none'] += 1
   R['sessions'][sess] += 1
@@ -184,7 +194,7 @@ def credit(L, msg, sess, sub_id=None):
 def time_credit(evlabels, is_sub):
   prev = None
   for t, L in evlabels:
-    if t is None: continue
+    if t is None or (SINCE is not None and t < SINCE): continue
     R = results[L]
     R['first'] = t if R['first'] is None else min(R['first'], t)
     R['last'] = t if R['last'] is None else max(R['last'], t)

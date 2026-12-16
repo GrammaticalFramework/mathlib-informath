@@ -46,3 +46,36 @@ tokens, ≈ $15 (Nov 20 – 27, mostly in one session).
   Informath row is part of the totals; it is large for mathlib-informath
   because the project was started inside the Informath session, and Informath
   turns that did not touch mathlib-informath count as other work.
+
+## Update 2026-12-16
+
+The transcripts before 2026-11-15 have since been deleted by Claude Code (they
+are kept for 30 days), so the snapshot above cannot be measured again: the
+script now finds only part of it. The work after the snapshot is measured with
+`EFFORT_SINCE=2026-12-07T17:36Z python3 -I scripts/claude-effort.py`, which
+counts only the events after that time (and a session's cost as the growth of
+its counter after it), and added to the snapshot:
+
+| mathlib-informath | snapshot | after it (Dec 14 – 16) | together |
+|---|---|---|---|
+| days with activity | 22 | 3 | 25 |
+| subagents | 0 | 19 | 19 |
+| active hours, wall-clock | 26.4 | 6.6 | 33.0 |
+| agent-hours, subagents summed | 0 | 1.5 | 1.5 |
+| assistant messages | 2 345 | 994 | 3 339 |
+| output tokens | 2.0 M | 1.0 M | 3.0 M |
+| total tokens | 1 097 M | 145 M | 1 242 M |
+| of which Informath changes made for it | 295 M | 35 M | 330 M |
+| cost | ≈ $370 | ≈ $49 (estimated) | ≈ $420 |
+
+The work after the snapshot: the revised symbol table (layers/revised.dkgf),
+the synoptic view, the ranking by tree probability and the index rebuilt with
+it, and the paper's tables brought up to date (labelled mathlib-informath, as
+those turns mostly ran its scripts). Its main session had no cost counter
+yet, so its cost is estimated at the snapshot's cost per token
+($370 / 1 097 M). Of the 27 commits after the snapshot, 10 (Dec 7, 11, 12) are
+outside the available transcripts. navier-stokes: 3 messages more (Dec 13);
+riemann: none.
+
+The script also counts `~/claude/papers/mathlib`, where the paper is now, as
+"paper".
