@@ -265,9 +265,20 @@ def main():
     with open('layers/signatures.tsv', 'a', encoding='utf-8') as f:
         for r in core_sigs:
             f.write('%s\t%s\t%s\t%d\t%s\tcore\n' % r)
+    # the entry as shown: bare macros of the tables (\\SubtypeSet) as their formulas
+    macros = {}
+    for t in ('mathlib.dkgf', 'definitions.dkgf'):
+        if os.path.exists(t):
+            for l in open(t, encoding='utf-8'):
+                m = re.match(r'#MACRO \\newcommand\{(\\\w+)\}(?:\[(\d)\])?\{(.*)\}\s*$', l)
+                if m:
+                    macros[m.group(1)] = m.group(3)
+    for r in rows:
+        parts = [x.strip() for x in r[9].split(' | ')] if r[9] else []
+        r.append(' | '.join('$%s$' % macros[x] if x in macros else x for x in parts))
     with open('synopsis-data.js', 'w', encoding='utf-8') as f:
         f.write('// made by scripts/synopsis.py: rank, lean, dk, module, statement uses, value uses,\n'
-                '// signature, category, arguments, entry, source, mock-up, docstring\n')
+                '// signature, category, arguments, entry, source, mock-up, docstring, entry as shown\n')
         f.write('const REPO = %s;\nconst ROWS = [\n' % json.dumps(REPO))
         for r in rows:
             f.write(json.dumps(r, ensure_ascii=False) + ',\n')

@@ -2,6 +2,14 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mathlib's symbol table at a glance</title>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['$','$']] },
+  options: { ignoreHtmlClass: 'tex2jax_ignore', processHtmlClass: 'tex' },
+  startup: { typeset: false }
+};
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js"></script>
 <style>
  body{font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;margin:0 auto;max-width:1250px;padding:1.5rem;line-height:1.45;color:#222;background:#fff}
  header{border-bottom:1px solid #ddd;margin-bottom:1rem}
@@ -27,6 +35,8 @@
  .sig{font-family:ui-monospace,Menlo,monospace;font-size:.78em;color:#444;margin-top:.15rem;word-break:break-word}
  .doc{font-size:.8em;color:#777;margin-top:.15rem}
  .entry{font-family:ui-monospace,Menlo,monospace;font-size:.86em;word-break:break-word}
+ .entry .sep{color:#bbb;margin:0 .3rem}
+ .entry .tex{font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif}
  .entry.mock{color:#999;border:1px dashed #ccc;border-radius:3px;padding:.05rem .3rem;display:inline-block}
  .src{font-size:.72em;padding:0 .35rem;border-radius:3px;margin-top:.2rem;display:inline-block}
  .src.hand,.src.structure,.src.base{background:#e6f4ea;color:#1e6b34}
@@ -92,7 +102,7 @@ added to the lexicon. Accepted suggestions go to <code>layers/revised.dkgf</code
  <span class=count id=count></span>
 </div>
 <table class=syn><thead><tr><th>#</th><th>constant, signature</th><th>uses</th><th>English entry</th><th></th></tr></thead>
-<tbody id=list></tbody></table>
+<tbody id=list class=tex2jax_ignore></tbody></table>
 <div class=pages id=pages></div>
 <script src="synopsis-data.js"></script>
 <script>
@@ -124,8 +134,13 @@ function filter() {
   });
   page = 0; render();
 }
+// the parts of an entry: words as written, formulas typeset, #1 #2 as the argument slots
+function shownEntry(e) {
+  return e.split(' | ').map(p => /^\$.*\$$/.test(p)
+    ? `<span class=tex>${esc(p.replace(/#(\d)/g, '\\#$1'))}</span>` : esc(p)).join('<span class=sep>|</span>');
+}
 function row(r) {
-  const entry = r[9] ? `<div class=entry>${esc(r[9])}</div>`
+  const entry = r[9] ? `<div class=entry>${shownEntry(r[13] || r[9])}</div>`
                      : r[11] ? `<div class="entry mock" title="mock-up: replace the words in <...>">${esc(r[11])}</div>` : '';
   return `<tr id="r${r[0]}"><td class=rank>${r[0]}</td>
    <td><a class=name href="${link(r)}" target=_blank>${esc(r[1])}</a><span class="k ${r[7]}">${
@@ -138,9 +153,15 @@ function row(r) {
 function render() {
   const n = shown.length, pages = Math.max(1, Math.ceil(n / PER));
   $('count').textContent = n.toLocaleString() + ' constants';
+  if (window.MathJax && MathJax.typesetClear) MathJax.typesetClear([$('list')]);
   $('list').innerHTML = shown.slice(page * PER, (page + 1) * PER).map(row).join('');
+  typeset();
   $('pages').innerHTML = `<button ${page ? '' : 'disabled'} onclick="go(-1)">&lsaquo; previous</button>
     page ${page + 1} of ${pages} <button ${page + 1 < pages ? '' : 'disabled'} onclick="go(1)">next &rsaquo;</button>`;
+}
+function typeset() {
+  if (window.MathJax && MathJax.typesetPromise) MathJax.typesetPromise([$('list')]).catch(() => {});
+  else setTimeout(typeset, 300);     // MathJax is loaded asynchronously
 }
 function go(d) { page += d; render(); window.scrollTo(0, $('list').offsetTop - 80); }
 function edit(rank) {
