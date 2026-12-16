@@ -24,9 +24,9 @@ ContinuousLinearMap	ContinuousLinearMap	6364	new	was: "continuous linear map of 
 ENat	ENat	6167	new	extended natural numbers (the current "natural number" is wrong)
 CategoryTheory__Iso__inv	CategoryTheory.Iso.inv	5919	new	symbolic added
 Opposite__op	Opposite.op	5776	new	from the docstring
-Matrix	Matrix	5611	new	
+Matrix	Matrix	5611	new	matrix over #3 with rows indexed by #1 and columns indexed by #2 still fails; "matrix with entries in #3" parses but is no better
 CategoryTheory__Limits__HasZeroMorphisms	CategoryTheory.Limits.HasZeroMorphisms	5585	keep	
-IsScalarTower	IsScalarTower	5305	new	#1, #2 and #3 form a scalar tower does not parse
+IsScalarTower	IsScalarTower	5305	new	want "#1, #2 and #3 form a scalar tower"; round-1 workaround "#3 is a scalar tower over #1 and #2" (still parses) not repeated
 CategoryTheory__MonoidalCategory	CategoryTheory.MonoidalCategory	5251	keep	
 NNReal	NNReal	4939	new	from the docstring
 TopCat__carrier	TopCat.carrier	4886	new	was: "carrier of #1"
@@ -34,7 +34,7 @@ WithTop	WithTop	4813	new	as WithBot
 Norm__norm	Norm.norm	4721	keep	the norm of #1 | $\| #1 \|$
 AddMonoid	AddMonoid	4616	new	
 AlgebraicGeometry__Scheme	AlgebraicGeometry.Scheme	4452	keep	scheme is right
-CategoryTheory__MorphismProperty	CategoryTheory.MorphismProperty	4343	keep	fine; "class of morphisms of #1" needs bare plural in a Kind, which does not parse
+CategoryTheory__MorphismProperty	CategoryTheory.MorphismProperty	4343	new	the wanted entry of round 1, parsing after the grammar round
 InnerProductSpace	InnerProductSpace	4317	new	InnerProductSpace
 CategoryTheory__Functor__id	CategoryTheory.Functor.id	4316	new	identity functor
 FunLike	FunLike	4184	skip	typeclass infrastructure for coercion to functions
@@ -49,18 +49,18 @@ CategoryTheory__ConcreteCategory__hom	CategoryTheory.ConcreteCategory.hom	3780	n
 CategoryTheory__MonoidalCategoryStruct__tensorObj	CategoryTheory.MonoidalCategoryStruct.tensorObj	3686	new	
 Set__range	Set.range	3654	new	add the standard notation
 SimplexCategory	SimplexCategory	3559	new	add the standard symbol
-TopCat	TopCat	3555	new	category of topological spaces does not parse; object reading, as X : TopCat is the common use
+TopCat	TopCat	3555	new	the wanted entry of round 1, parsing after the grammar round
 CategoryTheory__Discrete	CategoryTheory.Discrete	3518	new	type promoted to a discrete category
 SeminormedAddCommGroup	SeminormedAddCommGroup	3471	keep	house style
 ContinuousMap	ContinuousMap	3445	new	was: "continuous map of #1 and #2"
-ModelWithCorners	ModelWithCorners	3436	new	model with corners only parses as singular "model with corner"
-ChartedSpace	ChartedSpace	3348	new	modelled on missing
+ModelWithCorners	ModelWithCorners	3436	new	the wanted entry of round 1, parsing after the grammar round
+ChartedSpace	ChartedSpace	3348	new	the wanted entry of round 1, parsing after the grammar round
 Algebra__algebraMap	Algebra.algebraMap	3271	new	the structure map R ->+* A
 TensorProduct	TensorProduct	3263	new	
 CompleteSpace	CompleteSpace	3096	keep	#1 is a complete space
 Cardinal	Cardinal	3074	keep	
 CategoryTheory__Abelian	CategoryTheory.Abelian	2944	new	from the docstring
-SMulCommClass	SMulCommClass	2919	new	drops #3; "the actions of #1 and #2 on #3 commute" does not parse
+SMulCommClass	SMulCommClass	2919	new	the actions of #1 and #2 on #3 commute fails: no three-place verb; "#1 is compatible with #2 on #3" parses but means a scalar tower
 IsStrictOrderedRing	IsStrictOrderedRing	2908	new	
 CategoryTheory__Bicategory	CategoryTheory.Bicategory	2858	keep	good
 ComplexShape	ComplexShape	2796	new	
@@ -69,10 +69,10 @@ AlgebraicGeometry__PresheafedSpace__carrier	AlgebraicGeometry.PresheafedSpace.ca
 TopologicalSpace__Opens	TopologicalSpace.Opens	2729	new	was: "open of #1"
 UniformSpace	UniformSpace	2650	keep	#1 is a uniform space
 Equiv__symm	Equiv.symm	2626	new	
-HomologicalComplex	HomologicalComplex	2616	new	with shape #2 and "of shape #2" do not parse
+HomologicalComplex	HomologicalComplex	2616	new	the wanted entry of round 1, parsing after the grammar round
 CategoryTheory__GrothendieckTopology	CategoryTheory.GrothendieckTopology	2615	new	
 CategoryTheory__HasShift	CategoryTheory.HasShift	2525	new	
-ModuleCat	ModuleCat	2463	new	module category also means something else; "category of modules over #1" does not parse (plural)
+ModuleCat	ModuleCat	2463	new	the wanted entry of round 1, parsing after the grammar round
 MvPolynomial	MvPolynomial	2430	new	variables indexed by σ, coefficients in R
 LieRing	LieRing	2402	keep	#1 is a Lie ring
 Nontrivial	Nontrivial	2349	keep	good
@@ -80,7 +80,7 @@ StarRing	StarRing	2337	keep	#1 is a star ring is right
 SSet	SSet	2320	new	the current "set" is wrong
 FiniteDimensional	FiniteDimensional	2271	new	
 CategoryTheory__Limits__HasZeroObject	CategoryTheory.Limits.HasZeroObject	2270	new	docstring "has a zero object"
-MeasureTheory__ae	MeasureTheory.ae	2265	failed	tried "the almost everywhere filter of #1", "the conull filter of #1", "the filter of #1 almost everywhere"; only the adverb almost_everywhere exists
+MeasureTheory__ae	MeasureTheory.ae	2265	new	co-null sets = sets of full measure; uses the new plural-in-noun rule
 MeasurableSet	MeasurableSet	2247	keep	fine
 HomologicalComplex__X	HomologicalComplex.X	2232	new	
 AddTorsor	AddTorsor	2211	new	
@@ -102,17 +102,17 @@ Disjoint	Disjoint	1878	new	symmetric
 ComplexShape__up	ComplexShape.up	1816	new	cohomological: d from i to i+1
 CategoryTheory__Presheaf__IsSheaf	CategoryTheory.Presheaf.IsSheaf	1811	new	
 SummationFilter__unconditional	SummationFilter.unconditional	1806	new	was: None
-FirstOrder__Language	FirstOrder.Language	1781	keep	language fine; "first-order language" does not parse
+FirstOrder__Language	FirstOrder.Language	1781	new	the wanted entry of round 1, parsing after the grammar round
 MulOpposite	MulOpposite	1757	keep	already has verbal and $^{mop}$
 CategoryTheory__IsIso	CategoryTheory.IsIso	1755	new	article fixed
 Ordinal	Ordinal	1745	keep	
 NonUnitalNonAssocSemiring	NonUnitalNonAssocSemiring	1744	new	
-CategoryTheory__ObjectProperty	CategoryTheory.ObjectProperty	1742	keep	fine; "property of objects of #1" does not parse (bare plural)
+CategoryTheory__ObjectProperty	CategoryTheory.ObjectProperty	1742	new	the wanted entry of round 1, parsing after the grammar round
 MulEquiv	MulEquiv	1730	new	
 AddZeroClass	AddZeroClass	1727	new	0 is a two-sided identity; parallels MulOneClass = unital magma
 NormedField	NormedField	1706	keep	#1 is a normed field
-WithBot	WithBot	1700	new	extension of #1 by a bottom element does not parse; word order awkward
-T2Space	T2Space	1691	new	was: "#1 is a space"
+WithBot	WithBot	1700	new	extension of #1 by a bottom element still fails
+T2Space	T2Space	1691	new	the wanted entry of round 1, parsing after the grammar round
 CategoryTheory__ObjectProperty__FullSubcategory__obj	CategoryTheory.ObjectProperty.FullSubcategory.obj	1684	new	
 HVAdd__hVAdd	HVAdd.hVAdd	1670	keep	the sum of #1 and #2 with $+_v$
 Subalgebra	Subalgebra	1660	new	Subalgebra R A
@@ -135,9 +135,9 @@ OrderTopology	OrderTopology	1521	new	was: "#1 is a order topology"
 Equiv__Perm	Equiv.Perm	1520	keep	fine
 CategoryTheory__CartesianMonoidalCategory	CategoryTheory.CartesianMonoidalCategory	1500	keep	
 PseudoEMetricSpace	PseudoEMetricSpace	1489	new	was: "#1 is a pseudo metric space"
-CategoryTheory__Sheaf	CategoryTheory.Sheaf	1488	new	with values in #2 fails; "sheaf of #2" as in "sheaf of abelian groups"
+CategoryTheory__Sheaf	CategoryTheory.Sheaf	1488	new	the wanted entry of round 1, parsing after the grammar round
 CategoryTheory__Functor__const	CategoryTheory.Functor.const	1475	new	X maps to the constant functor J => C
-Real__pi	Real.pi	1472	new	current "the product" was wrong; no word for pi, symbol only
+Real__pi	Real.pi	1472	new	no word for pi; symbol only
 RingEquiv	RingEquiv	1469	new	
 CompleteLattice	CompleteLattice	1467	keep	fine
 CommRingCat__carrier	CommRingCat.carrier	1467	new	
@@ -147,20 +147,20 @@ AlgebraicGeometry__Scheme__Opens	AlgebraicGeometry.Scheme.Opens	1429	new
 Matroid	Matroid	1427	new	a matroid on a ground type
 Monotone	Monotone	1408	keep	fine
 CategoryTheory__Equivalence__functor	CategoryTheory.Equivalence.functor	1400	new	forward direction
-CategoryTheory__Cat	CategoryTheory.Cat	1390	new	category of categories does not parse; elements are categories
+CategoryTheory__Cat	CategoryTheory.Cat	1390	new	the wanted entry of round 1, parsing after the grammar round
 ContinuousOn	ContinuousOn	1387	keep	lexicon "#1 is continuous on #2"
 CategoryTheory__ShortComplex__X_u2082_	CategoryTheory.ShortComplex.X₂	1373	new	
 abs	abs	1368	keep	the absolute value of #1 with symbol
 CategoryTheory__BraidedCategory	CategoryTheory.BraidedCategory	1349	new	docstring "braided monoidal category"
 CategoryTheory__Limits__IsLimit	CategoryTheory.Limits.IsLimit	1341	new	data making a cone a limit
-ContinuousSMul	ContinuousSMul	1322	new	acts continuously on missing
-ContinuousConstSMul	ContinuousConstSMul	1315	new	acts missing
+ContinuousSMul	ContinuousSMul	1322	new	#1 acts continuously on #2 fails: no adverb on a verb (act exists, "#1 acts on #2" parses)
+ContinuousConstSMul	ContinuousConstSMul	1315	new	acts continuously on fails: adverbs modify only adjectives, not verbs
 NormedAlgebra	NormedAlgebra	1315	new	NormedAlgebra
 OrderIso	OrderIso	1294	new	α ≃o β
 Rep	Rep	1292	new	
 OrderDual	OrderDual	1288	keep	fine, with notation
 AlgebraicGeometry__PresheafedSpace__presheaf	AlgebraicGeometry.PresheafedSpace.presheaf	1287	new	was: "the presheaf of #1"
-VAdd	VAdd	1281	new	notation class for +ᵥ
+VAdd	VAdd	1281	new	#1 acts additively on #2 fails: no adverb on a verb
 MeasureTheory__MeasureSpace__volume	MeasureTheory.MeasureSpace.volume	1275	keep	the volume is fine
 ModuleCat__carrier	ModuleCat.carrier	1274	new	
 CategoryTheory__Limits__parallelPair	CategoryTheory.Limits.parallelPair	1267	keep	
@@ -174,7 +174,7 @@ Multiplicative	Multiplicative	1228	new	type synonym with multiplicative structur
 ContinuousMultilinearMap	ContinuousMultilinearMap	1193	new	was: "continuous multilinear map of #2 and #3"
 AlgebraicGeometry__PresheafedSpace__Hom__base	AlgebraicGeometry.PresheafedSpace.Hom.base	1191	new	was: "the base of #1"
 CategoryTheory__Equivalence__inverse	CategoryTheory.Equivalence.inverse	1190	new	backward direction is a functor
-CharZero	CharZero	1189	new	symbolic only: the verbal "#1 has the characteristic zero" parses only with characteristic_Adj zero_Noun
+CharZero	CharZero	1189	new	new adjective of_characteristic_zero
 Prefunctor__map	Prefunctor.map	1189	new	action on arrows
 LinearMap__comp	LinearMap.comp	1185	new	
 Function__Embedding	Function.Embedding	1181	new	
@@ -187,31 +187,31 @@ FirstOrder__Language__Structure	FirstOrder.Language.Structure	1160	new	M is an L
 CategoryTheory__Limits__Cone	CategoryTheory.Limits.Cone	1157	keep	current entry "cone of #1" is fine
 CategoryTheory__SmallCategory	CategoryTheory.SmallCategory	1145	new	from the docstring
 NonAssocSemiring	NonAssocSemiring	1144	new	
-Module__Finite	Module.Finite	1144	new	finite = finitely generated as a module; "finitely generated" missing
+Module__Finite	Module.Finite	1144	new	the wanted entry of round 1, parsing after the grammar round
 CategoryTheory__ShortComplex__X_u2083_	CategoryTheory.ShortComplex.X₃	1134	new	
-AddAction	AddAction	1133	new	AddAction G P
+AddAction	AddAction	1133	new	#1 acts additively on #2 fails: no adverb on a verb
 CategoryTheory__ShortComplex__X_u2081_	CategoryTheory.ShortComplex.X₁	1129	new	
 CategoryTheory__Pretriangulated	CategoryTheory.Pretriangulated	1125	keep	current "#1 is pretriangulated" is right
 Valuation	Valuation	1113	new	with values in fails after "on"; from/to used
 LieRingModule	LieRingModule	1099	new	
-modelWithCornersSelf	modelWithCornersSelf	1098	new	𝓘(𝕜, E)
-MeasureTheory__AEEqFun	MeasureTheory.AEEqFun	1092	new	almost everywhere equivalence class does not parse
+modelWithCornersSelf	modelWithCornersSelf	1098	new	the wanted entry of round 1, parsing after the grammar round
+MeasureTheory__AEEqFun	MeasureTheory.AEEqFun	1092	new	plural inside noun; measure #3 only in the symbolic form
 AffineSubspace	AffineSubspace	1084	new	
-Bundle__TotalSpace	Bundle.TotalSpace	1084	keep	current "total space of #1 and #2" kept; "total space of #2 with fiber #1" does not parse (with + noun + name)
+Bundle__TotalSpace	Bundle.TotalSpace	1084	new	the wanted entry of round 1, parsing after the grammar round
 SimpleGraph__Walk	SimpleGraph.Walk	1082	new	walks from u to v (the graph is inferred)
 Star__star	Star.star	1078	new	e.g. complex conjugate
 WithTop__some	WithTop.some	1075	new	
 CategoryTheory__Arrow	CategoryTheory.Arrow	1073	new	from the docstring
-SecondCountableTopology	SecondCountableTopology	1065	new	was: "#1 is a second countable topology"
+SecondCountableTopology	SecondCountableTopology	1065	new	new adjective second-countable
 CategoryTheory__Adjunction	CategoryTheory.Adjunction	1055	new	from the docstring
 IsFractionRing	IsFractionRing	1054	new	was: None
-DistribMulAction	DistribMulAction	1045	new	#1 acts on #2 does not parse (no verb act)
+DistribMulAction	DistribMulAction	1045	new	#1 acts distributively on #2 fails: no adverb on verbs
 Homeomorph	Homeomorph	1013	new	was: "homeomorphism of #1 and #2"
 RootPairing	RootPairing	1013	new	
 CategoryTheory__Limits__pullback	CategoryTheory.Limits.pullback	1007	keep	
 CategoryTheory__ObjectProperty__FullSubcategory	CategoryTheory.ObjectProperty.FullSubcategory	1006	new	
-AddCommGrpCat	AddCommGrpCat	988	new	
-nonZeroDivisors	nonZeroDivisors	981	new	non-zero-divisors (plural) does not parse; Mathlib notation M^0
+AddCommGrpCat	AddCommGrpCat	988	new	the wanted entry of round 1, parsing after the grammar round
+nonZeroDivisors	nonZeroDivisors	981	new	the wanted entry of round 1, parsing after the grammar round
 PowerSeries	PowerSeries	981	new	was: "power series of #1"
 Polynomial__C	Polynomial.C	969	new	
 CategoryTheory__Bundled___u3b1_	CategoryTheory.Bundled.α	952	new	underlying type of a bundled structure
@@ -244,7 +244,7 @@ Set__iInter	Set.iInter	868	keep	fine
 Subring	Subring	868	keep	subring of #1 is right
 CategoryTheory__MonoidalCategoryStruct__whiskerLeft	CategoryTheory.MonoidalCategoryStruct.whiskerLeft	865	new	
 CompactSpace	CompactSpace	863	keep	#1 is a compact space
-CategoryTheory__ComposableArrows	CategoryTheory.ComposableArrows	863	new	functors [n] -> C; "chain/sequence of length #2 in #1" do not parse; symbol only
+CategoryTheory__ComposableArrows	CategoryTheory.ComposableArrows	863	new	plural inside noun + of length now parse
 InfSet__sInf	InfSet.sInf	859	new	reworded from the name-based entry
 Inner__inner	Inner.inner	859	new	Inner.inner
 UpperHalfPlane	UpperHalfPlane	859	keep	upper half plane | $\mathbb{H}$
@@ -252,11 +252,11 @@ DFinsupp	DFinsupp	852	new	dependent functions with finite support, Π₀ i, β i
 CategoryTheory__Discrete__functor	CategoryTheory.Discrete.functor	850	new	functor Discrete I => C from a function
 Module__End	Module.End	848	new	
 CategoryTheory__CostructuredArrow	CategoryTheory.CostructuredArrow	846	new	from the docstring
-Polynomial__natDegree	Polynomial.natDegree	841	keep	the natural degree of #1; "the degree of #1 as a natural number" does not parse
+Polynomial__natDegree	Polynomial.natDegree	841	new	the degree of #1 as a natural number needs "X as a Y" (not available)
 SuccOrder	SuccOrder	838	keep	fine
 Unique	Unique	833	new	from the docstring
 Rep__V	Rep.V	829	new	
-Quiver__Hom__unop	Quiver.Hom.unop	828	keep	the unopposite of #1 does not parse; current "the opposite of #1" is acceptable
+Quiver__Hom__unop	Quiver.Hom.unop	828	new	the wanted entry of round 1, parsing after the grammar round
 Finset__Nonempty	Finset.Nonempty	825	keep	current "#1 is nonempty" is right
 NumberField	NumberField	820	keep	fine
 AffineMap	AffineMap	815	new	
@@ -268,7 +268,7 @@ StarOrderedRing	StarOrderedRing	803	keep	#1 is a star ordered ring is right
 CategoryTheory__Limits__WalkingCospan	CategoryTheory.Limits.WalkingCospan	801	keep	Mathlib term of art
 CategoryTheory__Limits__pair	CategoryTheory.Limits.pair	800	new	the diagram on the walking pair
 HomologicalComplex__Hom__f	HomologicalComplex.Hom.f	799	new	
-WithZero	WithZero	798	new	#1 with zero and "extension of #1 by zero" do not parse; weak verbal, symbolic added
+WithZero	WithZero	798	new	#1 with zero adjoined, "#1 with zero", "extension of #1 by zero" still fail
 MonoidAlgebra	MonoidAlgebra	796	new	R[M]
 LinearOrderedCommGroupWithZero	LinearOrderedCommGroupWithZero	795	new	linearly ordered
 CategoryTheory__InducedCategory__Hom__hom	CategoryTheory.InducedCategory.Hom.hom	791	new	docstring
@@ -285,7 +285,7 @@ LocallyFiniteOrder	LocallyFiniteOrder	768	keep	fine
 CategoryTheory__Comma	CategoryTheory.Comma	768	new	from the docstring
 AddCommGrpCat__carrier	AddCommGrpCat.carrier	763	new	
 WellFoundedLT	WellFoundedLT	757	new	
-MeasureTheory__AEStronglyMeasurable	MeasureTheory.AEStronglyMeasurable	755	failed	#1 is almost everywhere strongly measurable (with respect to #2): no strongly_measurable; "almost everywhere measurable" parses but is weaker
+MeasureTheory__AEStronglyMeasurable	MeasureTheory.AEStronglyMeasurable	755	new	the wanted entry of round 1, parsing after the grammar round
 AddLeftMono	AddLeftMono	753	new	
 CategoryTheory__PreZeroHypercover__X	CategoryTheory.PreZeroHypercover.X	747	new	
 CategoryTheory__Functor__PreservesZeroMorphisms	CategoryTheory.Functor.PreservesZeroMorphisms	745	keep	current entry "#1 preserves zero morphisms" is fine
@@ -301,16 +301,16 @@ CategoryTheory__ShortComplex__f	CategoryTheory.ShortComplex.f	714	new
 CategoryTheory__Functor__IsLocalization	CategoryTheory.Functor.IsLocalization	709	new	L is a localization functor for W
 IsOrderedMonoid	IsOrderedMonoid	707	new	
 QuadraticForm	QuadraticForm	707	new	
-AlgebraicGeometry__IsOpenImmersion	AlgebraicGeometry.IsOpenImmersion	707	new	
+AlgebraicGeometry__IsOpenImmersion	AlgebraicGeometry.IsOpenImmersion	707	new	the wanted entry of round 1, parsing after the grammar round
 Lex	Lex	705	new	
 SSet__stdSimplex	SSet.stdSimplex	704	new	the functor n |-> Delta[n]
 CategoryTheory__Limits__cospan	CategoryTheory.Limits.cospan	703	keep	
-FiberBundle	FiberBundle	702	keep	#2 is a fiber bundle; "with fiber #1" does not parse
-Module__IsTorsionFree	Module.IsTorsionFree	701	failed	tried "#2 is torsion-free", "#2 is torsion free"; no adjective
+FiberBundle	FiberBundle	702	new	the wanted entry of round 1, parsing after the grammar round
+Module__IsTorsionFree	Module.IsTorsionFree	701	new	the wanted entry of round 1, parsing after the grammar round
 SeminormedRing	SeminormedRing	700	keep	good
 Archimedean	Archimedean	699	new	adjective
 SetRel	SetRel	699	new	from the docstring
-MeasureTheory__Measure__map	MeasureTheory.Measure.map	698	new	pushforward of a measure
+MeasureTheory__Measure__map	MeasureTheory.Measure.map	698	new	the wanted entry of round 1, parsing after the grammar round
 TangentSpace	TangentSpace	697	new	was: "tangent space of #1 and #2"
 Summable	Summable	695	new	was: "#1 is summable with respect to #2"
 NumberField__InfinitePlace	NumberField.InfinitePlace	694	keep	fine
@@ -324,19 +324,19 @@ CategoryTheory__Mon	CategoryTheory.Mon	681	new
 ModuleCat__of	ModuleCat.of	680	new	the bundled object
 Invertible	Invertible	678	keep	
 CategoryTheory__ConcreteCategory	CategoryTheory.ConcreteCategory	676	new	current had #2 instead of #1
-NonAssocRing	NonAssocRing	675	new	
-Metric__closedBall	Metric.closedBall	670	new	symbolic only, like Metric.ball in mathlib.dkgf; "with centre #1 and radius #2" does not parse
+NonAssocRing	NonAssocRing	675	new	the wanted entry of round 1, parsing after the grammar round
+Metric__closedBall	Metric.closedBall	670	new	new preps with_centre, with_radius; "and radius" does not parse
 HahnSeries	HahnSeries	668	new	was: "Hahn series of #1 and #2"
 CategoryTheory__eqToHom	CategoryTheory.eqToHom	660	new	morphism X -> Y from a proof of X = Y
 PrimeSpectrum	PrimeSpectrum	659	new	was: "prime spectrum of #1"
 CategoryTheory__Sieve	CategoryTheory.Sieve	658	new	
 Subsemiring	Subsemiring	657	keep	subsemiring of #1 is right
-NoZeroDivisors	NoZeroDivisors	655	failed	tried "#1 has no zero divisors", "#1 has no zero divisor", "#1 does not have a zero divisor", "#1 is free of zero divisors", "#1 is without zero divisors": no determiner "no"
+NoZeroDivisors	NoZeroDivisors	655	failed	needs determiner "no" ("#1 has no zero divisors"), which is not planned; "#1 is a domain" parses but is wrong
 Ideal__map	Ideal.map	654	new	was: "the map of #1 and #2"
 ContinuousAt	ContinuousAt	653	keep	lexicon "#1 is continuous at #2"
 BoundedContinuousFunction	BoundedContinuousFunction	650	new	was: "bounded continuous function of #1 and #2"
 IsEmpty	IsEmpty	649	keep	good
-CategoryTheory__MonoidalCategoryStruct__associator	CategoryTheory.MonoidalCategoryStruct.associator	646	new	α_ X Y Z
+CategoryTheory__MonoidalCategoryStruct__associator	CategoryTheory.MonoidalCategoryStruct.associator	646	new	want "the associator of #1, #2 and #3" | $\alpha_{#1, #2, #3}$; round-1 workaround "of #1 and #2 and #3"
 CategoryTheory__Presieve	CategoryTheory.Presieve	644	new	
 NonUnitalRing	NonUnitalRing	642	keep	#1 is a non unital ring is right
 CategoryTheory__Limits__HasPullbacks	CategoryTheory.Limits.HasPullbacks	642	keep	
@@ -344,10 +344,10 @@ NNRat	NNRat	641	keep	already verbal + symbol
 RingHom__comp	RingHom.comp	639	new	
 TopologicalSpace__Opens__map	TopologicalSpace.Opens.map	638	new	was: "the map of #1"
 IsTopologicalRing	IsTopologicalRing	635	keep	
-CharP	CharP	634	new	CharP R p
+CharP	CharP	634	new	#1 is of characteristic #2 (BRIEF2) parses only as Adv2, which the checker rejects as first variant; kept as a synonym
 NonUnitalNonAssocRing	NonUnitalNonAssocRing	632	new	
 CategoryTheory__MonoidalCategoryStruct__tensorHom	CategoryTheory.MonoidalCategoryStruct.tensorHom	628	new	
-Filter__HasBasis	Filter.HasBasis	627	new	the index predicate p is left out
+Filter__HasBasis	Filter.HasBasis	627	new	no three-place have-construction ("indexed by #2")
 CategoryTheory__Bicategory__whiskerLeft	CategoryTheory.Bicategory.whiskerLeft	624	new	from the docstring
 ModelProd	ModelProd	623	new	same as H x H'
 Module__Free	Module.Free	621	new	
@@ -365,7 +365,7 @@ LinearMap__BilinForm	LinearMap.BilinForm	602	new
 GradedRing	GradedRing	602	new	#1 is the family of submodules
 ComplexShape__Rel	ComplexShape.Rel	601	new	
 HomologicalComplex__d	HomologicalComplex.d	601	new	
-BoxIntegral__Box	BoxIntegral.Box	601	failed	no word "box": tried "box in #1", "rectangular box indexed by #1", "box of #1"
+BoxIntegral__Box	BoxIntegral.Box	601	new	the wanted entry of round 1, parsing after the grammar round
 FormalMultilinearSeries	FormalMultilinearSeries	599	new	from E to F
 LieModule	LieModule	598	new	
 ConditionallyCompleteLinearOrder	ConditionallyCompleteLinearOrder	597	keep	fine
@@ -378,22 +378,22 @@ CategoryTheory__LocallySmall	CategoryTheory.LocallySmall	586	keep	current entry 
 CategoryTheory__Over__left	CategoryTheory.Over.left	586	new	from the docstring
 CategoryTheory__StructuredArrow	CategoryTheory.StructuredArrow	585	new	from the docstring
 ComplexShape__Embedding	ComplexShape.Embedding	583	new	
-MeasureTheory__VectorMeasure	MeasureTheory.VectorMeasure	577	new	M-valued σ-additive function ("with values in" does not parse)
+MeasureTheory__VectorMeasure	MeasureTheory.VectorMeasure	577	new	the wanted entry of round 1, parsing after the grammar round
 Function__onFun	Function.onFun	574	new	symbolic only; no verbal reading for "f on g"
 Additive	Additive	573	new	type synonym with additive structure
 TopCat__Presheaf	TopCat.Presheaf	569	new	was: "presheaf of #1 and #2"
-Affine__Simplex	Affine.Simplex	569	new	simplex of dimension does not parse
+Affine__Simplex	Affine.Simplex	569	new	the wanted entry of round 1, parsing after the grammar round
 OpenPartialHomeomorph__toFun'	OpenPartialHomeomorph.toFun'	568	new	was: "the function of #1 and #2"
 Matrix__vecCons	Matrix.vecCons	566	new	the vector with head h and tail t, at x
 ContinuousLinearMap__comp	ContinuousLinearMap.comp	564	new	was: "the composition of #1 and #2"
 TopologicalSpace__Compacts	TopologicalSpace.Compacts	563	new	was: "compact of #1"
 EDist__edist	EDist.edist	562	new	was: "the extended distance of #1 and #2"
-MeasureTheory__SigmaFinite	MeasureTheory.SigmaFinite	562	new	σ-finite; "σ-finite" is not in the lexicon
+MeasureTheory__SigmaFinite	MeasureTheory.SigmaFinite	562	new	the wanted entry of round 1, parsing after the grammar round
 DifferentiableAt	DifferentiableAt	561	keep	lexicon entry is right
 CategoryTheory__LocallyDiscrete	CategoryTheory.LocallyDiscrete	558	new	from the docstring
 starRingEnd	starRingEnd	557	new	star as a ring endomorphism, notation conj
 CategoryTheory__PreZeroHypercover__f	CategoryTheory.PreZeroHypercover.f	556	new	
-NumberField__RingOfIntegers	NumberField.RingOfIntegers	552	new	ring of integers does not parse
+NumberField__RingOfIntegers	NumberField.RingOfIntegers	552	new	the wanted entry of round 1, parsing after the grammar round
 Convex	Convex	551	keep	#2 is convex
 WeierstrassCurve	WeierstrassCurve	550	new	
 FaithfulSMul	FaithfulSMul	542	new	
@@ -401,7 +401,7 @@ CategoryTheory__Subobject	CategoryTheory.Subobject	541	keep	current "subobject o
 AddSubmonoidClass	AddSubmonoidClass	537	new	as AddSubgroupClass
 RelIso	RelIso	535	new	
 Bundle__TotalSpace__proj	Bundle.TotalSpace.proj	535	keep	current "the projection of #1" is right
-Pairwise	Pairwise	534	keep	#1 is pairwise acceptable; "#1 holds pairwise" does not parse
+Pairwise	Pairwise	534	new	#1 holds pairwise still fails: no adverb on a verb
 CategoryTheory__Limits__colimit	CategoryTheory.Limits.colimit	530	new	symbolic added
 Real__Angle	Real.Angle	530	keep	good
 CategoryTheory__yoneda	CategoryTheory.yoneda	524	new	the Yoneda embedding
@@ -419,8 +419,8 @@ SummationFilter	SummationFilter	514	new	was: "summation filter of #1"
 MultilinearMap	MultilinearMap	512	new	
 CategoryTheory__HasWeakSheafify	CategoryTheory.HasWeakSheafify	512	new	
 Matrix__vecEmpty	Matrix.vecEmpty	511	new	the empty vector, applied to x
-CategoryTheory__Triangulated__TStructure	CategoryTheory.Triangulated.TStructure	510	failed	tried "t-structure on #1", "t structure on #1": no word t-structure
-MeasureTheory__SFinite	MeasureTheory.SFinite	509	failed	current "#1 is finite" is WRONG (s-finite is weaker); tried "#1 is s-finite", "#1 is a countable sum of finite measures" (plurals fail)
+CategoryTheory__Triangulated__TStructure	CategoryTheory.Triangulated.TStructure	510	new	the wanted entry of round 1, parsing after the grammar round
+MeasureTheory__SFinite	MeasureTheory.SFinite	509	new	the wanted entry of round 1, parsing after the grammar round
 OrderClosedTopology	OrderClosedTopology	508	new	was: "#1 is a order closed topology"
 CategoryTheory__Comma__hom	CategoryTheory.Comma.hom	506	new	from the docstring
 BoundedOrder	BoundedOrder	505	keep	fine
@@ -432,7 +432,7 @@ AddMonoidWithOne	AddMonoidWithOne	501	keep	current parses as "an additive monoid
 Set__indicator	Set.indicator	501	new	f a on s, 0 elsewhere
 FractionalIdeal	FractionalIdeal	498	new	
 Semifield	Semifield	496	keep	
-Asymptotics__IsBigO	Asymptotics.IsBigO	496	new	f =O[l] g (symbolic only, like IsLittleO in mathlib.dkgf)
+Asymptotics__IsBigO	Asymptotics.IsBigO	496	new	Noun3 with big_O, along; the article "a" is forced
 Complex__I	Complex.I	496	new	from the docstring
 Subgroup__Normal	Subgroup.Normal	495	keep	
 Set__Countable	Set.Countable	494	keep	fine
@@ -440,11 +440,11 @@ CategoryTheory__Functor__flip	CategoryTheory.Functor.flip	494	keep	current entry
 AlgebraicGeometry__Scheme__precoverage	AlgebraicGeometry.Scheme.precoverage	494	new	
 CategoryTheory__Limits__Cocone___u3b9_	CategoryTheory.Limits.Cocone.ι	493	keep	current entry "the inclusion of #1" is fine
 CategoryTheory__Limits__PreservesLimit	CategoryTheory.Limits.PreservesLimit	493	new	docstring
-FintypeCat	FintypeCat	491	failed	category of finite types, "category of finite sets": plural not parsed, not lexicalized
+FintypeCat	FintypeCat	491	new	the wanted entry of round 1, parsing after the grammar round
 IsDirectedOrder	IsDirectedOrder	490	keep	fine
 Matrix__SpecialLinearGroup	Matrix.SpecialLinearGroup	489	new	
 ModelWithCorners__prod	ModelWithCorners.prod	489	new	was: "the product of #1 and #2"
-SheafOfModules	SheafOfModules	487	new	sheaf of modules over #1 does not parse (plural)
+SheafOfModules	SheafOfModules	487	new	the wanted entry of round 1, parsing after the grammar round
 IsDedekindDomain__HeightOneSpectrum	IsDedekindDomain.HeightOneSpectrum	487	keep	fine
 ContinuousAlternatingMap	ContinuousAlternatingMap	484	new	was: "continuous alternating map of #3 and #4"
 ContinuousWithinAt	ContinuousWithinAt	483	new	was: None
@@ -458,10 +458,10 @@ CategoryTheory__Functor__whiskerRight	CategoryTheory.Functor.whiskerRight	472	ne
 CategoryTheory__Functor__CommShift	CategoryTheory.Functor.CommShift	472	new	
 spectrum	spectrum	471	new	σ notation
 MeasureTheory__IntegrableOn	MeasureTheory.IntegrableOn	470	new	current entry had wrong arguments (#2, #3)
-WithLp	WithLp	470	failed	no "L^p" word: tried "copy of #2 with the norm of order #1", "copy of #2 with exponent #1"; "copy of #2 of order #1" parses but is unclear
+WithLp	WithLp	470	failed	no L^p word; tried "copy of #2 with exponent #1", "copy of #2 of exponent #1", "version of #2 with norm of order #1"; only "copy of #2 of order #1" parses, unclear
 RingHomClass__toRingHom	RingHomClass.toRingHom	469	new	
 CategoryTheory__Functor__whiskerLeft	CategoryTheory.Functor.whiskerLeft	466	new	whiskering a natural transformation by F
-IsBoundedSMul	IsBoundedSMul	463	failed	tried "#1 acts boundedly on #2", "the action of #1 on #2 is bounded", "#1 acts on #2": no parse
+IsBoundedSMul	IsBoundedSMul	463	new	as DistribMulAction; "acts boundedly" fails (no adverb on verbs)
 CategoryTheory__Equivalence__unitIso	CategoryTheory.Equivalence.unitIso	462	keep	current entry "the unit isomorphism of #1" is fine
 IsUniformAddGroup	IsUniformAddGroup	462	keep	
 MulLeftMono	MulLeftMono	461	new	
@@ -470,7 +470,7 @@ FloorRing	FloorRing	459	keep	#1 is a floor ring
 VectorBundle	VectorBundle	459	keep	#3 is a vector bundle; "with fiber #2" does not parse, "over #1" would misread #1 (the scalars) as the base
 CategoryTheory__Limits__HasColimit	CategoryTheory.Limits.HasColimit	456	new	existence of a colimit of one functor
 MonoidHom__comp	MonoidHom.comp	455	new	
-PresheafOfModules	PresheafOfModules	454	new	presheaf of modules over #1 does not parse (plural)
+PresheafOfModules	PresheafOfModules	454	new	the wanted entry of round 1, parsing after the grammar round
 MeasureTheory__SimpleFunc	MeasureTheory.SimpleFunc	454	new	
 intervalIntegral	intervalIntegral	454	new	
 Nat__AtLeastTwo	Nat.AtLeastTwo	453	new	n ≥ 2
@@ -480,9 +480,9 @@ CategoryTheory__Limits__PreservesColimit	CategoryTheory.Limits.PreservesColimit	
 CategoryTheory__Limits__Cone___u3c0_	CategoryTheory.Limits.Cone.π	450	keep	current entry "the projection of #1" is fine
 UniformContinuous	UniformContinuous	450	new	was: None
 CategoryTheory__homOfLE	CategoryTheory.homOfLE	447	new	from the docstring
-CategoryTheory__Under	CategoryTheory.Under	445	new	coslice category not in lexicon
+CategoryTheory__Under	CategoryTheory.Under	445	new	new noun under category
 CategoryTheory__OplaxFunctor	CategoryTheory.OplaxFunctor	445	new	from the docstring
-IsManifold	IsManifold	445	new	current took n for M
+IsManifold	IsManifold	445	new	the wanted entry of round 1, parsing after the grammar round
 ClosureOperator	ClosureOperator	443	new	reworded from the name-based entry
 CategoryTheory__Limits__limit	CategoryTheory.Limits.limit	443	new	symbolic added
 Submodule__map	Submodule.map	442	new	pushforward by f
@@ -496,7 +496,7 @@ LinearMap__id	LinearMap.id	439	new
 CategoryTheory__Limits__prod	CategoryTheory.Limits.prod	438	new	Mathlib notation X ⨯ Y
 CategoryTheory__Limits__WalkingSpan	CategoryTheory.Limits.WalkingSpan	438	keep	Mathlib term of art
 CategoryTheory__Precoverage	CategoryTheory.Precoverage	438	new	
-NonUnitalNormedRing	NonUnitalNormedRing	438	new	non-unital not in lexicon; "non unital" parses
+NonUnitalNormedRing	NonUnitalNormedRing	438	new	the wanted entry of round 1, parsing after the grammar round
 Function__support	Function.support	434	new	
 SeminormedAddGroup	SeminormedAddGroup	434	keep	house style
 EquivLike	EquivLike	433	skip	typeclass infrastructure for coercion to bijections
@@ -509,39 +509,39 @@ MeasureTheory__Measure__real	MeasureTheory.Measure.real	422	new	μ.real s = (μ 
 AddUnits	AddUnits	420	keep	
 ConditionallyCompleteLattice	ConditionallyCompleteLattice	420	keep	fine
 Filter__comap	Filter.comap	420	new	inverse image of a filter
-MeasureTheory__NullMeasurableSet	MeasureTheory.NullMeasurableSet	420	new	measurable for the completion of the measure
+MeasureTheory__NullMeasurableSet	MeasureTheory.NullMeasurableSet	420	new	the wanted entry of round 1, parsing after the grammar round
 CategoryTheory__Limits__PreservesColimitsOfShape	CategoryTheory.Limits.PreservesColimitsOfShape	419	new	singular "shape"
 OrderDual__toDual	OrderDual.toDual	418	new	no explicit argument
 Derivation	Derivation	418	new	
 SimpleGraph__Subgraph	SimpleGraph.Subgraph	418	keep	current "subgraph of #1" is right
 Part	Part	417	new	partial values
 Cardinal__lift	Cardinal.lift	417	keep	
-Bundle__Trivialization	Bundle.Trivialization	417	failed	as Pretrivialization: "local trivialization of #2 with fiber #1" does not parse; only "trivialization of #2 for/by #1" parse, which are misleading
+Bundle__Trivialization	Bundle.Trivialization	417	new	the wanted entry of round 1, parsing after the grammar round
 AddHom	AddHom	416	new	
 LocallyCompactSpace	LocallyCompactSpace	415	keep	#1 is a locally compact space
 CategoryTheory__Arrow__mk	CategoryTheory.Arrow.mk	413	new	from the docstring
 CategoryTheory__Limits__biprod	CategoryTheory.Limits.biprod	413	new	symbolic added (Mathlib ⊞)
-CochainComplex__HomComplex__Cochain	CochainComplex.HomComplex.Cochain	413	new	degree #3 left out: "of degree #3" does not parse in a Kind
+CochainComplex__HomComplex__Cochain	CochainComplex.HomComplex.Cochain	413	new	degree #3 left out: a Kind with three prepositions does not parse
 WithBot__some	WithBot.some	410	new	
 CategoryTheory__MonoidalCategoryStruct__rightUnitor	CategoryTheory.MonoidalCategoryStruct.rightUnitor	410	new	
 NormedDivisionRing	NormedDivisionRing	410	keep	#1 is a normed division ring
 MeasureTheory__IsProbabilityMeasure	MeasureTheory.IsProbabilityMeasure	410	keep	fine
 ValuativeRel	ValuativeRel	409	new	was: "#1 is a valuative relation"
 CategoryTheory__IsFiltered	CategoryTheory.IsFiltered	408	keep	current entry "#1 is filtered" is fine
-DifferentiableWithinAt	DifferentiableWithinAt	408	new	DifferentiableWithinAt
+DifferentiableWithinAt	DifferentiableWithinAt	408	new	the wanted entry of round 1, parsing after the grammar round
 PredOrder	PredOrder	407	keep	fine
 Polynomial__Monic	Polynomial.Monic	407	keep	#1 is monic is right
 AlgebraicGeometry__PresheafedSpace	AlgebraicGeometry.PresheafedSpace	407	new	was: "presheafed space of #1"
 PartialEquiv	PartialEquiv	406	new	
 IsMax	IsMax	405	new	maximal, not maximum, per docstring
 AlgEquiv__symm	AlgEquiv.symm	405	new	add the inverse notation
-BooleanAlgebra	BooleanAlgebra	398	keep	fine (capital Boolean is not in the lexicon)
+BooleanAlgebra	BooleanAlgebra	398	new	capital Boolean still missing
 AddRightMono	AddRightMono	395	new	
 CategoryTheory__Limits__sigmaObj	CategoryTheory.Limits.sigmaObj	395	new	the coproduct of a family, Mathlib ∐ f
 AlternatingMap	AlternatingMap	395	new	
 ContDiff	ContDiff	394	new	C^n functions
 CategoryTheory__Bicategory__rightUnitor	CategoryTheory.Bicategory.rightUnitor	393	new	from the docstring
-Metric__sphere	Metric.sphere	393	new	symbolic only; as closedBall
+Metric__sphere	Metric.sphere	393	new	as closedBall
 Finset__sup	Finset.sup	391	new	supremum over a finite set
 CategoryTheory__PreZeroHypercover	CategoryTheory.PreZeroHypercover	391	keep	acceptable; "0-hypercover" cannot be written
 RatFunc	RatFunc	390	new	field of rational functions K(X)
@@ -552,12 +552,12 @@ CategoryTheory__Bicategory__leftUnitor	CategoryTheory.Bicategory.leftUnitor	387	
 CategoryTheory__ComposableArrows__mk_u2081_	CategoryTheory.ComposableArrows.mk₁	387	new	from the docstring
 Orientation	Orientation	387	new	
 DifferentiableOn	DifferentiableOn	387	keep	lexicon entry is right
-NoMaxOrder	NoMaxOrder	385	failed	tried "has no maximal element(s)", "is unbounded above", "is an order without maximal elements"; no "has no" construction; "is cofinal" parses but is misleading
+NoMaxOrder	NoMaxOrder	385	failed	needs "has no maximal element"; "#1 is unbounded above" also fails
 CategoryTheory__Limits__HasBinaryBiproduct	CategoryTheory.Limits.HasBinaryBiproduct	384	new	docstring
 Semigroup	Semigroup	382	keep	
 Infinite	Infinite	381	keep	good
 CategoryTheory__MonObj	CategoryTheory.MonObj	380	keep	fine
-TypeVec	TypeVec	380	keep	tuple of types of length #1 does not parse
+TypeVec	TypeVec	380	new	the wanted entry of round 1, parsing after the grammar round
 Rep___u3c1_	Rep.ρ	380	new	
 AlgebraicGeometry__LocallyRingedSpace	AlgebraicGeometry.LocallyRingedSpace	379	keep	fine
 IsIntegral	IsIntegral	378	new	was: "#2 is integral"
@@ -566,34 +566,34 @@ CategoryTheory__Limits__span	CategoryTheory.Limits.span	377	keep
 CategoryTheory__CommaMorphism__right	CategoryTheory.CommaMorphism.right	376	new	from the docstring
 CategoryTheory__Limits__coprod	CategoryTheory.Limits.coprod	375	keep	has the symbolic amalg form already
 Complex__exp	Complex.exp	375	new	Complex.exp
-List__Vector	List.Vector	374	new	symbolic only: "vector/list of #1 of length #2" and variants do not parse
+List__Vector	List.Vector	374	new	the wanted entry of round 1, parsing after the grammar round
 LieIdeal	LieIdeal	374	new	
 QuadraticMap	QuadraticMap	373	new	
 Path	Path	372	new	was: "path of #1 and #2"
 Affine__Simplex__points	Affine.Simplex.points	372	new	
 SchwartzMap	SchwartzMap	372	new	Mathlib notation 𝓢(E, F)
 CategoryTheory__MonoidalCategory__MonoidalLeftAction	CategoryTheory.MonoidalCategory.MonoidalLeftAction	372	new	C acts on D from the left
-ZeroLEOneClass	ZeroLEOneClass	371	new	no verbal reading parses ("zero is at most one in #1")
+ZeroLEOneClass	ZeroLEOneClass	371	new	symbolic only; "zero is at most one in #1" still fails
 Unitization	Unitization	371	new	Unitization R A
 LocallyConstant	LocallyConstant	371	new	was: None
-Primcodable	Primcodable	371	failed	tried "#1 is primitively encodable", "#1 is primcodable"; "#1 is encodable" would be wrong
+Primcodable	Primcodable	371	new	the wanted entry of round 1, parsing after the grammar round
 AddSubgroupClass	AddSubgroupClass	370	new	class of additive subgroups of #2 (plural) does not parse
 AddChar	AddChar	370	new	maps A -> M turning addition into multiplication
-SMulZeroClass	SMulZeroClass	369	new	zero-preserving does not parse; "preserving zero" parses only as a noun compound
+SMulZeroClass	SMulZeroClass	369	new	the wanted entry of round 1, parsing after the grammar round
 AlgHom__comp	AlgHom.comp	369	new	add the composition notation
 CategoryTheory__Iso__symm	CategoryTheory.Iso.symm	369	new	symbolic added
-CategoryTheory__MorphismProperty__RespectsIso	CategoryTheory.MorphismProperty.RespectsIso	369	new	respects isomorphisms fails (respect missing)
+CategoryTheory__MorphismProperty__RespectsIso	CategoryTheory.MorphismProperty.RespectsIso	369	new	the wanted entry of round 1, parsing after the grammar round
 CategoryTheory__GrothendieckTopology__Cover	CategoryTheory.GrothendieckTopology.Cover	369	new	
 CategoryTheory__Arrow__hom	CategoryTheory.Arrow.hom	368	new	from the docstring
 CategoryTheory__Limits__HasLimit	CategoryTheory.Limits.HasLimit	368	new	existence of a limit of one functor
-ArithmeticFunction	ArithmeticFunction	367	new	functions ℕ → R ("with values in" does not parse)
-CategoryTheory__Pretriangulated__distinguishedTriangles	CategoryTheory.Pretriangulated.distinguishedTriangles	366	new	a class of triangles, not one triangle
+ArithmeticFunction	ArithmeticFunction	367	new	the wanted entry of round 1, parsing after the grammar round
+CategoryTheory__Pretriangulated__distinguishedTriangles	CategoryTheory.Pretriangulated.distinguishedTriangles	366	new	the wanted entry of round 1, parsing after the grammar round
 IsPrimitiveRoot	IsPrimitiveRoot	366	new	was: None
 Representation__IntertwiningMap	Representation.IntertwiningMap	366	new	
 CategoryTheory__Limits__IsZero	CategoryTheory.Limits.IsZero	365	new	docstring "X is a zero object"
 CategoryTheory__GradedObject	CategoryTheory.GradedObject	365	new	beta-graded objects in C
 ContinuousFunctionalCalculus	ContinuousFunctionalCalculus	365	new	ContinuousFunctionalCalculus
-CategoryTheory__LaxFunctor	CategoryTheory.LaxFunctor	363	failed	lax functor from #1 to #2 fails: no word lax
+CategoryTheory__LaxFunctor	CategoryTheory.LaxFunctor	363	new	the wanted entry of round 1, parsing after the grammar round
 SeminormedGroup	SeminormedGroup	363	keep	house style
 Seminorm	Seminorm	362	new	Seminorm
 ExistsAddOfLE	ExistsAddOfLE	361	new	a <= b -> exists c, b = a + c
@@ -610,8 +610,8 @@ CategoryTheory__Groupoid	CategoryTheory.Groupoid	355	keep	current entry "#1 is a
 CategoryTheory__Over__hom	CategoryTheory.Over.hom	355	new	from the docstring
 AddSubsemigroup	AddSubsemigroup	353	keep	
 OrderDual__ofDual	OrderDual.ofDual	352	new	no explicit argument
-LipschitzWith	LipschitzWith	351	new	#2 is Lipschitz with constant #1 does not parse
-Graph	Graph	351	new	multigraph with vertex type α and edge type β
+LipschitzWith	LipschitzWith	351	new	the wanted entry of round 1, parsing after the grammar round
+Graph	Graph	351	new	multigraph with vertices in #1 and edges in #2 fails; "multigraph with edges in #2 on #1" parses but reads ambiguously
 Submonoid__powers	Submonoid.powers	350	new	the submonoid of powers of #1 (plural) does not parse
 LocallyFiniteOrderBot	LocallyFiniteOrderBot	350	new	approximation: Mathlib allows empty types and only needs intervals bounded above finite
 IntermediateField__adjoin	IntermediateField.adjoin	350	new	F(S)
@@ -619,22 +619,22 @@ CategoryTheory__Mon__X	CategoryTheory.Mon.X	349	new
 WittVector	WittVector	349	new	was: "Witt vector of #1 and #2"
 CategoryTheory__Limits__WalkingMulticospan	CategoryTheory.Limits.WalkingMulticospan	348	keep	
 CategoryTheory__Iso__trans	CategoryTheory.Iso.trans	347	new	symbolic added; diagrammatic order
-T1Space	T1Space	347	new	T1 space does not parse
-Pi__single	Pi.single	346	new	x at i, 0 elsewhere
+T1Space	T1Space	347	new	the wanted entry of round 1, parsing after the grammar round
+Pi__single	Pi.single	346	new	the function with value #2 at #1 and 0 elsewhere not possible
 CategoryTheory__LocalizerMorphism	CategoryTheory.LocalizerMorphism	346	new	a functor C₁ ⥤ C₂ sending W₁ into W₂
 HomotopicalAlgebra__ModelCategory	HomotopicalAlgebra.ModelCategory	346	keep	#1 is a model category is right
-ZFSet	ZFSet	346	failed	tried "ZFC set", "Zermelo-Fraenkel set"; no word for ZFC; plain "set" would clash with set_Noun
+ZFSet	ZFSet	346	new	the wanted entry of round 1, parsing after the grammar round
 EuclideanSpace	EuclideanSpace	345	new	EuclideanSpace
 ContMDiff	ContMDiff	345	new	models inferable
 MonoidHomClass	MonoidHomClass	344	new	
-GrpCat	GrpCat	344	new	
+GrpCat	GrpCat	344	new	the wanted entry of round 1, parsing after the grammar round
 CategoryTheory__Linear	CategoryTheory.Linear	344	new	C is R-linear
 Set__Pairwise	Set.Pairwise	343	new	
 CategoryTheory__Limits__pushout	CategoryTheory.Limits.pushout	343	keep	
 HasFDerivAt	HasFDerivAt	343	new	f' is a derivative of f at x
 RingHom__ker	RingHom.ker	342	new	was: "the kernel of #1"
 CategoryTheory__Functor__IsEquivalence	CategoryTheory.Functor.IsEquivalence	342	new	article fixed
-CategoryTheory__Functor__Elements	CategoryTheory.Functor.Elements	341	keep	objects of the category of elements; "category of elements of #1" does not parse
+CategoryTheory__Functor__Elements	CategoryTheory.Functor.Elements	341	new	the wanted entry of round 1, parsing after the grammar round
 Real__cos	Real.cos	341	new	Real.cos
 IsNoetherianRing	IsNoetherianRing	340	keep	
 Module__Flat	Module.Flat	340	new	
@@ -649,10 +649,10 @@ CategoryTheory__HasExt	CategoryTheory.HasExt	336	keep	smallness of Ext; acceptab
 AddMonoidHomClass	AddMonoidHomClass	335	new	
 RingCon	RingCon	334	new	
 NonnegSpectrumClass	NonnegSpectrumClass	334	new	approximate: the order is compatible with the quasispectrum
-CategoryTheory__Functor__sections	CategoryTheory.Functor.sections	334	new	the set of sections of F
-MonCat	MonCat	334	new	
+CategoryTheory__Functor__sections	CategoryTheory.Functor.sections	334	new	the wanted entry of round 1, parsing after the grammar round
+MonCat	MonCat	334	new	the wanted entry of round 1, parsing after the grammar round
 CategoryTheory__GrothendieckTopology__WEqualsLocallyBijective	CategoryTheory.GrothendieckTopology.WEqualsLocallyBijective	334	skip	technical instance (J.W = locally bijective morphisms); no short reading
-MvPolynomial__X	MvPolynomial.X	333	new	the variable X_n
+MvPolynomial__X	MvPolynomial.X	333	new	apposition "the variable #1" not planned
 StrongRankCondition	StrongRankCondition	331	new	
 CategoryTheory__Limits__PreservesLimitsOfShape	CategoryTheory.Limits.PreservesLimitsOfShape	331	new	singular "shape"
 CategoryTheory__coherentTopology	CategoryTheory.coherentTopology	331	new	
@@ -660,22 +660,22 @@ DerivedCategory	DerivedCategory	330	keep
 CanonicallyOrderedAdd	CanonicallyOrderedAdd	329	new	a <= b iff b = a + c
 UniqueFactorizationMonoid	UniqueFactorizationMonoid	327	keep	
 Ideal__LiesOver	Ideal.LiesOver	327	new	was: None
-MeasureTheory__StronglyMeasurable	MeasureTheory.StronglyMeasurable	327	failed	#1 is strongly measurable, "#1 is a strongly measurable function": no strongly_measurable
+MeasureTheory__StronglyMeasurable	MeasureTheory.StronglyMeasurable	327	new	the wanted entry of round 1, parsing after the grammar round
 CategoryTheory__Limits__HasInitial	CategoryTheory.Limits.HasInitial	326	new	docstring "has an initial object"
 Polynomial__leadingCoeff	Polynomial.leadingCoeff	325	keep	the leading coefficient of #1 is right
-CategoryTheory__IsPullback	CategoryTheory.IsPullback	323	failed	4 explicit arguments, none inferable; the grammar has no 4-place predicate; tried "#1, #2, #3 and #4 form a pullback square", "#1 and #2 form a pullback of #3 and #4", "the square of ... is a pullback square"
+CategoryTheory__IsPullback	CategoryTheory.IsPullback	323	failed	4 explicit arguments; pullback_square_Noun now exists but no 4-place predicate/list: "#1, #2, #3 and #4 form a pullback square" fails
 SignType	SignType	323	new	from the docstring
 HomotopyCategory	HomotopyCategory	322	new	of shape #2 does not parse
-Stream'__Seq	Stream'.Seq	322	keep	possibly infinite does not parse; "sequence of #1" fine
+Stream'__Seq	Stream'.Seq	322	new	the wanted entry of round 1, parsing after the grammar round
 Bundle__TotalSpace__mk'	Bundle.TotalSpace.mk'	321	new	the point y of the fiber over x
 IsCoprime	IsCoprime	320	keep	fine
 CategoryTheory__ShortComplex__LeftHomologyData	CategoryTheory.ShortComplex.LeftHomologyData	320	keep	left homology data of #1 is fine
-MeasureTheory__eLpNorm	MeasureTheory.eLpNorm	320	new	Lp norm does not parse
+MeasureTheory__eLpNorm	MeasureTheory.eLpNorm	320	new	seminorm, as in the docstring; "Lp" still missing
 Localization__AtPrime	Localization.AtPrime	319	new	was: None
 PFun	PFun	318	new	partial functions, α →. β
 MulZeroClass	MulZeroClass	317	new	zero is absorbing
 MeasureTheory__Measure__prod	MeasureTheory.Measure.prod	317	new	product measure, notation μ.prod ν
-ExpChar	ExpChar	315	new	ExpChar R q
+ExpChar	ExpChar	315	new	#1 has exponential characteristic #2 (no article) and "is of exponential characteristic #2" fail
 Localization	Localization	314	new	was: "localization of #1"
 CategoryTheory__ShortComplex__RightHomologyData	CategoryTheory.ShortComplex.RightHomologyData	314	keep	right homology data of #1 is fine
 CategoryTheory__Sieve__arrows	CategoryTheory.Sieve.arrows	314	new	
@@ -684,41 +684,41 @@ MeasureTheory__Measure__AbsolutelyContinuous	MeasureTheory.Measure.AbsolutelyCon
 EuclideanGeometry__Sphere	EuclideanGeometry.Sphere	313	new	EuclideanGeometry.Sphere
 Multiset__sum	Multiset.sum	312	keep	the sum of #1
 CategoryTheory__End	CategoryTheory.End	310	new	end is a different notion
-Ab	Ab	310	new	category of abelian groups
+Ab	Ab	310	new	the wanted entry of round 1, parsing after the grammar round
 Polynomial__Splits	Polynomial.Splits	310	new	
 TotalComplexShape	TotalComplexShape	310	new	
 Ordnode	Ordnode	310	new	finite sets as balanced trees
 FirstOrder__Language__Substructure	FirstOrder.Language.Substructure	310	new	reworded from the name-based entry
 CategoryTheory__ShortComplex__Exact	CategoryTheory.ShortComplex.Exact	309	keep	
 Real__Angle__coe	Real.Angle.coe	309	new	from the docstring
-QuadraticAlgebra	QuadraticAlgebra	309	new	
+QuadraticAlgebra	QuadraticAlgebra	309	new	with parameters #2 and #3 fails; a Kind takes at most 2 arguments
 Finsupp__sum	Finsupp.sum	308	new	sum of g a (f a) over the support of f
 CategoryTheory__Functor__whiskeringRight	CategoryTheory.Functor.whiskeringRight	308	new	the functor (D ⥤ E) ⥤ ((C ⥤ D) ⥤ (C ⥤ E))
 CategoryTheory__Abelian__SpectralObject__H	CategoryTheory.Abelian.SpectralObject.H	308	new	the n-th homology functor
 Matroid__Indep	Matroid.Indep	308	new	independent sets of M
-NonUnitalContinuousFunctionalCalculus	NonUnitalContinuousFunctionalCalculus	308	failed	no "non-unital"/"nonunital": tried "#2 has a non-unital continuous functional calculus over #1"; the unital wording would conflate it with ContinuousFunctionalCalculus
-FirstOrder__Language__BoundedFormula	FirstOrder.Language.BoundedFormula	307	new	number of bound variables left out
+NonUnitalContinuousFunctionalCalculus	NonUnitalContinuousFunctionalCalculus	308	new	the wanted entry of round 1, parsing after the grammar round
+FirstOrder__Language__BoundedFormula	FirstOrder.Language.BoundedFormula	307	new	number of bound variables left out; Kind with three args does not parse
 NormedAddGroupHom	NormedAddGroupHom	305	new	bounded group homomorphisms
 MeasureTheory__AEEqFun__cast	MeasureTheory.AEEqFun.cast	304	new	
-NonUnitalCStarAlgebra	NonUnitalCStarAlgebra	304	failed	no "C*-algebra" or "non-unital"; tried "non-unital C-star algebra", "non-unital star algebra"
+NonUnitalCStarAlgebra	NonUnitalCStarAlgebra	304	failed	C*-algebra still missing ("*" in words not planned); "#1 is a non-unital star algebra" parses now but misses the C* condition
 GaloisConnection	GaloisConnection	303	new	reworded from the name-based entry
 DivisionSemiring	DivisionSemiring	303	keep	
-NonUnitalSubalgebra	NonUnitalSubalgebra	303	failed	non-unital subalgebra of #2 over #1 does not parse: no word non-unital
+NonUnitalSubalgebra	NonUnitalSubalgebra	303	new	the wanted entry of round 1, parsing after the grammar round
 CategoryTheory__Functor__LaxMonoidal___u3bc_	CategoryTheory.Functor.LaxMonoidal.μ	302	new	
-CategoryTheory__ShortComplex__HasHomology	CategoryTheory.ShortComplex.HasHomology	302	keep	#1 has homology does not parse; "a homology" kept
+CategoryTheory__ShortComplex__HasHomology	CategoryTheory.ShortComplex.HasHomology	302	new	bare mass noun after "has" not available
 Bornology__IsBounded	Bornology.IsBounded	302	keep	#1 is bounded
 Circle	Circle	302	new	the unit circle in C
 MulZeroOneClass	MulZeroOneClass	301	new	unital magma with absorbing zero
 DirectedSystem	DirectedSystem	301	new	reworded from the name-based entry
 CategoryTheory__Limits__HasCoproducts	CategoryTheory.Limits.HasCoproducts	301	keep	
-CategoryTheory__ShortComplex__ShortExact	CategoryTheory.ShortComplex.ShortExact	301	new	short exact as adjective does not parse
+CategoryTheory__ShortComplex__ShortExact	CategoryTheory.ShortComplex.ShortExact	301	new	the wanted entry of round 1, parsing after the grammar round
 AlgebraicGeometry__Scheme__OpenCover	AlgebraicGeometry.Scheme.OpenCover	301	keep	open cover of #1 is right
 CategoryTheory__Functor__rightOp	CategoryTheory.Functor.rightOp	300	new	
 quasispectrum	quasispectrum	299	new	quasispectrum R a
 MulRightMono	MulRightMono	298	new	
 MeasurableSingletonClass	MeasurableSingletonClass	298	new	
 NonUnitalStarAlgHom	NonUnitalStarAlgHom	297	new	
-T0Space	T0Space	297	new	was: "#1 is a space"
+T0Space	T0Space	297	new	the wanted entry of round 1, parsing after the grammar round
 ArchimedeanClass	ArchimedeanClass	297	keep	archimedean class of #1
 Bot	Bot	296	new	notation class only
 CategoryTheory__AddMonObj	CategoryTheory.AddMonObj	296	new	
@@ -727,7 +727,7 @@ StarMul	StarMul	295	new
 ValuationSubring	ValuationSubring	295	keep	
 IsUltrametricDist	IsUltrametricDist	295	new	was: "#1 is a ultrametric distance"
 AddSemigroup	AddSemigroup	294	new	article fixed
-CategoryTheory__Limits__colimit___u3b9_	CategoryTheory.Limits.colimit.ι	294	new	coprojection F j -> colim F; "coprojection" missing
+CategoryTheory__Limits__colimit___u3b9_	CategoryTheory.Limits.colimit.ι	294	new	the wanted entry of round 1, parsing after the grammar round
 CategoryTheory__MorphismProperty__ContainsIdentities	CategoryTheory.MorphismProperty.ContainsIdentities	294	new	
 Bornology	Bornology	294	new	was: "#1 is a bornology"
 PosMulReflectLT	PosMulReflectLT	293	skip	granular monotonicity typeclass, as MulPosMono
@@ -741,7 +741,7 @@ CategoryTheory__Monad	CategoryTheory.Monad	291	new	a monad on C
 Differentiable	Differentiable	291	keep	#2 is differentiable
 WeierstrassCurve__Projective	WeierstrassCurve.Projective	291	new	
 IsOpenMap	IsOpenMap	290	new	was: "#1 is a open map"
-SimpleGraph__Walk__support	SimpleGraph.Walk.support	290	keep	current "the support of #1" is the Mathlib term; "the list of vertices of #1" does not parse
+SimpleGraph__Walk__support	SimpleGraph.Walk.support	290	new	the wanted entry of round 1, parsing after the grammar round
 AddMonoidHom__comp	AddMonoidHom.comp	288	new	
 AddSubgroup__Normal	AddSubgroup.Normal	288	keep	
 CategoryTheory__PreOneHypercover	CategoryTheory.PreOneHypercover	288	keep	acceptable; "1-hypercover" cannot be written
@@ -751,19 +751,19 @@ NumberField__mixedEmbedding__mixedSpace	NumberField.mixedEmbedding.mixedSpace	28
 CategoryTheory__Limits__HasPushout	CategoryTheory.Limits.HasPushout	286	new	a property of two morphisms
 Submodule__HasOrthogonalProjection	Submodule.HasOrthogonalProjection	286	new	singular
 CategoryTheory__Functor__FullyFaithful	CategoryTheory.Functor.FullyFaithful	285	new	data witnessing full faithfulness
-CategoryTheory__Limits__IsTerminal	CategoryTheory.Limits.IsTerminal	285	failed	as IsInitial: needs a Kind "proof that #1 is terminal"; "terminal structure on #1" parses but is not standard
-Topology__IsInducing	Topology.IsInducing	285	failed	tried "#1 is inducing", "#1 is an inducing map", "#1 is a topologically inducing map": no word inducing; "initial map" parses but is not the usual term
+CategoryTheory__Limits__IsTerminal	CategoryTheory.Limits.IsTerminal	285	failed	proof that #1 is terminal: kinds from propositions not planned
+Topology__IsInducing	Topology.IsInducing	285	new	the wanted entry of round 1, parsing after the grammar round
 ComplexShape__Embedding__f	ComplexShape.Embedding.f	285	new	
 LinearIsometry	LinearIsometry	285	new	from the docstring
-NoMinOrder	NoMinOrder	284	failed	as NoMaxOrder; "is coinitial" parses but is misleading
+NoMinOrder	NoMinOrder	284	failed	no determiner not available; "#1 is unbounded below/from below" fails
 Set__PairwiseDisjoint	Set.PairwiseDisjoint	284	new	images under f pairwise disjoint
 RingHomCompTriple	RingHomCompTriple	284	new	sigma23 . sigma12 = sigma13
 LatticeHom	LatticeHom	283	new	reworded from the name-based entry
 CategoryTheory__Limits__piObj	CategoryTheory.Limits.piObj	283	new	the product of a family, Mathlib ∏ᶜ f
 Algebra__IsSeparable	Algebra.IsSeparable	281	new	Algebra.IsSeparable
-CategoryTheory__Limits__IsInitial	CategoryTheory.Limits.IsInitial	280	failed	Kind for the data "X is initial" (IsColimit witness); tried "proof that #1 is initial", "initiality witness for #1", "witness of initiality of #1": no parse; "initial structure on #1" parses but is not standard
+CategoryTheory__Limits__IsInitial	CategoryTheory.Limits.IsInitial	280	failed	needs a kind formed from a proposition ("proof that #1 is initial"), not available
 IsLocalRing__maximalIdeal	IsLocalRing.maximalIdeal	280	new	was: "the maximal ideal of #1"
-CategoryTheory__Abelian__Ext	CategoryTheory.Abelian.Ext	280	new	degree #3 only in the symbolic form: "of degree #3" does not parse in a Kind with from/to
+CategoryTheory__Abelian__Ext	CategoryTheory.Abelian.Ext	280	new	new noun Ext group; the degree only in the symbol (no 3-place Kind; "of degree"/"in degree" with from/to fail)
 WeierstrassCurve__Affine	WeierstrassCurve.Affine	280	new	
 Topology__IsOpenEmbedding	Topology.IsOpenEmbedding	279	new	was: "#1 is a open embedding"
 Isometry	Isometry	279	new	was: "#1 is a isometry"
@@ -772,13 +772,13 @@ Top	Top	278	new	notation class only
 WeierstrassCurve__Jacobian	WeierstrassCurve.Jacobian	278	new	
 AnalyticAt	AnalyticAt	278	keep	lexicon entry is right
 InfSet	InfSet	277	new	class for the sInf operator
-NonUnitalSubsemiring	NonUnitalSubsemiring	277	keep	as NonUnitalSubring
+NonUnitalSubsemiring	NonUnitalSubsemiring	277	new	the wanted entry of round 1, parsing after the grammar round
 CategoryTheory__Functor__leftOp	CategoryTheory.Functor.leftOp	277	new	
 TypeCat__ofHom	TypeCat.ofHom	277	new	a function as a morphism in Type
 IntervalIntegrable	IntervalIntegrable	277	new	
 CategoryTheory__coyoneda	CategoryTheory.coyoneda	276	new	the co-Yoneda embedding
 ContDiffOn	ContDiffOn	276	new	ContDiffOn
-ProbabilityTheory__IsSFiniteKernel	ProbabilityTheory.IsSFiniteKernel	276	failed	tried "s-finite kernel", "S-finite kernel", "sum of finite kernels"; adjective missing
+ProbabilityTheory__IsSFiniteKernel	ProbabilityTheory.IsSFiniteKernel	276	new	the wanted entry of round 1, parsing after the grammar round
 Bialgebra	Bialgebra	275	new	
 OrderIso__symm	OrderIso.symm	274	new	reworded from the name-based entry
 Cardinal__ord	Cardinal.ord	274	new	was: "the order of #1"
@@ -790,18 +790,18 @@ SimpleGraph__neighborSet	SimpleGraph.neighborSet	272	new	vertices adjacent to v
 IsMin	IsMin	271	new	minimal, not minimum, per docstring
 BoundedLatticeHom	BoundedLatticeHom	271	new	reworded from the name-based entry
 StarAlgHom	StarAlgHom	271	new	
-KaehlerDifferential	KaehlerDifferential	271	new	module of Kähler differentials missing
+KaehlerDifferential	KaehlerDifferential	271	new	the wanted entry of round 1, parsing after the grammar round
 Subgroup__map	Subgroup.map	270	new	image under a homomorphism
 CategoryTheory__Square	CategoryTheory.Square	269	new	the category of commutative squares in C
 NormedCommRing	NormedCommRing	269	keep	good
-MeasureTheory__MeasurePreserving	MeasureTheory.MeasurePreserving	269	new	f with measures mu_a, mu_b
+MeasureTheory__MeasurePreserving	MeasureTheory.MeasurePreserving	269	new	the wanted entry of round 1, parsing after the grammar round
 CompHausLike	CompHausLike	269	new	was: None
 AddCommSemigroup	AddCommSemigroup	268	new	article fixed
 HomologicalComplex__HasHomotopyCofiber	HomologicalComplex.HasHomotopyCofiber	268	new	singular form
 CategoryTheory__Over__Hom__left	CategoryTheory.Over.Hom.left	267	new	from the docstring
 CategoryTheory__Limits__HasBinaryBiproducts	CategoryTheory.Limits.HasBinaryBiproducts	267	keep	current entry "#1 has binary biproducts" is fine
 IsLocalizedModule	IsLocalizedModule	267	new	f is the localization map
-OnePoint	OnePoint	267	new	one-point compactification does not parse
+OnePoint	OnePoint	267	new	the wanted entry of round 1, parsing after the grammar round
 Submodule__subtype	Submodule.subtype	266	new	the embedding into M
 MvPolynomial__C	MvPolynomial.C	266	new	the constant polynomials
 LinearPMap	LinearPMap	266	new	
@@ -814,11 +814,11 @@ CategoryTheory__MorphismProperty__IsStableUnderComposition	CategoryTheory.Morphi
 CategoryTheory__AddMon	CategoryTheory.AddMon	263	new	
 Set__domRestrict	Set.domRestrict	262	new	third explicit argument is the point
 OrderedSub	OrderedSub	262	new	
-Filter__IsCountablyGenerated	Filter.IsCountablyGenerated	261	new	equivalent to having a countable basis
+Filter__IsCountablyGenerated	Filter.IsCountablyGenerated	261	new	the wanted entry of round 1, parsing after the grammar round
 CategoryTheory__ShortComplex__Hom___u3c4__u2082_	CategoryTheory.ShortComplex.Hom.τ₂	261	new	
 SubtractionMonoid	SubtractionMonoid	260	keep	
 CategoryTheory__Limits__HasTerminal	CategoryTheory.Limits.HasTerminal	260	new	docstring "has a terminal object"
-TrivSqZeroExt	TrivSqZeroExt	260	new	
+TrivSqZeroExt	TrivSqZeroExt	260	new	the wanted entry of round 1, parsing after the grammar round
 Stream'	Stream'	260	new	infinite sequence
 AlgebraicGeometry__Scheme__IdealSheafData	AlgebraicGeometry.Scheme.IdealSheafData	260	new	
 CategoryTheory__ShortComplex__LeftHomologyData__H	CategoryTheory.ShortComplex.LeftHomologyData.H	259	new	the left homology object
@@ -830,39 +830,39 @@ ContDiffAt	ContDiffAt	258	new	ContDiffAt
 NonUnitalRingHom	NonUnitalRingHom	257	new	
 finsum	finsum	257	keep	the finite sum of #1 is acceptable
 StarSubalgebra	StarSubalgebra	257	new	
-CategoryTheory__MonoidalCategory__tensorLeft	CategoryTheory.MonoidalCategory.tensorLeft	257	new	tensoring on the left with X
+CategoryTheory__MonoidalCategory__tensorLeft	CategoryTheory.MonoidalCategory.tensorLeft	257	new	wanted "tensoring on the left with #1" is a Dep, not an Exp
 CategoryTheory__Subobject__underlying	CategoryTheory.Subobject.underlying	257	new	functor picking an underlying object
 PiTensorProduct	PiTensorProduct	257	new	
 AffineEquiv	AffineEquiv	257	new	was: "affine equivalence of #2 and #3"
-PadicInt	PadicInt	257	new	ℤ_[p]
-LightProfinite	LightProfinite	257	new	object reading
+PadicInt	PadicInt	257	new	#1-adic integer needs a parametrized adjective
+LightProfinite	LightProfinite	257	new	the wanted entry of round 1, parsing after the grammar round
 Associates	Associates	256	new	quotient by the Associated relation
-CategoryTheory__IsPushout	CategoryTheory.IsPushout	255	failed	as IsPullback: 4 explicit arguments, no 4-place predicate; tried "#3 and #4 form a pushout of #1 and #2"
+CategoryTheory__IsPushout	CategoryTheory.IsPushout	255	failed	4 arguments; "#1, #2, #3 and #4 form a pushout square" not planned; "#3 is a pushout of #1 and #2" parses but drops #4 and misreads
 CategoryTheory__Limits__MulticospanIndex__multicospan	CategoryTheory.Limits.MulticospanIndex.multicospan	255	keep	
 QuaternionAlgebra	QuaternionAlgebra	254	new	
 IsCyclotomicExtension	IsCyclotomicExtension	254	new	reworded from the name-based entry
 AlgebraicGeometry__SheafedSpace	AlgebraicGeometry.SheafedSpace	253	new	was: "sheafed space of #1"
 Finpartition	Finpartition	253	new	
-NonUnitalSubring	NonUnitalSubring	252	keep	non unital parses (non_Adverb); "non-unital" does not
+NonUnitalSubring	NonUnitalSubring	252	new	the wanted entry of round 1, parsing after the grammar round
 CategoryTheory__Comonad	CategoryTheory.Comonad	252	new	a comonad on C
-Topology__RelCWComplex	Topology.RelCWComplex	252	new	CW does not parse; "cell complex" is broader
+Topology__RelCWComplex	Topology.RelCWComplex	252	new	the wanted entry of round 1, parsing after the grammar round
 DivisionMonoid	DivisionMonoid	251	keep	
 CategoryTheory__Limits__HasKernel	CategoryTheory.Limits.HasKernel	251	new	one morphism, one kernel
-HomologicalComplex__homology	HomologicalComplex.homology	251	new	in degree #2 does not parse; "at #2" used
+HomologicalComplex__homology	HomologicalComplex.homology	251	new	the wanted entry of round 1, parsing after the grammar round
 SeminormedCommGroup	SeminormedCommGroup	251	keep	house style
 fderivWithin	fderivWithin	251	new	fderivWithin
 ModelWithCorners__toFun'	ModelWithCorners.toFun'	251	new	coercion to a function
 extChartAt	extChartAt	251	new	was: none
 MulOpposite__unop	MulOpposite.unop	250	keep	the opposite of #1
-CategoryTheory__MonoidalClosed	CategoryTheory.MonoidalClosed	250	new	monoidal closed as adjective fails
-R1Space	R1Space	250	new	was: "#1 is a space"
+CategoryTheory__MonoidalClosed	CategoryTheory.MonoidalClosed	250	new	the wanted entry of round 1, parsing after the grammar round
+R1Space	R1Space	250	new	the wanted entry of round 1, parsing after the grammar round
 CategoryTheory__Limits__WalkingMultispan	CategoryTheory.Limits.WalkingMultispan	250	keep	
 Convexity__StdSimplex	Convexity.StdSimplex	250	new	Convexity.StdSimplex
 AddLeftStrictMono	AddLeftStrictMono	249	new	
 BoxIntegral__Prepartition	BoxIntegral.Prepartition	249	keep	prepartition of #1
 ContinuousMapZero	ContinuousMapZero	249	new	pointed for 0 ↦ 0
 PreLp	PreLp	249	skip	technical type synonym for the Pi type, used only to build lp
-ZeroHom	ZeroHom	247	failed	zero homomorphism means the zero map; "zero-preserving map from #1 to #2" and "map from #1 to #2 preserving zero" do not parse
+ZeroHom	ZeroHom	247	new	the wanted entry of round 1, parsing after the grammar round
 Colex	Colex	247	new	
 CategoryTheory__Limits__HasPushouts	CategoryTheory.Limits.HasPushouts	247	keep	
 Coalgebra	Coalgebra	247	new	
@@ -873,21 +873,21 @@ IsIdempotentElem	IsIdempotentElem	245	new
 TopCat__of	TopCat.of	245	new	was: None
 CauSeq	CauSeq	245	new	
 Set__Subsingleton	Set.Subsingleton	244	keep	fine
-CategoryTheory__Limits__HasColimitsOfSize	CategoryTheory.Limits.HasColimitsOfSize	244	new	universe size not expressible
+CategoryTheory__Limits__HasColimitsOfSize	CategoryTheory.Limits.HasColimitsOfSize	244	new	the wanted entry of round 1, parsing after the grammar round
 CategoryTheory__Limits__HasFiniteProducts	CategoryTheory.Limits.HasFiniteProducts	244	keep	
-MeasureTheory__Measure__trim	MeasureTheory.Measure.trim	244	failed	tried "the trim of #1", "the trimming of #1 by #2", "the trimmed measure of #1 with respect to #2", "the restriction of #1 to a smaller σ-algebra"; #2 is only a proof of m ≤ m0
+MeasureTheory__Measure__trim	MeasureTheory.Measure.trim	244	new	trim_Noun now exists; #2 is the proof of m <= m0 and must be used
 unitary	unitary	244	new	
 Order__IsSuccLimit	Order.IsSuccLimit	243	keep	fine
 CategoryTheory__Limits__biproduct	CategoryTheory.Limits.biproduct	243	keep	
-CategoryTheory__Functor__LaxMonoidal	CategoryTheory.Functor.LaxMonoidal	243	failed	#1 is lax monoidal, "#1 is a lax monoidal functor": lax missing; "#1 is a monoidal functor" would be wrong
+CategoryTheory__Functor__LaxMonoidal	CategoryTheory.Functor.LaxMonoidal	243	new	the wanted entry of round 1, parsing after the grammar round
 FirstOrder__Language__Theory	FirstOrder.Language.Theory	243	keep	fine
 finprod	finprod	242	new	product over the multiplicative support
 Matrix__diagonal	Matrix.diagonal	241	new	the diagonal matrix
 MulChar	MulChar	241	new	from R to R', not "characteristic"
-Rep__res	Rep.res	241	new	along missing
+Rep__res	Rep.res	241	new	the wanted entry of round 1, parsing after the grammar round
 NNRat__cast	NNRat.cast	240	new	the canonical map to a division semiring
-NonUnitalAlgHom	NonUnitalAlgHom	240	failed	non-unital algebra homomorphism from #2 to #3 and "nonunital ..." do not parse: no word non-unital
-CategoryTheory__ShortComplex__cycles	CategoryTheory.ShortComplex.cycles	240	new	cycles in the plural does not parse
+NonUnitalAlgHom	NonUnitalAlgHom	240	new	the wanted entry of round 1, parsing after the grammar round
+CategoryTheory__ShortComplex__cycles	CategoryTheory.ShortComplex.cycles	240	new	the wanted entry of round 1, parsing after the grammar round
 ComplexShape__next	ComplexShape.next	240	new	
 CategoryTheory__GrothendieckTopology__Cover__shape	CategoryTheory.GrothendieckTopology.Cover.shape	240	keep	fine
 Computation	Computation	240	new	unbounded computations
@@ -898,23 +898,23 @@ RingHomClass	RingHomClass	239	new
 CategoryTheory__Limits__HasColimits	CategoryTheory.Limits.HasColimits	239	new	docstring: all (small) colimits
 HomotopicalAlgebra__CategoryWithWeakEquivalences	HomotopicalAlgebra.CategoryWithWeakEquivalences	239	new	
 AdjoinRoot	AdjoinRoot	239	new	
-Filter__Germ	Filter.Germ	239	new	germs at l of functions to β
-ContDiffWithinAt	ContDiffWithinAt	239	failed	needs order, set and point; adjectives take at most two prepositions and "within" is missing: "#3 is continuously differentiable up to order #2 within #4 at #5" fails; dropping #4 would change the meaning
+Filter__Germ	Filter.Germ	239	new	the wanted entry of round 1, parsing after the grammar round
+ContDiffWithinAt	ContDiffWithinAt	239	failed	needs 4 places: "#3 is continuously differentiable up to order #2 within #4 at #5"; 3-place variants parse ("... up to order #2 within #4", "... within #4 at #5") but each drops an essential argument
 Set__image2	Set.image2	238	new	image under a binary function
 PowerSeries__coeff	PowerSeries.coeff	238	new	was: "the coefficient of #1"
 MulDistribMulAction	MulDistribMulAction	237	new	
 CategoryTheory__Limits__HasBinaryProduct	CategoryTheory.Limits.HasBinaryProduct	237	new	a property of two objects
 CategoryTheory__ShortComplex__LeftHomologyData__K	CategoryTheory.ShortComplex.LeftHomologyData.K	237	new	the chosen kernel of g, i.e. the cycles
 WithVal	WithVal	237	new	was: None
-SSet__Subcomplex__N	SSet.Subcomplex.N	237	new	nondegenerate simplices not in the subcomplex
+SSet__Subcomplex__N	SSet.Subcomplex.N	237	new	the wanted entry of round 1, parsing after the grammar round
 Con	Con	236	new	was: "congruence relation of #1"
 RingHomSurjective	RingHomSurjective	236	new	
-CategoryTheory__Functor__mapHomologicalComplex	CategoryTheory.Functor.mapHomologicalComplex	236	new	prolongation not in lexicon; "complexes of shape #2" does not parse
+CategoryTheory__Functor__mapHomologicalComplex	CategoryTheory.Functor.mapHomologicalComplex	236	new	prolongation_Noun, of_shape_Prep; "to complexes of shape #2" does not parse
 Submodule__orthogonal	Submodule.orthogonal	236	new	K^⊥
 CategoryTheory__CategoryWithHomology	CategoryTheory.CategoryWithHomology	235	keep	
 Quaternion	Quaternion	235	new	
 CategoryTheory__GrothendieckTopology__Cover__index	CategoryTheory.GrothendieckTopology.Cover.index	234	new	
-Profinite	Profinite	234	new	object reading; plural does not parse
+Profinite	Profinite	234	new	the wanted entry of round 1, parsing after the grammar round
 CategoryTheory__ihom	CategoryTheory.ihom	233	new	
 LieRing__IsNilpotent	LieRing.IsNilpotent	233	keep	#1 is nilpotent
 AddCommute	AddCommute	232	new	verbal as Commute, with the defining equation as symbolic
@@ -923,18 +923,18 @@ IsAbsoluteValue	IsAbsoluteValue	232	new	article
 CategoryTheory__CategoryStruct	CategoryTheory.CategoryStruct	232	keep	good
 CategoryTheory__MonoidalOpposite	CategoryTheory.MonoidalOpposite	232	new	
 Ultrafilter	Ultrafilter	232	new	reworded from the name-based entry
-CategoryTheory__Functor__associator	CategoryTheory.Functor.associator	231	keep	the associator of #1, #2 and #3 does not parse; current uses #2 and #3
+CategoryTheory__Functor__associator	CategoryTheory.Functor.associator	231	list3	wanted: "the associator of #1, #2 and #3" | $\alpha_{#1, #2, #3}$; current "the associator of #2 and #3" drops #1
 CategoryTheory__Precoverage__coverings	CategoryTheory.Precoverage.coverings	231	new	
 MonoidWithZeroHom__valueGroup	MonoidWithZeroHom.valueGroup	231	keep	
-Filter__IsBoundedUnder	Filter.IsBoundedUnder	230	new	along does not parse in this construction
-PerfectRing	PerfectRing	230	new	p dropped: "of characteristic #2" does not parse
+Filter__IsBoundedUnder	Filter.IsBoundedUnder	230	new	the wanted entry of round 1, parsing after the grammar round
+PerfectRing	PerfectRing	230	new	the wanted entry of round 1, parsing after the grammar round
 MonoidHom__ofClass	MonoidHom.ofClass	229	new	
 LinearOrderedCommMonoidWithZero	LinearOrderedCommMonoidWithZero	229	new	linearly ordered
 CategoryTheory__Grp	CategoryTheory.Grp	229	new	
 lp	lp	229	new	the little ℓ^p space
 CategoryTheory__Functor__ReflectsIsomorphisms	CategoryTheory.Functor.ReflectsIsomorphisms	228	keep	current entry "#1 reflects isomorphisms" is fine
 CategoryTheory__Limits__HasCoproduct	CategoryTheory.Limits.HasCoproduct	228	new	one family, one coproduct
-LieModule__Weight	LieModule.Weight	228	failed	weight exists only as a verb; "weight of #3" impossible
+LieModule__Weight	LieModule.Weight	228	new	the wanted entry of round 1, parsing after the grammar round
 ConvexOn	ConvexOn	228	new	the function is #3, the set #2 (current entry has them swapped)
 PointedCone	PointedCone	228	new	PointedCone
 ContMDiffOn	ContMDiffOn	228	new	was: none
@@ -944,9 +944,9 @@ GrpCat__carrier	GrpCat.carrier	226	new
 CategoryTheory__Functor__LaxMonoidal___u3b5_	CategoryTheory.Functor.LaxMonoidal.ε	226	new	
 Action__V	Action.V	226	new	from the docstring
 CategoryTheory__IsCofiltered	CategoryTheory.IsCofiltered	224	keep	current entry "#1 is cofiltered" is fine
-ContMDiffMap	ContMDiffMap	224	new	C^n(I, M; I', M')
+ContMDiffMap	ContMDiffMap	224	new	order #5 dropped: Kind with three prepositions does not parse
 IsNilpotent	IsNilpotent	223	keep	
-ModuleCat__restrictScalars	ModuleCat.restrictScalars	222	keep	the scalar restriction of #1 (lexicon); "the restriction of scalars along #1" does not parse
+ModuleCat__restrictScalars	ModuleCat.restrictScalars	222	new	the wanted entry of round 1, parsing after the grammar round
 Algebra__Extension	Algebra.Extension	222	new	
 CategoryTheory__GrothendieckTopology__Point	CategoryTheory.GrothendieckTopology.Point	222	keep	fine
 IsAddUnit	IsAddUnit	221	new	article fixed
@@ -954,7 +954,7 @@ TwoSidedIdeal	TwoSidedIdeal	221	new	was: None
 tprod	tprod	221	new	two explicit args must both appear; L is the summation filter
 Stream'__WSeq	Stream'.WSeq	221	new	weak sequences
 MulAut	MulAut	220	new	
-Submodule__FG	Submodule.FG	220	new	finitely generated missing
+Submodule__FG	Submodule.FG	220	new	the wanted entry of round 1, parsing after the grammar round
 Matrix__mulVec	Matrix.mulVec	220	new	matrix-vector product, at index x
 CategoryTheory__Limits__PreservesFiniteColimits	CategoryTheory.Limits.PreservesFiniteColimits	220	keep	current entry "#1 preserves finite colimits" is fine
 derivWithin	derivWithin	220	new	within is not in the grammar, "relative to" is used
@@ -965,12 +965,12 @@ StarAlgEquiv	StarAlgEquiv	219	new
 CategoryTheory__evaluation	CategoryTheory.evaluation	219	new	
 CategoryTheory__Grothendieck	CategoryTheory.Grothendieck	219	new	docstring notation ∫ F
 Algebra__Generators	Algebra.Generators	219	new	
-NormOneClass	NormOneClass	219	new	no verbal wording with #1 parses ("the norm of 1 in #1 is 1"); symbol only
+NormOneClass	NormOneClass	219	new	#1 has norm one, "the norm of one in #1 is one" fail
 UniqueDiffWithinAt	UniqueDiffWithinAt	219	new	UniqueDiffWithinAt
 Fin__succAbove	Fin.succAbove	218	new	the embedding Fin n → Fin (n+1) skipping p (coface map)
 AddCon	AddCon	218	new	was: "additive congruence relation of #1"
 CategoryTheory__Limits__PullbackCone	CategoryTheory.Limits.PullbackCone	218	keep	
-CategoryTheory__ShortComplex__opcycles	CategoryTheory.ShortComplex.opcycles	218	new	the cokernel of f; "opcycles" is not in the lexicon
+CategoryTheory__ShortComplex__opcycles	CategoryTheory.ShortComplex.opcycles	218	new	the wanted entry of round 1, parsing after the grammar round
 CategoryTheory__Over__isMono	CategoryTheory.Over.isMono	218	new	the structure morphism is a monomorphism
 HomologicalComplex__sc	HomologicalComplex.sc	218	new	
 Padic	Padic	218	new	ℚ_[p]
@@ -978,7 +978,7 @@ SimpleGraph__Subgraph__verts	SimpleGraph.Subgraph.verts	218	new	vertices of the 
 CategoryTheory__ShortComplex__Hom___u3c4__u2083_	CategoryTheory.ShortComplex.Hom.τ₃	217	new	
 Set__sInter	Set.sInter	216	keep	fine, with notation
 CategoryTheory__Cat__of	CategoryTheory.Cat.of	216	new	from the docstring
-CategoryTheory__Functor__OplaxMonoidal___u3b4_	CategoryTheory.Functor.OplaxMonoidal.δ	216	new	cotensorator missing; comultiplication used
+CategoryTheory__Functor__OplaxMonoidal___u3b4_	CategoryTheory.Functor.OplaxMonoidal.δ	216	new	the wanted entry of round 1, parsing after the grammar round
 Real__toEReal	Real.toEReal	216	new	the canonical inclusion
 CategoryTheory__GlueData__J	CategoryTheory.GlueData.J	216	new	docstring
 CategoryTheory__LocalizerMorphism__functor	CategoryTheory.LocalizerMorphism.functor	215	new	the underlying functor
@@ -986,7 +986,7 @@ AdicCompletion	AdicCompletion	215	new
 WeakPseudoEMetricSpace	WeakPseudoEMetricSpace	215	new	was: "#1 is a weak pseudo metric space"
 cfc	cfc	215	new	f(a) by the continuous functional calculus
 CategoryTheory__FreeMonoidalCategory	CategoryTheory.FreeMonoidalCategory	215	new	
-CompactlySupportedContinuousMap	CompactlySupportedContinuousMap	215	new	symbolic only; verbal parses give function with compact_Noun
+CompactlySupportedContinuousMap	CompactlySupportedContinuousMap	215	new	the wanted entry of round 1, parsing after the grammar round
 IsMulCommutative	IsMulCommutative	214	new	#1 is commutative parses too but hides that it is about multiplication
 CategoryTheory__ShortComplex__Hom___u3c4__u2081_	CategoryTheory.ShortComplex.Hom.τ₁	214	new	
 Topology__IsClosedEmbedding	Topology.IsClosedEmbedding	214	keep	#1 is a closed embedding
@@ -999,7 +999,7 @@ ExteriorAlgebra	ExteriorAlgebra	212	new
 CategoryTheory__HasSheafify	CategoryTheory.HasSheafify	212	new	
 OrthonormalBasis	OrthonormalBasis	212	new	indexed by I
 SSet__horn	SSet.horn	212	new	the i-th horn of the n-th standard simplex
-Topology__RelCWComplex__cell	Topology.RelCWComplex.cell	212	failed	indexing type of n-cells; tried "cell of #1 of dimension #2", "cell of dimension #2 of #1", "cell of #1 in dimension #2", "cell index of #1 in dimension #2": apposition "dimension #2" does not parse
+Topology__RelCWComplex__cell	Topology.RelCWComplex.cell	212	new	the wanted entry of round 1, parsing after the grammar round
 Sym2__mk	Sym2.mk	211	new	unordered pair, Mathlib s(a, b)
 CategoryTheory__Limits__HasCokernel	CategoryTheory.Limits.HasCokernel	211	new	one morphism, one cokernel
 CategoryTheory__ShortComplex__SnakeInput	CategoryTheory.ShortComplex.SnakeInput	211	new	in an abelian category
@@ -1014,17 +1014,17 @@ Homotopy	Homotopy	209	new
 PFunctor	PFunctor	209	new	polynomial functor, not any functor
 Encodable	Encodable	208	keep	fine
 FractionRing	FractionRing	208	new	was: "fraction ring of #1"
-Filter__limsup	Filter.limsup	208	new	
-CompHaus	CompHaus	208	new	object reading; category of compact Hausdorff spaces does not parse
+Filter__limsup	Filter.limsup	208	new	the wanted entry of round 1, parsing after the grammar round
+CompHaus	CompHaus	208	new	the wanted entry of round 1, parsing after the grammar round
 CategoryTheory__ToType	CategoryTheory.ToType	207	new	underlying type of an object of a concrete category
-AddGrpCat	AddGrpCat	207	new	
+AddGrpCat	AddGrpCat	207	new	the wanted entry of round 1, parsing after the grammar round
 CategoryTheory__MonoOver	CategoryTheory.MonoOver	207	new	monomorphisms into X
 UniqueDiffOn	UniqueDiffOn	207	new	the standard term
 ModuleCat__Hom__hom	ModuleCat.Hom.hom	206	new	a morphism as a linear map
 CategoryTheory__Mon__Hom__hom	CategoryTheory.Mon.Hom.hom	206	new	
 CategoryTheory__Comonad__Coalgebra	CategoryTheory.Comonad.Coalgebra	206	new	Eilenberg-Moore coalgebra for T
 RootPairing__Base	RootPairing.Base	206	keep	fine
-MeasureTheory__Measure__withDensity	MeasureTheory.Measure.withDensity	206	new	s ↦ ∫⁻ a in s, f a ∂μ, written f · μ
+MeasureTheory__Measure__withDensity	MeasureTheory.Measure.withDensity	206	new	the wanted entry of round 1, parsing after the grammar round
 ContMDiffAt	ContMDiffAt	206	new	was: none
 FloorSemiring	FloorSemiring	205	keep	#1 is a floor semiring
 MonCat__carrier	MonCat.carrier	205	new	
@@ -1033,18 +1033,18 @@ Algebra__Extension__Ring	Algebra.Extension.Ring	205	new
 RCLike__ofReal	RCLike.ofReal	205	new	from the docstring
 NormalizationMonoid	NormalizationMonoid	204	keep	
 CategoryTheory__MonObj__one	CategoryTheory.MonObj.one	204	new	
-IsLocalization__Away	IsLocalization.Away	204	new	away from missing
+IsLocalization__Away	IsLocalization.Away	204	new	the wanted entry of round 1, parsing after the grammar round
 Quiver__Hom__toLoc	Quiver.Hom.toLoc	204	new	from the docstring
 RootPairing__IsCrystallographic	RootPairing.IsCrystallographic	204	keep	fine
-PiLp	PiLp	204	failed	no "L^p" word: tried "product of #2 with the Lp norm of order #1", "product of #2 of order #1" (parses, but unclear)
+PiLp	PiLp	204	failed	no L^p word; "L^p product of #2", "Lp product of #2" fail
 FreeMonoid	FreeMonoid	203	new	
 FreeAddMonoid	FreeAddMonoid	203	new	
 Matrix__map	Matrix.map	203	new	
 CategoryTheory__Comon	CategoryTheory.Comon	203	new	
-ZeroAtInftyContinuousMap	ZeroAtInftyContinuousMap	203	new	symbolic only; "vanishing at infinity" parses as a noun
+ZeroAtInftyContinuousMap	ZeroAtInftyContinuousMap	203	new	vanishing at infinity (Adj) exists but is prenominal: only "vanishing at infinity continuous function from #1 to #2" parses with it; postnominal "continuous function from #1 to #2 vanishing at infinity" fails
 Num	Num	203	new	nonnegative binary numbers
 Multiset__count	Multiset.count	202	new	multiplicity of a in s
-CategoryTheory__WithInitial	CategoryTheory.WithInitial	202	failed	tried "category obtained from #1 by adjoining an initial object", "#1 with an initial object", "category #1 with an adjoined initial object"; "initial extension of #1" parses but is not standard
+CategoryTheory__WithInitial	CategoryTheory.WithInitial	202	failed	category obtained from #1 by adjoining an initial object, "completion of #1 by an initial object", "category of #1 with an initial object" fail
 Matroid__IsBase	Matroid.IsBase	202	new	bases of M
 UpperHalfPlane__coe	UpperHalfPlane.coe	202	keep	the coercion of #1, as other coercions
 CategoryTheory__MonoidalCategory__MonoidalRightAction	CategoryTheory.MonoidalCategory.MonoidalRightAction	202	new	C acts on D from the right
@@ -1059,59 +1059,59 @@ MeasureTheory__condExp	MeasureTheory.condExp	201	new
 Directed	Directed	200	new	reworded from the name-based entry
 Shrink	Shrink	200	new	
 DirectLimit	DirectLimit	200	new	reworded from the name-based entry
-CategoryTheory__Pretriangulated__Triangle__mk	CategoryTheory.Pretriangulated.Triangle.mk	200	new	the triangle (X,Y,Z,f,g,h)
+CategoryTheory__Pretriangulated__Triangle__mk	CategoryTheory.Pretriangulated.Triangle.mk	200	new	wanted: "the triangle of #1, #2 and #3" | $(#1, #2, #3)$; current "the triangle of #1 and #2 with #3" is a workaround
 AddSubmonoid__closure	AddSubmonoid.closure	199	new	generated submonoid
 CategoryTheory__Subfunctor__obj	CategoryTheory.Subfunctor.obj	199	new	the sections of G on U
 CategoryTheory__Limits__FormalCoproduct	CategoryTheory.Limits.FormalCoproduct	199	keep	current entry "formal coproduct of #1" is fine
 DividedPowers	DividedPowers	199	new	
 AnalyticOnNhd	AnalyticOnNhd	198	new	analytic around every point of s
-CategoryTheory__EnrichedCategory	CategoryTheory.EnrichedCategory	198	new	V-category
+CategoryTheory__EnrichedCategory	CategoryTheory.EnrichedCategory	198	new	the wanted entry of round 1, parsing after the grammar round
 CoxeterMatrix	CoxeterMatrix	198	new	was: "Coxeter matrix of #1"
 Quiver__Path	Quiver.Path	197	new	paths from a to b
 CategoryTheory__Limits__HasProducts	CategoryTheory.Limits.HasProducts	197	keep	
-DirichletCharacter	DirichletCharacter	197	new	characters of level n with values in R
+DirichletCharacter	DirichletCharacter	197	new	the wanted entry of round 1, parsing after the grammar round
 PosNum	PosNum	197	new	positive binary numbers
 EuclideanGeometry__oangle	EuclideanGeometry.oangle	197	new	angle at p2
 MulActionHom	MulActionHom	196	new	was: "multiplicative action homomorphism of #2 and #3"
 MvPolynomial__aeval	MvPolynomial.aeval	196	new	
 CategoryTheory__Functor__prod	CategoryTheory.Functor.prod	196	new	
 CategoryTheory__Aut	CategoryTheory.Aut	196	keep	current entry "automorphism of #1" is fine
-CategoryTheory__TwoSquare	CategoryTheory.TwoSquare	196	failed	2-square of #1, #2, #3 and #4, "square of #1, #2, #3 and #4", "square with top #1 and bottom #4": no 4-argument list, no "2-square"; "square from #1 to #4" parses but is misleading
-IsClopen	IsClopen	196	new	was: "#1 is a clopen"
+CategoryTheory__TwoSquare	CategoryTheory.TwoSquare	196	failed	two_square_Noun exists, but 4 arguments: "2-square of #1, #2, #3 and #4" fails; only "of #1 and #2" parses
+IsClopen	IsClopen	196	new	the wanted entry of round 1, parsing after the grammar round
 HasCompactSupport	HasCompactSupport	196	new	article needed: "has compact support" does not parse
-ModularForm	ModularForm	196	failed	tried "modular form of weight #2 for #1", "modular form for #1 of weight #2", "modular form on #1 of weight #2"; weight is only a Verb
+ModularForm	ModularForm	196	new	the wanted entry of round 1, parsing after the grammar round
 MonoidWithZeroHom__ValueGroup_u2080_	MonoidWithZeroHom.ValueGroup₀	195	new	distinguished from valueGroup
 HomologicalComplex_u2082_	HomologicalComplex₂	195	new	shapes left out: "of shape #2 and #3" does not parse
-Multipliable	Multipliable	195	new	was: None
+Multipliable	Multipliable	195	new	the wanted entry of round 1, parsing after the grammar round
 CategoryTheory__Limits__ChosenPullback	CategoryTheory.Limits.ChosenPullback	195	keep	
 TypeVec__Arrow	TypeVec.Arrow	195	new	arrow in the category of type vectors
 CategoryTheory__Join	CategoryTheory.Join	194	keep	current entry "join of #1 and #2" | $#1 \star #2$ is fine
 RestrictedProduct	RestrictedProduct	194	new	filter #3 left out
 TopologicalSpace__NonemptyCompacts	TopologicalSpace.NonemptyCompacts	193	new	was: "nonempty compact of #1"
 Function__locallyFinsuppWithin	Function.locallyFinsuppWithin	193	new	domain set #1 is a subset; support within it
-AlgebraicGeometry__Scheme__Modules	AlgebraicGeometry.Scheme.Modules	193	failed	tried "sheaf of modules on/over #1": plural inside noun; only "module sheaf over #1" parses, not idiomatic
+AlgebraicGeometry__Scheme__Modules	AlgebraicGeometry.Scheme.Modules	193	new	the wanted entry of round 1, parsing after the grammar round
 FirstOrder__Language__Term	FirstOrder.Language.Term	193	new	term with variables in α
 SMulWithZero	SMulWithZero	192	new	as DistribSMul
 CategoryTheory__Limits__CokernelCofork	CategoryTheory.Limits.CokernelCofork	192	keep	
 IsIntegralClosure	IsIntegralClosure	192	new	is the integral closure does not parse; indefinite used
-CStarAlgebra	CStarAlgebra	192	failed	no "C*-algebra"; tried "C-star algebra", "unital C-star algebra"; "unital star algebra" parses but is too weak
+CStarAlgebra	CStarAlgebra	192	failed	C*-algebra missing ("*" in words not planned)
 IsLocalHom	IsLocalHom	191	keep	
 RelIso__symm	RelIso.symm	191	keep	fine
 Finset__inf	Finset.inf	191	new	infimum over a finite set
 SubMulAction	SubMulAction	191	new	was: "difference multiplicative action of #1 and #2"
 MonoidAlgebra__single	MonoidAlgebra.single	191	new	
-CategoryTheory__ObjectProperty__IsClosedUnderIsomorphisms	CategoryTheory.ObjectProperty.IsClosedUnderIsomorphisms	191	new	
+CategoryTheory__ObjectProperty__IsClosedUnderIsomorphisms	CategoryTheory.ObjectProperty.IsClosedUnderIsomorphisms	191	new	the wanted entry of round 1, parsing after the grammar round
 CategoryTheory__Limits__HasFiniteCoproducts	CategoryTheory.Limits.HasFiniteCoproducts	191	keep	
 CategoryTheory__MorphismProperty__Comma	CategoryTheory.MorphismProperty.Comma	191	new	P,Q,W left out
 CategoryTheory__Limits__MultispanShape__L	CategoryTheory.Limits.MultispanShape.L	191	new	the left index type
-HomologicalComplex__cycles	HomologicalComplex.cycles	191	new	the cycles of (plural) does not parse
+HomologicalComplex__cycles	HomologicalComplex.cycles	191	new	the wanted entry of round 1, parsing after the grammar round
 CategoryTheory__Bicategory__Adj	CategoryTheory.Bicategory.Adj	191	new	from the docstring
-ContMDiffWithinAt	ContMDiffWithinAt	191	new	order #3 dropped: no four-place adjective and no "within"; tried "of order #3 on #5 at #6"
-MDifferentiableWithinAt	MDifferentiableWithinAt	191	new	was: none
-FirstOrder__Language__Functions	FirstOrder.Language.Functions	191	failed	tried "function symbol of #1 of arity #2", "... with arity #2", "... in #1 of arity #2"; no of_arity preposition. Current "function of #1 and #2" is poor
+ContMDiffWithinAt	ContMDiffWithinAt	191	new	within_Prep now; order #3 still dropped (no four-place adjective)
+MDifferentiableWithinAt	MDifferentiableWithinAt	191	new	the wanted entry of round 1, parsing after the grammar round
+FirstOrder__Language__Functions	FirstOrder.Language.Functions	191	new	the wanted entry of round 1, parsing after the grammar round
 HeytingAlgebra	HeytingAlgebra	190	keep	fine
 CategoryTheory__Limits__HasBinaryCoproducts	CategoryTheory.Limits.HasBinaryCoproducts	190	keep	
-CommAlgCat	CommAlgCat	190	new	category of commutative R-algebras
+CommAlgCat	CommAlgCat	190	new	the wanted entry of round 1, parsing after the grammar round
 CategoryTheory__Functor__Final	CategoryTheory.Functor.Final	190	keep	current entry "#1 is final" is fine
 AffineMap__lineMap	AffineMap.lineMap	190	new	
 AlgebraicGeometry__Scheme__Opens___u3b9_	AlgebraicGeometry.Scheme.Opens.ι	190	keep	the inclusion of #1 is right
@@ -1122,7 +1122,7 @@ CategoryTheory__Limits__Cofan	CategoryTheory.Limits.Cofan	189	new	docstring "cof
 CategoryTheory__ShortComplex__RightHomologyData__Q	CategoryTheory.ShortComplex.RightHomologyData.Q	189	new	the chosen cokernel of f (opcycles)
 PrimeSpectrum__asIdeal	PrimeSpectrum.asIdeal	189	new	was: None
 Matroid__IsBasis	Matroid.IsBasis	189	new	I is a maximal independent subset of X
-WellFoundedGT	WellFoundedGT	188	new	ascending chain condition would be better; ascending missing
+WellFoundedGT	WellFoundedGT	188	new	the wanted entry of round 1, parsing after the grammar round
 Multiplicative__ofAdd	Multiplicative.ofAdd	188	new	0 explicit args; current "the multiplicative" was wrong
 RingCon__Quotient	RingCon.Quotient	188	new	
 CategoryTheory__Over__forget	CategoryTheory.Over.forget	188	keep	good
@@ -1137,7 +1137,7 @@ Function__swap	Function.swap	186	new
 IsDiscreteValuationRing	IsDiscreteValuationRing	186	keep	fine
 Complex__cos	Complex.cos	186	new	Complex.cos
 ProbabilityTheory__IndepFun	ProbabilityTheory.IndepFun	186	new	
-Set__OrdConnected	Set.OrdConnected	185	failed	tried "is order-connected", "is order connected", "is order convex"; no such adjective
+Set__OrdConnected	Set.OrdConnected	185	new	the wanted entry of round 1, parsing after the grammar round
 NormalizedGCDMonoid	NormalizedGCDMonoid	185	keep	normalized GCD monoid would be better but GCD is not a word
 CategoryTheory__Limits__pushout__inr	CategoryTheory.Limits.pushout.inr	185	new	the second inclusion into the pushout
 CategoryTheory__Limits__kernel___u3b9_	CategoryTheory.Limits.kernel.ι	185	new	the map from kernel f to the source of f
@@ -1146,47 +1146,47 @@ IsGalois	IsGalois	185	new	IsGalois
 NonemptyInterval	NonemptyInterval	185	new	reworded from the name-based entry
 CategoryTheory__GlueData__U	CategoryTheory.GlueData.U	185	new	U i
 MeasureTheory__FiniteMeasure	MeasureTheory.FiniteMeasure	185	new	measures with finite total mass on a space
-CategoryTheory__MonoidalCategory__tensorRight	CategoryTheory.MonoidalCategory.tensorRight	184	new	tensoring on the right with X
+CategoryTheory__MonoidalCategory__tensorRight	CategoryTheory.MonoidalCategory.tensorRight	184	new	wanted "tensoring on the right with #1" is a Dep, not an Exp
 CategoryTheory__Abelian__SpectralObject__E	CategoryTheory.Abelian.SpectralObject.E	184	new	E^{n1}(f1, f2, f3), a homology
 StructureGroupoid	StructureGroupoid	184	new	was: "structure groupoid of #1"
-FirstOrder__Language__Relations	FirstOrder.Language.Relations	184	failed	tried "relation symbol of #1 of arity #2" and variants; no of_arity preposition. Current is poor
+FirstOrder__Language__Relations	FirstOrder.Language.Relations	184	new	the wanted entry of round 1, parsing after the grammar round
 IsAddApply	IsAddApply	183	skip	technical mixin: (f + g) x = f x + g x
 CategoryTheory__Discrete__as	CategoryTheory.Discrete.as	183	new	unwraps an object of a discrete category
-CommGrpCat	CommGrpCat	183	new	
+CommGrpCat	CommGrpCat	183	new	the wanted entry of round 1, parsing after the grammar round
 CategoryTheory__Limits__KernelFork	CategoryTheory.Limits.KernelFork	183	keep	
-Filter__liminf	Filter.liminf	183	new	liminf and "limit inferior" missing; lower limit is standard
-Codisjoint	Codisjoint	182	failed	tried "#1 and #2 are codisjoint", "#1 is codisjoint from #2"; codisjoint missing
+Filter__liminf	Filter.liminf	183	new	the wanted entry of round 1, parsing after the grammar round
+Codisjoint	Codisjoint	182	new	the wanted entry of round 1, parsing after the grammar round
 Matrix__of	Matrix.of	182	skip	cast from functions to matrices (definitional identity), no reading needed
 CategoryTheory__Pseudofunctor__mapId	CategoryTheory.Pseudofunctor.mapId	182	new	from the docstring
 CategoryTheory__ShortComplex__RightHomologyData__H	CategoryTheory.ShortComplex.RightHomologyData.H	182	new	the right homology object
 SeparatelyContinuousMul	SeparatelyContinuousMul	182	new	was: "#1 is a separately continuous product"
 CategoryTheory__Limits__MultispanIndex__multispan	CategoryTheory.Limits.MultispanIndex.multispan	182	keep	
-HomologicalComplex__opcycles	HomologicalComplex.opcycles	182	failed	tried "the opcycle object of #1 at #2": no word opcycle; "cokernel object" would be wrong
+HomologicalComplex__opcycles	HomologicalComplex.opcycles	182	new	the wanted entry of round 1, parsing after the grammar round
 CategoryTheory__GaloisCategory	CategoryTheory.GaloisCategory	182	keep	current entry "#1 is a Galois category" is fine
 Finset__Ioo	Finset.Ioo	181	new	
 OrderMonoidIso	OrderMonoidIso	181	new	α ≃*o β
-CategoryTheory__CommSq	CategoryTheory.CommSq	181	new	#1, #2, #3 and #4 form a commutative square does not parse; symbol only
+CategoryTheory__CommSq	CategoryTheory.CommSq	181	new	symbolic only; 4 arguments
 CategoryTheory__Limits__Fork___u3b9_	CategoryTheory.Limits.Fork.ι	181	keep	
 CategoryTheory__FinCategory	CategoryTheory.FinCategory	181	keep	current entry "#1 is a finite category" is fine
 RootPairing__Base__support	RootPairing.Base.support	181	keep	fine (indices of simple roots)
-MeasureTheory__Measure__rnDeriv	MeasureTheory.Measure.rnDeriv	181	new	Radon-Nikodym derivative does not parse; density used
+MeasureTheory__Measure__rnDeriv	MeasureTheory.Measure.rnDeriv	181	new	Radon-Nikodym derivative still fails (Radon is a ProperName, Nikodym missing)
 cfc_u2099_	cfcₙ	181	new	f(a) by the non-unital continuous functional calculus
 IsZeroApply	IsZeroApply	180	skip	technical mixin: 0 x = 0
 EuclideanDomain	EuclideanDomain	180	keep	
-CategoryTheory__WithTerminal	CategoryTheory.WithTerminal	180	failed	same as WithInitial; no construction for adjoining a terminal object
+CategoryTheory__WithTerminal	CategoryTheory.WithTerminal	180	failed	as WithInitial
 CategoryTheory__SingleObj	CategoryTheory.SingleObj	180	new	
 CategoryTheory__MonoidalCategory__MonoidalRightActionStruct__actionObj	CategoryTheory.MonoidalCategory.MonoidalRightActionStruct.actionObj	180	new	d ⊙ᵣ c
 PNat__val	PNat.val	179	new	the underlying natural number
 FreeAddGroup	FreeAddGroup	179	new	was: "free additive group of #1"
 DomMulAct	DomMulAct	179	new	was: none
 CategoryTheory__Limits__cokernel___u3c0_	CategoryTheory.Limits.cokernel.π	179	new	the map from the target of f to cokernel f
-CategoryTheory__ShortComplex__HasLeftHomology	CategoryTheory.ShortComplex.HasLeftHomology	179	new	has left homology
+CategoryTheory__ShortComplex__HasLeftHomology	CategoryTheory.ShortComplex.HasLeftHomology	179	new	bare mass noun after "has" not available
 MeasurableAdd_u2082_	MeasurableAdd₂	179	new	
-AlgebraicGeometry__QuasiCompact	AlgebraicGeometry.QuasiCompact	179	failed	tried "#1 is quasi-compact/quasicompact/quasi compact": no adjective
+AlgebraicGeometry__QuasiCompact	AlgebraicGeometry.QuasiCompact	179	new	the wanted entry of round 1, parsing after the grammar round
 IsDedekindDomain__HeightOneSpectrum__adicCompletion	IsDedekindDomain.HeightOneSpectrum.adicCompletion	179	new	
-CategoryTheory__Limits__CatCospanTransform	CategoryTheory.Limits.CatCospanTransform	179	failed	4 explicit arguments (two cospans); kinds take at most 2; tried "cospan transform from #1 and #2 to #3 and #4", "morphism of cospans from ..."; the current entry drops #1, #2
+CategoryTheory__Limits__CatCospanTransform	CategoryTheory.Limits.CatCospanTransform	179	failed	4 arguments; kinds take at most 2
 ContRepresentation	ContRepresentation	179	new	
-IsWellOrder	IsWellOrder	178	new	docstring wording
+IsWellOrder	IsWellOrder	178	new	the wanted entry of round 1, parsing after the grammar round
 Subgroup__closure	Subgroup.closure	178	new	generated subgroup
 Prefunctor	Prefunctor	178	new	morphism of quivers
 CategoryTheory__Limits__pushout__inl	CategoryTheory.Limits.pushout.inl	178	new	the first inclusion into the pushout
@@ -1194,7 +1194,7 @@ CategoryTheory__Limits__HasImage	CategoryTheory.Limits.HasImage	178	new
 PresheafOfModules__obj	PresheafOfModules.obj	178	new	PresheafOfModules.obj M X
 CategoryTheory__Functor__CommShift__commShiftIso	CategoryTheory.Functor.CommShift.commShiftIso	178	new	
 CategoryTheory__sheafToPresheaf	CategoryTheory.sheafToPresheaf	178	new	
-Metric__eball	Metric.eball	178	new	symbolic only; as closedBall
+Metric__eball	Metric.eball	178	new	around + with radius; "the ball with centre #1 and radius #2" fails (no coordination of with-preps), "the ball with centre #1 with radius #2" parses but is awkward
 SimpleGraph__Hom	SimpleGraph.Hom	178	new	graph homomorphisms, notation G →g G'
 toLex	toLex	177	new	no explicit argument
 CategoryTheory__Functor__mapCone	CategoryTheory.Functor.mapCone	177	new	image of a cone under a functor
@@ -1209,13 +1209,13 @@ AddRightStrictMono	AddRightStrictMono	175	new
 PosMulStrictMono	PosMulStrictMono	175	skip	granular monotonicity typeclass, as MulPosMono
 Multiset__cons	Multiset.cons	175	new	s plus one more a
 Submonoid__LocalizationMap	Submonoid.LocalizationMap	175	new	was: "localization map of #1 and #2"
-OmegaCompletePartialOrder	OmegaCompletePartialOrder	175	new	fixes article; "omega-complete" does not parse
+OmegaCompletePartialOrder	OmegaCompletePartialOrder	175	new	omega_complete_Adj, partial_order_Noun
 LinearPMap__domain	LinearPMap.domain	175	keep	fine
 CategoryTheory__ShortComplex__HomologyData	CategoryTheory.ShortComplex.HomologyData	175	keep	
 MeasureTheory__Measure__IsAddLeftInvariant	MeasureTheory.Measure.IsAddLeftInvariant	175	new	
 iteratedFDeriv	iteratedFDeriv	175	new	n-th derivative as a multilinear map
 CategoryTheory__HasForget_u2082_	CategoryTheory.HasForget₂	174	new	docstring: forgetful functor forget2 C D
-CategoryTheory__Limits__CategoricalPullback__CatCommSqOver	CategoryTheory.Limits.CategoricalPullback.CatCommSqOver	174	failed	3 explicit arguments (F, G, cone point X), none inferable; kinds take at most 2; tried "commutative square over #1 and #2 with apex #3", "... from #3"
+CategoryTheory__Limits__CategoricalPullback__CatCommSqOver	CategoryTheory.Limits.CategoricalPullback.CatCommSqOver	174	failed	3 arguments none inferable; "commutative square over #1 and #2" parses but drops the apex #3
 CoalgHom	CoalgHom	173	new	
 CategoryTheory__Limits__MultispanShape__R	CategoryTheory.Limits.MultispanShape.R	173	new	the right index type
 CochainComplex__HomComplex__Cocycle	CochainComplex.HomComplex.Cocycle	173	new	degree left out, as Cochain
@@ -1229,53 +1229,53 @@ EInt	EInt	172	new
 LieSubalgebra__IsCartanSubalgebra	LieSubalgebra.IsCartanSubalgebra	172	keep	#1 is a Cartan subalgebra
 AddZero	AddZero	171	new	no axioms; "additive magma with zero"
 CategoryTheory__CostructuredArrow__mk	CategoryTheory.CostructuredArrow.mk	171	new	from the docstring
-SemimoduleCat	SemimoduleCat	171	new	
+SemimoduleCat	SemimoduleCat	171	new	the wanted entry of round 1, parsing after the grammar round
 Equiv__Perm__support	Equiv.Perm.support	171	new	was: "the support of #1"
 EuclideanGeometry__Sphere__center	EuclideanGeometry.Sphere.center	171	keep	fine
 selfAdjoint	selfAdjoint	170	new	
 CategoryTheory__Over__mk	CategoryTheory.Over.mk	170	new	from the docstring
-CategoryTheory__MorphismProperty__Over	CategoryTheory.MorphismProperty.Over	170	new	Q left out
+CategoryTheory__MorphismProperty__Over	CategoryTheory.MorphismProperty.Over	170	new	the wanted entry of round 1, parsing after the grammar round
 ESeminormedAddMonoid	ESeminormedAddMonoid	170	new	ESeminormedAddMonoid
 AffineIndependent	AffineIndependent	170	new	
-WithLp__toLp	WithLp.toLp	170	failed	tried "the copy of #2 with the norm of order #1", "the element #2 of exponent #1"; "the copy of #2 of order #1" parses but is unclear
+WithLp__toLp	WithLp.toLp	170	failed	no L^p word; "the copy of #2 of order #1" parses but is unclear
 PowerSeries__X	PowerSeries.X	170	new	was: None
 AddMonoidHom__ofClass	AddMonoidHom.ofClass	169	new	
 CategoryTheory__CostructuredArrow__hom	CategoryTheory.CostructuredArrow.hom	169	new	from the docstring
 Composition	Composition	169	keep	current "composition of #1" (composition of n) is right
-Specializes	Specializes	169	new	was: None
-Module__Relations	Module.Relations	169	new	a family of relations in a free module
+Specializes	Specializes	169	new	the wanted entry of round 1, parsing after the grammar round
+Module__Relations	Module.Relations	169	new	the wanted entry of round 1, parsing after the grammar round
 LieModuleHom	LieModuleHom	169	new	M →ₗ⁅R,L⁆ N
 ClosedSubmodule	ClosedSubmodule	169	new	was: "closed submodule of #1 and #2"
 Complex__sin	Complex.sin	169	new	Complex.sin
 MulLeftStrictMono	MulLeftStrictMono	168	new	
-OreLocalization__OreSet	OreLocalization.OreSet	168	new	Mathlib OreSet = Ore condition + cancellation = left denominator set; "Ore" not in lexicon
+OreLocalization__OreSet	OreLocalization.OreSet	168	new	the wanted entry of round 1, parsing after the grammar round
 CategoryTheory__Limits__ConeMorphism__hom	CategoryTheory.Limits.ConeMorphism.hom	168	new	morphism between cone points
-AlgCat	AlgCat	168	new	category of R-algebras
+AlgCat	AlgCat	168	new	the wanted entry of round 1, parsing after the grammar round
 CategoryTheory__ProjectiveResolution	CategoryTheory.ProjectiveResolution	168	keep	fine
 Finpartition__parts	Finpartition.parts	168	keep	fine
-FirstOrder__Language__Embedding	FirstOrder.Language.Embedding	168	new	embedding of L-structures
+FirstOrder__Language__Embedding	FirstOrder.Language.Embedding	168	new	the wanted entry of round 1, parsing after the grammar round
 Submonoid__map	Submonoid.map	167	new	image under a homomorphism
 Matrix__submatrix	Matrix.submatrix	167	new	
 CategoryTheory__Limits__MultispanIndex	CategoryTheory.Limits.MultispanIndex	167	new	shape #1, values in the category #2
 CategoryTheory__Limits__MulticospanIndex	CategoryTheory.Limits.MulticospanIndex	167	new	shape #1, values in the category #2
 CategoryTheory__Functor__IsContinuous	CategoryTheory.Functor.IsContinuous	167	new	
 CategoryTheory__FreeBicategory	CategoryTheory.FreeBicategory	167	new	from the docstring
-PartOrdEmb	PartOrdEmb	167	failed	tried "category of partial orders and order embeddings"; needs a lexicalized noun
+PartOrdEmb	PartOrdEmb	167	new	the wanted entry of round 1, parsing after the grammar round
 Order__Frame	Order.Frame	166	keep	fine
-AddMonCat	AddMonCat	166	new	
+AddMonCat	AddMonCat	166	new	the wanted entry of round 1, parsing after the grammar round
 CategoryTheory__Functor__OplaxMonoidal___u3b7_	CategoryTheory.Functor.OplaxMonoidal.η	166	new	
 CategoryTheory__GrpObj	CategoryTheory.GrpObj	166	keep	fine
 Function__Periodic	Function.Periodic	166	new	
 CategoryTheory__Limits__MulticospanShape__R	CategoryTheory.Limits.MulticospanShape.R	166	new	the right index type
 PrimeSpectrum__comap	PrimeSpectrum.comap	166	new	was: "the preimage of #1 and #2"
-HomotopicalAlgebra__CategoryWithCofibrations	HomotopicalAlgebra.CategoryWithCofibrations	166	new	
+HomotopicalAlgebra__CategoryWithCofibrations	HomotopicalAlgebra.CategoryWithCofibrations	166	new	the wanted entry of round 1, parsing after the grammar round
 HomotopicalAlgebra__CategoryWithFibrations	HomotopicalAlgebra.CategoryWithFibrations	166	new	
 MeasureTheory__VectorMeasure__integral	MeasureTheory.VectorMeasure.integral	166	new	the pairing B is inferable
 Nat__floor	Nat.floor	165	new	⌊a⌋₊
 Ordinal__ToType	Ordinal.ToType	165	keep	no better parsing wording
 ContinuousConstVAdd	ContinuousConstVAdd	165	new	was: None
 Real__toNNReal	Real.toNNReal	165	new	from the docstring
-MvPowerSeries__coeff	MvPowerSeries.coeff	165	new	was: "the coefficient of #1"
+MvPowerSeries__coeff	MvPowerSeries.coeff	165	new	the wanted entry of round 1, parsing after the grammar round
 PFunctor__B	PFunctor.B	165	new	the child family over a shape
 ProbabilityTheory__IsMarkovKernel	ProbabilityTheory.IsMarkovKernel	165	keep	fine
 HasUniqueDiv	HasUniqueDiv	164	keep	acceptable
@@ -1288,10 +1288,10 @@ CategoryTheory__SimplicialObject__Augmented	CategoryTheory.SimplicialObject.Augm
 LieDerivation	LieDerivation	164	new	from L to M
 WeierstrassCurve__Affine__Point	WeierstrassCurve.Affine.Point	164	new	
 WithAbs	WithAbs	164	skip	type synonym for instance management
-Subgroup__FiniteIndex	Subgroup.FiniteIndex	163	new	#1 is of finite index parses as Adv, rejected; "has finite index" does not parse
+Subgroup__FiniteIndex	Subgroup.FiniteIndex	163	new	new adjective of finite index
 CategoryTheory__Limits__WidePullbackShape	CategoryTheory.Limits.WidePullbackShape	163	keep	
 MeasureTheory__Measure__bind	MeasureTheory.Measure.bind	163	new	Mathlib writes it as composition f ∘ₘ μ
-Bundle__Pretrivialization	Bundle.Pretrivialization	163	failed	Kind with two arguments needs both; tried "pretrivialization of #2 with fiber #1", "... with fibre #1", "... with the typical fibre #1": apposition "fiber #1" does not parse; current "pretrivialization of #1 and #2" is poor
+Bundle__Pretrivialization	Bundle.Pretrivialization	163	new	the wanted entry of round 1, parsing after the grammar round
 OrderRingHom	OrderRingHom	162	new	α →+*o β
 CategoryTheory__ObjectProperty___u3b9_	CategoryTheory.ObjectProperty.ι	162	new	
 CategoryTheory__Limits__PreservesColimitsOfSize	CategoryTheory.Limits.PreservesColimitsOfSize	162	new	universe size not expressible
@@ -1300,8 +1300,8 @@ CategoryTheory__Limits__Sigma___u3b9_	CategoryTheory.Limits.Sigma.ι	162	new	the
 Bornology__cobounded	Bornology.cobounded	162	new	was: None
 CategoryTheory__Limits__MulticospanShape__L	CategoryTheory.Limits.MulticospanShape.L	162	new	the left index type
 CategoryTheory__Subfunctor	CategoryTheory.Subfunctor	162	keep	current "subfunctor of #1" is right
-IsAdicComplete	IsAdicComplete	162	new	adically complete missing
-CategoryTheory__Functor__IsHomLift	CategoryTheory.Functor.IsHomLift	162	new	through #1 would be better
+IsAdicComplete	IsAdicComplete	162	new	the wanted entry of round 1, parsing after the grammar round
+CategoryTheory__Functor__IsHomLift	CategoryTheory.Functor.IsHomLift	162	new	through_Prep; Noun3 lift of/through
 ONote	ONote	162	new	was: "note"
 Subgroup__subtype	Subgroup.subtype	161	new	the inclusion homomorphism H -> G
 LocallyFiniteOrderTop	LocallyFiniteOrderTop	161	new	approximation, as LocallyFiniteOrderBot
@@ -1311,15 +1311,15 @@ CategoryTheory__Limits__Cofan__inj	CategoryTheory.Limits.Cofan.inj	161	new	the j
 GradedAlgebra	GradedAlgebra	161	new	
 IsUniformGroup	IsUniformGroup	161	keep	
 MeasurableNeg	MeasurableNeg	161	new	
-AlgebraicGeometry__Scheme__affineOpens	AlgebraicGeometry.Scheme.affineOpens	161	failed	tried "the set of affine open subsets/sets/subschemes of #1", "the affine open sets of #1": plurals after "set of" do not parse
+AlgebraicGeometry__Scheme__affineOpens	AlgebraicGeometry.Scheme.affineOpens	161	new	the wanted entry of round 1, parsing after the grammar round
 ContDiffMapSupportedIn	ContDiffMapSupportedIn	161	new	C^n maps vanishing outside K
 Int__floor	Int.floor	160	keep	the floor of #1 with symbol
-AddMonoidAlgebra__single	AddMonoidAlgebra.single	160	new	the element r m; no verbal reading parses
+AddMonoidAlgebra__single	AddMonoidAlgebra.single	160	new	the monomial #1 with coefficient #2 fails
 ContinuousMap__comp	ContinuousMap.comp	160	new	was: "the composition of #1 and #2"
 CategoryTheory__ComposableArrows__map'	CategoryTheory.ComposableArrows.map'	160	new	from the docstring
-CategoryTheory__Functor__sheafPushforwardContinuous	CategoryTheory.Functor.sheafPushforwardContinuous	160	new	pushforward missing; restriction used; A, J, K left out
+CategoryTheory__Functor__sheafPushforwardContinuous	CategoryTheory.Functor.sheafPushforwardContinuous	160	new	the wanted entry of round 1, parsing after the grammar round
 AlgebraicTopology__AlternatingFaceMapComplex__obj	AlgebraicTopology.AlternatingFaceMapComplex.obj	160	new	
-LieModule__IsTriangularizable	LieModule.IsTriangularizable	160	failed	triangularizable/"trigonalizable" not in lexicon
+LieModule__IsTriangularizable	LieModule.IsTriangularizable	160	new	the wanted entry of round 1, parsing after the grammar round
 ConcaveOn	ConcaveOn	160	new	the function is #3, the set #2 (current entry has them swapped)
 Function__mulSupport	Function.mulSupport	159	keep	the multiplicative support of #1
 AlgHom__toLinearMap	AlgHom.toLinearMap	159	new	forgetful
@@ -1327,15 +1327,15 @@ MonoidAlgebra__coeff	MonoidAlgebra.coeff	159	new
 LinearMap__lTensor	LinearMap.lTensor	159	new	
 CategoryTheory__InjectiveResolution	CategoryTheory.InjectiveResolution	159	keep	fine
 UniformEquiv	UniformEquiv	159	new	was: "uniform equivalence of #1 and #2"
-Bornology__IsVonNBounded	Bornology.IsVonNBounded	159	new	bounded in the sense of topological vector spaces
+Bornology__IsVonNBounded	Bornology.IsVonNBounded	159	new	the wanted entry of round 1, parsing after the grammar round
 MeasureTheory__ProbabilityMeasure	MeasureTheory.ProbabilityMeasure	159	new	measures of total mass one
-Zsqrtd	Zsqrtd	159	new	ℤ[√d]
+Zsqrtd	Zsqrtd	159	new	the wanted entry of round 1, parsing after the grammar round
 AddGroupWithOne	AddGroupWithOne	158	keep	current parses as "an additive group with one"
 CategoryTheory__Limits__HasBiproduct	CategoryTheory.Limits.HasBiproduct	158	new	one family, one biproduct
 Order__Ideal	Order.Ideal	158	new	order ideal
 TopCat__Sheaf	TopCat.Sheaf	158	new	was: "sheaf of #1 and #2"
 SSet__Truncated__Edge	SSet.Truncated.Edge	158	new	SSet.Truncated.Edge
-MeasureTheory__QuasiMeasurePreserving	MeasureTheory.QuasiMeasurePreserving	158	new	a.k.a. non-singular (docstring)
+MeasureTheory__QuasiMeasurePreserving	MeasureTheory.QuasiMeasurePreserving	158	new	the wanted entry of round 1, parsing after the grammar round
 HasDistribNeg	HasDistribNeg	157	new	
 RelSeries	RelSeries	157	keep	fine
 Inseparable	Inseparable	157	new	was: None
@@ -1343,7 +1343,7 @@ IsDedekindDomain__HeightOneSpectrum__valuation	IsDedekindDomain.HeightOneSpectru
 Valued__v	Valued.v	157	new	was: None
 CStarMatrix	CStarMatrix	157	new	matrices with entries in a C*-algebra
 CategoryTheory__Functor__mapCocone	CategoryTheory.Functor.mapCocone	156	new	image of a cocone under a functor
-LieAlgebra__IsKilling	LieAlgebra.IsKilling	156	failed	Killing not in lexicon; tried "#2 is Killing", "#2 is a Killing Lie algebra over #1"
+LieAlgebra__IsKilling	LieAlgebra.IsKilling	156	new	the wanted entry of round 1, parsing after the grammar round
 MeasurableEmbedding	MeasurableEmbedding	156	keep	fine
 MeasureTheory__Measure__dirac	MeasureTheory.Measure.dirac	156	new	
 MeasurableMul_u2082_	MeasurableMul₂	156	new	
@@ -1352,7 +1352,7 @@ SimpleGraph__Walk__IsPath	SimpleGraph.Walk.IsPath	156	keep	current "#1 is a path
 IsSMulRegular	IsSMulRegular	155	new	
 PosSMulStrictMono	PosSMulStrictMono	155	new	b1 < b2 -> a*b1 < a*b2 for 0 < a
 LocallyFinite	LocallyFinite	155	keep	#1 is locally finite
-LipschitzOnWith	LipschitzOnWith	155	new	drops the constant #1
+LipschitzOnWith	LipschitzOnWith	155	new	the wanted entry of round 1, parsing after the grammar round
 AffineIsometryEquiv	AffineIsometryEquiv	155	new	P ≃ᵃⁱ[𝕜] P₂
 ArchimedeanClass__mk	ArchimedeanClass.mk	155	new	
 CategoryTheory__Bicategory__Adj__obj	CategoryTheory.Bicategory.Adj.obj	155	new	from the docstring
@@ -1365,13 +1365,13 @@ LinearMap__flip	LinearMap.flip	154	keep	the flip of #1 fine
 CategoryTheory__NatIso__ofComponents	CategoryTheory.NatIso.ofComponents	154	new	
 CategoryTheory__Functor__Initial	CategoryTheory.Functor.Initial	154	keep	current entry "#1 is initial" is fine
 Filter__cocompact	Filter.cocompact	154	new	was: "the cocompact of #1"
-HomologicalComplex__extend	HomologicalComplex.extend	154	new	along #2 and "via #2" do not parse
+HomologicalComplex__extend	HomologicalComplex.extend	154	new	the wanted entry of round 1, parsing after the grammar round
 CategoryTheory__Limits__colim	CategoryTheory.Limits.colim	153	new	colimit as a functor
 CategoryTheory__Limits__HasFiniteBiproducts	CategoryTheory.Limits.HasFiniteBiproducts	153	keep	
-RootPairing__IsValuedIn	RootPairing.IsValuedIn	153	new	valued in does not parse
-BoxIntegral__TaggedPrepartition	BoxIntegral.TaggedPrepartition	153	failed	no adjective "tagged"; "tag prepartition of #1" parses but is not the term
+RootPairing__IsValuedIn	RootPairing.IsValuedIn	153	new	#1 is valued in #2 fails
+BoxIntegral__TaggedPrepartition	BoxIntegral.TaggedPrepartition	153	new	the wanted entry of round 1, parsing after the grammar round
 PFunctor__A	PFunctor.A	153	new	the head type (shapes)
-MvPFunctor	MvPFunctor	153	new	multivariate polynomial functors
+MvPFunctor	MvPFunctor	153	new	in #1 variables needs a number-argument plural
 CoxeterSystem	CoxeterSystem	153	new	was: "Coxeter system of #1 and #2"
 Submodule__IsPrincipal	Submodule.IsPrincipal	152	keep	fine
 CategoryTheory__Limits__Fork	CategoryTheory.Limits.Fork	152	new	docstring "fork on f and g"
@@ -1383,7 +1383,7 @@ AlgebraicGeometry__Scheme__Cover	AlgebraicGeometry.Scheme.Cover	152	new
 Set__mulIndicator	Set.mulIndicator	151	new	f a on s, 1 elsewhere
 CategoryTheory__Functor__IsRightAdjoint	CategoryTheory.Functor.IsRightAdjoint	151	keep	good
 WeakDual	WeakDual	151	new	was: "weak dual of #1 and #2"
-Order__IsSuccPrelimit	Order.IsSuccPrelimit	150	failed	tried "successor prelimit", "successor pre-limit"; "weak successor limit" parses but is not standard
+Order__IsSuccPrelimit	Order.IsSuccPrelimit	150	new	the wanted entry of round 1, parsing after the grammar round
 CategoryTheory__Limits__Bicone	CategoryTheory.Limits.Bicone	150	new	cones over a family
 LocalizedModule	LocalizedModule	150	new	
 LieEquiv	LieEquiv	150	new	L₁ ≃ₗ⁅R⁆ L₂
@@ -1402,21 +1402,21 @@ FiniteArchimedeanClass	FiniteArchimedeanClass	149	keep	finite archimedean class 
 TopPair	TopPair	149	new	was: "top pair"
 CategoryTheory__Functor__EssSurj	CategoryTheory.Functor.EssSurj	148	new	adjective, docstring
 CategoryTheory__Limits__HasLimitsOfSize	CategoryTheory.Limits.HasLimitsOfSize	148	new	universe size not expressible
-TopModuleCat	TopModuleCat	148	new	
-SecondCountableTopologyEither	SecondCountableTopologyEither	148	failed	#1 or #2 is second countable, "either #1 or #2 is second countable", "#1 has a countable basis or #2 has a countable basis": no second_countable word, no disjunctive subjects
-TemperedDistribution	TemperedDistribution	148	new	Mathlib notation 𝓢'(E, F)
-CoheytingAlgebra	CoheytingAlgebra	147	new	also called dual Heyting algebra
+TopModuleCat	TopModuleCat	148	new	the wanted entry of round 1, parsing after the grammar round
+SecondCountableTopologyEither	SecondCountableTopologyEither	148	failed	second_countable_Adj exists, but "#1 or #2 is second-countable" fails (no disjunctive subject)
+TemperedDistribution	TemperedDistribution	148	new	the wanted entry of round 1, parsing after the grammar round
+CoheytingAlgebra	CoheytingAlgebra	147	new	the wanted entry of round 1, parsing after the grammar round
 CategoryTheory__Functor__empty	CategoryTheory.Functor.empty	147	new	
 CategoryTheory__Closed	CategoryTheory.Closed	147	keep	#1 is closed is fine (right closed)
 CategoryTheory__Limits__MulticospanIndex__left	CategoryTheory.Limits.MulticospanIndex.left	147	new	the left map J.L → C, applied
 rootsOfUnity	rootsOfUnity	147	new	was: "the root of #1 and #2"
-MeasurableSpace__CountablyGenerated	MeasurableSpace.CountablyGenerated	147	failed	#1 is countably generated, "#1 is generated by a countable family": no countably generated
+MeasurableSpace__CountablyGenerated	MeasurableSpace.CountablyGenerated	147	new	the wanted entry of round 1, parsing after the grammar round
 Complex__log	Complex.log	147	new	from the docstring
-SimpleGraph__Walk__edges	SimpleGraph.Walk.edges	147	new	list of edges visited
+SimpleGraph__Walk__edges	SimpleGraph.Walk.edges	147	new	the wanted entry of round 1, parsing after the grammar round
 CircleDeg1Lift	CircleDeg1Lift	147	new	lift of a degree one circle map
 Multiplicative__toAdd	Multiplicative.toAdd	146	new	0 explicit args; current "the sum" was wrong
 AddSubgroup__closure	AddSubgroup.closure	146	new	generated subgroup
-Finset__HasAntidiagonal__antidiagonal	Finset.HasAntidiagonal.antidiagonal	146	failed	antidiagonal is only an adjective; tried "the antidiagonal of #1"
+Finset__HasAntidiagonal__antidiagonal	Finset.HasAntidiagonal.antidiagonal	146	new	the wanted entry of round 1, parsing after the grammar round
 Polynomial__comp	Polynomial.comp	146	new	
 CategoryTheory__CommMon	CategoryTheory.CommMon	146	new	
 PresheafOfModules__presheaf	PresheafOfModules.presheaf	146	new	
@@ -1424,17 +1424,17 @@ SSet__Subcomplex___u3b9_	SSet.Subcomplex.ι	146	keep	the inclusion of #1
 ComplexShape___u3c0_	ComplexShape.π	146	new	only the index argument used
 AlgebraicGeometry__PrimeSpectrum__Top	AlgebraicGeometry.PrimeSpectrum.Top	146	new	
 Additive__ofMul	Additive.ofMul	145	new	0 explicit args; the identity bijection X -> Additive X
-MulPosMono	MulPosMono	145	skip	granular monotonicity typeclass; "right multiplication by nonnegative elements ... is monotone" does not parse
+MulPosMono	MulPosMono	145	failed	#1 has monotone right multiplication by nonnegative elements fails; granular class
 CategoryTheory__Limits__IsLimit__lift	CategoryTheory.Limits.IsLimit.lift	145	new	s.pt -> t.pt
 CategoryTheory__Projective	CategoryTheory.Projective	145	keep	fine
 HomRel	HomRel	145	new	
 HasProd	HasProd	145	new	was: None
 ContMDiffMul	ContMDiffMul	145	new	C^n monoid; "multiplication of order" does not parse
-PSet	PSet	145	failed	tried "pre-set", "pre set"; no word; current "set" is misleading (pre-sets are not ZFC sets)
+PSet	PSet	145	new	the wanted entry of round 1, parsing after the grammar round
 AddSubmonoid__LocalizationMap	AddSubmonoid.LocalizationMap	144	new	was: "localization map of #1 and #2"
-CategoryTheory__Functor__OplaxMonoidal	CategoryTheory.Functor.OplaxMonoidal	144	new	oplax parses only as noun
+CategoryTheory__Functor__OplaxMonoidal	CategoryTheory.Functor.OplaxMonoidal	144	new	oplax_Adj now exists, but "#1 is oplax monoidal" fails (no adjective compound); lax_monoidal_Adj exists
 CategoryTheory__Limits__MultispanIndex__right	CategoryTheory.Limits.MultispanIndex.right	144	new	the right map J.R → C, applied
-Algebra__EssFiniteType	Algebra.EssFiniteType	144	failed	tried "essentially of finite type over #1", "essentially an algebra of finite type"; "essentially finite" parses but means something else
+Algebra__EssFiniteType	Algebra.EssFiniteType	144	new	the wanted entry of round 1, parsing after the grammar round
 PowerBasis	PowerBasis	144	new	was: "power basis of #1 and #2"
 MeasureTheory__Measure__IsMulLeftInvariant	MeasureTheory.Measure.IsMulLeftInvariant	144	new	
 IsTopologicalAddTorsor	IsTopologicalAddTorsor	144	keep	
@@ -1442,16 +1442,16 @@ FirstOrder__Language__Sentence	FirstOrder.Language.Sentence	144	keep	fine
 MeasureTheory__SignedMeasure	MeasureTheory.SignedMeasure	144	new	real-valued vector measure
 IsCancelAdd	IsCancelAdd	143	new	additively cancellative does not parse
 Finset__biUnion	Finset.biUnion	143	new	union of t a over a ∈ s
-CategoryTheory__LaxMonoidalFunctor	CategoryTheory.LaxMonoidalFunctor	143	failed	lax monoidal functor from #1 to #2: lax missing
+CategoryTheory__LaxMonoidalFunctor	CategoryTheory.LaxMonoidalFunctor	143	new	the wanted entry of round 1, parsing after the grammar round
 TensorAlgebra	TensorAlgebra	143	new	
 CategoryTheory__CartesianMonoidalCategory__lift	CategoryTheory.CartesianMonoidalCategory.lift	143	new	the morphism into the product
-TopCat__isEmbedding	TopCat.isEmbedding	143	new	the class of embeddings does not parse
+TopCat__isEmbedding	TopCat.isEmbedding	143	new	the wanted entry of round 1, parsing after the grammar round
 HomologicalComplex__HasMapBifunctor	HomologicalComplex.HasMapBifunctor	143	new	F and c left out; "the total complex ... exists" does not parse
 AnalyticOn	AnalyticOn	143	keep	lexicon entry is right
 TestFunction	TestFunction	143	new	Mathlib notation 𝓓^{n}(Ω, F)
 ContinuousLinearMapWOT	ContinuousLinearMapWOT	143	new	ContinuousLinearMapWOT
 Fin__cons	Fin.cons	142	new	the tuple with head x and tail p, at i
-OreLocalization	OreLocalization	142	new	was: none
+OreLocalization	OreLocalization	142	new	the wanted entry of round 1, parsing after the grammar round
 AddGrpCat__carrier	AddGrpCat.carrier	142	new	
 CategoryTheory__Limits__Cofork	CategoryTheory.Limits.Cofork	142	new	docstring "cofork on f and g"
 CategoryTheory__MonoidalCategory__tensor	CategoryTheory.MonoidalCategory.tensor	142	new	the tensor product as a functor
@@ -1467,7 +1467,7 @@ MeasurableConstSMul	MeasurableConstSMul	142	new
 MeasureTheory__VAddInvariantMeasure	MeasureTheory.VAddInvariantMeasure	142	new	
 BoxIntegral__IntegrationParams	BoxIntegral.IntegrationParams	142	new	BoxIntegral.IntegrationParams
 CategoryTheory__OverClass	CategoryTheory.OverClass	142	new	from the docstring
-ContMDiffVectorBundle	ContMDiffVectorBundle	142	new	was: none
+ContMDiffVectorBundle	ContMDiffVectorBundle	142	new	of class + with fiber now parse (Noun3)
 SubAddAction	SubAddAction	141	new	was: "difference additive action of #1 and #2"
 Submodule__restrictScalars	Submodule.restrictScalars	141	new	
 CategoryTheory__uliftYoneda	CategoryTheory.uliftYoneda	141	new	Yoneda embedding with a universe lift
@@ -1479,42 +1479,42 @@ SummationFilter__NeBot	SummationFilter.NeBot	141	new	was: None
 UniformFun	UniformFun	141	new	symbolic only
 MeromorphicOn	MeromorphicOn	141	keep	lexicon entry is right
 VAddAssocClass	VAddAssocClass	140	new	
-upperBounds	upperBounds	140	new	a set, not one bound
-CommMonCat	CommMonCat	140	new	
+upperBounds	upperBounds	140	new	the wanted entry of round 1, parsing after the grammar round
+CommMonCat	CommMonCat	140	new	the wanted entry of round 1, parsing after the grammar round
 ContinuousAddMonoidHom	ContinuousAddMonoidHom	140	new	was: "continuous additive monoid homomorphism of #1 and #2"
-IsSemitopologicalSemiring	IsSemitopologicalSemiring	140	failed	tried "#1 is a semitopological semiring"; adjective missing
+IsSemitopologicalSemiring	IsSemitopologicalSemiring	140	new	the wanted entry of round 1, parsing after the grammar round
 CategoryTheory__Limits__MultispanShape__prod	CategoryTheory.Limits.MultispanShape.prod	140	new	a shape, not a product
 BooleanSubalgebra	BooleanSubalgebra	140	keep	fine
-CategoryTheory__Functor__IsDenseSubsite	CategoryTheory.Functor.IsDenseSubsite	140	new	subsite missing; "dense subsite" wanted
-AntilipschitzWith	AntilipschitzWith	140	failed	tried "#2 is antilipschitz with constant #1", "#2 is an antilipschitz function/map": no word antilipschitz
-MeasureTheory__DominatedFinMeasAdditive	MeasureTheory.DominatedFinMeasAdditive	140	failed	#2 is dominated by #1 with constant #3, "#2 is finitely additive ...": no dominated, no finitely additive
+CategoryTheory__Functor__IsDenseSubsite	CategoryTheory.Functor.IsDenseSubsite	140	new	new noun subsite and prep along; "exhibits ... as" not available
+AntilipschitzWith	AntilipschitzWith	140	new	the wanted entry of round 1, parsing after the grammar round
+MeasureTheory__DominatedFinMeasAdditive	MeasureTheory.DominatedFinMeasAdditive	140	new	the wanted entry of round 1, parsing after the grammar round
 IsCentralScalar	IsCentralScalar	139	new	
-AddLeftReflectLE	AddLeftReflectLE	139	new	a + b1 <= a + b2 -> b1 <= b2; "order-reflecting" missing
+AddLeftReflectLE	AddLeftReflectLE	139	new	the wanted entry of round 1, parsing after the grammar round
 AlgEquiv__toAlgHom	AlgEquiv.toAlgHom	139	new	forgetful
 CategoryTheory__GradedObject__HasMap	CategoryTheory.GradedObject.HasMap	139	new	docstring: coproducts of X i with p i = j exist
 CategoryTheory__IsTriangulated	CategoryTheory.IsTriangulated	139	keep	current "#1 is triangulated" is right
 MeasureTheory__IsFiniteMeasureOnCompacts	MeasureTheory.IsFiniteMeasureOnCompacts	139	new	μ K < ∞ for compact K
-TopPair__HomologyPretheory	TopPair.HomologyPretheory	139	failed	no word pretheory; "homology theory on #1 for #2" parses but a pretheory is not a theory
-Wbtw	Wbtw	139	failed	no "between" adjective: "#3 is weakly between #2 and #4", "#3 is between #2 and #4" fail
+TopPair__HomologyPretheory	TopPair.HomologyPretheory	139	new	the wanted entry of round 1, parsing after the grammar round
+Wbtw	Wbtw	139	failed	#3 is weakly between #2 and #4, "#3 lies weakly between ..." fail; "#3 is a point between #2 and #4" parses but loses "weakly" (endpoints allowed)
 Height__AdmissibleAbsValues	Height.AdmissibleAbsValues	139	new	admissible family of absolute values
 IsAtom	IsAtom	138	new	article fixed
 IsAlgebraic	IsAlgebraic	138	new	
 CategoryTheory__Limits__PreservesLimitsOfSize	CategoryTheory.Limits.PreservesLimitsOfSize	138	new	universe size not expressible
 TopologicalSpace__SeparableSpace	TopologicalSpace.SeparableSpace	138	keep	#1 is a separable space
-TopologicalSpace__PositiveCompacts	TopologicalSpace.PositiveCompacts	138	failed	tried "compact subset of #1 with nonempty interior", "... with a nonempty interior", "... whose interior is nonempty": fail; "compact subset with nonempty interior of #1" parses with nonempty as a noun
+TopologicalSpace__PositiveCompacts	TopologicalSpace.PositiveCompacts	138	failed	with nonempty interior (Adj) is prenominal: "compact with nonempty interior subset of #1" parses but is wrong English; postnominal "compact subset of #1 with nonempty interior" fails
 ZNum	ZNum	138	new	binary integers
 PMF	PMF	138	new	
 IsRelPrime	IsRelPrime	137	new	
-Multiset__Nodup	Multiset.Nodup	137	failed	tried "#1 has no duplicates", "#1 is duplicate-free", "#1 has no repeated element(s)", "#1 is without duplicates"
+Multiset__Nodup	Multiset.Nodup	137	failed	duplicate_Noun exists, but "no" does not; "#1 is duplicate-free" fails
 CategoryTheory__AddGrpObj	CategoryTheory.AddGrpObj	137	new	
-CategoryTheory__MorphismProperty__IsInvertedBy	CategoryTheory.MorphismProperty.IsInvertedBy	137	failed	#2 inverts #1, "#1 is inverted by #2", "#2 sends/maps the morphisms of #1 to isomorphisms": invert missing, send/map + to plural fails
+CategoryTheory__MorphismProperty__IsInvertedBy	CategoryTheory.MorphismProperty.IsInvertedBy	137	new	the wanted entry of round 1, parsing after the grammar round
 CategoryTheory__Abelian__SpectralObject__SpectralSequenceDataCore	CategoryTheory.Abelian.SpectralObject.SpectralSequenceDataCore	137	new	recipe for a spectral sequence from page r0
 Matrix__IsHermitian	Matrix.IsHermitian	137	new	
 MeasureTheory__NullSingletonClass	MeasureTheory.NullSingletonClass	137	new	μ vanishes on singletons
 CategoryTheory__Bicategory__Adjunction	CategoryTheory.Bicategory.Adjunction	137	new	from the docstring
 chartAt	chartAt	137	new	chartAt
 MulOne	MulOne	136	new	no axioms; "magma with one"
-Set__uIoc	Set.uIoc	136	new	half-open does not parse; "half open" does
+Set__uIoc	Set.uIoc	136	new	the wanted entry of round 1, parsing after the grammar round
 mabs	mabs	136	new	|a|ₘ
 Submonoid__closure	Submonoid.closure	136	new	generated submonoid
 MvPolynomial__eval	MvPolynomial.eval	136	new	
@@ -1523,45 +1523,45 @@ CategoryTheory__Limits__CokernelCofork__of_u3c0_	CategoryTheory.Limits.CokernelC
 CategoryTheory__EffectiveEpi	CategoryTheory.EffectiveEpi	136	new	article fixed
 ContinuousInv	ContinuousInv	136	new	was: "#1 is a continuous inverse"
 CochainComplex__HomComplex__Cochain__v	CochainComplex.HomComplex.Cochain.v	136	new	proof argument left out
-Set__powersetCard	Set.powersetCard	136	new	symbolic only: "the set of subsets of #1 of cardinality/size #2" do not parse
+Set__powersetCard	Set.powersetCard	136	new	the wanted entry of round 1, parsing after the grammar round
 ValuativeRel__ValueGroupWithZero	ValuativeRel.ValueGroupWithZero	136	keep	
 MemTrivializationAtlas	MemTrivializationAtlas	136	new	was: "#1 is a membership trivialization atlas"
 CategoryTheory__Limits__ChosenPullback_u2083_	CategoryTheory.Limits.ChosenPullback₃	136	new	wide pullback of f₁, f₂, f₃; the third pullback (of f₁, f₃) is inferable
 Turing__ToPartrec__Code	Turing.ToPartrec.Code	136	keep	current "code"; "Turing machine code" lacks Turing
 FirstOrder__Language__Hom	FirstOrder.Language.Hom	136	new	homomorphism of L-structures
 List__TFAE	List.TFAE	135	new	the propositions are equivalent
-FirstCountableTopology	FirstCountableTopology	135	new	was: "#1 is a first countable topology"
+FirstCountableTopology	FirstCountableTopology	135	new	new adjective first-countable
 Ideal__under	Ideal.under	135	new	was: None
-MonovaryOn	MonovaryOn	135	failed	tried "#1 monovaries with #2 on #3"; verb missing
+MonovaryOn	MonovaryOn	135	failed	monovary_Verb exists; "#1 monovaries with #2" parses but "on #3" needs a three-place verb
 AlgebraicGeometry__Scheme__residueField	AlgebraicGeometry.Scheme.residueField	135	new	
 MeromorphicAt	MeromorphicAt	135	keep	lexicon entry is right
 SimpleGraph__Iso	SimpleGraph.Iso	135	new	graph isomorphisms, notation G ≃g G'
 Finset__val	Finset.val	134	new	the underlying multiset
-CategoryTheory__Adjunction__homEquiv	CategoryTheory.Adjunction.homEquiv	134	new	from the docstring
+CategoryTheory__Adjunction__homEquiv	CategoryTheory.Adjunction.homEquiv	134	new	the wanted entry of round 1, parsing after the grammar round
 CategoryTheory__Injective	CategoryTheory.Injective	134	keep	fine
 tsupport	tsupport	134	new	was: None
-IsSemitopologicalRing	IsSemitopologicalRing	134	failed	tried "#1 is a semitopological ring", "semi-topological"; adjective missing
+IsSemitopologicalRing	IsSemitopologicalRing	134	new	the wanted entry of round 1, parsing after the grammar round
 Sylow	Sylow	134	new	was: none
 ComplexShape__symm	ComplexShape.symm	134	new	
 HomologicalComplex__single	HomologicalComplex.single	134	new	complex supported in degree j
-SSet__nonDegenerate	SSet.nonDegenerate	134	failed	tried "the set of nondegenerate simplices of #1 of dimension #2", "the nondegenerate part of #1 in dimension #2", "the nondegenerate simplices of #1 of dimension #2": plural set-of phrases do not parse
+SSet__nonDegenerate	SSet.nonDegenerate	134	failed	no plural simplices: "the set of nondegenerate simplices of #1 of dimension #2" and variants fail; "simplex" has no plural form
 SeminormedCommRing	SeminormedCommRing	134	keep	good
-AntivaryOn	AntivaryOn	134	failed	tried "#1 antivaries with #2 on #3"; verb missing
+AntivaryOn	AntivaryOn	134	failed	antivary exists: "#1 antivaries with #2" parses, but "... on #3" needs a 3-place verb; dropping #3 would mean Antivary
 SkewPolynomial	SkewPolynomial	134	new	
-CategoryTheory__ChosenPullbacksAlong	CategoryTheory.ChosenPullbacksAlong	134	new	a functorial choice of pullbacks along f
+CategoryTheory__ChosenPullbacksAlong	CategoryTheory.ChosenPullbacksAlong	134	new	along variant needs passive/anaphora
 Topology__RelCWComplex__Subcomplex	Topology.RelCWComplex.Subcomplex	134	keep	subcomplex of #1
 CommSemigroup	CommSemigroup	133	keep	
 Finsupp__linearCombination	Finsupp.linearCombination	133	new	
 CategoryTheory__Limits__HasKernels	CategoryTheory.Limits.HasKernels	133	keep	
 BialgEquiv	BialgEquiv	133	new	
 IsChain	IsChain	132	new	
-AddCommMonCat	AddCommMonCat	132	new	
+AddCommMonCat	AddCommMonCat	132	new	the wanted entry of round 1, parsing after the grammar round
 CategoryTheory__StructuredArrow__hom	CategoryTheory.StructuredArrow.hom	132	new	from the docstring
 CategoryTheory__Under__right	CategoryTheory.Under.right	132	new	from the docstring
 TopologicalSpace__IsTopologicalBasis	TopologicalSpace.IsTopologicalBasis	132	keep	#1 is a topological basis
 IsArtinianRing	IsArtinianRing	132	new	
 Algebra__Generators__Ring	Algebra.Generators.Ring	132	new	
-Primrec	Primrec	132	new	f is primitive recursive
+Primrec	Primrec	132	new	the wanted entry of round 1, parsing after the grammar round
 Set__Finite__toFinset	Set.Finite.toFinset	131	new	argument is the finiteness proof
 CategoryTheory__Limits__IsColimit__desc	CategoryTheory.Limits.IsColimit.desc	131	new	t.pt -> s.pt
 DistLat__carrier	DistLat.carrier	131	keep	carrier of #1 is fine
@@ -1579,7 +1579,7 @@ CategoryTheory__CommGrp	CategoryTheory.CommGrp	130	new
 CategoryTheory__NatTrans__CommShift	CategoryTheory.NatTrans.CommShift	130	new	
 Matrix__SpecialLinearGroup__mapGL	Matrix.SpecialLinearGroup.mapGL	130	new	
 Normal	Normal	130	new	Normal
-Asymptotics__IsTheta	Asymptotics.IsTheta	130	new	f =Θ[l] g
+Asymptotics__IsTheta	Asymptotics.IsTheta	130	new	as IsBigO
 CategoryTheory__GlueData__V	CategoryTheory.GlueData.V	130	new	V i j, indexed by a pair
 CategoryTheory__PreGaloisCategory__FiberFunctor	CategoryTheory.PreGaloisCategory.FiberFunctor	130	keep	current entry "#1 is a fiber functor" is fine
 SimpleGraph__Dart	SimpleGraph.Dart	130	keep	current "dart of #1" is right
@@ -1587,8 +1587,8 @@ ProbabilityTheory__iIndepFun	ProbabilityTheory.iIndepFun	130	new
 AddActionHom	AddActionHom	129	new	was: "additive action homomorphism of #2 and #3"
 OrderAddMonoidHom	OrderAddMonoidHom	129	new	α →+o β
 Submodule__mkQ	Submodule.mkQ	129	new	
-GCDMonoid	GCDMonoid	129	keep	GCD monoid would be better but GCD is not a word
-CategoryTheory__MorphismProperty__monomorphisms	CategoryTheory.MorphismProperty.monomorphisms	129	new	
+GCDMonoid	GCDMonoid	129	new	GCD still missing
+CategoryTheory__MorphismProperty__monomorphisms	CategoryTheory.MorphismProperty.monomorphisms	129	new	the wanted entry of round 1, parsing after the grammar round
 CategoryTheory__Limits__coprod__inl	CategoryTheory.Limits.coprod.inl	129	keep	no explicit arguments; "the left injection" fits
 CategoryTheory__Functor__HasPointwiseLeftKanExtension	CategoryTheory.Functor.HasPointwiseLeftKanExtension	129	new	along L; "along" missing
 CategoryTheory__PreOneHypercover__Y	CategoryTheory.PreOneHypercover.Y	129	new	
@@ -1598,7 +1598,7 @@ InnerProductGeometry__angle	InnerProductGeometry.angle	129	new	InnerProductGeome
 CategoryTheory__FreeMonoidalCategory__Hom	CategoryTheory.FreeMonoidalCategory.Hom	129	new	
 CategoryTheory__Pseudofunctor__DescentData	CategoryTheory.Pseudofunctor.DescentData	129	new	
 Turing__PartrecToTM2___u39b_'	Turing.PartrecToTM2.Λ'	129	new	program positions
-lowerBounds	lowerBounds	128	new	a set, not one bound
+lowerBounds	lowerBounds	128	new	the wanted entry of round 1, parsing after the grammar round
 Multiset__toFinset	Multiset.toFinset	128	keep	current "the finite set of #1" is acceptable
 LinearEquiv__trans	LinearEquiv.trans	128	new	
 CategoryTheory__IsConnected	CategoryTheory.IsConnected	128	keep	current entry "#1 is connected" is fine
@@ -1617,7 +1617,7 @@ CategoryTheory__Functor__toCatHom	CategoryTheory.Functor.toCatHom	127	new	from t
 CategoryTheory__IsMonHom	CategoryTheory.IsMonHom	127	new	
 UniformSpace__Completion__coe'	UniformSpace.Completion.coe'	127	new	was: "the coercion of #1"
 ContinuousAffineEquiv	ContinuousAffineEquiv	127	new	was: "continuous affine equivalence of #2 and #3"
-Rack	Rack	127	failed	#1 is a rack: no word rack (quandle exists, shelf does not)
+Rack	Rack	127	new	the wanted entry of round 1, parsing after the grammar round
 slope	slope	127	new	
 TopRep	TopRep	127	new	
 WithZero__coe	WithZero.coe	126	keep	coercion; acceptable
@@ -1626,41 +1626,41 @@ CategoryTheory__Limits__KernelFork__of_u3b9_	CategoryTheory.Limits.KernelFork.of
 Algebra__Presentation	Algebra.Presentation	126	new	
 MeasurableInv	MeasurableInv	126	new	
 CentroidHom	CentroidHom	126	new	
-HomogeneousLocalization__Away	HomogeneousLocalization.Away	126	new	away from missing; "at #2" used
+HomogeneousLocalization__Away	HomogeneousLocalization.Away	126	new	the wanted entry of round 1, parsing after the grammar round
 SemiNormedGrp	SemiNormedGrp	126	new	category of seminormed abelian groups
 Submodule__Quotient__mk	Submodule.Quotient.mk	125	new	
 MvPolynomial__support	MvPolynomial.support	125	keep	the support of #1
 CategoryTheory__Limits__IsTerminal__from	CategoryTheory.Limits.IsTerminal.from	125	new	the morphism into the terminal object
-CategoryTheory__Functor__IsLeftKanExtension	CategoryTheory.Functor.IsLeftKanExtension	125	new	#2 is the unit alpha; "along"/"exhibits ... as" do not parse
+CategoryTheory__Functor__IsLeftKanExtension	CategoryTheory.Functor.IsLeftKanExtension	125	new	exhibits #1 as construction missing
 HasCardinalLT	HasCardinalLT	125	new	symbolic only; "the cardinality of #1 is less than #2" and "#1 has cardinality less than #2" do not parse
 CategoryTheory__MonoidalCategory__externalProduct	CategoryTheory.MonoidalCategory.externalProduct	125	new	
-IsUniformInducing	IsUniformInducing	125	failed	tried "#1 is uniform inducing", "#1 is a uniformly inducing map/function": no word inducing
+IsUniformInducing	IsUniformInducing	125	new	the wanted entry of round 1, parsing after the grammar round
 CategoryTheory__IsCardinalFiltered	CategoryTheory.IsCardinalFiltered	125	new	
 HomologicalComplex_u2082___HasTotal	HomologicalComplex₂.HasTotal	125	new	
-HomotopicalAlgebra__weakEquivalences	HomotopicalAlgebra.weakEquivalences	125	failed	tried "the class/set of weak equivalences of/in #1", "the weak equivalences of #1": plural fails; "weak equivalence class" would be misread
+HomotopicalAlgebra__weakEquivalences	HomotopicalAlgebra.weakEquivalences	125	new	the wanted entry of round 1, parsing after the grammar round
 MinTropical	MinTropical	125	new	
 AlgebraicGeometry__Scheme__Cover__LocallyDirected	AlgebraicGeometry.Scheme.Cover.LocallyDirected	125	keep	#1 is locally directed is right
 mfderiv	mfderiv	125	new	was: none
 IsRightCancelAdd	IsRightCancelAdd	124	new	as IsLeftCancelAdd
-IsLeftCancelAdd	IsLeftCancelAdd	124	new	left cancellative as predicate adjective does not parse; noun phrase used
-IsBotZeroClass	IsBotZeroClass	124	failed	tried "the bottom element of #1 is zero", "#1 has zero as its least element"; only "#1 has a bottom zero element" parses, which is misleading
+IsLeftCancelAdd	IsLeftCancelAdd	124	new	left cancellative not an adjective compound; "additively left cancellative" fails
+IsBotZeroClass	IsBotZeroClass	124	failed	zero is the least element of #1 fails
 Subgroup__subgroupOf	Subgroup.subgroupOf	124	new	H inter K viewed as a subgroup of K
 AlgHom__range	AlgHom.range	124	keep	the range of #1 is right
-CategoryTheory__Limits__HasFiniteLimits	CategoryTheory.Limits.HasFiniteLimits	124	keep	#1 is finitely complete would be a good synonym but does not parse
+CategoryTheory__Limits__HasFiniteLimits	CategoryTheory.Limits.HasFiniteLimits	124	new	the wanted entry of round 1, parsing after the grammar round
 CategoryTheory__Comon__X	CategoryTheory.Comon.X	124	new	
 CategoryTheory__ShortComplex__HomologyData__left	CategoryTheory.ShortComplex.HomologyData.left	124	new	
 ClosedIicTopology	ClosedIicTopology	124	new	was: None
-Squarefree	Squarefree	124	new	the grammar has squarefree only as a noun
+Squarefree	Squarefree	124	new	the wanted entry of round 1, parsing after the grammar round
 Module__Relations__Solution	Module.Relations.Solution	124	new	solutions in M
 DirectSum__Decomposition	DirectSum.Decomposition	124	new	
 ExteriorAlgebra__exteriorPower	ExteriorAlgebra.exteriorPower	124	new	
 PeriodPair	PeriodPair	124	keep	period pair is the docstring term
 Set__Nontrivial	Set.Nontrivial	123	keep	fine
 Ring__inverse	Ring.inverse	123	keep	inverse extended by 0; acceptable
-Part__Dom	Part.Dom	123	new	#1 is defined does not parse
-SameRay	SameRay	123	new	
-MeasureTheory__Lp__simpleFunc	MeasureTheory.Lp.simpleFunc	123	new	awkward; wanted "simple functions in Lp"
-CategoryTheory__Subgroupoid	CategoryTheory.Subgroupoid	123	failed	subgroupoid of #1: subgroupoid exists only as Adj
+Part__Dom	Part.Dom	123	new	the wanted entry of round 1, parsing after the grammar round
+SameRay	SameRay	123	new	the wanted entry of round 1, parsing after the grammar round
+MeasureTheory__Lp__simpleFunc	MeasureTheory.Lp.simpleFunc	123	new	the wanted entry of round 1, parsing after the grammar round
+CategoryTheory__Subgroupoid	CategoryTheory.Subgroupoid	123	new	the wanted entry of round 1, parsing after the grammar round
 AList	AList	123	new	association lists
 MeasureTheory__IsStoppingTime	MeasureTheory.IsStoppingTime	123	keep	fine
 IsRegular	IsRegular	122	new	
@@ -1676,24 +1676,24 @@ Int__negOnePow	Int.negOnePow	122	new
 SeparatelyContinuousAdd	SeparatelyContinuousAdd	122	new	was: "#1 is a separately continuous sum"
 CochainComplex__plus	CochainComplex.plus	122	new	object property of being bounded below
 CategoryTheory__ProjectiveResolution__complex	CategoryTheory.ProjectiveResolution.complex	122	new	
-Monovary	Monovary	122	failed	tried "#1 monovaries with #2"; verb missing
+Monovary	Monovary	122	new	the wanted entry of round 1, parsing after the grammar round
 AlgebraicGeometry__Scheme__forget	AlgebraicGeometry.Scheme.forget	122	keep	the forgetful functor is right
-CategoryTheory__GlueData	CategoryTheory.GlueData	122	new	docstring: gluing datum
+CategoryTheory__GlueData	CategoryTheory.GlueData	122	new	the wanted entry of round 1, parsing after the grammar round
 WeierstrassCurve__a_u2081_	WeierstrassCurve.a₁	122	new	
 CategoryTheory__Core	CategoryTheory.Core	122	new	the core groupoid
 PartOrdEmb__carrier	PartOrdEmb.carrier	122	keep	fine
-WCovBy	WCovBy	121	failed	tried "#2 weakly covers #1", "#2 covers or equals #1"; ⩿ has no MathJax macro
+WCovBy	WCovBy	121	failed	#2 weakly covers #1 fails: no adverb on a verb; "#1 is weakly covered by #2" fails
 FreeAbelianGroup	FreeAbelianGroup	121	new	was: "free Abelian group of #1"
 Representation__tprod	Representation.tprod	121	new	
-NonUnitalSeminormedRing	NonUnitalSeminormedRing	121	new	non-unital not in lexicon; "non unital" parses
-Antivary	Antivary	121	failed	tried "#1 antivaries with #2"; verb missing
+NonUnitalSeminormedRing	NonUnitalSeminormedRing	121	new	the wanted entry of round 1, parsing after the grammar round
+Antivary	Antivary	121	new	the wanted entry of round 1, parsing after the grammar round
 PositiveLinearMap	PositiveLinearMap	121	new	ring left implicit in the reading
 Bundle__Trivialization__toFun'	Bundle.Trivialization.toFun'	121	new	was: "the function of #1 and #2"
-CategoryTheory__FreeBicategory__Hom_u2082_	CategoryTheory.FreeBicategory.Hom₂	121	new	2-morphism not in lexicon
+CategoryTheory__FreeBicategory__Hom_u2082_	CategoryTheory.FreeBicategory.Hom₂	121	new	the wanted entry of round 1, parsing after the grammar round
 SimpleGraph__ConnectedComponent	SimpleGraph.ConnectedComponent	121	keep	current "connected component of #1" is right
 MvQPF	MvQPF	121	new	multivariate quotient of a polynomial functor
 FirstOrder__Language__withConstants	FirstOrder.Language.withConstants	121	new	notation L[[α]]
-VAddCommClass	VAddCommClass	120	failed	the SMulCommClass wording "#1 and #2 commute" would be ambiguous; "#1 and #2 commute additively on #3", "the actions of #1 and #2 on #3 commute" do not parse
+VAddCommClass	VAddCommClass	120	failed	3 args; "#1 and #2 commute on #3" and "commute additively" fail
 MulRightStrictMono	MulRightStrictMono	120	new	
 Matrix__vecMul	Matrix.vecMul	120	new	vector-matrix product, at index x
 CategoryTheory__StructuredArrow__mk	CategoryTheory.StructuredArrow.mk	120	new	from the docstring
@@ -1701,46 +1701,46 @@ NormalSpace	NormalSpace	120	keep	#1 is a normal space
 IsDedekindDomain__HeightOneSpectrum__asIdeal	IsDedekindDomain.HeightOneSpectrum.asIdeal	120	new	
 Algebra__FormallyUnramified	Algebra.FormallyUnramified	120	new	was: "#2 is formally unramified with respect to #1"
 LinearMap__IsSymmetric	LinearMap.IsSymmetric	120	keep	#1 is symmetric
-MaxTropical	MaxTropical	120	new	
+MaxTropical	MaxTropical	120	new	the wanted entry of round 1, parsing after the grammar round
 SSet__Subcomplex__unionProd	SSet.Subcomplex.unionProd	120	keep	the union product of #1 and #2 is the established name
-YoungDiagram	YoungDiagram	120	failed	tried "Young diagram", "young diagram": no Young
+YoungDiagram	YoungDiagram	120	new	the wanted entry of round 1, parsing after the grammar round
 Int__ceil	Int.ceil	119	new	⌈a⌉
 SubmonoidClass	SubmonoidClass	119	new	as AddSubgroupClass
 MulAction__IsPretransitive	MulAction.IsPretransitive	119	new	
-PartOrd	PartOrd	119	failed	tried "category of partial orders", "category of partially ordered sets", "category of posets"; only the wrong singular "category of partial order" parses
+PartOrd	PartOrd	119	new	the wanted entry of round 1, parsing after the grammar round
 CategoryTheory__ComonObj	CategoryTheory.ComonObj	119	keep	fine
-FGModuleCat	FGModuleCat	119	failed	category of finitely generated modules over #1 and "finitely generated module category over #1" do not parse
-PrimeSpectrum__basicOpen	PrimeSpectrum.basicOpen	119	new	basic missing; principal open set is a standard synonym
+FGModuleCat	FGModuleCat	119	new	the wanted entry of round 1, parsing after the grammar round
+PrimeSpectrum__basicOpen	PrimeSpectrum.basicOpen	119	new	the wanted entry of round 1, parsing after the grammar round
 CochainComplex__HomComplex__cocycle	CochainComplex.HomComplex.cocycle	119	new	
 Module__Relations__G	Module.Relations.G	119	new	the index type of the generators
 NormSMulClass	NormSMulClass	119	new	‖r • x‖ = ‖r‖ * ‖x‖
 StieltjesFunction	StieltjesFunction	119	new	monotone right-continuous functions
-BoxIntegral__BoxAdditiveMap	BoxIntegral.BoxAdditiveMap	119	failed	no word "box": tried "box additive function on #3 with values in #2", "additive function on boxes of #1"
+BoxIntegral__BoxAdditiveMap	BoxIntegral.BoxAdditiveMap	119	new	the wanted entry of round 1, parsing after the grammar round
 AbsoluteValue__Completion	AbsoluteValue.Completion	119	new	AbsoluteValue.Completion
 BoundedVariationOn	BoundedVariationOn	119	new	was: None
 Meromorphic	Meromorphic	119	keep	#1 is meromorphic
 PFunctor__M	PFunctor.M	119	new	final coalgebra
 FirstOrder__Language__LHom	FirstOrder.Language.LHom	119	new	notation L →ᴸ L'
-ProfiniteGrp	ProfiniteGrp	119	keep	category of profinite groups does not parse; current names the objects
+ProfiniteGrp	ProfiniteGrp	119	new	the wanted entry of round 1, parsing after the grammar round
 MeasureTheory__Measure__compProd	MeasureTheory.Measure.compProd	119	new	added Mathlib notation
 Partition	Partition	119	keep	fine
 HahnSeries__SummableFamily	HahnSeries.SummableFamily	119	new	was: "summable family of #2 and #3"
-IsCoatom	IsCoatom	118	new	coatom is not in the lexicon; dual atom is the same notion
+IsCoatom	IsCoatom	118	new	the wanted entry of round 1, parsing after the grammar round
 Order__IsNormal	Order.IsNormal	118	new	
 Polynomial__support	Polynomial.support	118	new	
 InvolutiveStar	InvolutiveStar	118	new	
 AddMonCat__carrier	AddMonCat.carrier	118	new	
 CategoryTheory__Limits__HasBinaryProducts	CategoryTheory.Limits.HasBinaryProducts	118	keep	
-CategoryTheory__Functor__LeftExtension	CategoryTheory.Functor.LeftExtension	118	new	along L; "along" missing
+CategoryTheory__Functor__LeftExtension	CategoryTheory.Functor.LeftExtension	118	new	the wanted entry of round 1, parsing after the grammar round
 LaurentPolynomial	LaurentPolynomial	118	new	
-TendstoUniformlyOn	TendstoUniformlyOn	118	new	filter #3 left out
-AlgebraicGeometry__Scheme__basicOpen	AlgebraicGeometry.Scheme.basicOpen	118	new	
+TendstoUniformlyOn	TendstoUniformlyOn	118	new	#1 converges uniformly to #2 on #4 along #3 needs 4 places and adverb on verb; current drops the filter
+AlgebraicGeometry__Scheme__basicOpen	AlgebraicGeometry.Scheme.basicOpen	118	new	the wanted entry of round 1, parsing after the grammar round
 AlgebraicGeometry__Scheme__Hom__app	AlgebraicGeometry.Scheme.Hom.app	118	new	
 HNot__hnot	HNot.hnot	117	new	
 ofLex	ofLex	117	new	no explicit argument
 AddCommGrpCat__of	AddCommGrpCat.of	117	new	the bundled object
 CategoryTheory__MonoidalOpposite__unmop	CategoryTheory.MonoidalOpposite.unmop	117	new	
-ModuleCat__isFG	ModuleCat.isFG	117	failed	an object property; "the property of being finitely generated" does not parse
+ModuleCat__isFG	ModuleCat.isFG	117	new	NounPrepNounNoun; "of being finitely generated" (gerund) not available
 DerivedCategory__Q	DerivedCategory.Q	117	new	0 explicit args
 CategoryTheory__GradedObject__mapBifunctor	CategoryTheory.GradedObject.mapBifunctor	117	new	index types #2 #3 left out
 CategoryTheory__Square__X_u2082_	CategoryTheory.Square.X₂	117	new	the top-right object
@@ -1758,13 +1758,13 @@ CategoryTheory__Abelian__SpectralObject__opcycles	CategoryTheory.Abelian.Spectra
 AddValuation	AddValuation	116	new	as Valuation
 AlgebraicGeometry__PresheafedSpace__Hom__c	AlgebraicGeometry.PresheafedSpace.Hom.c	116	new	was: none
 AlgebraicGeometry__Scheme__PartialMap	AlgebraicGeometry.Scheme.PartialMap	116	new	
-iteratedFDerivWithin	iteratedFDerivWithin	116	failed	needs four prepositions (of, of order, within/relative to, at); Fun3 allows three; dropping #4 changes the meaning
-Sbtw	Sbtw	116	failed	no "between" adjective: "#3 is strictly between #2 and #4", "#3 is between #2 and #4", "#3 lies between #2 and #4" fail
+iteratedFDerivWithin	iteratedFDerivWithin	116	failed	needs four prepositions; Fun3 "the iterated derivative of #3 of order #2 within #4" parses but "at #5" cannot be added
+Sbtw	Sbtw	116	failed	#3 is (strictly) between #2 and #4 fails: between is only a Prep
 DivisionCommMonoid	DivisionCommMonoid	115	new	
 AddOpposite__unop	AddOpposite.unop	115	keep	the opposite of #1
 Equiv__swap	Equiv.swap	115	new	
 normalize	normalize	115	keep	the normalization of #1
-Algebra__FiniteType	Algebra.FiniteType	115	new	
+Algebra__FiniteType	Algebra.FiniteType	115	new	the wanted entry of round 1, parsing after the grammar round
 LinearPMap__toFun'	LinearPMap.toFun'	115	new	
 CategoryTheory__Limits__PreservesLimits	CategoryTheory.Limits.PreservesLimits	115	new	docstring: (small) limits
 CategoryTheory__Over__map	CategoryTheory.Over.map	115	new	from the docstring
@@ -1777,29 +1777,29 @@ MeasurableConstVAdd	MeasurableConstVAdd	115	new
 AffineIsometry	AffineIsometry	115	new	P →ᵃⁱ[𝕜] P₂
 NumberField__place	NumberField.place	115	keep	fine
 MDifferentiableOn	MDifferentiableOn	115	keep	fine
-MvPolynomial__rename	MvPolynomial.rename	114	new	renaming of variables
+MvPolynomial__rename	MvPolynomial.rename	114	new	the wanted entry of round 1, parsing after the grammar round
 CategoryTheory__Functor__uncurry	CategoryTheory.Functor.uncurry	114	new	docstring
 IsUniformEmbedding	IsUniformEmbedding	114	keep	#1 is a uniform embedding
 CategoryTheory__Idempotents__Karoubi__Hom__f	CategoryTheory.Idempotents.Karoubi.Hom.f	114	new	docstring
 CochainComplex__Plus	CochainComplex.Plus	114	new	full subcategory of bounded below complexes
-CategoryTheory__Square__X_u2081_	CategoryTheory.Square.X₁	114	new	the top-left object
-CStarRing	CStarRing	114	failed	no "C*-ring"; tried "C-star ring", "C*-ring"; current "star ring" is wrong (C* condition missing)
+CategoryTheory__Square__X_u2081_	CategoryTheory.Square.X₁	114	new	top-left still missing
+CStarRing	CStarRing	114	failed	C*-ring missing
 FundamentalGroupoid	FundamentalGroupoid	114	new	
 SSet__Subcomplex__PairingCore	SSet.Subcomplex.PairingCore	114	new	helper structure for a pairing, distinguished from Pairing
 OpenPartialHomeomorph__extend	OpenPartialHomeomorph.extend	114	new	was: "the extension of #1 and #2"
-CategoryTheory__Dial	CategoryTheory.Dial	114	failed	Dialectica category of #1: "Dialectica" not in the lexicon
+CategoryTheory__Dial	CategoryTheory.Dial	114	new	the wanted entry of round 1, parsing after the grammar round
 Bimod	Bimod	114	new	bimodule object over two monoid objects
 Finmap	Finmap	114	new	finite maps
 Function__Involutive	Function.Involutive	113	keep	fine
 Multiset__ofList	Multiset.ofList	113	keep	current "the multiset of #1" is right
 SupHom	SupHom	113	new	⊔-preserving functions
 DomAddAct	DomAddAct	113	new	was: none
-Finsupp__mapDomain	Finsupp.mapDomain	113	new	pushforward of a finitely supported function
+Finsupp__mapDomain	Finsupp.mapDomain	113	new	the wanted entry of round 1, parsing after the grammar round
 CategoryTheory__Limits__MonoFactorisation__I	CategoryTheory.Limits.MonoFactorisation.I	113	new	the object through which f factors
-MeasurableSpace__CountableOrCountablyGenerated	MeasurableSpace.CountableOrCountablyGenerated	113	failed	#1 is countable or #2 is countably generated: no countably generated, no disjunction
+MeasurableSpace__CountableOrCountablyGenerated	MeasurableSpace.CountableOrCountablyGenerated	113	failed	countably generated exists now, but "#1 is countable or #2 is countably generated" needs a disjunction of predications
 CategoryTheory__GrothendieckTopology__Point__fiber	CategoryTheory.GrothendieckTopology.Point.fiber	113	new	
 CategoryTheory__Limits__HasIterationOfShape	CategoryTheory.Limits.HasIterationOfShape	113	new	docstring "C has iterations of shape J"
-SSet__Subcomplex__Pairing__RankFunction	SSet.Subcomplex.Pairing.RankFunction	113	new	function from the type (II) simplices of #1 to #2
+SSet__Subcomplex__Pairing__RankFunction	SSet.Subcomplex.Pairing.RankFunction	113	new	the wanted entry of round 1, parsing after the grammar round
 Real__arctan	Real.arctan	113	new	from the docstring
 Real__logb	Real.logb	113	new	from the docstring
 CategoryTheory__Endofunctor__Algebra	CategoryTheory.Endofunctor.Algebra	113	keep	current entry "algebra of #1" is fine
@@ -1815,11 +1815,11 @@ CategoryTheory__Limits__MultispanIndex__left	CategoryTheory.Limits.MultispanInde
 HomogeneousIdeal__toIdeal	HomogeneousIdeal.toIdeal	112	new	
 midpoint	midpoint	112	new	
 CategoryTheory__GrothendieckTopology__Point__presheafFiber	CategoryTheory.GrothendieckTopology.Point.presheafFiber	112	new	
-SimpleGraph__Reachable	SimpleGraph.Reachable	112	new	there is a walk between u and v
+SimpleGraph__Reachable	SimpleGraph.Reachable	112	new	the wanted entry of round 1, parsing after the grammar round
 LinearMap__CompatibleSMul	LinearMap.CompatibleSMul	111	skip	technical typeclass for moving scalars through linear maps
-ContinuousInv_u2080_	ContinuousInv₀	111	new	was: "#1 is a continuous inverse"
+ContinuousInv_u2080_	ContinuousInv₀	111	new	the wanted entry of round 1, parsing after the grammar round
 CategoryTheory__Limits__WalkingReflexivePair	CategoryTheory.Limits.WalkingReflexivePair	111	keep	Mathlib term of art
-ComplexShape__Embedding__IsTruncGE	ComplexShape.Embedding.IsTruncGE	111	new	image stable under next; "successors" (plural) does not parse
+ComplexShape__Embedding__IsTruncGE	ComplexShape.Embedding.IsTruncGE	111	new	plural after "under" still fails
 CategoryTheory__Presheaf__IsLocallySurjective	CategoryTheory.Presheaf.IsLocallySurjective	111	new	
 PowerBasis__gen	PowerBasis.gen	111	keep	
 Metric__ediam	Metric.ediam	111	new	was: None
@@ -1833,17 +1833,17 @@ Turing__TM2__Stmt	Turing.TM2.Stmt	111	keep	current "statement of #2 and #3"; bet
 ContIntertwiningMap	ContIntertwiningMap	111	new	
 Monotone__functor	Monotone.functor	110	new	from the docstring
 CategoryTheory__Limits__initial	CategoryTheory.Limits.initial	110	new	Mathlib notation ⊥_ C
-Localization__Away	Localization.Away	110	new	was: none
-CategoryTheory__ObjectProperty__IsClosedUnderLimitsOfShape	CategoryTheory.ObjectProperty.IsClosedUnderLimitsOfShape	110	new	
+Localization__Away	Localization.Away	110	new	the wanted entry of round 1, parsing after the grammar round
+CategoryTheory__ObjectProperty__IsClosedUnderLimitsOfShape	CategoryTheory.ObjectProperty.IsClosedUnderLimitsOfShape	110	new	of shape; without article "closed under limits of shape #2" still fails
 CategoryTheory__ComposableArrows__obj'	CategoryTheory.ComposableArrows.obj'	110	new	from the docstring
 CategoryTheory__Pretriangulated__TriangleMorphism__hom_u2081_	CategoryTheory.Pretriangulated.TriangleMorphism.hom₁	110	new	the first morphism
 CategoryTheory__Pseudofunctor__StrongTrans__app	CategoryTheory.Pseudofunctor.StrongTrans.app	110	new	from the docstring
 SimpleGraph__Walk__Nil	SimpleGraph.Walk.Nil	110	new	the walk is empty
 AddGroupExtension	AddGroupExtension	110	new	was: "additive group extension of #2 and #3"
 VSub	VSub	109	skip	notation typeclass for -ᵥ
-IsCodirectedOrder	IsCodirectedOrder	109	new	directed for ≥
+IsCodirectedOrder	IsCodirectedOrder	109	new	the wanted entry of round 1, parsing after the grammar round
 FrameHom	FrameHom	109	new	reworded from the name-based entry
-IsSuccArchimedean	IsSuccArchimedean	109	new	succ-archimedean missing
+IsSuccArchimedean	IsSuccArchimedean	109	new	the wanted entry of round 1, parsing after the grammar round
 Algebra__TensorProduct__includeRight	Algebra.TensorProduct.includeRight	109	keep	
 CategoryTheory__Functor__whiskeringLeft_u2082_	CategoryTheory.Functor.whiskeringLeft₂	109	new	the two-variable version
 CategoryTheory__Limits__PushoutCocone	CategoryTheory.Limits.PushoutCocone	109	keep	
@@ -1855,8 +1855,8 @@ TopologicalSpace__Opens__toTopCat	TopologicalSpace.Opens.toTopCat	109	new	was: "
 CauchySeq	CauchySeq	109	keep	#1 is a Cauchy sequence
 CategoryTheory__Abelian__SpectralObject__cycles	CategoryTheory.Abelian.SpectralObject.cycles	109	new	Z^n(f, g)
 IsRCLikeNormedField	IsRCLikeNormedField	109	new	symbol as for RCLike; "#1 is real or complex" parses but is misleading
-Asymptotics__IsEquivalent	Asymptotics.IsEquivalent	109	new	u ~[l] v
-iteratedDerivWithin	iteratedDerivWithin	109	failed	the iterated derivative of #2 of order #1 within #3 at #4 fails (four prepositions); dropping #3 changes the meaning
+Asymptotics__IsEquivalent	Asymptotics.IsEquivalent	109	new	the wanted entry of round 1, parsing after the grammar round
+iteratedDerivWithin	iteratedDerivWithin	109	failed	as iteratedFDerivWithin
 Valuation__Compatible	Valuation.Compatible	109	new	was: "#1 is compatible"
 FirstOrder__Language__Equiv	FirstOrder.Language.Equiv	109	new	isomorphism of L-structures
 Concept	Concept	109	new	formal concepts of the relation r
@@ -1870,7 +1870,7 @@ CategoryTheory__Under__forget	CategoryTheory.Under.forget	108	keep	good
 CategoryTheory__Limits__HasCokernels	CategoryTheory.Limits.HasCokernels	108	keep	
 SemimoduleCat__carrier	SemimoduleCat.carrier	108	new	
 ModuleCat__ofHom	ModuleCat.ofHom	108	new	a linear map as a morphism
-CategoryTheory__ObjectProperty__IsClosedUnderColimitsOfShape	CategoryTheory.ObjectProperty.IsClosedUnderColimitsOfShape	108	new	
+CategoryTheory__ObjectProperty__IsClosedUnderColimitsOfShape	CategoryTheory.ObjectProperty.IsClosedUnderColimitsOfShape	108	new	of shape; without article still fails
 CategoryTheory__Grp__X	CategoryTheory.Grp.X	108	new	
 PolynomialModule	PolynomialModule	108	new	
 CategoryTheory__Pretriangulated__TriangleMorphism__hom_u2082_	CategoryTheory.Pretriangulated.TriangleMorphism.hom₂	108	new	the second morphism
@@ -1887,10 +1887,10 @@ SDiv	SDiv	107	skip	notation typeclass for /ₛ
 Additive__toMul	Additive.toMul	107	new	0 explicit args; current "the product" was wrong
 ConjAct	ConjAct	107	keep	fine
 InitialSeg	InitialSeg	107	new	r ≼i s
-Finset__HasAntidiagonal	Finset.HasAntidiagonal	107	failed	antidiagonal is only an adjective; tried "#1 has an antidiagonal", "#1 has antidiagonals"
+Finset__HasAntidiagonal	Finset.HasAntidiagonal	107	new	antidiagonal_Noun now exists
 DirectSum__of	DirectSum.of	107	new	inclusion of the i-th summand
 TrivialStar	TrivialStar	107	new	
-Finset__expect	Finset.expect	107	new	average over a finset
+Finset__expect	Finset.expect	107	new	the wanted entry of round 1, parsing after the grammar round
 CategoryTheory__Limits__HasProductsOfShape	CategoryTheory.Limits.HasProductsOfShape	107	new	products indexed by #1
 CategoryTheory__Comonad__Coalgebra__A	CategoryTheory.Comonad.Coalgebra.A	107	new	the underlying object
 CommAlgCat__carrier	CommAlgCat.carrier	107	new	
@@ -1898,7 +1898,7 @@ CategoryTheory__ShortComplex__Splitting	CategoryTheory.ShortComplex.Splitting	10
 CochainComplex__HomComplex___u3b4_	CochainComplex.HomComplex.δ	107	new	degrees left out
 HomologicalComplex__restriction	HomologicalComplex.restriction	107	new	along #2 and "via #2" do not parse
 Cauchy	Cauchy	107	new	was: None
-HasFPowerSeriesOnBall	HasFPowerSeriesOnBall	107	new	the radius #4 is left out of the verbal form
+HasFPowerSeriesOnBall	HasFPowerSeriesOnBall	107	new	4 places needed for the radius
 SimpleGraph__Subgraph__coe	SimpleGraph.Subgraph.coe	107	new	a subgraph as a simple graph on its vertices
 WittVector__coeff	WittVector.coeff	107	new	was: "the coefficient of #1 and #2"
 Set__piecewise	Set.piecewise	106	new	drops the point #4 (value), reads as the function
@@ -1912,12 +1912,12 @@ StarHomClass	StarHomClass	106	new
 CategoryTheory__Bicategory__Strict	CategoryTheory.Bicategory.Strict	106	keep	good
 CategoryTheory__IsCofilteredOrEmpty	CategoryTheory.IsCofilteredOrEmpty	106	keep	current entry "#1 is cofiltered or empty" is fine
 CommRingCat__Colimits__Prequotient	CommRingCat.Colimits.Prequotient	106	skip	auxiliary inductive type for the colimit construction
-Pointed	Pointed	106	new	category of pointed types does not parse
+Pointed	Pointed	106	new	the wanted entry of round 1, parsing after the grammar round
 CategoryTheory__IsAddMonHom	CategoryTheory.IsAddMonHom	106	new	
 ContinuousMulEquiv	ContinuousMulEquiv	106	new	was: "continuous multiplicative equivalence of #1 and #2"
 HomotopicalAlgebra__Precylinder__I	HomotopicalAlgebra.Precylinder.I	106	new	
 HomotopicalAlgebra__PrepathObject__P	HomotopicalAlgebra.PrepathObject.P	106	new	
-CategoryTheory__DifferentialObject	CategoryTheory.DifferentialObject	106	new	#1 is the shift grading; "graded by" does not parse
+CategoryTheory__DifferentialObject	CategoryTheory.DifferentialObject	106	new	the wanted entry of round 1, parsing after the grammar round
 CategoryTheory__Square__X_u2084_	CategoryTheory.Square.X₄	106	new	the bottom-right object
 IsPurelyInseparable	IsPurelyInseparable	106	new	IsPurelyInseparable
 AddGroupSeminorm	AddGroupSeminorm	106	new	AddGroupSeminorm
@@ -1936,16 +1936,16 @@ CategoryTheory__InducedCategory	CategoryTheory.InducedCategory	105	new	category 
 CategoryTheory__Comma__fst	CategoryTheory.Comma.fst	105	new	from the docstring
 CategoryTheory__Functor__IsLeftAdjoint	CategoryTheory.Functor.IsLeftAdjoint	105	keep	good
 CategoryTheory__Limits__BinaryCofan	CategoryTheory.Limits.BinaryCofan	105	keep	current entry "binary cofan of #1 and #2" is fine
-CoalgCat	CoalgCat	105	new	category of R-coalgebras
+CoalgCat	CoalgCat	105	new	the wanted entry of round 1, parsing after the grammar round
 IsSimpleModule	IsSimpleModule	105	new	was: None
-IsPGroup	IsPGroup	105	new	#2 is a #1-group/"p-group" do not parse; primary group = p-group
+IsPGroup	IsPGroup	105	new	#2 is a #1-group fails
 CategoryTheory__Quotient	CategoryTheory.Quotient	105	new	
 CategoryTheory__Pretriangulated__TriangleMorphism__hom_u2083_	CategoryTheory.Pretriangulated.TriangleMorphism.hom₃	105	new	the third morphism
 CliffordAlgebra___u3b9_	CliffordAlgebra.ι	105	new	
-CategoryTheory__Pairwise	CategoryTheory.Pairwise	105	failed	category of pairs over #1, "pairwise of #1" (current, poor); no wording for the index category of singletons and pairs parses
+CategoryTheory__Pairwise	CategoryTheory.Pairwise	105	failed	no wording for the index category of singletons and pairs
 HomotopicalAlgebra__WeakEquivalence	HomotopicalAlgebra.WeakEquivalence	105	keep	#1 is a weak equivalence is right
 RootPairing__coroot	RootPairing.coroot	105	new	
-Matrix__PosSemidef	Matrix.PosSemidef	105	new	symbolic only; "positive semidefinite" does not parse
+Matrix__PosSemidef	Matrix.PosSemidef	105	new	the wanted entry of round 1, parsing after the grammar round
 ContinuousAlgHom	ContinuousAlgHom	105	new	was: "continuous algebra homomorphism of #2 and #3"
 MeasurableMul	MeasurableMul	105	new	
 Subgroup__IsComplement	Subgroup.IsComplement	105	new	was: none
@@ -1954,38 +1954,38 @@ HasInfs__infs	HasInfs.infs	105	new	pointwise infimum of sets
 Perfection	Perfection	105	new	was: "perfection of #1 and #2"
 MulPosStrictMono	MulPosStrictMono	104	skip	granular monotonicity typeclass, as MulPosMono
 Finset__Ici	Finset.Ici	104	new	[a, ∞) as a finset
-Set__IsPWO	Set.IsPWO	104	failed	tried "partially well-ordered", "partially well ordered", "well quasi-ordered"; adjective missing
+Set__IsPWO	Set.IsPWO	104	new	the wanted entry of round 1, parsing after the grammar round
 OrderMonoidHom	OrderMonoidHom	104	new	α →*o β
 LinearMap__toMatrix	LinearMap.toMatrix	104	new	
 Transcendental	Transcendental	104	new	
 CategoryTheory__MorphismProperty__op	CategoryTheory.MorphismProperty.op	104	new	
-SemiRingCat	SemiRingCat	104	new	
+SemiRingCat	SemiRingCat	104	new	the wanted entry of round 1, parsing after the grammar round
 RingCat__Colimits__Prequotient	RingCat.Colimits.Prequotient	104	skip	auxiliary inductive type for the colimit construction
-toIocMod	toIocMod	104	new	reduce b into (a, a + p]; #1 is the proof 0 < p
+toIocMod	toIocMod	104	new	starting_at_Prep; #1 (proof 0<p) left out
 PartialHomeomorph	PartialHomeomorph	104	new	was: "partial homeomorphism of #1 and #2"
 CategoryTheory__Limits__MulticospanIndex__right	CategoryTheory.Limits.MulticospanIndex.right	104	new	the right map J.R → C, applied
 CategoryTheory__CatCommSq__iso	CategoryTheory.CatCommSq.iso	104	new	isomorphism T⋙R ≅ L⋙B; longer wordings do not parse
 CategoryTheory__Presieve__IsSheafFor	CategoryTheory.Presieve.IsSheafFor	104	new	
-SheafOfModules__free	SheafOfModules.free	104	new	
+SheafOfModules__free	SheafOfModules.free	104	new	the wanted entry of round 1, parsing after the grammar round
 SSet__N	SSet.N	104	new	nondegenerate simplices
 Affine__Triangle	Affine.Triangle	104	new	
 LocallyConvexSpace	LocallyConvexSpace	104	new	was: None
 MulArchimedeanClass	MulArchimedeanClass	104	keep	multiplicative archimedean class of #1
-Valued	Valued	104	new	was: None
+Valued	Valued	104	new	#1 is a valued ring with values in #2 fails (valued missing)
 CategoryTheory__Bicategory__Adj__Hom__r	CategoryTheory.Bicategory.Adj.Hom.r	104	new	from the docstring
 CategoryTheory__MorphismProperty__IsMonoidal	CategoryTheory.MorphismProperty.IsMonoidal	104	keep	
-Turing__TM1__Stmt	Turing.TM1.Stmt	104	keep	current "statement of #2 and #3"; better wording needs Turing machine / plurals (labels, states)
+Turing__TM1__Stmt	Turing.TM1.Stmt	104	new	Turing_ProperName exists but machine_Noun does not
 IsOrderedCancelMonoid	IsOrderedCancelMonoid	103	new	
 ConditionallyCompleteLinearOrderBot	ConditionallyCompleteLinearOrderBot	103	new	Bot is the least element
 IsField	IsField	103	keep	
 SetRel__comp	SetRel.comp	103	new	from the docstring
-SetSemiring	SetSemiring	103	keep	semiring of subsets of #1 does not parse
+SetSemiring	SetSemiring	103	new	the wanted entry of round 1, parsing after the grammar round
 UniqueFactorizationMonoid__normalizedFactors	UniqueFactorizationMonoid.normalizedFactors	103	new	was: "the normalized factor of #1"
 CategoryTheory__Limits__IsInitial__to	CategoryTheory.Limits.IsInitial.to	103	new	the morphism out of the initial object
 ComplexShape__Embedding__IsTruncLE	ComplexShape.Embedding.IsTruncLE	103	new	image stable under prev
-GenContFract	GenContFract	103	failed	generalized continued fraction over #1 and "continued fraction of #1" do not parse
+GenContFract	GenContFract	103	new	the wanted entry of round 1, parsing after the grammar round
 AlgebraicGeometry__IsAffineHom	AlgebraicGeometry.IsAffineHom	103	new	
-AlgebraicGeometry__LocallyOfFiniteType	AlgebraicGeometry.LocallyOfFiniteType	103	failed	tried "#1 is locally of finite type", "#1 is locally finitely presented"; "of finite type" parses but not with "locally"
+AlgebraicGeometry__LocallyOfFiniteType	AlgebraicGeometry.LocallyOfFiniteType	103	new	the wanted entry of round 1, parsing after the grammar round
 ContinuousMap__Homotopy	ContinuousMap.Homotopy	103	new	was: "homotopy of #1 and #2"
 SemidirectProduct	SemidirectProduct	103	new	was: "semidirect product of #2 and #3"
 CategoryTheory__FreeMonoidalCategory__tensor	CategoryTheory.FreeMonoidalCategory.tensor	103	new	
@@ -1994,21 +1994,21 @@ LinearOrderedAddCommMonoidWithTop	LinearOrderedAddCommMonoidWithTop	102	new	line
 CategoryTheory__Functor__rightUnitor	CategoryTheory.Functor.rightUnitor	102	keep	current entry "the right unitor of #1" is fine
 CategoryTheory__Functor__isoWhiskerLeft	CategoryTheory.Functor.isoWhiskerLeft	102	new	whiskering a natural isomorphism by F
 CategoryTheory__MorphismProperty__MapFactorizationData	CategoryTheory.MorphismProperty.MapFactorizationData	102	new	W1,W2 left out; "through #1 and #2" fails
-CategoryTheory__Limits__HasFiniteColimits	CategoryTheory.Limits.HasFiniteColimits	102	keep	#1 is finitely cocomplete would be a good synonym but does not parse
-Equiv__Perm__cycleFactorsFinset	Equiv.Perm.cycleFactorsFinset	102	new	was: "the cycle factor finite set of #1"
+CategoryTheory__Limits__HasFiniteColimits	CategoryTheory.Limits.HasFiniteColimits	102	new	the wanted entry of round 1, parsing after the grammar round
+Equiv__Perm__cycleFactorsFinset	Equiv.Perm.cycleFactorsFinset	102	new	the wanted entry of round 1, parsing after the grammar round
 CategoryTheory__Functor__Elements___u3c0_	CategoryTheory.Functor.Elements.π	102	keep	the projection of #1 is standard
 CochainComplex__HomComplex__Cochain__comp	CochainComplex.HomComplex.Cochain.comp	102	new	proof argument left out
 CategoryTheory__SimplicialObject___u3c3_	CategoryTheory.SimplicialObject.σ	102	new	degeneracy maps
 HomotopicalAlgebra__Precylinder	HomotopicalAlgebra.Precylinder	102	keep	precylinder of #1 is right
-HomotopicalAlgebra__PrepathObject	HomotopicalAlgebra.PrepathObject	102	failed	tried "prepath object for #1", "pre path object for #1": no word prepath
+HomotopicalAlgebra__PrepathObject	HomotopicalAlgebra.PrepathObject	102	failed	prepath / pre-path missing; "path object for #1" parses but is wrong
 HasSolidNorm	HasSolidNorm	102	new	from the docstring
 Finset__affineCombination	Finset.affineCombination	102	new	
 CategoryTheory__SmallObject__SuccStruct	CategoryTheory.SmallObject.SuccStruct	102	new	structure on a category, not of it
-Nat__Partrec__Code	Nat.Partrec.Code	102	new	codes for partial recursive functions
+Nat__Partrec__Code	Nat.Partrec.Code	102	new	the wanted entry of round 1, parsing after the grammar round
 EuclideanGeometry__Sphere__radius	EuclideanGeometry.Sphere.radius	102	keep	fine
 alternatingGroup	alternatingGroup	102	new	was: "the alternating group of #1"
 MeasureTheory__AddContent	MeasureTheory.AddContent	102	new	
-SlashInvariantForm	SlashInvariantForm	102	failed	tried "slash-invariant form of weight #2 for #1", "slash invariant form on #1 of weight #2"; slash-invariant and weight (Noun) missing
+SlashInvariantForm	SlashInvariantForm	102	new	the wanted entry of round 1, parsing after the grammar round
 Finset__inf'	Finset.inf'	101	new	infimum over a nonempty finite set
 Finset__image_u2082_	Finset.image₂	101	new	image of a binary function
 Unitization__inr	Unitization.inr	101	new	the canonical inclusion A -> Unitization R A
@@ -2018,25 +2018,25 @@ CategoryTheory__Subobject__mk	CategoryTheory.Subobject.mk	101	new	the subobject 
 IsConnected	IsConnected	101	keep	#1 is connected
 SetLike__GradedMonoid	SetLike.GradedMonoid	101	keep	#1 is a graded monoid
 SSet__S	SSet.S	101	new	simplices of X
-LieModule__genWeightSpace	LieModule.genWeightSpace	101	failed	weight is only a verb; tried "the generalized weight space of #1 for #2"
+LieModule__genWeightSpace	LieModule.genWeightSpace	101	new	the wanted entry of round 1, parsing after the grammar round
 Polynomial__Chebyshev__T	Polynomial.Chebyshev.T	101	new	was: None
 MeasureTheory__Measure__sum	MeasureTheory.Measure.sum	101	keep	the sum of #1 is fine
 IsLinearTopology	IsLinearTopology	101	new	was: "#2 is a linear topology with respect to #1"
 MeasureTheory__Measure__HaveLebesgueDecomposition	MeasureTheory.Measure.HaveLebesgueDecomposition	101	new	
 CategoryTheory__Limits__FormalCoproduct__I	CategoryTheory.Limits.FormalCoproduct.I	101	new	docstring
-CategoryTheory__MonoidalCategory__DayConvolution	CategoryTheory.MonoidalCategory.DayConvolution	101	new	Day convolution wanted; "have a convolution" is an approximation
+CategoryTheory__MonoidalCategory__DayConvolution	CategoryTheory.MonoidalCategory.DayConvolution	101	new	Day_convolution_Noun
 SimpleGraph__Walk__IsCycle	SimpleGraph.Walk.IsCycle	101	keep	current "#1 is a cycle" is right
 HasSups__sups	HasSups.sups	101	new	pointwise supremum of sets
 TypeVec__append1	TypeVec.append1	101	new	extension by one type
-ProfiniteAddGrp	ProfiniteAddGrp	101	keep	as ProfiniteGrp
+ProfiniteAddGrp	ProfiniteAddGrp	101	new	the wanted entry of round 1, parsing after the grammar round
 AntisymmRel	AntisymmRel	100	new	reworded from the name-based entry
 AddSubmonoid__map	AddSubmonoid.map	100	new	image under a homomorphism
 LinearMap__BilinMap	LinearMap.BilinMap	100	new	
 RingCat__Hom__hom	RingCat.Hom.hom	100	new	
-Bipointed	Bipointed	100	new	category of bipointed types does not parse
-CategoryTheory__MorphismProperty__HasPullbacksAgainst	CategoryTheory.MorphismProperty.HasPullbacksAgainst	100	new	
+Bipointed	Bipointed	100	new	the wanted entry of round 1, parsing after the grammar round
+CategoryTheory__MorphismProperty__HasPullbacksAgainst	CategoryTheory.MorphismProperty.HasPullbacksAgainst	100	new	the wanted entry of round 1, parsing after the grammar round
 CategoryTheory__MorphismProperty__IsStableUnderBaseChangeAgainst	CategoryTheory.MorphismProperty.IsStableUnderBaseChangeAgainst	100	new	
-CategoryTheory__Presieve__FamilyOfElements	CategoryTheory.Presieve.FamilyOfElements	100	new	family of elements fails (bare plural)
+CategoryTheory__Presieve__FamilyOfElements	CategoryTheory.Presieve.FamilyOfElements	100	new	the wanted entry of round 1, parsing after the grammar round
 Metric__cthickening	Metric.cthickening	100	new	was: None
 MeasureTheory__Measure__MutuallySingular	MeasureTheory.Measure.MutuallySingular	100	new	notation μ ⟂ₘ ν
 vectorSpan	vectorSpan	100	new	

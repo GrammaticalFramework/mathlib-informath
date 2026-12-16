@@ -39,6 +39,31 @@ for p in sorted(glob.glob(W + 'batches/batch-[0-9][0-9].dkgf')):
     w = p.replace('.dkgf', '-words.tsv')
     if os.path.exists(w):
         words += list(csv.DictReader(open(w, encoding='utf-8'), delimiter='\t'))
+# round 2 (after the grammar round of 16 December): the wanted entries that now
+# pass (keeping the symbolic variants of the round-1 entry), then the agents'
+# rewordings of the rest; its words replace round 1's, which it covers
+R2 = W + 'round2/'
+if os.path.exists(R2 + 'ok.json'):
+    wanted, _ = entries(R2 + 'wanted.dkgf')
+    for k in json.load(open(R2 + 'ok.json')):
+        syms = [v.strip() for v in new.get(k, '').split(' | ') if v.strip().startswith('$')]
+        own = [v.strip() for v in wanted[k].split(' | ')]
+        new[k] = ' | '.join(own + [v for v in syms if v not in own])
+        why[k] = 'the wanted entry of round 1, parsing after the grammar round'
+        notes[k] = ('new', why[k])
+    r2 = sorted(glob.glob(R2 + 'batch-[A-Z].dkgf'))
+    if r2: words = []
+    for p in r2:
+        e, c = entries(p)
+        n = list(csv.DictReader(open(p.replace('.dkgf', '-notes.tsv'), encoding='utf-8'), delimiter='\t'))
+        for r in n:
+            if r.get('dk'):
+                notes[r['dk']] = (r.get('decision', ''), r.get('comment', ''))
+                # list3: kept with its round-1 workaround until lists of three are decided
+                if r['dk'] not in e and r.get('decision') != 'list3': new.pop(r['dk'], None)
+        for k in e: new[k] = e[k]; why[k] = c.get(k)
+        w = p.replace('.dkgf', '-words.tsv')
+        if os.path.exists(w): words += list(csv.DictReader(open(w, encoding='utf-8'), delimiter='\t'))
 rule, _ = entries(W + 'from-to.dkgf')
 os.makedirs('layers', exist_ok=True)
 with open('layers/revised.dkgf', 'w', encoding='utf-8') as f:
@@ -67,7 +92,7 @@ dec = collections.Counter()
 rows = []
 for k, r in sorted(targets.items(), key=lambda kv: -kv[1]['uses']):
     d = notes.get(k, ('', ''))[0] or ('new' if k in new else '?')
-    if k in new: d = 'new'
+    if k in new: d = 'list3 (round-1 entry kept)' if d == 'list3' else 'new'
     dec[d] += 1
     rows.append('| [%s](%s) | %d | %s | %s | %s | %s |' % (r['lean'], link(r), r['uses'], r['category'],
                 cell(r['current'] and '`' + r['current'] + '`' or '—'),
@@ -85,7 +110,8 @@ with open('doc/revised-layer-diff.md', 'w', encoding='utf-8') as f:
     f.write('\n'.join(rows) + '\n')
     f.write('\n## Rule-based: "from #i to #j"\n\n| constant | old | new |\n|---|---|---|\n')
     old = {}
-    for l in open('definitions.dkgf'):
+    # definitions.dkgf as it was before the layer was merged into it
+    for l in open(W + 'definitions-before.dkgf' if os.path.exists(W + 'definitions-before.dkgf') else 'definitions.dkgf'):
         m = re.match(r"^([A-Za-z_][\w']*) : (.*)", l)
         if m: old[m.group(1)] = m.group(2)
     for k, v in rule.items():

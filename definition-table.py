@@ -21,6 +21,10 @@ A definition that gets no entry so is tried again with the words of its name
 replaced by words of Informath's lexicon (lexicon-repair.py: restrictScalars,
 "the scalar restriction of #1"; denom, "denominator"); out/lexicon-entries.tsv
 has these entries, and out/lexicon-repairs.tsv the replacements, to be reviewed.
+
+The constants of layers/revised.dkgf (entries written from docstrings and
+Lean types, checked by scripts/check-layer.py) are not generated: their
+entries are copied from there to the end of definitions.dkgf.
 """
 import collections, importlib.util, json, os, re, subprocess, sys
 
@@ -681,6 +685,17 @@ def make_lexicon(name_words, doc_words, adj_words, funs):
     print('%d words -> Mathlib.gf, MathlibEng.gf' % len(absl))
 
 
+def revised_entries(path='layers/revised.dkgf'):
+    """dk -> entry of the revised layer, in its order."""
+    out = {}
+    if os.path.exists(path):
+        for l in open(path, encoding='utf-8'):
+            m = re.match(r"^([A-Za-z_][\w']*) : (.*)", l.rstrip('\n'))
+            if m:
+                out[m.group(1)] = m.group(2)
+    return out
+
+
 def main():
     DICT.update(dict_eng())
     defs0 = [json.loads(l) for l in open('out/definitions.jsonl')]
@@ -688,10 +703,13 @@ def main():
     defs = [json.loads(l) for l in open('out/definitions.jsonl')]
     STRUCTURES.update(d['lean'] for d in defs if d['structure'])
     have = covered()
+    # the revised layer (layers/revised.dkgf, checked by scripts/check-layer.py)
+    # gives the entries of its constants, in place of generated ones
+    revised = revised_entries()
     cats = fun_cats()
     rows = []
     for d in defs:
-        if d['dk'] in have or not wanted(d):
+        if d['dk'] in have or d['dk'] in revised or not wanted(d):
             continue
         names, nargs, cat = suggest.signature(d['type'])
         value = suggest.VALUE[0]
@@ -803,6 +821,10 @@ def main():
         for d, cat, nargs, cs in rows:
             if d.get('notation') and d['dk'] not in worded:
                 f.write('%s : %s\n' % (d['dk'], d['notation']))
+        f.write('\n# the revised entries of layers/revised.dkgf (written from docstrings and Lean\n'
+                '# types, checked by scripts/check-layer.py; edit them there)\n\n')
+        for k, v in revised.items():
+            f.write('%s : %s\n' % (k, v))
     with open('out/definition-table.tsv', 'w') as f:
         f.write('constant\tmodule\tcategory\targuments\tentry\tsource\tother parsing\tnot parsing (unknown words)\n')
         for d, cat, nargs, good, bad in tsv:
@@ -814,8 +836,8 @@ def main():
     with open('out/unknown-words.tsv', 'w') as f:
         for w, n in unknown.most_common():
             f.write('%s\t%d\n' % (w, n))
-    print('%d definitions, %d with an entry -> definitions.dkgf; %d unknown words -> out/unknown-words.tsv'
-          % (len(rows), got, len(unknown)))
+    print('%d definitions, %d with an entry -> definitions.dkgf; %d revised entries; %d unknown words -> out/unknown-words.tsv'
+          % (len(rows), got, len(revised), len(unknown)))
     if '-lexicon' in sys.argv[1:]:
         make_lexicon(collections.Counter({w: n for w, n in name_words.items() if w in unknown}),
                      collections.Counter({w: n for w, n in doc_words.items() if w in unknown}), adj_words, set(cats) - generated_functions())
