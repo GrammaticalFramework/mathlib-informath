@@ -3256,3 +3256,610 @@ WittVector__IsocrystalHom : "isocrystal homomorphism from #3 to #4"
 ContinuousOpenMap : "continuous open map from #1 to #2"
 ContinuousOrderHom : "continuous order homomorphism from #1 to #2"
 HeytingHom : "Heyting homomorphism from #1 to #2"
+
+# The map family (16 December 2026): "the map of #i and #j", generated from the name
+# .map, made "the image of #j under #i" when #i is a function (a homomorphism, a functor,
+# a map) and the result is of the kind of #j, and "the <map> induced by #i" when the one
+# argument is a function and the result a map; chosen by the Dedukti types.
+# Abelianization.map
+Abelianization__map : "the monoid homomorphism induced by #1"
+# AbstractCompletion.map
+AbstractCompletion__map : "the image of #4 under #3"
+# AbstractMeasure.map
+AbstractMeasure__map : "the linear map induced by #1"
+# AddConjClasses.map
+AddConjClasses__map : "the image of #2 under #1"
+# AddMagma.FreeAddSemigroup.map
+AddMagma__FreeAddSemigroup__map : "the map induced by #1"
+# AddMonoidAlgebra.map
+AddMonoidAlgebra__map : "the image of #2 under #1"
+# AddSubsemigroup.map
+AddSubsemigroup__map : "the image of #2 under #1"
+# AddUnits.map
+AddUnits__map : "the map induced by #1"
+# AddValuation.map
+AddValuation__map : "the image of #3 under #1"
+# AffineSubspace.map
+AffineSubspace__map : "the image of #2 under #1"
+# Affine.Simplex.map
+Affine__Simplex__map : "the image of #1 under #2"
+# Algebra.Extension.CotangentSpace.map
+Algebra__Extension__CotangentSpace__map : "the linear map induced by #1"
+# Algebra.Extension.Cotangent.map
+Algebra__Extension__Cotangent__map : "the linear map induced by #1"
+# Algebra.Extension.H1Cotangent.map
+Algebra__Extension__H1Cotangent__map : "the linear map induced by #1"
+# AlgebraicGeometry.AlgebraicCycle.map
+AlgebraicGeometry__AlgebraicCycle__map : "the image of #4 under #3"
+# AlgebraicGeometry.Scheme.IdealSheafData.map
+AlgebraicGeometry__Scheme__IdealSheafData__map : "the image of #1 under #2"
+# AlgebraicGeometry.tilde.map
+AlgebraicGeometry__tilde__map : "the morphism induced by #1"
+# AlgebraicTopology.AlternatingCofaceMapComplex.map
+AlgebraicTopology__AlternatingCofaceMapComplex__map : "the morphism induced by #1"
+# AlgebraicTopology.AlternatingFaceMapComplex.map
+AlgebraicTopology__AlternatingFaceMapComplex__map : "the morphism induced by #1"
+# AlgebraicTopology.DoldKan.Γ₀.map
+AlgebraicTopology__DoldKan___u393__u2080___map : "the morphism induced by #1"
+# AlgebraicTopology.NormalizedMooreComplex.map
+AlgebraicTopology__NormalizedMooreComplex__map : "the morphism induced by #1"
+# BinaryTree.map
+BinaryTree__map : "the image of #2 under #1"
+# BooleanSubalgebra.map
+BooleanSubalgebra__map : "the image of #2 under #1"
+# BoxIntegral.BoxAdditiveMap.map
+BoxIntegral__BoxAdditiveMap__map : "the image of #1 under #2"
+# CStarMatrix.map
+CStarMatrix__map : "the image of #1 under #2"
+# CStarMatrix.mapₗ
+CStarMatrix__map_u2097_ : "the linear map induced by #1"
+# CStarMatrix.mapₙₐ
+CStarMatrix__map_u2099__u2090_ : "the map induced by #1"
+# Cardinal.map
+Cardinal__map : "the image of #3 under #2"
+# CategoryTheory.Bundled.map
+CategoryTheory__Bundled__map : "the image of #2 under #1"
+# CategoryTheory.CostructuredArrow.map
+CategoryTheory__CostructuredArrow__map : "the functor induced by #1"
+# CategoryTheory.FreeGroupoid.map
+CategoryTheory__FreeGroupoid__map : "the functor induced by #1"
+# CategoryTheory.Functor.HomObj.map
+CategoryTheory__Functor__HomObj__map : "the image of #2 under #1"
+# CategoryTheory.Functor.mapConnectedComponents
+CategoryTheory__Functor__mapConnectedComponents : "the image of #2 under #1"
+# CategoryTheory.GrothendieckTopology.Cover.Arrow.Relation.map
+CategoryTheory__GrothendieckTopology__Cover__Arrow__Relation__map : "the image of #1 under #2"
+# CategoryTheory.GrothendieckTopology.Cover.Arrow.map
+CategoryTheory__GrothendieckTopology__Cover__Arrow__map : "the image of #1 under #2"
+# CategoryTheory.Grothendieck.map
+CategoryTheory__Grothendieck__map : "the functor induced by #1"
+# CategoryTheory.Idempotents.FunctorExtension₁.map
+CategoryTheory__Idempotents__FunctorExtension_u2081___map : "the morphism induced by #1"
+# CategoryTheory.Idempotents.KaroubiFunctorCategoryEmbedding.map
+CategoryTheory__Idempotents__KaroubiFunctorCategoryEmbedding__map : "the morphism induced by #1"
+# CategoryTheory.Idempotents.KaroubiHomologicalComplexEquivalence.Functor.map
+CategoryTheory__Idempotents__KaroubiHomologicalComplexEquivalence__Functor__map : "the morphism induced by #1"
+# CategoryTheory.Idempotents.KaroubiHomologicalComplexEquivalence.Inverse.map
+CategoryTheory__Idempotents__KaroubiHomologicalComplexEquivalence__Inverse__map : "the morphism induced by #1"
+# CategoryTheory.IsSplitCoequalizer.map
+CategoryTheory__IsSplitCoequalizer__map : "the image of #1 under #2"
+# CategoryTheory.IsSplitEqualizer.map
+CategoryTheory__IsSplitEqualizer__map : "the image of #1 under #2"
+# CategoryTheory.Limits.BinaryCofan.map
+CategoryTheory__Limits__BinaryCofan__map : "the image of #2 under #1"
+# CategoryTheory.Limits.BinaryFan.map
+CategoryTheory__Limits__BinaryFan__map : "the image of #2 under #1"
+# CategoryTheory.Limits.CokernelCofork.map
+CategoryTheory__Limits__CokernelCofork__map : "the image of #1 under #2"
+# CategoryTheory.Limits.ColimitPresentation.map
+CategoryTheory__Limits__ColimitPresentation__map : "the image of #1 under #2"
+# CategoryTheory.Limits.ImageMap.map
+CategoryTheory__Limits__ImageMap__map : "the morphism induced by #1"
+# CategoryTheory.Limits.KernelFork.map
+CategoryTheory__Limits__KernelFork__map : "the image of #1 under #2"
+# CategoryTheory.Limits.LimitPresentation.map
+CategoryTheory__Limits__LimitPresentation__map : "the image of #1 under #2"
+# CategoryTheory.Limits.Multicofork.map
+CategoryTheory__Limits__Multicofork__map : "the image of #1 under #2"
+# CategoryTheory.Limits.MulticospanIndex.map
+CategoryTheory__Limits__MulticospanIndex__map : "the image of #1 under #2"
+# CategoryTheory.Limits.Multifork.map
+CategoryTheory__Limits__Multifork__map : "the image of #1 under #2"
+# CategoryTheory.Limits.MultispanIndex.map
+CategoryTheory__Limits__MultispanIndex__map : "the image of #1 under #2"
+# CategoryTheory.Limits.Pi.map
+CategoryTheory__Limits__Pi__map : "the morphism induced by #1"
+# CategoryTheory.Limits.PullbackCone.map
+CategoryTheory__Limits__PullbackCone__map : "the image of #1 under #2"
+# CategoryTheory.Limits.PushoutCocone.map
+CategoryTheory__Limits__PushoutCocone__map : "the image of #1 under #2"
+# CategoryTheory.Limits.Sigma.map
+CategoryTheory__Limits__Sigma__map : "the morphism induced by #1"
+# CategoryTheory.Limits.biproduct.map
+CategoryTheory__Limits__biproduct__map : "the morphism induced by #1"
+# CategoryTheory.Limits.biproduct.map'
+CategoryTheory__Limits__biproduct__map' : "the morphism induced by #1"
+# CategoryTheory.Limits.chosenCoend.map
+CategoryTheory__Limits__chosenCoend__map : "the morphism induced by #1"
+# CategoryTheory.Limits.chosenEnd.map
+CategoryTheory__Limits__chosenEnd__map : "the morphism induced by #1"
+# CategoryTheory.Limits.coend.map
+CategoryTheory__Limits__coend__map : "the morphism induced by #1"
+# CategoryTheory.Limits.end_.map
+CategoryTheory__Limits__end___map : "the morphism induced by #1"
+# CategoryTheory.MonoOver.map
+CategoryTheory__MonoOver__map : "the functor induced by #1"
+# CategoryTheory.MorphismProperty.map
+CategoryTheory__MorphismProperty__map : "the image of #1 under #2"
+# CategoryTheory.ObjectProperty.map
+CategoryTheory__ObjectProperty__map : "the image of #1 under #2"
+# CategoryTheory.OverPresheafAux.OverArrows.map₁
+CategoryTheory__OverPresheafAux__OverArrows__map_u2081_ : "the image of #1 under #2"
+# CategoryTheory.OverPresheafAux.OverArrows.map₂
+CategoryTheory__OverPresheafAux__OverArrows__map_u2082_ : "the image of #1 under #2"
+# CategoryTheory.OverPresheafAux.YonedaCollection.map₁
+CategoryTheory__OverPresheafAux__YonedaCollection__map_u2081_ : "the image of #2 under #1"
+# CategoryTheory.OverPresheafAux.YonedaCollection.map₂
+CategoryTheory__OverPresheafAux__YonedaCollection__map_u2082_ : "the image of #3 under #2"
+# CategoryTheory.PreOneHypercover.map
+CategoryTheory__PreOneHypercover__map : "the image of #1 under #2"
+# CategoryTheory.PreZeroHypercover.map
+CategoryTheory__PreZeroHypercover__map : "the image of #2 under #1"
+# CategoryTheory.Precoverage.ZeroHypercover.map
+CategoryTheory__Precoverage__ZeroHypercover__map : "the image of #2 under #1"
+# CategoryTheory.Presieve.FamilyOfElements.map
+CategoryTheory__Presieve__FamilyOfElements__map : "the image of #1 under #2"
+# CategoryTheory.Presieve.map
+CategoryTheory__Presieve__map : "the image of #2 under #1"
+# CategoryTheory.Pseudofunctor.CoGrothendieck.map
+CategoryTheory__Pseudofunctor__CoGrothendieck__map : "the functor induced by #1"
+# CategoryTheory.Pseudofunctor.Grothendieck.map
+CategoryTheory__Pseudofunctor__Grothendieck__map : "the functor induced by #1"
+# CategoryTheory.ReflexiveRelation.map
+CategoryTheory__ReflexiveRelation__map : "the image of #1 under #2"
+# CategoryTheory.RetractArrow.map
+CategoryTheory__RetractArrow__map : "the image of #1 under #2"
+# CategoryTheory.Retract.map
+CategoryTheory__Retract__map : "the image of #1 under #2"
+# CategoryTheory.ShiftedHom.map
+CategoryTheory__ShiftedHom__map : "the image of #1 under #2"
+# CategoryTheory.ShortComplex.HomologyData.map
+CategoryTheory__ShortComplex__HomologyData__map : "the image of #1 under #2"
+# CategoryTheory.ShortComplex.HomologyMapData.map
+CategoryTheory__ShortComplex__HomologyMapData__map : "the image of #1 under #2"
+# CategoryTheory.ShortComplex.LeftHomologyData.map
+CategoryTheory__ShortComplex__LeftHomologyData__map : "the image of #1 under #2"
+# CategoryTheory.ShortComplex.LeftHomologyMapData.map
+CategoryTheory__ShortComplex__LeftHomologyMapData__map : "the image of #1 under #2"
+# CategoryTheory.ShortComplex.RightHomologyData.map
+CategoryTheory__ShortComplex__RightHomologyData__map : "the image of #1 under #2"
+# CategoryTheory.ShortComplex.RightHomologyMapData.map
+CategoryTheory__ShortComplex__RightHomologyMapData__map : "the image of #1 under #2"
+# CategoryTheory.ShortComplex.ShortExact.singleTriangle.map
+CategoryTheory__ShortComplex__ShortExact__singleTriangle__map : "the morphism induced by #3"
+# CategoryTheory.ShortComplex.Splitting.map
+CategoryTheory__ShortComplex__Splitting__map : "the image of #1 under #2"
+# CategoryTheory.SimplicialObject.Augmented.ExtraDegeneracy.map
+CategoryTheory__SimplicialObject__Augmented__ExtraDegeneracy__map : "the image of #1 under #2"
+# CategoryTheory.SimplicialObject.Splitting.map
+CategoryTheory__SimplicialObject__Splitting__map : "the image of #1 under #2"
+# CategoryTheory.SplitEpi.map
+CategoryTheory__SplitEpi__map : "the image of #1 under #2"
+# CategoryTheory.SplitMono.map
+CategoryTheory__SplitMono__map : "the image of #1 under #2"
+# CategoryTheory.Square.map
+CategoryTheory__Square__map : "the image of #1 under #2"
+# CategoryTheory.StructuredArrow.map
+CategoryTheory__StructuredArrow__map : "the functor induced by #1"
+# CategoryTheory.Subgroupoid.map
+CategoryTheory__Subgroupoid__map : "the image of #3 under #1"
+# CategoryTheory.Subobject.map
+CategoryTheory__Subobject__map : "the functor induced by #1"
+# CategoryTheory.SymmetricRelation.map
+CategoryTheory__SymmetricRelation__map : "the image of #1 under #2"
+# CategoryTheory.ThinSkeleton.map
+CategoryTheory__ThinSkeleton__map : "the functor induced by #1"
+# CategoryTheory.ThinSkeleton.map₂
+CategoryTheory__ThinSkeleton__map_u2082_ : "the functor induced by #1"
+# CategoryTheory.TransfiniteCompositionOfShape.map
+CategoryTheory__TransfiniteCompositionOfShape__map : "the image of #1 under #2"
+# CategoryTheory.TransitiveRelation.map
+CategoryTheory__TransitiveRelation__map : "the image of #1 under #2"
+# CategoryTheory.Triangulated.Octahedron.map
+CategoryTheory__Triangulated__Octahedron__map : "the image of #1 under #2"
+# CategoryTheory.Under.map
+CategoryTheory__Under__map : "the functor induced by #1"
+# CategoryTheory.WithInitial.map
+CategoryTheory__WithInitial__map : "the functor induced by #1"
+# CategoryTheory.WithInitial.map₂
+CategoryTheory__WithInitial__map_u2082_ : "the morphism induced by #1"
+# CategoryTheory.WithTerminal.map
+CategoryTheory__WithTerminal__map : "the functor induced by #1"
+# CategoryTheory.WithTerminal.map₂
+CategoryTheory__WithTerminal__map_u2082_ : "the morphism induced by #1"
+# ClosedSubmodule.map
+ClosedSubmodule__map : "the image of #2 under #1"
+# CochainComplex.HomComplex.Cochain.map
+CochainComplex__HomComplex__Cochain__map : "the image of #1 under #2"
+# Combinatorics.Line.map
+Combinatorics__Line__map : "the image of #2 under #1"
+# CompactCoherentification.map
+CompactCoherentification__map : "the image of #2 under #1"
+# CompleteSublattice.map
+CompleteSublattice__map : "the image of #2 under #1"
+# Computation.map
+Computation__map : "the image of #2 under #1"
+# ConjClasses.map
+ConjClasses__map : "the image of #2 under #1"
+# ConvexCone.map
+ConvexCone__map : "the image of #2 under #1"
+# Convexity.StdSimplex.map
+Convexity__StdSimplex__map : "the image of #2 under #1"
+# CoxeterSystem.map
+CoxeterSystem__map : "the image of #1 under #2"
+# Cubic.map
+Cubic__map : "the image of #2 under #1"
+# Cycle.map
+Cycle__map : "the image of #2 under #1"
+# DMatrix.map
+DMatrix__map : "the image of #1 under #2"
+# DerivedCategory.triangleOfSES.map
+DerivedCategory__triangleOfSES__map : "the morphism induced by #3"
+# DirectLimit.map
+DirectLimit__map : "the image of #5 under #3"
+# DirectSum.map
+DirectSum__map : "the map induced by #1"
+# DiscreteQuotient.map
+DiscreteQuotient__map : "the image of #3 under #1"
+# Erased.map
+Erased__map : "the image of #2 under #1"
+# Field.absoluteGaloisGroup.map
+Field__absoluteGaloisGroup__map : "the map induced by #1"
+# Filter.Germ.map
+Filter__Germ__map : "the image of #2 under #1"
+# Filter.Germ.map'
+Filter__Germ__map' : "the image of #3 under #1"
+# Filter.Realizer.map
+Filter__Realizer__map : "the image of #2 under #1"
+# Finpartition.map
+Finpartition__map : "the image of #2 under #1"
+# FirstOrder.Language.Substructure.map
+FirstOrder__Language__Substructure__map : "the image of #2 under #1"
+# Flag.map
+Flag__map : "the map induced by #1"
+# FormalGroup.map
+FormalGroup__map : "the image of #1 under #2"
+# FractionalIdeal.map
+FractionalIdeal__map : "the image of #2 under #1"
+# FreeAbelianGroup.map
+FreeAbelianGroup__map : "the map induced by #1"
+# FreeAddGroupBasis.map
+FreeAddGroupBasis__map : "the image of #1 under #2"
+# FreeAddGroup.map
+FreeAddGroup__map : "the map induced by #1"
+# FreeAddMagma.map
+FreeAddMagma__map : "the map induced by #1"
+# FreeAddMonoid.map
+FreeAddMonoid__map : "the map induced by #1"
+# FreeAddSemigroup.map
+FreeAddSemigroup__map : "the map induced by #1"
+# FreeCommRing.map
+FreeCommRing__map : "the ring homomorphism induced by #1"
+# FreeGroupBasis.map
+FreeGroupBasis__map : "the image of #1 under #2"
+# FreeGroup.map
+FreeGroup__map : "the monoid homomorphism induced by #1"
+# FreeMagma.map
+FreeMagma__map : "the map induced by #1"
+# FreeMonoid.map
+FreeMonoid__map : "the monoid homomorphism induced by #1"
+# FreeRing.map
+FreeRing__map : "the ring homomorphism induced by #1"
+# FreeSemigroup.map
+FreeSemigroup__map : "the map induced by #1"
+# Function.locallyFinsupp.map
+Function__locallyFinsupp__map : "the image of #4 under #2"
+# GenContFract.Pair.map
+GenContFract__Pair__map : "the image of #2 under #1"
+# Graph.map
+Graph__map : "the image of #2 under #1"
+# Group.Generators.map
+Group__Generators__map : "the image of #1 under #2"
+# HomogeneousIdeal.map
+HomogeneousIdeal__map : "the image of #2 under #1"
+# HomogeneousLocalization.NumDenSameDeg.map
+HomogeneousLocalization__NumDenSameDeg__map : "the image of #3 under #1"
+# Homogenization.map
+Homogenization__map : "the linear map induced by #1"
+# HomotopicalAlgebra.Precylinder.map
+HomotopicalAlgebra__Precylinder__map : "the image of #1 under #2"
+# HomotopicalAlgebra.PrepathObject.map
+HomotopicalAlgebra__PrepathObject__map : "the image of #1 under #2"
+# IntermediateField.map
+IntermediateField__map : "the image of #2 under #1"
+# Interval.map
+Interval__map : "the image of #2 under #1"
+# IsLocalRing.ResidueField.map
+IsLocalRing__ResidueField__map : "the ring homomorphism induced by #1"
+# IsLocalization.map
+IsLocalization__map : "the ring homomorphism induced by #2"
+# LTSeries.map
+LTSeries__map : "the image of #1 under #2"
+# Language.map
+Language__map : "the ring homomorphism induced by #1"
+# LieIdeal.map
+LieIdeal__map : "the image of #2 under #1"
+# LieSubalgebra.map
+LieSubalgebra__map : "the image of #2 under #1"
+# LieSubmodule.map
+LieSubmodule__map : "the image of #2 under #1"
+# List.Vector.map
+List__Vector__map : "the image of #2 under #1"
+# LocalSubring.map
+LocalSubring__map : "the image of #2 under #1"
+# LocallyConstant.map
+LocallyConstant__map : "the image of #2 under #1"
+# LowerSet.map
+LowerSet__map : "the map induced by #1"
+# Magma.AssocQuotient.map
+Magma__AssocQuotient__map : "the map induced by #1"
+# Matrix.GeneralLinearGroup.map
+Matrix__GeneralLinearGroup__map : "the monoid homomorphism induced by #1"
+# Matrix.ProjGenLinGroup.map
+Matrix__ProjGenLinGroup__map : "the monoid homomorphism induced by #1"
+# Matrix.SpecialLinearGroup.map
+Matrix__SpecialLinearGroup__map : "the monoid homomorphism induced by #1"
+# Matroid.map
+Matroid__map : "the image of #1 under #2"
+# MeasureTheory.FiniteMeasure.map
+MeasureTheory__FiniteMeasure__map : "the image of #1 under #2"
+# MeasureTheory.OuterMeasure.map
+MeasureTheory__OuterMeasure__map : "the linear map induced by #1"
+# MeasureTheory.ProbabilityMeasure.map
+MeasureTheory__ProbabilityMeasure__map : "the image of #1 under #2"
+# MeasureTheory.SimpleFunc.map
+MeasureTheory__SimpleFunc__map : "the image of #2 under #1"
+# MeasureTheory.VectorMeasure.map
+MeasureTheory__VectorMeasure__map : "the image of #1 under #2"
+# MeasureTheory.VectorMeasure.mapₗ
+MeasureTheory__VectorMeasure__map_u2097_ : "the linear map induced by #1"
+# ModuleCat.ExtendRestrictScalarsAdj.Counit.map
+ModuleCat__ExtendRestrictScalarsAdj__Counit__map : "the morphism induced by #1"
+# ModuleCat.ExtendRestrictScalarsAdj.Unit.map
+ModuleCat__ExtendRestrictScalarsAdj__Unit__map : "the morphism induced by #1"
+# Module.Basis.map
+Module__Basis__map : "the image of #1 under #2"
+# Module.Grassmannian.map
+Module__Grassmannian__map : "the image of #2 under #1"
+# Module.Ray.map
+Module__Ray__map : "the map induced by #1"
+# MonoidAlgebra.map
+MonoidAlgebra__map : "the image of #2 under #1"
+# MvPowerSeries.map
+MvPowerSeries__map : "the ring homomorphism induced by #1"
+# NonUnitalStarSubalgebra.map
+NonUnitalStarSubalgebra__map : "the image of #2 under #1"
+# NonUnitalSubalgebra.map
+NonUnitalSubalgebra__map : "the image of #2 under #1"
+# NonUnitalSubring.map
+NonUnitalSubring__map : "the image of #2 under #1"
+# NonUnitalSubsemiring.map
+NonUnitalSubsemiring__map : "the image of #2 under #1"
+# NonemptyInterval.map
+NonemptyInterval__map : "the image of #2 under #1"
+# OmegaCompletePartialOrder.Chain.map
+OmegaCompletePartialOrder__Chain__map : "the image of #1 under #2"
+# OmegaCompletePartialOrder.ContinuousHom.map
+OmegaCompletePartialOrder__ContinuousHom__map : "the image of #2 under #1"
+# OnePoint.map
+OnePoint__map : "the image of #2 under #1"
+# Ordnode.map
+Ordnode__map : "the image of #2 under #1"
+# Ordset.map
+Ordset__map : "the image of #3 under #1"
+# OrthonormalBasis.map
+OrthonormalBasis__map : "the image of #1 under #2"
+# PFun.map
+PFun__map : "the image of #2 under #1"
+# PFunctor.map
+PFunctor__map : "the image of #3 under #2"
+# PMF.map
+PMF__map : "the image of #2 under #1"
+# PSigma.map
+PSigma__map : "the image of #3 under #2"
+# Part.map
+Part__map : "the image of #2 under #1"
+# Path.Homotopic.Quotient.map
+Path__Homotopic__Quotient__map : "the image of #1 under #2"
+# Path.Homotopy.map
+Path__Homotopy__map : "the image of #1 under #2"
+# PiTensorProduct.map
+PiTensorProduct__map : "the linear map induced by #1"
+# PiTensorProduct.mapL
+PiTensorProduct__mapL : "the continuous linear map induced by #1"
+# PiTensorProduct.map₂
+PiTensorProduct__map_u2082_ : "the linear map induced by #1"
+# PointedCone.map
+PointedCone__map : "the image of #2 under #1"
+# Poly.map
+Poly__map : "the image of #2 under #1"
+# Polynomial.MonicDegreeEq.map
+Polynomial__MonicDegreeEq__map : "the image of #1 under #2"
+# PontryaginDual.map
+PontryaginDual__map : "the map induced by #1"
+# PowerBasis.map
+PowerBasis__map : "the image of #1 under #2"
+# PreAbstractSimplicialComplex.map
+PreAbstractSimplicialComplex__map : "the image of #1 under #2"
+# PresheafOfModules.sectionsMap
+PresheafOfModules__sectionsMap : "the image of #2 under #1"
+# PrimeSpectrum.BasicConstructibleSetData.map
+PrimeSpectrum__BasicConstructibleSetData__map : "the image of #2 under #1"
+# PrimeSpectrum.ConstructibleSetData.map
+PrimeSpectrum__ConstructibleSetData__map : "the image of #2 under #1"
+# ProbabilityTheory.Kernel.map
+ProbabilityTheory__Kernel__map : "the image of #1 under #2"
+# ProbabilityTheory.Kernel.mapOfMeasurable
+ProbabilityTheory__Kernel__mapOfMeasurable : "the image of #1 under #2"
+# Projectivization.map
+Projectivization__map : "the image of #3 under #1"
+# ProperCone.map
+ProperCone__map : "the image of #2 under #1"
+# Quandle.Conj.map
+Quandle__Conj__map : "the map induced by #1"
+# Quot.map
+Quot__map : "the image of #3 under #1"
+# Quotient.map
+Quotient__map : "the image of #3 under #1"
+# Quotient.map'
+Quotient__map' : "the image of #3 under #1"
+# RegularExpression.map
+RegularExpression__map : "the image of #2 under #1"
+# RelSeries.map
+RelSeries__map : "the image of #1 under #2"
+# RestrictedProduct.map
+RestrictedProduct__map : "the image of #3 under #1"
+# RootPairing.Base.map
+RootPairing__Base__map : "the image of #1 under #2"
+# SSet.Edge.CompStruct.map
+SSet__Edge__CompStruct__map : "the image of #1 under #2"
+# SSet.Edge.InvStruct.map
+SSet__Edge__InvStruct__map : "the image of #1 under #2"
+# SSet.Edge.map
+SSet__Edge__map : "the image of #1 under #2"
+# SSet.Path.map
+SSet__Path__map : "the image of #1 under #2"
+# SSet.S.map
+SSet__S__map : "the image of #2 under #1"
+# SSet.Truncated.Edge.CompStruct.map
+SSet__Truncated__Edge__CompStruct__map : "the image of #1 under #2"
+# SSet.Truncated.Edge.map
+SSet__Truncated__Edge__map : "the image of #1 under #2"
+# SSet.Truncated.Path.map
+SSet__Truncated__Path__map : "the image of #1 under #2"
+# SSet.mapπ₀
+SSet__map_u3c0__u2080_ : "the image of #2 under #1"
+# Semiquot.map
+Semiquot__map : "the image of #2 under #1"
+# SeparationQuotient.map
+SeparationQuotient__map : "the image of #2 under #1"
+# Set.powersetCard.map
+Set__powersetCard__map : "the image of #3 under #2"
+# SheafOfModules.sectionsMap
+SheafOfModules__sectionsMap : "the image of #2 under #1"
+# Sigma.map
+Sigma__map : "the image of #3 under #2"
+# SimpleGraph.Path.map
+SimpleGraph__Path__map : "the image of #3 under #1"
+# SimpleGraph.Subgraph.map
+SimpleGraph__Subgraph__map : "the image of #2 under #1"
+# SimpleGraph.Walk.map
+SimpleGraph__Walk__map : "the image of #2 under #1"
+# SimpleGraph.map
+SimpleGraph__map : "the image of #2 under #1"
+# Specialization.map
+Specialization__map : "the map induced by #1"
+# StandardEtalePair.map
+StandardEtalePair__map : "the image of #1 under #2"
+# StarSubalgebra.map
+StarSubalgebra__map : "the image of #2 under #1"
+# Stream'.Seq1.map
+Stream'__Seq1__map : "the image of #2 under #1"
+# Stream'.Seq.map
+Stream'__Seq__map : "the image of #2 under #1"
+# Stream'.WSeq.map
+Stream'__WSeq__map : "the image of #2 under #1"
+# Stream'.map
+Stream'__map : "the image of #2 under #1"
+# Subalgebra.map
+Subalgebra__map : "the image of #2 under #1"
+# Subfield.map
+Subfield__map : "the image of #2 under #1"
+# Sublattice.map
+Sublattice__map : "the image of #2 under #1"
+# Subring.map
+Subring__map : "the image of #2 under #1"
+# Subsemigroup.map
+Subsemigroup__map : "the image of #2 under #1"
+# Subsemiring.map
+Subsemiring__map : "the image of #2 under #1"
+# Subtype.map
+Subtype__map : "the image of #3 under #1"
+# SummationFilter.map
+SummationFilter__map : "the image of #1 under #2"
+# Sym2.map
+Sym2__map : "the image of #2 under #1"
+# Sym.map
+Sym__map : "the image of #2 under #1"
+# TopologicalSpace.CompactOpens.map
+TopologicalSpace__CompactOpens__map : "the image of #4 under #1"
+# TopologicalSpace.Compacts.map
+TopologicalSpace__Compacts__map : "the image of #3 under #1"
+# TopologicalSpace.IrreducibleCloseds.map
+TopologicalSpace__IrreducibleCloseds__map : "the image of #3 under #1"
+# TopologicalSpace.NonemptyCompacts.map
+TopologicalSpace__NonemptyCompacts__map : "the image of #3 under #1"
+# TopologicalSpace.PositiveCompacts.map
+TopologicalSpace__PositiveCompacts__map : "the image of #4 under #1"
+# Topology.WithLowerSet.map
+Topology__WithLowerSet__map : "the map induced by #1"
+# Topology.WithUpperSet.map
+Topology__WithUpperSet__map : "the map induced by #1"
+# TrivSqZeroExt.map
+TrivSqZeroExt__map : "the algebra homomorphism induced by #1"
+# Trunc.map
+Trunc__map : "the image of #2 under #1"
+# Turing.ListBlank.map
+Turing__ListBlank__map : "the image of #2 under #1"
+# Turing.TM0.Cfg.map
+Turing__TM0__Cfg__map : "the image of #3 under #2"
+# Turing.TM0.Stmt.map
+Turing__TM0__Stmt__map : "the image of #2 under #1"
+# Turing.Tape.map
+Turing__Tape__map : "the image of #2 under #1"
+# Ultrafilter.map
+Ultrafilter__map : "the image of #2 under #1"
+# UniformSpace.Completion.map
+UniformSpace__Completion__map : "the image of #2 under #1"
+# Unitary.map
+Unitary__map : "the map induced by #1"
+# Units.map
+Units__map : "the monoid homomorphism induced by #1"
+# UpperSet.map
+UpperSet__map : "the map induced by #1"
+# Valuation.map
+Valuation__map : "the image of #2 under #1"
+# WeakSpace.map
+WeakSpace__map : "the continuous linear map induced by #1"
+# WeierstrassCurve.Affine.Point.map
+WeierstrassCurve__Affine__Point__map : "the map induced by #1"
+# WeierstrassCurve.Affine.map
+WeierstrassCurve__Affine__map : "the image of #1 under #2"
+# WeierstrassCurve.Jacobian.map
+WeierstrassCurve__Jacobian__map : "the image of #1 under #2"
+# WeierstrassCurve.Projective.map
+WeierstrassCurve__Projective__map : "the image of #1 under #2"
+# WeierstrassCurve.VariableChange.map
+WeierstrassCurve__VariableChange__map : "the image of #1 under #2"
+# WeierstrassCurve.VariableChange.mapHom
+WeierstrassCurve__VariableChange__mapHom : "the monoid homomorphism induced by #1"
+# WeierstrassCurve.map
+WeierstrassCurve__map : "the image of #1 under #2"
+# WithBot.map
+WithBot__map : "the image of #2 under #1"
+# WithLp.map
+WithLp__map : "the image of #3 under #2"
+# WithOne.map
+WithOne__map : "the image of #2 under #1"
+# WithTop.map
+WithTop__map : "the image of #2 under #1"
+# WithZero.map
+WithZero__map : "the image of #2 under #1"
+# WithZero.map'
+WithZero__map' : "the map induced by #1"
+# WittVector.map
+WittVector__map : "the ring homomorphism induced by #1"
+# ZFSet.map
+ZFSet__map : "the image of #2 under #1"
+# tateComplex.map
+tateComplex__map : "the morphism induced by #1"
