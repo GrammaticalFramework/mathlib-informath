@@ -405,7 +405,12 @@ def main():
 
     # the readings of the same statements with the same table are kept (a
     # reading of all can take hours when it has to go in chunks)
-    key = hashlib.sha1((open(all_stmts).read() + open(verbal).read() + ','.join(FAST_LANGUAGES + READING_FLAGS)).encode()).hexdigest()
+    # and the same RunInformath and grammars (their sizes and times): a new
+    # ranking or grammar reads them again
+    tools = [RUN] + sorted(glob.glob(os.path.join(os.environ['INFORMATH_ROOT'], 'share', '*.pgf')))
+    stamp = ','.join('%s:%d:%d' % (t, os.path.getsize(t), os.path.getmtime(t)) for t in tools if os.path.exists(t))
+    key = hashlib.sha1((open(all_stmts).read() + open(verbal).read() + ','.join(FAST_LANGUAGES + READING_FLAGS)
+                        + stamp).encode()).hexdigest()
     cache = INDEX + '.verbal-cache.json'  # beside the index: the TMP files are removed at the end
     cached = json.load(open(cache)) if os.path.exists(cache) else {}
     if cached.get('key') == key:
