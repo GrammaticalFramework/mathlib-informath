@@ -42,8 +42,16 @@ LANGUAGES = [l for l in ALL_LANGUAGES if l in os.environ.get('LANGUAGES', 'Eng,F
 # German is read apart, in chunks with a time limit of PER_ITEM seconds per
 # statement or proof, on top of the time RunInformath takes to load; a slow
 # statement gets no German
-SLOW_LANGUAGES = [l for l in ['Ger'] if l in LANGUAGES]
+# ... but with GF's C runtime (scripts/clinearize.py, the Python bindings) it
+# takes milliseconds: German statements are read by linearizing the tree that
+# RunInformath chose for English, with Informath's unlexer ported to Python
+# (the same text as RunInformath's on the 600 statements of the probability
+# sample, in English, French and German). Proof texts, which RunInformath
+# gives only as text, are left out in these languages.
+C_LANGUAGES = [l for l in ['Ger'] if l in LANGUAGES]
+SLOW_LANGUAGES = []
 FAST_LANGUAGES = [l for l in LANGUAGES if l not in SLOW_LANGUAGES]
+PROOF_LANGUAGES = [l for l in FAST_LANGUAGES if l not in C_LANGUAGES]
 PER_ITEM = 1
 WHOLE_TIMEOUT = 1200            # seconds for reading all statements in one call, before going in chunks
 CHUNK = 12
@@ -51,7 +59,7 @@ PROOF_TIMEOUT = 300               # seconds for one call of -proof-text in the f
 # the proof texts indented by the assumptions open at each line, with the goals
 # of the assumptions, and the variables and hypotheses of a scope in one line
 PROOF_FLAGS = ['-proof-indent', '-proof-goals', '-proof-merge-hypos', '-proof-no-cite']
-TACTIC_LANGUAGES = LANGUAGES     # the languages of the proof texts of tactic proofs
+TACTIC_LANGUAGES = PROOF_LANGUAGES     # the languages of the proof texts of tactic proofs
 # many or complex hypotheses etc. as bullet lists, in the statements
 READING_FLAGS = ['-bullet-lists']
 TMP = '.index-'                   # prefix of the temporary files
@@ -187,9 +195,27 @@ def verbal_table(table=None, name='verbal.dkgf'):
 LABEL = re.compile(r'^\S+\.\s+')    # Nat__Prime__pos. / Definition. / Définition.
 
 
+_linearizers = {}
+
+
+def c_linearizer(lang):
+    """The C-runtime linearizer of lang (scripts/clinearize.py), loaded once."""
+    if lang not in _linearizers:
+        sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'scripts'))
+        import clinearize
+        _linearizers[lang] = clinearize.Linearizer(
+            os.path.join(os.environ['INFORMATH_ROOT'], 'share', 'InformathFull.pgf'), 'Informath' + lang)
+    return _linearizers[lang]
+
+
 def verbal_readings(dk, table, langs, force=False, timeout=None):
     """Dedukti name -> language -> reading, the languages in one call; with
-    a timeout, subprocess.TimeoutExpired if the call takes longer."""
+    a timeout, subprocess.TimeoutExpired if the call takes longer. The
+    languages of C_LANGUAGES are linearized from English's chosen tree."""
+    clangs = [l for l in langs if l in C_LANGUAGES]
+    langs = [l for l in langs if l not in C_LANGUAGES]
+    if clangs and 'Eng' not in langs:
+        langs = ['Eng'] + langs
     r = subprocess.run([RUN, '-json', '-no-back-to-dedukti', '-languages=' + ','.join(langs),
                         '-add-symboltables=' + table] + READING_FLAGS + (['-force-symbolic'] if force else []) + [dk],
                        capture_output=True, text=True, timeout=timeout)
@@ -206,6 +232,10 @@ def verbal_readings(dk, table, langs, force=False, timeout=None):
             ranks = j['nlgResults'].get('Informath' + lang)
             if ranks:
                 out.setdefault(name, {})[lang] = LABEL.sub('', ranks[0]['lin'], count=1)
+        eng = j['nlgResults'].get('InformathEng')
+        for lang in clangs:
+            if eng:
+                out.setdefault(name, {})[lang] = LABEL.sub('', c_linearizer(lang)(eng[0]['tree']), count=1)
     return out
 
 
@@ -354,8 +384,10 @@ def rows(table):
     return out
 
 
-def macros(modules, verbal):
-    """MathJax macros: those of mathlib.dkgf's LaTeX forms, and Informath's own."""
+def macros(modules, verbal, fallback=None):
+    """MathJax macros: those of mathlib.dkgf's LaTeX forms, and Informath's own;
+    with those of the fallback table (the hand-written tables only) that the
+    others do not define, for the readings made with it."""
     base = write('base.dk', ''.join(open(OUT + '/%s-deps.dk' % m).read() + '\n' + open(OUT + '/%s.dk' % m).read() + '\n'
                                     for m in modules))
     # the macros are numbered after their position in the table, so the verbal
@@ -371,6 +403,11 @@ def macros(modules, verbal):
             if m.group(1) in out and out[m.group(1)] != d:
                 print('MACRO CLASH: \\%s is %s in one table and %s in the other' % (m.group(1), out[m.group(1)], d))
             out[m.group(1)] = d
+    if fallback:
+        for l in run('-base=' + base, fallback):
+            m = re.match(r'\\newcommand\{\\(\w+)\}(?:\[(\d+)\])?\{(.*)\}\s*$', l.strip())
+            if m and m.group(1) not in out:
+                out[m.group(1)] = [m.group(3), int(m.group(2))] if m.group(2) else m.group(3)
     return out
 
 
@@ -553,21 +590,21 @@ def main():
 
     proved = [d for d in decls if is_theorem(d) and d.get('definiens') and d['lean'] in blocks]
     proof_base = write('proof-base.dk', '\n'.join(base) + '\n')
-    texts_of_proofs, failed = proof_texts(proof_base, [blocks[d['lean']] for d in proved], FAST_LANGUAGES)
+    texts_of_proofs, failed = proof_texts(proof_base, [blocks[d['lean']] for d in proved], PROOF_LANGUAGES)
     proofs = {d['lean']: p for d, p in zip(proved, texts_of_proofs) if p}
     # the proof texts that a generated entry spoils, likewise
     bad_rows = lambda rows: not rows or any(PLACEHOLDER.search(t) for _, t, _ in rows)
     redo = [d['lean'] for d in proved if d['lean'] not in proofs or
-            any(bad_rows(proofs[d['lean']].get(lang)) for lang in FAST_LANGUAGES)]
+            any(bad_rows(proofs[d['lean']].get(lang)) for lang in PROOF_LANGUAGES)]
     if redo and len(old_tables) < len(TABLES):
         table, TABLE = TABLE, write('old-table.dkgf', ''.join(open(t).read() + '\n' for t in old_tables_hides
                                                              if os.path.exists(t)))
         try:
-            again, _ = proof_texts(proof_base, [blocks[n] for n in redo], FAST_LANGUAGES)
+            again, _ = proof_texts(proof_base, [blocks[n] for n in redo], PROOF_LANGUAGES)
         finally:
             TABLE = table
         for n, p in zip(redo, again):
-            for lang in FAST_LANGUAGES:
+            for lang in PROOF_LANGUAGES:
                 if p and not bad_rows(p.get(lang)) and bad_rows((proofs.get(n) or {}).get(lang)):
                     proofs.setdefault(n, {})[lang] = p[lang]
                     older.setdefault(n, []).append(lang + ' proof')
@@ -610,7 +647,7 @@ def main():
         'informath': commit(root),
         'languages': LANGUAGES,
         'pages': [[g, [m for m in modules if group_of(m) == g]] for g in dict.fromkeys(map(group_of, modules))],
-        'macros': macros(modules, verbal),
+        'macros': macros(modules, verbal, old_verbal if older else None),
         'proofsFailed': [proved[i]['lean'] for i in failed],
         'declarations': [dict(d, dedukti=blocks.get(d['lean']), readings=texts[d['lean']],
                               forced=forced.get(d['lean'], []), proof=proofs.get(d['lean']),
