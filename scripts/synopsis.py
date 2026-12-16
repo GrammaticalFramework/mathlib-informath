@@ -96,30 +96,57 @@ EXAMPLE = {'Adj': 'AdjExample %s X_Argument', 'Adj2': 'Adj2Example %s X_Argument
            'Name': 'NameExample %s'}
 
 
+SYMBOLIC = {'Compar': 'BinaryEquation %s (IdentTerm (StrIdent "X")) (IdentTerm (StrIdent "Y"))',
+            'Oper2': 'Oper2Term %s (IdentTerm (StrIdent "X")) (IdentTerm (StrIdent "Y"))',
+            'Oper': 'OperTerm %s (IdentTerm (StrIdent "X"))',
+            'Const': 'ConstTerm %s'}
+
+
 def base_english(entries):
-    """Informath's base entries (GF functions: Eq_Adj2 | Eq_Compar | \\Natural)
-    in English, by linearizing an example of the first verbal function:
-    Eq_Adj2 -> "#1 is equal to #2"."""
+    """Informath's base entries (GF functions: Eq_Adj2 | Eq_Compar, plus_FunC |
+    plus_Oper2, natural_Noun | \\Natural) in English and LaTeX, by linearizing
+    an example of the first verbal function and the symbolic ones:
+    Eq_Adj2 | Eq_Compar -> "#1 is equal to #2" | $#1 = #2$."""
     cats = dt.fun_cats()
-    first = {}
+    trees = {}
     for e in entries:
         for v in (x.strip() for x in e.split(' | ')):
-            if v in CORE or EXAMPLE.get(cats.get(v)):
-                first[e] = v
-                break
-    trees = sorted({EXAMPLE[cats[v]] % v for v in first.values() if v not in CORE})
+            c = cats.get(v)
+            if v not in CORE and EXAMPLE.get(c):
+                trees[v] = EXAMPLE[c] % v
+            elif SYMBOLIC.get(c):
+                trees[v] = SYMBOLIC[c] % v
     pgf = os.path.join(os.environ.get('INFORMATH_ROOT', os.path.expanduser('~/claude/informath')), 'share', 'InformathEng.pgf')
     import subprocess
-    r = subprocess.run(['gf', '-run', pgf], input=''.join('l -lang=InformathEng %s\n' % t for t in trees),
-                       capture_output=True, text=True).stdout.strip().split('\n')
+    keys = sorted(trees)
+    r = subprocess.run(['gf', '-run', pgf], input=''.join('l -lang=InformathEng %s\n' % trees[k] for k in keys),
+                       capture_output=True, text=True).stdout.split('\n')
+    lins = [x.strip() for x in r if x.strip()]
     lin = {}
-    for t, l in zip(trees, [x.strip() for x in r if x.strip()]):
-        lin[t] = re.sub(r'\bAs?\b', '#1', l.replace('X', '#1').replace('Y', '#2'))
+    for k, l in zip(keys, lins):
+        l = re.sub(r'\bAs?\b', '#1', re.sub(r'\bX\b', '#1', re.sub(r'\bY\b', '#2', l)))
+        lin[k] = l
+    # the macros of the base table: \\divides -> #1 \\mid #2
+    macros = {}
+    for l in open(os.path.join(os.path.dirname(pgf), 'baseconstants.dkgf'), encoding='utf-8'):
+        m = re.match(r'#MACRO \\newcommand\{(\\\w+)\}(?:\[(\d)\])?\{(.*)\}\s*$', l)
+        if m:
+            macros[m.group(1)] = m.group(3)
     out = {}
-    for e, v in first.items():
-        eng = CORE.get(v) or '"%s"' % lin.get(EXAMPLE[cats[v]] % v, v)
-        syms = [x.strip() for x in e.split(' | ') if x.strip().startswith('\\')]
-        out[e] = ' | '.join([eng] + ['$%s$' % x for x in syms])
+    for e in entries:
+        verbal, symbolic = [], []
+        for v in (x.strip() for x in e.split(' | ')):
+            c = cats.get(v)
+            if v in CORE:
+                verbal.append(CORE[v])
+            elif v.startswith('\\'):
+                symbolic.append('$%s$' % macros.get(v, v))
+            elif v in lin and EXAMPLE.get(c):
+                verbal.append('"%s"' % lin[v])
+            elif v in lin:
+                symbolic.append('$%s$' % lin[v].replace('$', '').strip())
+        if verbal or symbolic:
+            out[e] = ' | '.join(verbal[:1] + symbolic)
     return out
 
 
