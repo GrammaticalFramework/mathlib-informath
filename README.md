@@ -17,6 +17,8 @@ Read them on the web:
   the 34,318 constants that Mathlib's statements use, most used first, with their Lean signatures and
   English entries; anyone can suggest a better entry, as a pull request that Informath checks
   (`layers/suggestions/`, made by `scripts/synopsis.py`)
+* **[Overloading in the symbol table](doc/overloading.md)**: how many entry components (wordings,
+  formulas) are shared by more than one constant, and the 20 most shared (`scripts/overloading.py`)
 * **[The 100 theorems informalized](https://grammaticalframework.github.io/mathlib-informath/examples/100theorems/)**:
   the [100 theorems](https://leanprover-community.github.io/100.html) proved in Lean, after Freek Wiedijk's
   [list](https://www.cs.ru.nl/~freek/100/), from Mathlib and from the repositories
