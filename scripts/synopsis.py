@@ -137,7 +137,11 @@ def base_english(entries):
         verbal, symbolic = [], []
         for v in (x.strip() for x in e.split(' | ')):
             c = cats.get(v)
-            if v in CORE:
+            if v.startswith('"'):
+                verbal.append(re.sub(r'\bAs?\b', '#1', v))     # "list of As": A is the kind argument
+            elif v.startswith('$'):
+                symbolic.append(v)
+            elif v in CORE:
                 verbal.append(CORE[v])
             elif v.startswith('\\'):
                 symbolic.append('$%s$' % macros.get(v, v))
@@ -174,8 +178,11 @@ def main():
     generated = table('definitions.dkgf')
     hand = table('mathlib.dkgf')
     structs = table('structures.dkgf')
-    base = table(os.path.join(os.environ.get('INFORMATH_ROOT', os.path.expanduser('~/claude/informath')),
-                              'share', 'baseconstants.dkgf'))
+    root = os.environ.get('INFORMATH_ROOT', os.path.expanduser('~/claude/informath'))
+    # Informath's base constants: their entries in test/profileconstants.dkgf, which
+    # has English and formulas ("#1 is equal to #2" | $#1 = #2$), else share/baseconstants.dkgf
+    base = table(os.path.join(root, 'share', 'baseconstants.dkgf'))
+    base.update(table(os.path.join(root, 'test', 'profileconstants.dkgf')))
     mapping = {}
     for l in open('mapping.tsv', encoding='utf-8'):
         if not l.startswith('#') and '\t' in l:
