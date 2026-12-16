@@ -13,9 +13,11 @@ def kindOf : ConstantInfo → String
   | .opaqueInfo _ => "opaque" | .inductInfo _ => "inductive" | .ctorInfo _ => "constructor"
   | .recInfo _ => "recursor" | .quotInfo _ => "quot"
 
-def main : IO Unit := do
+unsafe def main : IO Unit := do
   initSearchPath (← findSysroot)
-  let env ← importModules #[{module := `Mathlib}] {} (trustLevel := 1024)
+  -- the extensions loaded, so that isInstanceCore knows the instances
+  enableInitializersExecution
+  let env ← importModules #[{module := `Mathlib}] {} (trustLevel := 1024) (loadExts := true)
   let mut inTy : Std.HashMap Name Nat := {}
   let mut inVal : Std.HashMap Name Nat := {}
   for (n, ci) in env.constants.toList do

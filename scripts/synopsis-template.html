@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mathlib's symbol table at a glance</title>
+<style>
+ body{font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;margin:0 auto;max-width:1250px;padding:1.5rem;line-height:1.45;color:#222;background:#fff}
+ header{border-bottom:1px solid #ddd;margin-bottom:1rem}
+ nav{font-size:.9em;margin-bottom:.4rem}
+ code{font-family:ui-monospace,Menlo,monospace;font-size:.92em}
+ details.help{margin:.5rem 0 1rem;font-size:.95em}
+ details.help summary{cursor:pointer;color:#0645ad}
+ .bar{position:sticky;top:0;background:#fff;padding:.6rem 0;border-bottom:1px solid #ddd;display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;z-index:2}
+ .bar input[type=search]{flex:1 1 18rem;font:inherit;padding:.35rem .6rem;border:1px solid #c8d3e6;border-radius:4px}
+ .bar select{font:inherit;padding:.3rem;border:1px solid #c8d3e6;border-radius:4px;background:#fff}
+ .count{color:#666;font-size:.9em}
+ table.syn{border-collapse:collapse;width:100%;margin-top:.4rem}
+ table.syn th{text-align:left;font-size:.8em;color:#666;font-weight:600;border-bottom:1px solid #ccc;padding:.3rem .4rem;position:sticky;top:3.2rem;background:#fff}
+ table.syn td{border-bottom:1px solid #eee;padding:.4rem .4rem;vertical-align:top}
+ table.syn td:nth-child(2){width:46%}
+ table.syn td:nth-child(4){width:34%}
+ td.rank,td.uses{text-align:right;font-variant-numeric:tabular-nums;color:#555;white-space:nowrap}
+ td.uses small{display:block;color:#999}
+ .name{font-weight:700;font-family:ui-monospace,Menlo,monospace;color:#0645ad;text-decoration:none;word-break:break-all}
+ .name:hover{text-decoration:underline}
+ .k{font-size:.72em;padding:0 .35rem;border-radius:3px;background:#eef;color:#335;margin-left:.4rem;white-space:nowrap}
+ .k.Prop{background:#e6f4ea;color:#1e6b34}.k.Kind{background:#fdf0e1;color:#7a4a08}
+ .sig{font-family:ui-monospace,Menlo,monospace;font-size:.78em;color:#444;margin-top:.15rem;word-break:break-word}
+ .doc{font-size:.8em;color:#777;margin-top:.15rem}
+ .entry{font-family:ui-monospace,Menlo,monospace;font-size:.86em;word-break:break-word}
+ .entry.mock{color:#999;border:1px dashed #ccc;border-radius:3px;padding:.05rem .3rem;display:inline-block}
+ .src{font-size:.72em;padding:0 .35rem;border-radius:3px;margin-top:.2rem;display:inline-block}
+ .src.hand,.src.structure,.src.base{background:#e6f4ea;color:#1e6b34}
+ .src.revised{background:#e3effd;color:#1a4c8a}
+ .src.doc{background:#f1f1f1;color:#555}
+ .src.name,.src.lexicon,.src.generated{background:#fdf0e1;color:#7a4a08}
+ .src.technical,.src.builtin{background:#eee;color:#666}
+ .src.none{background:#fde8e8;color:#8a1f1f}
+ button.sug{font:inherit;font-size:.8em;padding:.15rem .5rem;border:1px solid #c8d3e6;border-radius:3px;background:#f4f6fb;color:#0645ad;cursor:pointer;white-space:nowrap}
+ tr.edit td{background:#f8fafd}
+ tr.edit textarea{width:100%;box-sizing:border-box;font-family:ui-monospace,Menlo,monospace;font-size:.85em;padding:.4rem;border:1px solid #c8d3e6;border-radius:4px}
+ tr.edit .hint{font-size:.82em;color:#555;margin:.3rem 0}
+ tr.edit button{font:inherit;font-size:.85em;padding:.25rem .7rem;margin-right:.4rem;border:1px solid #1a4c8a;border-radius:3px;background:#1a4c8a;color:#fff;cursor:pointer}
+ tr.edit button.sec{background:#fff;color:#1a4c8a}
+ .pages{margin:1rem 0;display:flex;gap:.4rem;align-items:center;flex-wrap:wrap}
+ .pages button{font:inherit;padding:.2rem .6rem;border:1px solid #c8d3e6;border-radius:3px;background:#f4f6fb;color:#0645ad;cursor:pointer}
+ .pages button:disabled{color:#aaa;cursor:default}
+</style></head><body>
+<header>
+<nav><a href="mathlib-informath.html">Mathlib informalized</a> &rsaquo; <a href="definitions.html">definitions</a> &rsaquo; symbol table</nav>
+<h1>Mathlib's symbol table at a glance</h1>
+<p>The @ROWS@ constants that Mathlib's statements use (definitions, structures, classes and the
+constants of Lean's core; not theorems, instances or technical constants), most used first:
+the number of Mathlib statements whose type uses the constant (and, smaller, of definitions and
+proofs that use it), its Lean signature, linked to Mathlib's documentation, and its English entry
+in Informath's symbol table, with where the entry comes from. Technical classes (decidability,
+coercion and notation classes such as <code>Zero</code> or <code>IsScalarTower</code>) are dropped
+from statements before they are read, and some constants (<code>Exists</code>, numerals) are built
+into the export; they are marked so. @NONE@ constants have no entry; they
+show a <span class="entry mock">mock-up</span> of the right shape, with the words to be found in
+&lt;...&gt;. Weighted by use, the entries come from: @STATS@.</p>
+<details class=help><summary>How to suggest an entry</summary>
+<p>Press <b>suggest</b> on a row, edit the entry and press <b>propose on GitHub</b>. GitHub opens a
+new file <code>layers/suggestions/<i>constant</i>.dkgf</code> with your entry; committing it (on a
+fork, if you are not a member of the project) opens a pull request. A check runs on it:
+the entry must be parsed by <a href="https://github.com/GrammaticalFramework/informath">Informath</a>'s
+English grammar (RunInformath) and agree with the Lean type: a <b>predicate</b> (a constant whose
+value is a <code>Prop</code>) is read as a sentence (<code>"#1 divides #2"</code>,
+<code>"#1 is prime"</code>), a <b>type</b> (value <code>Type</code>, <code>Sort</code> or <code>Set</code>) as a noun
+(<code>"group"</code>, <code>"linear map from #2 to #3"</code>), anything else as a noun phrase
+(<code>"the derivative of #1"</code>). <code>#1</code>, <code>#2</code>, ... are the
+<i>explicit</i> arguments of the signature, in order (implicit <code>{...}</code> and instance
+<code>[...]</code> arguments do not count); with one or two arguments, all must be used.</p>
+<p>Variants are separated by <code>|</code>: more wordings in quotes, and a formula in dollars,
+<code>$#1 \mid #2$</code>, which Informath prefers in formulas. The format is that of Informath's
+symbol tables (<code>.dkgf</code>); the first variant is the one used in readings. If a word is
+missing from the grammar the check says so: say which word in the pull request, and it will be
+added to the lexicon. Accepted suggestions go to <code>layers/revised.dkgf</code>.</p>
+</details>
+</header>
+<div class=bar>
+ <input type=search id=q placeholder="search constants, entries and signatures" autofocus>
+ <select id=cat><option value="">all kinds</option><option value="Exp">functions and constants</option>
+  <option value="Kind">types</option><option value="Prop">predicates</option></select>
+ <select id=src><option value="">all entries</option>
+  <option value="none">no entry (mock-up)</option>
+  <option value="weak">made from the name</option>
+  <option value="doc">from the docstring</option>
+  <option value="revised">revised (checked)</option>
+  <option value="good">written by hand</option>
+  <option value="technical">technical or built in</option></select>
+ <select id=lib><option value="">Mathlib and core</option><option value="m">Mathlib</option><option value="c">Lean core</option></select>
+ <span class=count id=count></span>
+</div>
+<table class=syn><thead><tr><th>#</th><th>constant, signature</th><th>uses</th><th>English entry</th><th></th></tr></thead>
+<tbody id=list></tbody></table>
+<div class=pages id=pages></div>
+<script src="synopsis-data.js"></script>
+<script>
+const DOCS = 'https://leanprover-community.github.io/mathlib4_docs/';
+const SRC = {hand:'by hand', structure:'by hand (structure)', base:'Informath base', revised:'revised',
+  doc:'from docstring', name:'from name', lexicon:'from name + lexicon', generated:'generated', none:'no entry',
+  technical:'technical: not read', builtin:'built into the export'};
+const PER = 100;
+let page = 0, shown = [];
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function link(r) { return DOCS + (r[3] || 'Mathlib').replace(/\./g, '/') + '.html#' + encodeURIComponent(r[1]); }
+function filter() {
+  const q = $('q').value.trim().toLowerCase(), cat = $('cat').value, src = $('src').value, lib = $('lib').value;
+  shown = ROWS.filter(r => {
+    if (cat && r[7] !== cat) return false;
+    if (src === 'none' && r[10] !== 'none') return false;
+    if (src === 'weak' && !['name','lexicon','generated'].includes(r[10])) return false;
+    if (src === 'doc' && r[10] !== 'doc') return false;
+    if (src === 'revised' && r[10] !== 'revised') return false;
+    if (src === 'good' && !['hand','structure','base'].includes(r[10])) return false;
+    if (src === 'technical' && !['technical','builtin'].includes(r[10])) return false;
+    const m = r[3].startsWith('Mathlib');
+    if (lib === 'm' && !m) return false;
+    if (lib === 'c' && m) return false;
+    if (q && !(r[1].toLowerCase().includes(q) || r[9].toLowerCase().includes(q) ||
+               r[6].toLowerCase().includes(q) || r[12].toLowerCase().includes(q))) return false;
+    return true;
+  });
+  page = 0; render();
+}
+function row(r) {
+  const entry = r[9] ? `<div class=entry>${esc(r[9])}</div>`
+                     : r[11] ? `<div class="entry mock" title="mock-up: replace the words in <...>">${esc(r[11])}</div>` : '';
+  return `<tr id="r${r[0]}"><td class=rank>${r[0]}</td>
+   <td><a class=name href="${link(r)}" target=_blank>${esc(r[1])}</a><span class="k ${r[7]}">${
+      {Exp:'function', Kind:'type', Prop:'predicate'}[r[7]]}, ${r[8]} arg${r[8]==1?'':'s'}</span>
+     <div class=sig>${esc(r[6])}</div>${r[12] ? `<div class=doc>${esc(r[12])}</div>` : ''}</td>
+   <td class=uses>${r[4].toLocaleString()}<small title="uses in definitions and proofs">${r[5].toLocaleString()}</small></td>
+   <td>${entry}<span class="src ${r[10]}">${SRC[r[10]] || r[10]}</span></td>
+   <td><button class=sug onclick="edit(${r[0]})">suggest</button></td></tr>`;
+}
+function render() {
+  const n = shown.length, pages = Math.max(1, Math.ceil(n / PER));
+  $('count').textContent = n.toLocaleString() + ' constants';
+  $('list').innerHTML = shown.slice(page * PER, (page + 1) * PER).map(row).join('');
+  $('pages').innerHTML = `<button ${page ? '' : 'disabled'} onclick="go(-1)">&lsaquo; previous</button>
+    page ${page + 1} of ${pages} <button ${page + 1 < pages ? '' : 'disabled'} onclick="go(1)">next &rsaquo;</button>`;
+}
+function go(d) { page += d; render(); window.scrollTo(0, $('list').offsetTop - 80); }
+function edit(rank) {
+  const r = ROWS[rank - 1], tr = $('r' + rank);
+  if (tr.nextElementSibling && tr.nextElementSibling.classList.contains('edit')) { tr.nextElementSibling.remove(); return; }
+  const line = `${r[2]} : ${r[9] || r[11]}`;
+  const e = document.createElement('tr'); e.className = 'edit';
+  e.innerHTML = `<td></td><td colspan=4>
+    <div class=hint>Edit the entry: <code>#1</code>...<code>#${r[8]}</code> are the explicit arguments of
+    <code>${esc(r[1])}</code>; it is a <b>${{Exp:'noun phrase (a function or constant)', Kind:'noun (a type)', Prop:'sentence (a predicate)'}[r[7]]}</b>.
+    Variants after <code>|</code>; a formula in <code>$...$</code>.</div>
+    <textarea rows=2 spellcheck=false>${esc(line)}</textarea>
+    <div class=hint>Why (optional, goes into the file as a comment):</div>
+    <textarea rows=1 class=why placeholder="e.g. the standard wording in textbooks"></textarea>
+    <p><button onclick="propose(${rank}, this)">propose on GitHub</button>
+       <button class=sec onclick="navigator.clipboard.writeText(this.closest('td').querySelector('textarea').value)">copy</button></p></td>`;
+  tr.after(e);
+}
+function propose(rank, b) {
+  const r = ROWS[rank - 1], td = b.closest('td');
+  const [ta, why] = td.querySelectorAll('textarea');
+  const text = `# ${r[1]} (${r[4]} uses): ${r[6]}\n# was: ${r[9] || 'no entry'}\n` +
+               (why.value.trim() ? `# ${why.value.trim().replace(/\n/g, ' ')}\n` : '') + ta.value.trim() + '\n';
+  const url = `https://github.com/${REPO}/new/main/layers/suggestions?filename=${encodeURIComponent(r[2] + '.dkgf')}` +
+              `&value=${encodeURIComponent(text)}`;
+  window.open(url, '_blank');
+}
+['q', 'cat', 'src', 'lib'].forEach(id => $(id).addEventListener('input', filter));
+filter();
+</script>
+</body></html>

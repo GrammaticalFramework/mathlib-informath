@@ -1,0 +1,58 @@
+# Checks the suggested symbol-table entries of a pull request (layers/suggestions/*.dkgf,
+# made by the "suggest" button of synopsis.html) with Informath: every variant must parse,
+# and the first wording must agree with the constant's Lean type (scripts/check-layer.py).
+#
+# Informath comes from a release of GrammaticalFramework/informath: the Linux RunInformath
+# and the grammars (InformathEng.pgf, InformathFull.pgf), both built from the same commit.
+# INFORMATH_RELEASE names it; it must have the words that the symbol tables use.
+name: check suggested entries
+
+on:
+  pull_request:
+    paths:
+      - 'layers/suggestions/**'
+
+env:
+  INFORMATH_RELEASE: informath-0.5
+  GF_DEB: https://github.com/GrammaticalFramework/gf-core/releases/download/release-3.12/gf-3.12-ubuntu-24.04.deb
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: the suggestions of this pull request
+        id: files
+        run: |
+          files=$(git diff --name-only --diff-filter=AM "origin/${{ github.base_ref }}...HEAD" -- 'layers/suggestions/*.dkgf' | tr '\n' ' ')
+          echo "files=$files" >> "$GITHUB_OUTPUT"
+          echo "suggestions: $files"
+
+      - name: GF and Informath
+        if: steps.files.outputs.files != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          curl -sSL -o gf.deb "$GF_DEB" && sudo apt-get install -y ./gf.deb
+          mkdir -p "$HOME/informath/share" "$HOME/bin"
+          gh release download "$INFORMATH_RELEASE" -R GrammaticalFramework/informath \
+            -p 'RunInformath-*-linux-x86.tgz' -p 'Informath-grammars-*.tgz' -D /tmp/informath
+          tar xzf /tmp/informath/RunInformath-*-linux-x86.tgz -C "$HOME/bin"
+          tar xzf /tmp/informath/Informath-grammars-*.tgz -C "$HOME/informath/share"
+          echo "$HOME/bin" >> "$GITHUB_PATH"
+          echo "INFORMATH_ROOT=$HOME/informath" >> "$GITHUB_ENV"
+
+      - name: check
+        if: steps.files.outputs.files != ''
+        run: |
+          set -o pipefail
+          python3 scripts/check-layer.py ${{ steps.files.outputs.files }} -v | tee check.txt
+          {
+            echo '### Suggested entries'
+            echo '```'
+            cat check.txt
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"

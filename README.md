@@ -13,6 +13,10 @@ Read them on the web:
   the table of contents of the informalized modules, with their theorems and proofs
 * **[The definitions of Mathlib](https://grammaticalframework.github.io/mathlib-informath/definitions.html)**:
   all its 38,667 definitions, with their wordings and readings
+* **[Mathlib's symbol table at a glance](https://grammaticalframework.github.io/mathlib-informath/synopsis.html)**:
+  the 34,318 constants that Mathlib's statements use, most used first, with their Lean signatures and
+  English entries; anyone can suggest a better entry, as a pull request that Informath checks
+  (`layers/suggestions/`, made by `scripts/synopsis.py`)
 * **[The 100 theorems informalized](https://grammaticalframework.github.io/mathlib-informath/examples/100theorems/)**:
   the [100 theorems](https://leanprover-community.github.io/100.html) proved in Lean, after Freek Wiedijk's
   [list](https://www.cs.ru.nl/~freek/100/), from Mathlib and from the repositories

@@ -2,6 +2,7 @@
 """Check a symbol-table layer against the grammar and the Lean types.
 
     python3 scripts/check-layer.py layers/revised.dkgf [-v]
+    python3 scripts/check-layer.py layers/suggestions/*.dkgf     # several files
 
 For each entry `c : ...` of the layer:
   * every variant parses (RunInformath -try-symboltable);
@@ -18,6 +19,27 @@ spec = importlib.util.spec_from_file_location('dt', os.path.join(HERE, 'definiti
 dt = importlib.util.module_from_spec(spec); spec.loader.exec_module(dt)
 RUN, suggest = dt.RUN, dt.suggest
 
+def signatures(entries):
+    """dk -> (number of explicit arguments, category) of the constants of the
+    entries: from out/definitions.jsonl (the export), and where that is missing,
+    as in a clone of the repository, or for constants of Lean's core, from
+    layers/signatures.tsv."""
+    defs = {}
+    jsonl = os.path.join(HERE, 'out/definitions.jsonl')
+    if os.path.exists(jsonl):
+        for l in open(jsonl):
+            d = json.loads(l)
+            if d['dk'] in entries:
+                _, nargs, cat = suggest.signature(d['type'])
+                defs[d['dk']] = (nargs, cat)
+    # and the constants of Lean's core, whose entries are suggested too
+    for l in open(os.path.join(HERE, 'layers/signatures.tsv'), encoding='utf-8'):
+        if l.startswith('#'): continue
+        p = l.rstrip('\n').split('\t')
+        if p[0] in entries and p[0] not in defs:
+            defs[p[0]] = (int(p[3]), p[2])
+    return defs
+
 def check(path, verbose=False):
     text = open(path, encoding='utf-8').read()
     lines = text.split('\n')
@@ -25,10 +47,7 @@ def check(path, verbose=False):
     for l in lines:
         m = re.match(r"^([A-Za-z_][\w']*) : (.*)", l)
         if m: entries[m.group(1)] = m.group(2)
-    defs = {}
-    for l in open(os.path.join(HERE, 'out/definitions.jsonl')):
-        d = json.loads(l)
-        if d['dk'] in entries: defs[d['dk']] = d
+    defs = signatures(entries)
     bad = {}
     # parsing, variant by variant
     tr = subprocess.run([RUN, '-try-symboltable', path], capture_output=True, text=True).stdout
@@ -50,8 +69,8 @@ def check(path, verbose=False):
         if c in bad: continue
         d = defs.get(c)
         if not d:
-            bad[c] = 'not a Mathlib definition'; continue
-        _, nargs, cat = suggest.signature(d['type'])
+            bad[c] = 'not a constant of the view (layers/signatures.tsv)'; continue
+        nargs, cat = d
         ks = [int(k) for k in re.findall(r'#(\d+)', rhs)]
         if any(k > nargs or k < 1 for k in ks):
             bad[c] = 'an argument beyond #%d' % nargs; continue
@@ -78,4 +97,9 @@ def check(path, verbose=False):
 
 if __name__ == '__main__':
     os.environ.setdefault('INFORMATH_ROOT', os.path.expanduser('~/claude/informath'))
-    sys.exit(1 if check(sys.argv[1], '-v' in sys.argv) else 0)
+    paths = [a for a in sys.argv[1:] if not a.startswith('-')]
+    if len(paths) > 1:           # several files (suggestions): checked as one table
+        with tempfile.NamedTemporaryFile('w', suffix='.dkgf', delete=False) as tmp:
+            for p in paths: tmp.write(open(p, encoding='utf-8').read() + '\n')
+        paths = [tmp.name]
+    sys.exit(1 if check(paths[0], '-v' in sys.argv) else 0)
