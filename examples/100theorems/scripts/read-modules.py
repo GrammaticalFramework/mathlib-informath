@@ -1,5 +1,5 @@
 """Informath's readings of exported Mathlib, Archive and external modules, with
-mathlib-informath's build-index.py and its symbol tables (English and French).
+mathlib-informath's build-index.py and its symbol tables (English, French and Czech).
 
     python3 scripts/read-modules.py [--proofs] <index.json> <Module> ...
 
@@ -11,7 +11,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 MI = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
 EXPORT = os.path.join(HERE, '..', 'exporter', 'out')
 os.environ.setdefault('INFORMATH_ROOT', os.path.abspath(os.path.join(MI, '..', 'informath')))
-os.environ['LANGUAGES'] = 'Eng,Fre'
+os.environ['LANGUAGES'] = os.environ.get('LANGUAGES', 'Eng,Fre,Cze')
 proofs = '--proofs' in sys.argv[1:]
 args = [a for a in sys.argv[1:] if a != '--proofs']
 index, mods = os.path.abspath(args[0]), args[1:]
@@ -41,26 +41,11 @@ for m in mods:
         t = re.sub(r'(?m)^def (%s : .*?) :=\n  .*\.$' % c, r'\1.', s)
         if t != s:
             open(f, 'w').write(t)
-# Informath leaves out an argument that a constant gets beyond those of its type:
-# cover m z, with cover m : Region and Region := Point -> Prop.  Such terms are
-# read as "z is an element of cover m"; the page shows the export.
-REGION = 'FourColor__RealPlane__'
-OVER = re.compile(r'\((%s(?:cover|inRectangle|closure) (?:\w+|\([^()]*\))) (\w+)\)' % REGION)
-original = {}
-if 'Thm32b' in mods:
-    f = os.path.join(bi.OUT, 'Thm32b.dk')
-    original[f] = open(f).read()
-    open(f, 'w').write(OVER.sub(r'(Membership__mem %sPoint %sRegion (\1) \2)' % (REGION, REGION), original[f]))
-AGAIN = re.compile(r'\(Membership__mem %sPoint %sRegion \((.*?)\) (\w+)\)(?=[ ).])' % (REGION, REGION))
 if not proofs:
     bi.proof_texts = lambda base, ps, langs: ([None] * len(ps), [])
 sys.argv = [sys.argv[0]]
 os.chdir(MI)
-try:
-    bi.main()
-finally:
-    for f, s in original.items():
-        open(f, 'w').write(s)
+bi.main()
 
 # Informath leaves out the last argument of a function that is not applied to
 # it (the n'th derivative of f, the family S in the union over s): a macro with
@@ -129,8 +114,6 @@ def everywhere(x):
     return x
 
 for d in ix['declarations']:
-    if d['module'] == 'Thm32b':
-        d['dedukti'] = AGAIN.sub(r'(\1 \2)', d['dedukti'])
     for f in ('readings', 'proof'):
         d[f] = everywhere(d.get(f))
 json.dump(ix, open(index, 'w'), ensure_ascii=False, indent=1)

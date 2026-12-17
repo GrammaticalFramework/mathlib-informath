@@ -6,7 +6,7 @@ shows the theorems of [the list of 100 theorems proved in
 Lean](https://leanprover-community.github.io/100.html), after Freek Wiedijk's
 [Formalizing 100 Theorems](https://www.cs.ru.nl/~freek/100/), in the format of
 mathlib-informath's pages: the Lean statement, its translation to Dedukti, and
-Informath's reading in English, French and as a formula, with the proof where
+Informath's reading in English, French, Czech and as a formula, with the proof where
 Informath reads it. The titles, the authors and the links to the sources are
 those of the Lean list.
 
@@ -38,9 +38,13 @@ the proposition written out: the `#UNFOLD` lines of `100theorems.dkgf`.
   single theorems; `scripts/build-page.py`: the page
 * `build.sh`: everything; `./build.sh read`: the readings and the page
 
-The readings differ from Informath's output in three ways, all in
+The readings differ from Informath's output in two ways, both in
 `read-modules.py`: a macro that Informath leaves without its last argument gets a
-bound variable or a dot; a comparison left in prefix form is written infix; and
-where the second formalization of the four colour theorem applies a region to a
-point, the term is read as "is an element of", since Informath leaves out
-arguments beyond those of a constant's type.
+bound variable or a dot; and a comparison left in prefix form is written infix.
+Where the second formalization of the four colour theorem applies a region to a
+point, Export writes a constant `c__app1`, which `100theorems.dkgf` reads as
+"is an element of".
+
+Informath ranks formulas before words. An entry of `100theorems.dkgf` whose
+symbolic form is only a name in `\mathrm` (`\mathrm{injective}(f)`) is listed in
+a `#VERBAL` line: it is read in words outside formulas and in symbols inside them.

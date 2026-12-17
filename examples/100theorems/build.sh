@@ -13,7 +13,7 @@ if [ "$1" != read ]; then
   # exporter/external: the statements of the linked repositories.  They are
   # kept in the repository; scripts/extract.py <clones> makes them again.
   cd exporter
-  lake build export MathlibNewer
+  lake build export MathlibNewer.Basic
   MODS=$(grep -v MathlibNewer ../scripts/modules.txt)
   lake exe export $MODS
   for m in $MODS; do lake exe export --tactics $m; done

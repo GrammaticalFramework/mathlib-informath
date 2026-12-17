@@ -153,7 +153,8 @@ ProbabilityTheory__iIndepFun : "#1 is independent with respect to #2"
 ProbabilityTheory__IdentDistrib : $(#1, #3) \sim (#2, #4)$
 MeasureTheory__TendstoInDistribution : $#1 \xrightarrow[#2]{\mathrm{dist}} #3$
 ProbabilityTheory__uniformOn__app : $P_{#1}(#2)$
-MeasureTheory__pdf__IsUniform : $#1 \sim \operatorname{Uniform}(#2)$
+# IsUniform X s ℙ μ: X is uniform on s, with respect to ℙ and μ (both volume in 41)
+MeasureTheory__pdf__IsUniform : $#1 \sim_{#3} \operatorname{Uniform}_{#4}(#2)$
 MeasureTheory__StronglyAdapted : $#2 \in \operatorname{Adapted}(#1)$
 MeasureTheory__Submartingale : $#1 \in \operatorname{Submartingale}(#2, #3)$
 MeasureTheory__Filtration : "filtration indexed by #1"
@@ -371,6 +372,10 @@ FourColor__RealPlane__closure : "the closure of #1" | $\overline{#1}$
 FourColor__RealPlane__Connected : "#1 is connected"
 FourColor__RealPlane__PlainMap : $\mathrm{plain}(#1)$
 FourColor__RealPlane__cover : "the cover of #1" | $\mathrm{cover}(#1)$
+# a region applied to a point (Region := Point → Prop): membership; Export writes c__app1
+FourColor__RealPlane__cover__app1 : "#2 is an element of the cover of #1" | $#2 \in \mathrm{cover}(#1)$
+FourColor__RealPlane__inRectangle__app1 : "#2 is an element of the region of #1" | $#2 \in \mathrm{region}(#1)$
+FourColor__RealPlane__closure__app1 : "#2 is an element of the closure of #1" | $#2 \in \overline{#1}$
 FourColor__RealPlane__Submap : $#1 \sqsubseteq #2$
 FourColor__RealPlane__AtMostRegions : $\operatorname{regions}(#2) \leq #1$
 FourColor__RealPlane__border : $\operatorname{border}_{#1}(#2, #3)$
@@ -380,6 +385,14 @@ FourColor__RealPlane__Adjacent : "#2 is adjacent to #3 in #1"
 FourColor__RealPlane__Coloring : "#2 is a coloring of #1"
 
 # ---- constants that stand inside formulas ----
+# Informath ranks formulas first (informath c5ce972): an entry whose symbolic
+# form is only a name in \mathrm is read in words outside formulas
+#VERBAL Function__Injective Bornology__IsBounded AffineSubspace__direction DifferentiableAt List__IsSuffix
+#VERBAL Polynomial__signVariations Theorems100__82__Cube__unitCube Isoperimetric__trace
+#VERBAL LeanEval__Geometry__PlatonicClassification__ConvexPolytope__IsRegular LeanEval__Geometry__PicksTheorem__inside
+#VERBAL FourColor__IsOpenRegion FourColor__cornerMap FourColor__RealPlane__cornerMap
+#VERBAL FourColor__RealPlane__cover FourColor__RealPlane__inRectangle
+#VERBAL FourColor__RealPlane__cover__app1 FourColor__RealPlane__inRectangle__app1 FourColor__RealPlane__closure__app1
 # (\mathrm and not \operatorname, which build-index.py leaves out where an entry has words)
 #HIDE Membership__mem 1 2
 #MACRO \newcommand{\MultisetCountP}[3]{|\{#1 \in #3 \mid #2\}|}
