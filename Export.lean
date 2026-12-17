@@ -39,12 +39,17 @@ import Mathlib.Tactic.Translate.ToAdditive
 
 open Lean Meta
 
+/-- The names of Lean constants that are words of Informath's framework, or of its base
+constants with another meaning (Num is a number in Informath, a binary natural number in
+Mathlib; Circle a circle, the unit circle): Lean_Set, Lean_Num. -/
+def informathWords : List String := ["Set", "Elem", "Prop", "Proof", "Type", "Num", "Circle"]
+
 /-- Lean name -> Dedukti identifier: `.` as `__`, other non-identifier
 characters as `_u<hex>_`. -/
 def mangle (n : Name) : String :=
   let s := n.toString (escape := false)
   -- the words of Informath's framework are not to be redefined
-  let s := if ["Set", "Elem", "Prop", "Proof", "Type"].contains s then "Lean_" ++ s else s
+  let s := if informathWords.contains s then "Lean_" ++ s else s
   s.foldl (fun acc c =>
     if c == '.' then acc ++ "__"
     else if c.isAlphanum || c == '_' || c == '\'' || c == '!' || c == '?' then acc.push c

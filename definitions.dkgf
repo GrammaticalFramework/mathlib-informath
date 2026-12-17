@@ -3093,7 +3093,6 @@ Matrix__subLeft : "the left of #1"
 Matrix__reindex : "the reindexing of #1 and #2"
 Matrix__transpose : "the transpose of #1" | $#1^{T}$
 Matrix__diag : "the diagonal of #1 and #2"
-dotProduct : "the sum of the entrywise products of #1 and #2"
 IsStablyFiniteRing : "#1 is stably finite"
 Matrix__mulVec__addMonoidHomLeft : "the left additive monoid homomorphism of #1"
 Matrix__addMonoidHomMulRight : "the right additive monoid homomorphism multiplicative of #1"
@@ -26209,7 +26208,7 @@ NormedAddGroupHom : "bounded additive group homomorphism from #1 to #2"
 MeasureTheory__AEEqFun__cast : "the value of #1 at #2" | $#1(#2)$
 GaloisConnection : "#1 and #2 form a Galois connection" | "#1 is a left adjoint of #2"
 NonUnitalSubalgebra : "non-unital subalgebra of #2 over #1"
-Circle : "unit circle"
+Lean_Circle : "unit circle"
 CategoryTheory__Functor__LaxMonoidal___u3bc_ : "the tensorator of #1 at #2 and #3" | $\mu^{#1}_{#2, #3}$
 CategoryTheory__ShortComplex__HasHomology : "#1 has a homology"
 MulZeroOneClass : "#1 is a unital magma with zero"
@@ -26481,7 +26480,7 @@ IsLocalization__Away : "#2 is a localization away from #1"
 FreeAddMonoid : "free additive monoid on #1"
 FreeMonoid : "free monoid on #1" | $#1^{*}$
 CategoryTheory__Comon : "comonoid object in #1"
-Num : "nonnegative binary number"
+Lean_Num : "nonnegative binary number"
 Matrix__map : "the entrywise image of #1 under #2"
 ZeroAtInftyContinuousMap : $C_0(#1, #2)$
 CategoryTheory__MonoidalCategory__MonoidalRightAction : "#1 has a right action on #2"

@@ -157,7 +157,9 @@ def covered():
     for f in ('mathlib.dkgf', share):
         for l in open(f):
             m = re.match(r"^([A-Za-z_0-9']+) : ", l)
-            if m and '"' in l:
+            # (and the base constants with several forms, a verbal and a symbolic one,
+            # dotProduct with $a \cdot b$, that a generated entry would lose)
+            if m and ('"' in l or (f == share and '|' in l)):
                 out.add(m.group(1))
     for l in open('mapping.tsv'):
         if l.strip() and not l.startswith('#'):

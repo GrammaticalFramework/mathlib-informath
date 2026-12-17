@@ -5,6 +5,8 @@
 # The constants that mapping.tsv maps (Nat.Prime is prime) need no line here, nor the
 # Lean constants of the export (Nat__Prime). forall, exists, suchthat, Elem, Proof and
 # the numerals (nd, nn) are translated by Formalize.lean itself.
+# a number without more: those of the readings that Lean accepts
+Num	ℕ	ℤ	ℝ
 Nat	ℕ
 Int	ℤ
 Rat	ℚ
@@ -82,3 +84,4 @@ isRoot	Polynomial.IsRoot #2 #1
 sigma	∑ i ∈ Finset.Icc #1 #2, #3 i
 integral	∫ x in #1..#2, #3 x
 Set__Elem	#1	↥#1
+gcd	Nat.gcd #1 #2	Int.gcd #1 #2	GCDMonoid.gcd #1 #2

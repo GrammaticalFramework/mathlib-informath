@@ -1071,7 +1071,7 @@ GaloisConnection : "#1 and #2 form a Galois connection" | "#1 is a left adjoint 
 # NonUnitalSubalgebra (303): the wanted entry of round 1, parsing after the grammar round
 NonUnitalSubalgebra : "non-unital subalgebra of #2 over #1"
 # Circle (302): Circle: the unit circle in C
-Circle : "unit circle"
+Lean_Circle : "unit circle"
 # CategoryTheory.Functor.LaxMonoidal.μ (302)
 CategoryTheory__Functor__LaxMonoidal___u3bc_ : "the tensorator of #1 at #2 and #3" | $\mu^{#1}_{#2, #3}$
 # CategoryTheory.ShortComplex.HasHomology (302): CategoryTheory.ShortComplex.HasHomology (302): bare mass noun after "has" not available
@@ -1615,7 +1615,7 @@ FreeMonoid : "free monoid on #1" | $#1^{*}$
 # CategoryTheory.Comon (203)
 CategoryTheory__Comon : "comonoid object in #1"
 # Num (203): Num: nonnegative binary numbers
-Num : "nonnegative binary number"
+Lean_Num : "nonnegative binary number"
 # Matrix.map (203): Matrix.map: apply f to each entry
 Matrix__map : "the entrywise image of #1 under #2"
 # ZeroAtInftyContinuousMap (203): ZeroAtInftyContinuousMap (203): vanishing at infinity (Adj) exists but is prenominal: only "vanishing at infinity continuous function from #1 to #2" parses with it; postnominal "continuous function from #1 to #2 vanishing at infinity" fails

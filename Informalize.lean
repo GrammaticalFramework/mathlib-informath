@@ -422,7 +422,7 @@ partial def unescape : List Char → List Char
 def leanName (env : Environment) (d : String) : Option Name :=
   -- __ for the dots, _uXX_ for the other characters (mangle)
   let s := String.ofList (unescape (d.replace "__" ".").toList)
-  let s := if s.startsWith "Lean_" && ["Set", "Elem", "Prop", "Proof", "Type"].contains (s.drop 5).toString
+  let s := if s.startsWith "Lean_" && informathWords.contains (s.drop 5).toString
     then (s.drop 5).toString else s
   let n := s.toName
   if env.contains n && mangle n == d then some n else none
