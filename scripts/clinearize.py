@@ -7,7 +7,7 @@ seconds to minutes on a long statement there, and milliseconds here.
     lin = clinearize.Linearizer(pgf_file, 'InformathGer')
     lin(tree_string)    # -> the reading, unlexed as RunInformath's 'lin'
 """
-import re
+import json, os, re, select, subprocess, sys
 import pgf
 
 PUNCT, MAJOR, MINOR = '.?!,:;', '.?!', ',:;'
@@ -21,6 +21,14 @@ def capit(s):
 
 def uncapit(s):
     return s[:1].lower() + s[1:]
+
+
+def keep_first_case(toks, s):
+    """A text segment keeps the case of its first letter, which unlex_text
+    capitalizes (Lexing.hs keepFirstCase: German nouns after a formula)."""
+    if toks and toks[0][:1].isalpha() and s:
+        return toks[0][0] + s[1:]
+    return s
 
 
 def bind_tok(ws):
@@ -105,10 +113,10 @@ def unlex_mixed(ws):
     while s:
         k = next((i for i, w in enumerate(s) if w in DOLLARS), None)
         if k is None:
-            parts.append(unlex_code(s) if env else uncapit(unlex_text(s)))
+            parts.append(unlex_code(s) if env else keep_first_case(s, unlex_text(s)))
             break
         t, c, m = s[:k], s[k], s[k + 1:]
-        parts.append(unlex_code(t) if env else uncapit(unlex_text(t)))
+        parts.append(unlex_code(t) if env else keep_first_case(t, unlex_text(t)))
         if env:
             if m and len(m[0]) == 1 and m[0] in PUNCT:
                 parts.append(c)
@@ -164,3 +172,49 @@ class Linearizer:
             # the tree, linearize shows it as [f], which build-index.py takes
             # as no reading (PLACEHOLDER)
             return self.concr.linearize(pgf.readExpr(tree))
+
+
+class Worker:
+    """A Linearizer in a child process, with a time limit per tree: a few
+    German trees make the C runtime (like the Haskell one) take minutes and
+    gigabytes. A tree that runs over the limit gives None, and the child is
+    started again. Usage: w = Worker(pgf_file, lang); w(tree, seconds)."""
+
+    def __init__(self, pgf_file, lang):
+        self.args, self.proc = [sys.executable, '-u', os.path.abspath(__file__), pgf_file, lang], None
+
+    def start(self):
+        self.proc = subprocess.Popen(self.args, stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True)
+        self.proc.stdout.readline()          # 'ready': the grammar is loaded
+
+    def stop(self):
+        if self.proc:
+            self.proc.kill()
+            self.proc.wait()
+        self.proc = None
+
+    def __call__(self, tree, seconds=10):
+        if not self.proc:
+            self.start()
+        self.proc.stdin.write(json.dumps(tree) + '\n')
+        self.proc.stdin.flush()
+        if not select.select([self.proc.stdout], [], [], seconds)[0]:
+            self.stop()
+            return None
+        line = self.proc.stdout.readline()
+        if not line:
+            self.stop()
+            return None
+        return json.loads(line)
+
+
+if __name__ == '__main__':
+    # the child of Worker: a tree (JSON string) per line in, its linearization out
+    lin = Linearizer(sys.argv[1], sys.argv[2])
+    print('ready', flush=True)
+    for line in sys.stdin:
+        try:
+            out = lin(json.loads(line))
+        except Exception:
+            out = ''
+        print(json.dumps(out), flush=True)

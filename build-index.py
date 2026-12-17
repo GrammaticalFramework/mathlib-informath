@@ -199,13 +199,17 @@ _linearizers = {}
 
 
 def c_linearizer(lang):
-    """The C-runtime linearizer of lang (scripts/clinearize.py), loaded once."""
+    """The C-runtime linearizer of lang (scripts/clinearize.py), in a child process
+    with a time limit per tree, started once."""
     if lang not in _linearizers:
         sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'scripts'))
         import clinearize
-        _linearizers[lang] = clinearize.Linearizer(
+        _linearizers[lang] = clinearize.Worker(
             os.path.join(os.environ['INFORMATH_ROOT'], 'share', 'InformathFull.pgf'), 'Informath' + lang)
     return _linearizers[lang]
+
+
+C_TIMEOUT = 10      # seconds for a tree in a C language: a few take minutes and gigabytes
 
 
 def verbal_readings(dk, table, langs, force=False, timeout=None):
@@ -234,8 +238,9 @@ def verbal_readings(dk, table, langs, force=False, timeout=None):
                 out.setdefault(name, {})[lang] = LABEL.sub('', ranks[0]['lin'], count=1)
         eng = j['nlgResults'].get('InformathEng')
         for lang in clangs:
-            if eng:
-                out.setdefault(name, {})[lang] = LABEL.sub('', c_linearizer(lang)(eng[0]['tree']), count=1)
+            t = c_linearizer(lang)(eng[0]['tree'], C_TIMEOUT) if eng else None
+            if t:
+                out.setdefault(name, {})[lang] = LABEL.sub('', t, count=1)
     return out
 
 
