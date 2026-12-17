@@ -196,6 +196,55 @@ theorem four_isSquare : IsSquare' 4 := ⟨2, rfl⟩
 
 `informalize.entries`, a `.dkgf` file of entries, still works as well.
 
+## From text to Lean: `#formalize`
+
+`#formalize "text"` goes the other way: the server parses the text, and the Lean
+statements that it means are offered as "Try this" suggestions, which replace the
+command, the text kept as a docstring:
+
+```lean
+import Mathlib.Data.Nat.Prime.Basic
+import Formalize      -- (Formalize imports Informalize)
+
+#formalize r"Let $p, m \in \mathbb{N}$ such that $p$ is prime and $m$ divides $p$. Then $m = 1$ or $m = p$."
+-- 2 Lean statements (ambiguous: choose one) from the 36 readings of the text:
+--   theorem unnamed (p m : ℕ) (h₁ : Nat.Prime p) (h₂ : m ∣ p) : m = 1 ∨ m = p := by sorry
+--   theorem unnamed (p m : ℕ) (h₁ : Prime p) (h₂ : m ∣ p) : m = 1 ∨ m = p := by sorry
+```
+
+- A raw string, `r"..."`, keeps LaTeX's backslashes single. The text can be on several
+  lines; it is sent as one.
+- `#formalize name "text"` names the theorem or definition; by default a theorem is
+  `unnamed` and a definition is named by what it defines.
+- The parse starts from judgements (Jmt): a theorem ("Let ... Then ..."), a definition
+  ("We say that $n$ is even if ..."). Parts of statements (Prop, Exp, Kind) are a later
+  step.
+
+How it works (`../Formalize.lean`):
+
+1. The text is sent to `/run` with `-to-formalism=dedukti`, with the tables and the
+   `informal` entries of the environment (so the constants of one's own are parsed
+   too). The LaTeX of the tables' macros is first contracted to them (`\mathbb{N}` to
+   `\Natural`), as `#informalize` expands them.
+2. Each Dedukti reading is translated to Lean source: Informath's base constants by
+   the templates of `formalize.tsv` (`plus` is `#1 + #2`; tab-separated alternatives,
+   `finite` is `Set.Finite #1` or `Finite #1`), then by `mapping.tsv` read backwards
+   (`prime` is `Nat.Prime`), and the export's names (`Nat__Prime`) by unmangling.
+   A structure (`G : Elem Group__structure`, "let G be a group") is `(G : Type)
+   [Group G]`, "a set" is `Set α` (or a type), `∀`/`∃` over `suchthat` have the
+   condition as a hypothesis or conjunct.
+3. Each translation is **elaborated** in the context of the command. This is the
+   disambiguation: the readings that are ill-typed (`Ideal.IsPrime p` for `p : ℕ`) or
+   use constants that are not imported are dropped, and those that elaborate to the same
+   statement are kept once. The rest is printed by Lean, with the implicit arguments,
+   instances and coercions that the elaborator found.
+4. The consistent readings come first: fewer distinct constants (the same word read
+   as the same constant), then more constants of the file itself.
+
+The readings that Lean does not accept are listed in the infoview, grouped by the
+reason, as a guide to what is missing: a template, an `informal` entry, an import, or
+the grammar.
+
 ## Options, and other projects
 
 The command reads `mapping.tsv`, `binders.txt` and the tables of this project
@@ -224,6 +273,8 @@ plain text with the LaTeX as it is.
 ## Next steps
 
 - The declaration under the cursor, by a code action or a hover, instead of a command.
+- `#formalize` of parts of statements: a proposition, a term or a type, as a term
+  elaborated in the local context, against the expected type.
 - The proof text of a theorem. This needs more than the statement: the proof term or the tactic
   steps (`tactic-units.py` does them for the index), and the statements of the lemmas it uses as a
   base, which the server would have to accept as text, not only from its menu.

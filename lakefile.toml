@@ -15,4 +15,4 @@ supportInterpreter = true
 # #informalize (Informalize.lean): the reading of a declaration by a RunInformath server
 [[lean_lib]]
 name = "Informalize"
-roots = ["Informalize", "Export"]
+roots = ["Informalize", "Formalize", "Export"]

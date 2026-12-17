@@ -1,0 +1,84 @@
+# Informath's base constants (Informath share/baseconstants.dk) as Lean source, for
+# #formalize (Formalize.lean): constant, then one or more templates, separated by tabs.
+# #1, #2, ... are the arguments; more templates are more readings, of which Lean's
+# elaborator keeps those that type-check (Set.Finite for a set, Finite for a type).
+# The constants that mapping.tsv maps (Nat.Prime is prime) need no line here, nor the
+# Lean constants of the export (Nat__Prime). forall, exists, suchthat, Elem, Proof and
+# the numerals (nd, nn) are translated by Formalize.lean itself.
+Nat	ℕ
+Int	ℤ
+Rat	ℚ
+Real	ℝ
+Complex	ℂ
+Set	Type
+Prop	Prop
+bool	Bool
+List	List #1
+false	False
+not	¬#1
+and	#1 ∧ #2
+or	#1 ∨ #2
+if	#1 → #2
+iff	#1 ↔ #2
+Eq	#1 = #2
+Eqt	#2 = #3
+Equ	#2 = #3
+Neq	#1 ≠ #2
+Lt	#1 < #2
+Leq	#1 ≤ #2
+Gt	#1 > #2
+Geq	#1 ≥ #2
+positive	0 < #1
+negative	#1 < 0
+plus	#1 + #2
+minus	#1 - #2
+times	#1 * #2
+div	#1 / #2
+pow	#1 ^ #2
+neg	-#1
+square	#1 ^ 2
+sqrt	Real.sqrt #1
+abs	|#1|
+divide	#1 ∣ #2
+divisible	#2 ∣ #1
+divisor	#1 ∣ #2
+congruent	#1 ≡ #2 [MOD #3]	#1 ≡ #2 [ZMOD #3]
+irrational	Irrational #1
+binomial	Nat.choose #1 #2
+combinations	Nat.choose #1 #2
+pi	Real.pi
+sin	Real.sin #1
+cos	Real.cos #1
+tan	Real.tan #1
+arcsin	Real.arcsin #1
+arccos	Real.arccos #1
+arctan	Real.arctan #1
+function	#1 → #2
+union	#1 ∪ #2
+intersection	#1 ∩ #2
+difference	#1 \ #2
+cartesian	#1 ×ˢ #2
+complement	#1ᶜ
+emptyset	∅
+universeset	Set.univ
+subset	#1 ⊂ #2
+subseteq	#1 ⊆ #2
+superset	#1 ⊃ #2
+superseteq	#1 ⊇ #2
+equalset	#1 = #2
+notequalset	#1 ≠ #2
+element	#1 ∈ #2
+notelement	#1 ∉ #2
+ni	#2 ∈ #1
+member	#2 ∈ #3
+disjoint	Disjoint #1 #2
+finite	Set.Finite #1	Finite #1
+infinite	Set.Infinite #1	Infinite #1
+empty	#1 = ∅	IsEmpty #1
+inhabited	Set.Nonempty #1	Nonempty #1
+cardinality	Nat.card #1
+degree	Polynomial.natDegree #1
+isRoot	Polynomial.IsRoot #2 #1
+sigma	∑ i ∈ Finset.Icc #1 #2, #3 i
+integral	∫ x in #1..#2, #3 x
+Set__Elem	#1	↥#1
