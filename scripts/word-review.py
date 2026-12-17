@@ -148,7 +148,7 @@ def claude_lines(lang):
             if re.match(r'^[0-9a-f]{40} ', l):
                 commit = l.split()[0]
             elif l.startswith('\t'):
-                m = re.match(r'\s*lin\s+([A-Za-z_][\w\']*)\s*=', l[1:])
+                m = re.match(r"\s*lin\s+'?([A-Za-z_][\w]*(?:'(?!\s*=)[\w']*)?)'?\s*=", l[1:])
                 if m and commit:
                     if commit not in claude:
                         msg = subprocess.run(['git', '-C', GRAMMARS, 'log', '-1', '--format=%B', commit],
@@ -218,7 +218,9 @@ def main():
                                   text=True).stdout.strip(), len(rows), min(TOP, len(rows))))
         f.write('**Most in need of review** are the linearizations that Claude wrote, marked in the last\n'
                 'column with their language (FR, DE, CS, SV, EN): agents wrote them in one pass, from the\n'
-                'English word and the function name, without a native speaker. Corrections go to the\n'
+                'English word and the function name, without a native speaker. A word with no mark there\n'
+                'is defined by hand, or in no language-specific line at all (prepositions and proper names\n'
+                'come from shared functors and the RGL). Corrections go to the\n'
                 'word modules of [Informath](https://github.com/GrammaticalFramework/informath/tree/main/grammars)\n'
                 '(`WikidataWordsGer.gf`, `MathlibFre.gf`, ...; the function name finds the line).\n\n')
         n_cl = {l: sum(1 for r in rows if l in r[6]) for l in LANGS}
