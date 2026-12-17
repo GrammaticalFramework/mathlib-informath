@@ -19,6 +19,10 @@ Read them on the web:
   (`layers/suggestions/`, made by `scripts/synopsis.py`)
 * **[Overloading in the symbol table](doc/overloading.md)**: how many entry components (wordings,
   formulas) are shared by more than one constant, and the 20 most shared (`scripts/overloading.py`)
+* **[The words in all languages, for review](doc/word-review.md)**: the 1,898 words of Informath's
+  grammar that the entries use, most used first, each in a small sentence in English, French, German,
+  Czech and Swedish, marked where Claude wrote them; native speakers, please check your language
+  (all words: [word-review.tsv](doc/word-review.tsv); `scripts/word-review.py`)
 * **[The 100 theorems informalized](https://grammaticalframework.github.io/mathlib-informath/examples/100theorems/)**:
   the [100 theorems](https://leanprover-community.github.io/100.html) proved in Lean, after Freek Wiedijk's
   [list](https://www.cs.ru.nl/~freek/100/), from Mathlib and from the repositories
