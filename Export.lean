@@ -1221,18 +1221,29 @@ def exportDecls (env : Environment) (mapping : Std.HashMap Name String)
     | _ => pure ()
   let ranged := found.qsort fun (_, _, a) (_, _, b) => a.range.pos.line < b.range.pos.line
   let decls := ranged.toList.map fun (n, ci, _) => (n, ci)
-  let lineOf : Std.HashMap Name DeclarationRanges :=
+  let mut lineOf : Std.HashMap Name DeclarationRanges :=
     ranged.foldl (fun m (n, _, r) => m.insert n r) {}
   -- the additive twins that `to_additive` makes of the module's theorems:
   -- a twin's source is its original's, whose position the twin's range does
   -- not have (it is the attribute's)
-  let twinOf : Std.HashMap Name Name := decls.foldl (init := {}) fun m (n, _) =>
+  -- (the originals among all the constants of the module, also when only the
+  -- twin is exported, as #informalize does)
+  let candidates : Array Name := match env.getModuleIdx? mod with
+    | some idx => (env.header.moduleData[idx.toNat]?.map (·.constNames)).getD (decls.toArray.map (·.1))
+    | none => decls.toArray.map (·.1)
+  let twinOf : Std.HashMap Name Name := candidates.foldl (init := {}) fun m n =>
     match Mathlib.Tactic.Translate.findTranslationName? env Mathlib.Tactic.ToAdditive.data n with
     | some t => if t != n then m.insert t n else m
     | none => m
   let rec original (fuel : Nat) (n : Name) : Name := match fuel, twinOf.get? n with
     | fuel + 1, some m => original fuel m
     | _, _ => n
+  -- and the positions of the originals that are not exported
+  for (n, _) in decls do
+    let o := original 3 n
+    if o != n && !lineOf.contains o then
+      if let .ok (some r, _) ← ((Lean.findDeclarationRanges? o : CoreM _).toIO ctx st |>.toBaseIO) then
+        lineOf := lineOf.insert o r
   let mut dk := s!"(; {mod}: statements exported from Mathlib by MathlibInformath/Export.lean ;)\n\n"
   let mut json := #[]
   let mut used : Std.HashSet Name := {}

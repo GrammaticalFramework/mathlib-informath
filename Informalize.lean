@@ -19,7 +19,8 @@ The server must have this project's tables in its menu, e.g. from Informath:
 
 Options: `informalize.server` (default http://localhost:8080), `informalize.lang`
 (Eng, Fre, ..., default Eng), `informalize.flags` (more flags of RunInformath,
-default -bullet-lists). Like `lake exe export`, the command reads mapping.tsv,
+default -bullet-lists), `informalize.proofs` (the proof texts of the theorems
+proved by terms, default false). Like `lake exe export`, the command reads mapping.tsv,
 binders.txt and the tables from the directory where Lean runs: this project's.
 
 Entries for the constants of one's own are given in Lean, by `informal c : "..." | $...$`,
@@ -56,6 +57,10 @@ register_option informalize.check : Bool := {
 register_option informalize.names : Bool := {
   defValue := true
   descr := "whether #formalize names a theorem without a name by its statement (eq_one_or_eq_of_prime_of_dvd), else unnamed"
+}
+register_option informalize.proofs : Bool := {
+  defValue := false
+  descr := "whether #informalize shows the proofs of the theorems given by terms as proof texts"
 }
 register_option informalize.flags : String := {
   defValue := "-bullet-lists"
@@ -95,9 +100,10 @@ def sourceLines (n : Name) : CoreM (Name × Array String) := do
       if ← path.pathExists then return (mod, ← IO.FS.lines path)
     return (mod, #[])
 
-/-- The Dedukti of the declarations `ns` and the #HIDE lines of their constants,
-by `exportDecls`, a call for the declarations of each module. -/
-def exportDecls' (ns : Array Name) : CoreM (String × String) := do
+/-- The Dedukti of the declarations `ns`, the #HIDE lines of their constants and the
+declarations of the other constants that they use (-deps.dk), by `exportDecls`, a
+call for the declarations of each module. -/
+def exportDecls' (ns : Array Name) : CoreM (String × String × String) := do
   let dir : System.FilePath := (informalize.dir.get (← getOptions) : String)
   unless ← tablesRead.get do
     readEntryArities dir
@@ -115,6 +121,7 @@ def exportDecls' (ns : Array Name) : CoreM (String × String) := do
       | none => groups.push (mod, #[n])
   let mut dk := ""
   let mut hide := ""
+  let mut deps := ""
   for (mod, names) in groups do
     let (_, src) ← sourceLines names[0]!
     let tmp := (← IO.getEnv "TMPDIR").getD "/tmp"
@@ -124,8 +131,9 @@ def exportDecls' (ns : Array Name) : CoreM (String × String) := do
       exportDecls env mapping keepAll binders mod names src dir.toString (withEquations := true)
     dk := dk ++ (← IO.FS.readFile (dir / s!"{mod}.dk")) ++ "\n"
     hide := hide ++ (← IO.FS.readFile (dir / s!"{mod}-hide.dkgf")) ++ "\n"
+    deps := deps ++ (← IO.FS.readFile (dir / s!"{mod}-deps.dk")) ++ "\n"
     IO.FS.removeDirAll dir
-  return (dk, hide)
+  return (dk, hide, deps)
 
 /-- The theorems of the export without their proofs, whose readings are not wanted
 here: `def c : T :=\n  proof.` becomes `c : T.` (Export.lean writes a definiens
@@ -182,13 +190,16 @@ def drafts (dk entries : String) (opts : Options) : IO String := do
   | .ok j => return ((j.getObjValAs? String "entries").toOption.getD "")
   | .error _ => return ""
 
-/-- The answer of the server to a request of /run. -/
-def ask (dk hide : String) (opts : Options) : IO String := do
+/-- The answer of the server to a request of /run: the readings, or with `proofFlags`
+the proof texts, whose base gets the Dedukti of `baseText`. -/
+def ask (dk hide : String) (opts : Options) (proofFlags : String := "") (baseText : String := "") :
+    IO String := do
   let tmp := (← IO.getEnv "TMPDIR").getD "/tmp"
   let base : System.FilePath := tmp ++ s!"/informalize-{← IO.monoNanosNow}"
   IO.FS.writeFile (base.addExtension "dk") dk
   IO.FS.writeFile (base.addExtension "dkgf") hide
-  let flags := s!"-json -no-back-to-dedukti {informalize.flags.get opts} -to-lang={informalize.lang.get opts}"
+  IO.FS.writeFile (base.addExtension "base") baseText
+  let flags := s!"-json -no-back-to-dedukti {informalize.flags.get opts} {proofFlags} -to-lang={informalize.lang.get opts}"
   let out ← IO.Process.output {
     cmd := "curl"
     args := #["-s", "--max-time", "60", "-w", "\n%{http_code}",
@@ -197,9 +208,11 @@ def ask (dk hide : String) (opts : Options) : IO String := do
               "--data-urlencode", s!"args={strip flags}",
               "--data-urlencode", s!"symboltables={",".intercalate tables}",
               "--data-urlencode", s!"input@{base.addExtension "dk"}",
-              "--data-urlencode", s!"entries@{base.addExtension "dkgf"}"] }
+              "--data-urlencode", s!"entries@{base.addExtension "dkgf"}",
+              "--data-urlencode", s!"basetext@{base.addExtension "base"}"] }
   IO.FS.removeFile (base.addExtension "dk")
   IO.FS.removeFile (base.addExtension "dkgf")
+  IO.FS.removeFile (base.addExtension "base")
   if out.exitCode != 0 then
     throw <| IO.userError s!"no answer from {informalize.server.get opts} (curl: {out.exitCode}); is RunInformath -server running?"
   -- the body, and the status code on the last line
@@ -213,6 +226,76 @@ def ask (dk hide : String) (opts : Options) : IO String := do
        <this project>/mathlib.dkgf,<this project>/structures.dkgf (informalize/README.md)" else ""
     throw <| IO.userError s!"the server answered {code}:\n{body}{hint}"
   return strip body
+
+/-! ## Proofs: the proof terms as proof texts (-proof-text)
+
+The base of the proof texts is natural deduction (nd.dk), the statements of the
+constants that the proofs use (the deps of the export) and those of the
+declarations themselves, the lemmas without their instance hypotheses, as on the
+index pages (build-index.py): a lemma is a rule whose premisses -proof-text reads
+off its type, and the proofs leave the instances out. -/
+
+/-- The hypotheses `(_ : Proof (...)) -> ` of the declarations left out. -/
+def dropInstances (text : String) : String := Id.run do
+  let cs := text.toList.toArray
+  let pat := "(_ : Proof (".toList.toArray
+  let arrow := " -> ".toList.toArray
+  let at_ (i : Nat) (p : Array Char) : Bool := (List.range p.size).all fun k => cs[i + k]? == some p[k]!
+  let mut out : Array Char := #[]
+  let mut i := 0
+  while i < cs.size do
+    if at_ i pat then
+      -- to the parenthesis that closes it
+      let mut depth : Int := 0
+      let mut j := i
+      while j < cs.size do
+        if cs[j]! == '(' then depth := depth + 1
+        else if cs[j]! == ')' then depth := depth - 1
+        if depth == 0 then break
+        j := j + 1
+      i := j + 1
+      if at_ i arrow then i := i + arrow.size
+    else
+      out := out.push cs[i]!
+      i := i + 1
+  return String.ofList out.toList
+
+/-- The flags of the proof texts, as on the index pages. -/
+def proofFlags : String := "-proof-text -proof-indent -proof-goals -proof-merge-hypos -proof-no-cite"
+
+/-- The lines of a proof text (the LaTeX of its tables): number, indentation, text
+and justification (the rule and the lines it applies to). -/
+def proofRows (latex : String) : List (String × Nat × String × String) :=
+  (latex.splitOn "\n").filterMap fun l =>
+    let l := strip l
+    if !l.endsWith "\\\\" then none else
+    -- (not stripped: a line without a justification ends with " & ")
+    let l := (l.dropEnd 2).toString
+    match l.splitOn " & " with
+    | n :: rest@(_ :: _ :: _) =>
+      let text := " & ".intercalate rest.dropLast
+      let just := rest.getLast!
+      let depth := (text.splitOn "\\hspace*{1.5em}").length - 1
+      some (n, depth, strip (text.replace "\\hspace*{1.5em}" ""), strip just)
+    | _ => none
+
+/-- The proof texts of the theorems of `dk` that have proofs, by their Dedukti names:
+a list of lines, or a note if the text could not be made. -/
+def proofTexts (dk deps hide : String) (env : Environment) (opts : Options) :
+    IO (List (String × Except String (List (String × Nat × String × String)))) := do
+  let dir : System.FilePath := (informalize.dir.get opts : String)
+  let nd ← IO.FS.readFile (dir / "nd.dk")
+  let base := nd ++ "\n" ++ dropInstances deps ++ "\n" ++ dropInstances (statementsOnly env dk)
+  let body ← ask dk hide opts proofFlags base
+  return (body.splitOn "\n").filterMap fun l =>
+    match Json.parse l with
+    | .ok j => do
+      let name ← (j.getObjValAs? String "name").toOption
+      let proof ← (j.getObjValAs? String "proof").toOption
+      if (proof.splitOn "% PROOF FAILED").length > 1 then
+        return (name, .error (strip (((proof.splitOn "% PROOF FAILED:").getD 1 "").splitOn "\n" |>.headD "")))
+      return (name, .ok (proofRows proof))
+    | .error _ => none
 
 /-- The LaTeX macros of the tables and the #HIDE lines' entries, from the server's /macros. -/
 def macros (hide : String) (opts : Options) : IO (List (String × String)) := do
@@ -346,7 +429,7 @@ def arrows (t : String) : Nat := Id.run do
 /-- The number of arguments of `n` that an entry shows: those of its type in the
 export, less the hidden ones of its #HIDE line. `none` if it is not exported. -/
 def shownArguments (n : Name) : CoreM (Option Nat) := do
-  let (dk, hide) ← exportDecls' #[n]
+  let (dk, hide, _) ← exportDecls' #[n]
   let dir : System.FilePath := (informalize.dir.get (← getOptions) : String)
   let mapped := (← readMapping dir).1.getD n (mangle n)
   let d := if (dk.splitOn s!"\ndef {mapped} : ").length > 1 then mapped else mangle n
@@ -427,6 +510,16 @@ def leanName (env : Environment) (d : String) : Option Name :=
   let n := s.toName
   if env.contains n && mangle n == d then some n else none
 
+/-- A justification of LaTeX as Markdown: \texttt{c} as `c`, with Lean's name of `c`
+if it is a constant of `env` (Nat.le_succ_of_le for Nat__le_succ_of_le). -/
+def justificationMd (env : Environment) (j : String) : String :=
+  let j := j.replace "\\_" "_" |>.replace "\\textbackslash{}" "\\"
+  let parts := j.splitOn "\\texttt{"
+  parts.head! ++ String.join (parts.tail.map fun p =>
+    match p.splitOn "}" with
+    | c :: rest => s!"`{(leanName env c).map toString |>.getD c}`" ++ "}".intercalate rest
+    | [] => p)
+
 /-- Where the `informal` lines of drafts go: before the command, and before the
 `set_option ... in` lines that precede it. -/
 def insertionPoint (src : String) (pos : String.Pos.Raw) : String.Pos.Raw := Id.run do
@@ -482,9 +575,10 @@ elab "#informalize" ids:(ppSpace ident)* : command => do
     else ids.mapM fun id => liftCoreM <| realizeGlobalConstNoOverloadWithInfo id
   if names.isEmpty then
     throwError "no declarations to informalize"
-  let (dk, hide) ← liftCoreM <| Informalize.exportDecls' names
+  let (dk, hide, deps) ← liftCoreM <| Informalize.exportDecls' names
   if (dk.splitOn "NOT EXPORTED").length > 1 then
     logWarning m!"some declarations could not be exported to Dedukti:\n{dk}"
+  let dkFull := dk
   let dk := Informalize.statementsOnly env dk
   let opts ← getOptions
   let hide := hide ++ (← Informalize.userEntries opts) ++ Informalize.envEntries env
@@ -513,8 +607,29 @@ elab "#informalize" ids:(ppSpace ident)* : command => do
       (l, r.replace "\\end{itemize} \\begin{itemize} " "")
   if items.isEmpty then
     throwError "no readings in the answer:\n{body}"
-  let text := "\n".intercalate (items.map fun (l, r) => s!"{l}. {r}")
-  let md := "\n\n".intercalate (items.map fun (l, r) => s!"**`{l}`**. {Informalize.markdownLists r}")
+  -- with informalize.proofs, the proof texts of the theorems given by terms, by their labels
+  let proofs : Std.HashMap String (Except String (List (String × Nat × String × String))) ←
+    if !informalize.proofs.get opts then pure {} else do
+      let ps ← Informalize.proofTexts dkFull deps hide env opts
+      pure (ps.foldl (fun m (d, p) => m.insert ((lean.get? d).map toString |>.getD d) p) {})
+  -- a theorem without a proof text: its proof is not a term (by ...), which the export leaves out
+  let byTactics (l : String) : Bool := informalize.proofs.get opts &&
+    (env.find? l.toName).any (· matches .thmInfo _)
+  let proofText (l : String) : String := match proofs.get? l with
+    | some (.ok rows) => "\nProof.\n" ++ "\n".intercalate (rows.map fun (n, k, t, j) =>
+        s!"{"".pushn ' ' (2 * k)}{n} {Informalize.expand ms 5 t}{if j.isEmpty then "" else s!"   [{Informalize.justificationMd env j}]"}")
+    | some (.error why) => s!"\n(no proof text: {why})"
+    | none => if byTactics l then "\n(no proof text: the proof is by tactics, or its term cannot be exported)" else ""
+  let proofMd (l : String) : String := match proofs.get? l with
+    | some (.ok rows) => "\n\n*Proof.*\n\n" ++ "  \n".intercalate (rows.map fun (n, k, t, j) =>
+        -- (em spaces: Markdown keeps them at the start of a line)
+        -- (1\. : not a list of Markdown)
+        s!"{"".pushn '\u2003' (2 * k)}{n.replace "." "\\."} {Informalize.expand ms 5 t}\
+          {if j.isEmpty then "" else s!" \u2003 {Informalize.justificationMd env j}"}")
+    | some (.error why) => s!"\n\n*(no proof text: {why})*"
+    | none => if byTactics l then "\n\n*(no proof text: the proof is by tactics, or its term cannot be exported)*" else ""
+  let text := "\n".intercalate (items.map fun (l, r) => s!"{l}. {r}{proofText l}")
+  let md := "\n\n".intercalate (items.map fun (l, r) => s!"**`{l}`**. {Informalize.markdownLists r}{proofMd l}")
   let html := Html.ofComponent MarkdownDisplay { contents := md } #[]
   logInfo (← liftCoreM <| MessageData.ofHtml html text)
   -- the constants of the declarations without entries: drafts, as `informal` lines
@@ -536,7 +651,7 @@ elab "#informalize" ids:(ppSpace ident)* : command => do
       | some n => if names.contains n || acc.contains n then acc else acc.push n
       | none => acc) #[]
   let dkUsed ← if used.isEmpty then pure "" else do
-    let (d, _) ← liftCoreM <| Informalize.exportDecls' used
+    let (d, _, _) ← liftCoreM <| Informalize.exportDecls' used
     pure (Informalize.statementsOnly env d)
   let ds ← Informalize.drafts (dk ++ "\n" ++ dkUsed) hide opts
   let lines := (ds.splitOn "\n").filter fun l => !(strip l).isEmpty

@@ -156,6 +156,35 @@ not have the equations.
 No Lean source is sent, so the server's checks of Lean source do not apply, and
 the declarations of the file being edited work as well as Mathlib's.
 
+## Proofs: `informalize.proofs`
+
+With `set_option informalize.proofs true`, a theorem whose proof is a term is
+followed by its proof text, as on the index pages: numbered lines, indented by
+the assumptions open at them, each with the rule or lemma it applies and the
+lines it applies it to.
+
+```lean
+set_option informalize.proofs true
+#informalize lt_of_lt_of_le
+-- lt_of_lt_of_le. Let X be a preordered set. Let a, b, c ∈ X such that a < b ≤ c. Then a < c.
+-- Proof.
+-- 1. Assume that both a < b and b ≤ c.
+-- 2. a ≤ b.   [le_of_lt 1]
+-- 3. a ≤ c.   [le_trans 2, 1]
+--   4. To prove that it is not the case that c ≤ a, assume that c ≤ a.
+--   5. b ≤ a.   [le_trans 1, 4]
+--   6. We have a contradiction.   [not_le_of_gt 1, 5]
+-- 7. It is not the case that c ≤ a.   [ifI 6 (4)]
+-- 8. a < c.   [lt_of_le_not_ge 3, 7]
+```
+
+The proof term is exported with the statement, and the base of the proof text,
+which the server gets in the request (the field `basetext` of `/run`), is
+natural deduction (`nd.dk`), the statements of the lemmas that the proof uses
+and those of the declarations themselves. A proof by tactics (`by ...`) is not
+shown yet: such a theorem gets the note "no proof text". The server must be
+RunInformath of 17 December 2026 or later (`-proof-text -json` and `basetext`).
+
 ## Entries in Lean: `informal`
 
 A constant of your own gets its words by an entry, given in Lean as a line of a
@@ -272,6 +301,7 @@ Options:
 | `informalize.check` | `true`: `informal` asks the server whether the grammar parses the entry |
 | `informalize.dir` | `.`: the directory of this project (mapping, binders, tables, formalize.tsv) |
 | `informalize.names` | `true`: `#formalize` names a theorem by its statement (else `unnamed`) |
+| `informalize.proofs` | `false`: the proof texts of the theorems proved by terms |
 
 Without a server: `no answer from http://localhost:8080 (curl: 7); is RunInformath -server running?`
 
@@ -284,7 +314,7 @@ plain text with the LaTeX as it is.
 - The declaration under the cursor, by a code action or a hover, instead of a command.
 - `#formalize` of parts of statements: a proposition, a term or a type, as a term
   elaborated in the local context, against the expected type.
-- The proof text of a theorem. This needs more than the statement: the proof term or the tactic
-  steps (`tactic-units.py` does them for the index), and the statements of the lemmas it uses as a
-  base, which the server would have to accept as text, not only from its menu.
+- The proof texts of tactic proofs: the steps are in the editor's info trees, and
+  the work of `tactic-units.py` (which does them for the index) must move into Lean
+  or the server.
 - A Lake dependency for other projects (`require` of this package).

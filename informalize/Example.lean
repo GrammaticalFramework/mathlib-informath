@@ -61,3 +61,7 @@ informal half : "the half of #1"
 def Cube (n : ℕ) : Prop := ∃ m, m * m * m = n
 theorem cube_eight : Cube 8 := ⟨2, rfl⟩
 #informalize cube_eight
+
+-- proofs: the proof texts of the theorems proved by terms
+set_option informalize.proofs true in
+#informalize lt_of_lt_of_le Set.Subset.trans four_isSquare
