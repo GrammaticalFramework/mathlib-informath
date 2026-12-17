@@ -438,10 +438,14 @@ partial def binder (n : Name) (t b : Expr) (bi : BinderInfo) (isLam : Bool)
   -- the local gets the chosen name, so that tr of its fvar prints it
   withLocalDecl (Name.mkSimple nm) bi t fun y => do
       let body := b.instantiate1 y
-      let bs ← match body with
+      -- the body translated only where it is used: a function type translates
+      -- its codomain with hypoType, and translating it here too doubled the work
+      -- at each arrow (2^n for n arrows: MkEvalWhiskerRight.mk took hours)
+      let bodyStr : M String := match body with
         | .lam n2 t2 b2 bi2 => if plain > 1 then binder n2 t2 b2 bi2 true (plain - 1) else tr body
         | _ => tr body
       if isLam then
+        let bs ← bodyStr
         if intro then
           let bodyTy ← inferType body
           if prop then
@@ -450,6 +454,7 @@ partial def binder (n : Name) (t b : Expr) (bi : BinderInfo) (isLam : Bool)
         return s!"{nm} => {bs}"
       let bodyProp ← isProp body
       if bodyProp then
+        let bs ← bodyStr
         if prop && !b.hasLooseBVars then
           return s!"if {paren (← tr t)} {paren bs}"
         if prop then
@@ -2069,6 +2074,7 @@ def exportDefinitions (prefixes : List String) (mapping : Std.HashMap Name Strin
   let mut failed := 0
   for (mod, data) in env.header.moduleNames.zip env.header.moduleData do
     if !inScope mod.toString then continue
+    let t0 ← IO.monoMsNow
     for n in data.constNames do
       let some ci := env.find? n | continue
       if ci matches .thmInfo _ then continue
@@ -2077,9 +2083,16 @@ def exportDefinitions (prefixes : List String) (mapping : Std.HashMap Name Strin
       if let some sname := env.getProjectionStructureName? n then
         if let .str _ f := n then
           if (isSubobjectField? env sname (.mkSimple f)).isSome then continue
+      let t1 ← IO.monoMsNow
+      if (← IO.getEnv "EXPORT_TRACE").isSome then IO.eprintln s!"start: {n}"
       match ← definitionLine env mapping keepAll binders ctx st classes nouns mod n ci with
       | some l => out := out.push l
       | none => failed := failed + 1
+      -- the slow ones on stderr, to find what holds the export up
+      let dt := (← IO.monoMsNow) - t1
+      if dt > 1000 then IO.eprintln s!"slow: {n} ({mod}): {dt} ms"
+    let dm := (← IO.monoMsNow) - t0
+    if dm > 10000 then IO.eprintln s!"slow module: {mod}: {dm} ms"
   IO.FS.createDirAll "out"
   IO.FS.writeFile "out/definitions.jsonl" ("\n".intercalate out.toList ++ "\n")
   IO.println s!"{out.size} definitions -> out/definitions.jsonl; {failed} not translated"
