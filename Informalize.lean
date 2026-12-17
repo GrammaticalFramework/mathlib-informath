@@ -53,6 +53,10 @@ register_option informalize.check : Bool := {
   defValue := true
   descr := "whether `informal` asks the server of informalize.server if the grammar parses the entry"
 }
+register_option informalize.names : Bool := {
+  defValue := true
+  descr := "whether #formalize names a theorem without a name by its statement (eq_one_or_eq_of_prime_of_dvd), else unnamed"
+}
 register_option informalize.flags : String := {
   defValue := "-bullet-lists"
   descr := "more flags of RunInformath for #informalize, separated by spaces"

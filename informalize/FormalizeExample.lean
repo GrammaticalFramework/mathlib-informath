@@ -14,6 +14,9 @@ import Formalize
 -- the server: http://localhost:8080 by default, or
 -- set_option informalize.server "http://localhost:8094"
 
+-- names made from the statements: eq_one_or_eq_of_prime_of_dvd, ...
+-- (set_option informalize.names false: unnamed)
+
 -- ambiguous: Nat.Prime and Prime (both elaborate); the other 34 readings are dropped
 #formalize r"Let $p, m \in \mathbb{N}$ such that $p$ is prime and $m$ divides $p$. Then $m = 1$ or $m = p$."
 
@@ -34,3 +37,6 @@ def IsSquare' (n : ℕ) : Prop := ∃ m, m * m = n
 informal IsSquare' : "#1 is a square"
 
 #formalize r"Let $n \in \mathbb{N}$. If $n$ is a square, then $n ^ {2}$ is a square."
+
+-- commutativity: add_comm, which is in Mathlib already (said in the infoview); add_comm'' offered
+#formalize r"Let $a, b \in \mathbb{N}$. Then $a + b = b + a$."

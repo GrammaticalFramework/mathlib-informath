@@ -6,7 +6,7 @@
     #formalize r"Let $p, m \in \Natural$ such that $p$ is prime and $m$ divides $p$.
                  Then $m = 1$ or $m = p$."
     -- Try this: /-- Let ... -/
-    --           theorem unnamed (p m : ℕ) (h₁ : Nat.Prime p) (h₂ : m ∣ p) : m = 1 ∨ m = p := by
+    --           theorem eq_one_or_eq_of_prime_of_dvd (p m : ℕ) (h₁ : Nat.Prime p) (h₂ : m ∣ p) : m = 1 ∨ m = p := by
     --             sorry
 
 1. The text is sent to the server's /run with -to-formalism=dedukti, with this
@@ -476,13 +476,145 @@ def parse (text entries : String) (opts : Options) : IO (List String) := do
   -- (the same reading can come from several parses)
   return (body.splitOn "\n").map strip |>.filter (fun l => !l.isEmpty && !l.startsWith "#") |>.eraseDups
 
+/-! ## Names of theorems, made from their statements
+
+Mathlib's convention (https://leanprover-community.github.io/contribute/naming.html):
+the conclusion read from left to right, the operations and relations by their names
+(`m = 1 ∨ m = p` is `eq_one_or_eq`), the predicates by their last component in lower
+camel case (`Nat.Prime` is `prime`), the variables left out; then `_of_` and each
+hypothesis. -/
+
+/-- The words of the infix operations and relations, and of some constants. -/
+def opWords : List (Name × String × Bool) :=
+  -- (constant, word, whether infix: the word between its two explicit arguments)
+  [(``Eq, "eq", true), (``Ne, "ne", true), (``LT.lt, "lt", true), (``LE.le, "le", true),
+   (``GT.gt, "gt", true), (``GE.ge, "ge", true), (``Dvd.dvd, "dvd", true),
+   (``Or, "or", true), (``And, "and", true), (``Iff, "iff", true), (``Not, "not", false),
+   (``HAdd.hAdd, "add", true), (``HMul.hMul, "mul", true), (``HSub.hSub, "sub", true),
+   (``HDiv.hDiv, "div", true), (``HPow.hPow, "pow", true), (``HSMul.hSMul, "smul", true),
+   (``Neg.neg, "neg", false), (``Inv.inv, "inv", false),
+   (``Membership.mem, "mem", true), (``HasSubset.Subset, "subset", true),
+   (``HasSSubset.SSubset, "ssubset", true), (``Inter.inter, "inter", true),
+   (``Union.union, "union", true), (``SDiff.sdiff, "sdiff", true),
+   (`HasCompl.compl, "compl", false), (``Exists, "exists", false),
+   (``True, "true", false), (``False, "false", false)]
+
+/-- A constant's word: Nat.Prime is prime, IsSquare is isSquare. -/
+def constWord (c : Name) : String :=
+  match c with
+  | .str _ s => match s.toList with
+    | ch :: rest => String.ofList (ch.toLower :: rest)
+    | [] => s
+  | _ => c.toString
+
+partial def exprWords (e : Expr) : MetaM (List String) := do
+  let e ← instantiateMVars e
+  match e with
+  | .fvar _ | .bvar _ | .sort _ => return []
+  | .mdata _ b => exprWords b
+  | .lit (.natVal n) => return [numberWord n]
+  | .forallE n t b bi =>
+    if b.hasLooseBVars then
+      withLocalDecl n bi t fun x => do return "forall" :: (← exprWords (b.instantiate1 x))
+    else return (← exprWords b) ++ "of" :: (← exprWords t)
+  | .lam n t b bi => withLocalDecl n bi t fun x => exprWords (b.instantiate1 x)
+  | _ =>
+    let f := e.getAppFn
+    let args := e.getAppArgs
+    let some c := f.constName? | return (← args.toList.mapM exprWords).flatten
+    -- numerals: OfNat.ofNat α n _
+    if c == ``OfNat.ofNat && args.size ≥ 2 then
+      if let .lit (.natVal n) := args[1]!.consumeMData then return [numberWord n]
+    -- the explicit arguments only
+    let info ← getFunInfoNArgs f args.size
+    let expl := (args.toList.zip (info.paramInfo.toList.map (·.isExplicit) ++ List.replicate args.size true)).filter (·.2)
+      |>.map (·.1)
+    -- the lattice operations on sets as the set operations (A ∩ B ⊆ A is min and ≤)
+    let onSets ← match expl with
+      | a :: _ => do
+        let t ← whnfR (← inferType a)
+        pure (t.isAppOf `Set || t.isAppOf `Finset)
+      | [] => pure false
+    let setWord? : Option String := if !onSets then none else
+      if c == ``Min.min then some "inter" else if c == ``Max.max then some "union"
+      else if c == ``LE.le then some "subset" else if c == ``LT.lt then some "ssubset" else none
+    if let some w := setWord? then
+      if let [a, b] := expl then return (← exprWords a) ++ w :: (← exprWords b)
+    -- commutativity and associativity: a * b = b * a, a * b * c = a * (b * c)
+    if c == ``Eq && expl.length == 2 then
+      let l := expl[0]!; let r := expl[1]!
+      let op? (e : Expr) : Option (Name × Expr × Expr) :=
+        match e.getAppFn.constName?, e.getAppArgs.toList.reverse with
+        | some o, y :: x :: _ => if (opWords.find? (·.1 == o)).any (·.2.2) then some (o, x, y) else none
+        | _, _ => none
+      match op? l, op? r with
+      | some (o, l1, l2), some (o', r1, r2) =>
+        if o == o' then
+          let w := ((opWords.find? (·.1 == o)).map (·.2.1)).getD "op"
+          if l1.isFVar && l2.isFVar && l1 != l2 && r1 == l2 && r2 == l1 then return [w, "comm"]
+          match op? l1, op? r2 with
+          | some (o1, x, y), some (o2, y', z) =>
+            if o1 == o && o2 == o && r1 == x && y' == y && z == l2 && x.isFVar && y.isFVar && z.isFVar then
+              return [w, "assoc"]
+          | _, _ => pure ()
+      | _, _ => pure ()
+    match opWords.find? (·.1 == c) with
+    | some (_, w, true) =>
+      match expl with
+      | [a, b] => return (← exprWords a) ++ w :: (← exprWords b)
+      | _ => return w :: (← expl.mapM exprWords).flatten
+    | some (_, w, false) => return w :: (← expl.mapM exprWords).flatten
+    | none => return constWord c :: (← expl.mapM exprWords).flatten
+where
+  numberWord (n : Nat) : String :=
+    match n with
+    | 0 => "zero" | 1 => "one" | 2 => "two"
+    | n => toString n
+
+/-- A theorem's name from its statement, of whose binders the first `n` are its own:
+the conclusion, then `of` and each hypothesis (the binders that are propositions). -/
+def statementName (n : Nat) (ty : Expr) : MetaM String :=
+  forallBoundedTelescope ty (some n) fun xs concl => do
+    let mut ws ← exprWords concl
+    for x in xs do
+      let t ← inferType x
+      if ← isProp t then
+        ws := ws ++ "of" :: (← exprWords t)
+    -- (at most 12 words)
+    let ws' := (ws.filter (· != "")).take 12
+    return if ws'.isEmpty then "unnamed" else "_".intercalate ws'
+
+/-- A name for a statement that is not taken: `c`, else `c'`, `c''`, ...; and if `c`
+is a constant with the same statement, it. -/
+def freshName (c : String) (ty : Expr) : MetaM (String × Option Name) := do
+  let env ← getEnv
+  let mut c' := c
+  let mut same := none
+  for _ in [0:10] do
+    let n := c'.toName
+    match env.find? n with
+    | none => break
+    | some ci =>
+      -- (the statement an instance of the constant's: its conclusion, with its
+      -- arguments as metavariables, unifies with the statement's)
+      if same.isNone && !(ci matches .defnInfo _) then
+        let ok ← try forallTelescope ty fun _ concl => withNewMCtxDepth do
+            let (_, _, t') ← forallMetaTelescopeReducing (← inferType (← mkConstWithFreshMVarLevels n))
+            isDefEq t' concl
+          catch _ => pure false
+        if ok then same := some n
+      c' := c' ++ "'"
+  return (c', same)
+
 /-- A reading that Lean accepts: its declaration as source, and what makes it unique. -/
 structure Result where
   src : String
   key : Expr
+  /-- an existing constant with the same statement -/
+  same : Option Name := none
 
 /-- The reading `j` as a Lean declaration, if it elaborates. -/
-def formalizeJmt (ctx : Ctx) (j : Jmt) (name : String) : TermElabM (List (Except String Result)) :=
+def formalizeJmt (ctx : Ctx) (j : Jmt) (name : Option String) : TermElabM (List (Except String Result)) :=
   ((jmtSrc j).run ctx).mapM fun
   | .error e => return .error e
   | .ok (tySrc, dfnSrc, nbinders) => do
@@ -494,7 +626,14 @@ def formalizeJmt (ctx : Ctx) (j : Jmt) (name : String) : TermElabM (List (Except
       match dfnSrc with
       | none =>
         unless ← isProp ty do return .error s!"not a proposition: {tySrc}"
-        return .ok { src := s!"theorem {name}{bs} : {concl} := by\n  sorry", key := ty }
+        -- the name given, else made from the statement (informalize.names), else unnamed
+        let (name, same) ← match name with
+          | some n => pure (n, none)
+          | none =>
+            if informalize.names.get (← getOptions) then do
+              freshName (← statementName nbinders ty) ty
+            else pure ("unnamed", none)
+        return .ok { src := s!"theorem {name}{bs} : {concl} := by\n  sorry", key := ty, same }
       | some d =>
         -- the definiens as a λ over the binders, against the type
         let (bnds, _) := binders j.type
@@ -505,6 +644,7 @@ def formalizeJmt (ctx : Ctx) (j : Jmt) (name : String) : TermElabM (List (Except
         | .error e => return .error e
         | .ok body =>
           let b ← printBody nbinders body
+          let name := name.getD "unnamed"
           return .ok { src := s!"def {name}{bs} : {concl} :=\n  {b}", key := mkApp ty body }
 
 end Formalize
@@ -513,7 +653,9 @@ open ProofWidgets in
 /-- `#formalize "text"`: the Lean statements of a text (a theorem, a definition) parsed
 by a RunInformath server, as "Try this" suggestions that replace the command. A raw
 string, `r"..."`, keeps LaTeX's backslashes single. `#formalize name "text"` names the
-theorem (by default the label of the text, else `unnamed`). -/
+theorem (by default the label of the text, else a name made from the statement as
+Mathlib's names are, `eq_one_or_eq_of_prime_of_dvd`, if `informalize.names`, else
+`unnamed`). -/
 elab "#formalize " id?:(ident)? text:str : command => do
   let opts ← getOptions
   let env ← getEnv
@@ -535,12 +677,13 @@ elab "#formalize " id?:(ident)? text:str : command => do
     match Formalize.parseJmt p with
     | .error e => failures := failures.push (p, s!"the Dedukti cannot be read: {e}")
     | .ok j =>
-      let name := match id? with
-        | some i => i.getId.toString
-        | none => if j.name == "noLabel" then "unnamed" else j.name
-      let name := if j.dfn.isSome && id?.isNone then
-          (Informalize.leanName env j.name).map toString |>.getD j.name
-        else name
+      -- the name of the command, else the label of the text, else (none) one made
+      -- from the statement; a definition is named by what it defines
+      let name : Option String := match id? with
+        | some i => some i.getId.toString
+        | none =>
+          if j.dfn.isSome then some ((Informalize.leanName env j.name).map toString |>.getD j.name)
+          else if j.name == "noLabel" then none else some j.name
       for r in ← liftTermElabM (Formalize.formalizeJmt ctx j name) do
         match r with
         | .ok r =>
@@ -570,6 +713,10 @@ elab "#formalize " id?:(ident)? text:str : command => do
   liftCoreM <| Lean.Meta.Tactic.TryThis.addSuggestions stx suggestions
     (header := s!"{if results.size == 1 then "A Lean statement" else s!"{results.size} Lean statements (ambiguous: choose one)"} \
       from the {parses.length} reading{if parses.length == 1 then "" else "s"} of the text:")
+  for r in ranked do
+    if let some n := r.same then
+      logInfo m!"{.ofConstName n} is already in the environment, with a statement that this one is \
+        an instance of (as far as unification tells): the theorem may be there already"
   unless failures.isEmpty do
     logInfo m!"The translations that Lean does not accept ({failures.size}; a reading has several \
       when a constant has several templates in formalize.tsv), by the reason:\n{why}"

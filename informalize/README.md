@@ -208,14 +208,22 @@ import Formalize      -- (Formalize imports Informalize)
 
 #formalize r"Let $p, m \in \mathbb{N}$ such that $p$ is prime and $m$ divides $p$. Then $m = 1$ or $m = p$."
 -- 2 Lean statements (ambiguous: choose one) from the 36 readings of the text:
---   theorem unnamed (p m : ℕ) (h₁ : Nat.Prime p) (h₂ : m ∣ p) : m = 1 ∨ m = p := by sorry
---   theorem unnamed (p m : ℕ) (h₁ : Prime p) (h₂ : m ∣ p) : m = 1 ∨ m = p := by sorry
+--   theorem eq_one_or_eq_of_prime_of_dvd (p m : ℕ) (h₁ : Nat.Prime p) (h₂ : m ∣ p) : m = 1 ∨ m = p := by sorry
+--   theorem eq_one_or_eq_of_prime_of_dvd (p m : ℕ) (h₁ : Prime p) (h₂ : m ∣ p) : m = 1 ∨ m = p := by sorry
 ```
 
 - A raw string, `r"..."`, keeps LaTeX's backslashes single. The text can be on several
   lines; it is sent as one.
-- `#formalize name "text"` names the theorem or definition; by default a theorem is
-  `unnamed` and a definition is named by what it defines.
+- `#formalize name "text"` names the theorem or definition. Without a name, a theorem
+  gets the label of the text if it has one, else a name made from its statement as
+  Mathlib's names are (conclusion first, then `_of_` and each hypothesis; operations
+  and relations by their names, predicates in lower camel case, variables left out):
+  `eq_one_or_eq_of_prime_of_dvd`, `inter_subset`, `isSquare'_pow_two_of_isSquare'`,
+  and `a + b = b + a` is `add_comm`. A name that is taken gets primes; if the constant
+  that has it states something that the statement is an instance of (by unification),
+  this is said, as the theorem may be there already (`add_comm`).
+  `set_option informalize.names false` gives `unnamed` instead.
+  A definition is named by what it defines.
 - The parse starts from judgements (Jmt): a theorem ("Let ... Then ..."), a definition
   ("We say that $n$ is even if ..."). Parts of statements (Prop, Exp, Kind) are a later
   step.
@@ -262,7 +270,8 @@ Options:
 | `informalize.flags` | `-bullet-lists` (any flags of RunInformath) |
 | `informalize.entries` | none: a `.dkgf` file of entries of your own (`informal` does this in Lean) |
 | `informalize.check` | `true`: `informal` asks the server whether the grammar parses the entry |
-| `informalize.dir` | `.`: the directory of this project (mapping, binders, tables) |
+| `informalize.dir` | `.`: the directory of this project (mapping, binders, tables, formalize.tsv) |
+| `informalize.names` | `true`: `#formalize` names a theorem by its statement (else `unnamed`) |
 
 Without a server: `no answer from http://localhost:8080 (curl: 7); is RunInformath -server running?`
 
