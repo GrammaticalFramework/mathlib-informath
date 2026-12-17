@@ -177,6 +177,10 @@ and free, else a fresh one. -/
 def freshName (n : Name) (prop : Bool) (sort : Bool := false) : M String := do
   let raw := (n.eraseMacroScopes.toString (escape := false))
   -- the name the user gave, in ASCII, except a type's, which gets a Latin capital (below)
+  -- (without the underscore of Lean's names of variables that a pattern leaves
+  -- unused, _a₁, which a proof may still use; not _ itself)
+  let raw := if raw.length > 1 && raw.startsWith "_" && !(raw.drop 1).toString.startsWith "_"
+    then (raw.drop 1).toString else raw
   let base0 := if sort then raw else asciiName raw
   let ok := !base0.isEmpty && base0.all (fun c => c.isAlphanum || c == '_' || c == '\'') &&
     !(base0.toList.head?.map Char.isDigit |>.getD false) && !n.hasMacroScopes

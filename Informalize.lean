@@ -228,6 +228,8 @@ def ask (dk hide : String) (opts : Options) (proofFlags : String := "") (baseTex
   let lines := out.stdout.splitOn "\n"
   let code := strip lines.getLast!
   let body := "\n".intercalate lines.dropLast
+  if code == "413" then
+    throw <| IO.userError s!"the request is too large for the server (its -max-input, default 1000000 characters)"
   if code != "200" then
     let hint := if (body.splitOn "not in the symbol table menu").length > 1 then
       "\nStart the server with this project's tables in its menu: RunInformath -server \
@@ -735,6 +737,9 @@ elab "#informalize" ids:(ppSpace ident)* : command => do
   if names.isEmpty then
     throwError "no declarations to informalize"
   let (dk, hide, deps, declsJson) ← liftCoreM <| Informalize.exportDeclsJson names
+  if (dk.splitOn "//LEAN:").length ≤ 1 then
+    throwError "nothing to informalize: the export leaves out instances and the declarations \
+      that Lean generates (sizeOf_spec, congr_simp, ...)"
   if (dk.splitOn "NOT EXPORTED").length > 1 then
     logWarning m!"some declarations could not be exported to Dedukti:\n{dk}"
   let dkFull := dk
@@ -791,7 +796,9 @@ elab "#informalize" ids:(ppSpace ident)* : command => do
   let noProof (l : String) : String :=
     if (env.find? l.toName).any (fun ci => (ci.value? (allowOpaque := true)).any (·.hasSorry))
     then "no proof text: the proof has a sorry"
-    else "no proof text: the proof is neither a term nor tactics that can be read, e.g. by pattern matching"
+    else if (env.getProjectionFnInfo? l.toName).isSome
+    then "no proof: a field of a structure, which its instances prove"
+    else "no proof text: the proof is a term that the export cannot translate, or by pattern matching"
   let proofText (l : String) : String := match proofs.get? l with
     | some (.ok rows) => "\nProof.\n" ++ "\n".intercalate (rows.map fun (n, k, t, j) =>
         s!"{"".pushn ' ' (2 * k)}{n} {Informalize.expand ms 5 t}{if j.isEmpty then "" else s!"   [{Informalize.justificationMd env j}]"}")
