@@ -158,8 +158,8 @@ the declarations of the file being edited work as well as Mathlib's.
 
 ## Proofs: `informalize.proofs`
 
-With `set_option informalize.proofs true`, a theorem whose proof is a term is
-followed by its proof text, as on the index pages: numbered lines, indented by
+With `set_option informalize.proofs true`, a theorem is followed by the proof
+text of its proof, whether a term or tactics, as on the index pages: numbered lines, indented by
 the assumptions open at them, each with the rule or lemma it applies and the
 lines it applies it to.
 
@@ -178,12 +178,41 @@ set_option informalize.proofs true
 -- 8. a < c.   [lt_of_le_not_ge 3, 7]
 ```
 
-The proof term is exported with the statement, and the base of the proof text,
+A proof term is exported with the statement, and the base of its proof text,
 which the server gets in the request (the field `basetext` of `/run`), is
 natural deduction (`nd.dk`), the statements of the lemmas that the proof uses
-and those of the declarations themselves. A proof by tactics (`by ...`) is not
-shown yet: such a theorem gets the note "no proof text". The server must be
-RunInformath of 17 December 2026 or later (`-proof-text -json` and `basetext`).
+and those of the declarations themselves.
+
+A tactic proof (`by ...`) is not in the environment, only the term it makes, and
+the editor does not keep the info trees of earlier commands; so the declaration
+is elaborated again, as `lake exe export --tactics` does for a whole module, but
+alone: its source file (the file being edited, or that of the imported module,
+next to its `.olean`) is parsed up to it, and only the commands that make its
+scope are elaborated (`namespace`, `section`, `open`, `variable`, local
+notations, ...). The steps, with their goals in Dedukti, go to the server
+(format `leantactics`), which makes them proof units as `-from-formalism=lean`
+does and puts them into words:
+
+```lean
+theorem my_cases (n : ℕ) : n = 0 ∨ 0 < n := by
+  rcases n with _ | m
+  · left; rfl
+  · right
+    exact Nat.succ_pos m
+#informalize my_cases
+-- my_cases. Let n ∈ ℕ. Then n = 0 or 0 < n.
+-- Proof.
+-- 1. We reason by cases:   [rcases n with _ | m]
+-- 2. 0 = 0 or 0 < 0.   [left ;; rfl]
+--   3. Let m ∈ ℕ.
+--   4. m + 1 = 0 or 0 < m + 1.   [right ;; exact Nat.succ_pos m]
+```
+
+An unfinished proof shows its steps up to the `sorry`. An additive twin made by
+`to_additive` gets the steps of its original, translated. A proof by pattern
+matching (`| 0, h => ...`) is neither, and gets the note "no proof text".
+A theorem of Mathlib takes 1-3 seconds. The server must be RunInformath of
+17 December 2026 or later (`-proof-text -json`, `basetext` and `leantactics`).
 
 ## Entries in Lean: `informal`
 
@@ -301,7 +330,7 @@ Options:
 | `informalize.check` | `true`: `informal` asks the server whether the grammar parses the entry |
 | `informalize.dir` | `.`: the directory of this project (mapping, binders, tables, formalize.tsv) |
 | `informalize.names` | `true`: `#formalize` names a theorem by its statement (else `unnamed`) |
-| `informalize.proofs` | `false`: the proof texts of the theorems proved by terms |
+| `informalize.proofs` | `false`: the proof texts of the theorems (terms and tactics) |
 
 Without a server: `no answer from http://localhost:8080 (curl: 7); is RunInformath -server running?`
 
@@ -314,7 +343,5 @@ plain text with the LaTeX as it is.
 - The declaration under the cursor, by a code action or a hover, instead of a command.
 - `#formalize` of parts of statements: a proposition, a term or a type, as a term
   elaborated in the local context, against the expected type.
-- The proof texts of tactic proofs: the steps are in the editor's info trees, and
-  the work of `tactic-units.py` (which does them for the index) must move into Lean
-  or the server.
+- Proofs by pattern matching, by their equations as for definitions.
 - A Lake dependency for other projects (`require` of this package).

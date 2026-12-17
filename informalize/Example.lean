@@ -62,6 +62,11 @@ def Cube (n : ℕ) : Prop := ∃ m, m * m * m = n
 theorem cube_eight : Cube 8 := ⟨2, rfl⟩
 #informalize cube_eight
 
--- proofs: the proof texts of the theorems proved by terms
+-- proofs: the proof texts of the theorems, by terms and by tactics
+theorem my_cases (n : ℕ) : n = 0 ∨ 0 < n := by
+  rcases n with _ | m
+  · left; rfl
+  · right
+    exact Nat.succ_pos m
 set_option informalize.proofs true in
-#informalize lt_of_lt_of_le Set.Subset.trans four_isSquare
+#informalize lt_of_lt_of_le Set.Subset.trans four_isSquare my_cases mul_inv_cancel
