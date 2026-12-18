@@ -189,7 +189,12 @@ def freshName (n : Name) (prop : Bool) (sort : Bool := false) : M String := do
   let latin := match raw with
     | "α" => "X" | "β" => "Y" | "γ" => "Z" | "δ" => "W" | "ι" => "I" | "κ" => "J"
     | "σ" => "S" | "τ" => "T" | "ω" => "U" | _ => "X"
-  let base := if ok then base0 else if prop then "h" else if sort && !n.hasMacroScopes then latin else "x"
+  -- (an unnamed instance argument, inst✝, is D: not x, which would make the
+  -- user's own x into x1 in the statement but not in the proof's goals; D is
+  -- no variable's name in the modules of the index. It is seen where the
+  -- statement keeps the instance, "Let D be a join semilattice structure on X")
+  let base := if ok then base0 else if prop then "h" else if sort && !n.hasMacroScopes then latin
+    else if n.hasMacroScopes && base0 == "inst" then "D" else "x"
   let st ← get
   -- a name that is a constant of Informath's base (sigma, the sum Σ; pi, π)
   -- or a keyword of Dedukti (a field named injective) is quoted, {|sigma|},
