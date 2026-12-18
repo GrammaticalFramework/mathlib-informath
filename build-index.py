@@ -5,9 +5,12 @@ LaTeX formula, with the proof texts of the theorems in English and French.
 build-html.py makes the pages from it.
 
     lake exe export $(grep -v '^#' modules.txt)   # -> out/<Module>.dk, .json, -deps.dk
-    python3 build-index.py                        # -> index.json
-    python3 build-index.py --reuse-slow           # the same, German taken from index.json
-                                                  # where the declaration's Dedukti is unchanged
+    python3 build-index.py                        # -> index.json, in English, French and Czech
+    LANGUAGES=Eng,Fre,Cze,Ger python3 build-index.py   # the same with German (as the pages
+                                                  # have it; about 15 minutes)
+    python3 build-index.py --reuse-slow           # the slow languages taken from index.json where
+                                                  # the Dedukti is unchanged: none since German is
+                                                  # read by the C runtime, so it does not keep German
     python3 build-html.py                         # -> mathlib-informath.html, pages/*.html
 
 RunInformath loads its grammar of English and French (share/InformathFull.pgf)
