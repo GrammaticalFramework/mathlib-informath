@@ -446,3 +446,12 @@ back by hand:
     cat out/*-deps.dk out/*.dk > /tmp/base.dk
     RunInformath -base=/tmp/base.dk mathlib.dkgf
     RunInformath -add-symboltables=mathlib.dkgf out/Mathlib.Data.Nat.Prime.Defs.dk
+
+## License
+
+[BSD 3-Clause](LICENSE), except for third-party material, which keeps its own
+license. In particular, the statements, proofs and other Lean code quoted from
+[Mathlib](https://github.com/leanprover-community/mathlib4), and the files copied
+from it to `examples/100theorems/exporter/MathlibNewer`, are under
+[Apache 2.0](examples/100theorems/exporter/MathlibNewer/LICENSE), and the code
+from other repositories in `examples` is under the licenses of those repositories.
