@@ -19,7 +19,8 @@ import Informalize
 
 In the infoview the readings are rendered (Markdown with MathJax, as the
 infoview shows them); on the command line, and where widgets are not shown,
-they are plain text with LaTeX. A theorem is read as its statement only.
+they are plain text with LaTeX. A theorem is read as its statement, and with
+`set_option informalize.proofs true` its proof as well (see "Proofs" below).
 
 A prototype (`../Informalize.lean`). The examples are in `Example.lean`; to set
 it up, see "Getting started from scratch" below.
@@ -122,14 +123,20 @@ installed with Homebrew, otherwise `elan self update`; then restart VS Code.
 
 **Later on,** only the server (step 5) and VS Code (step 6) are needed. Steps 2
 and 4 are to be repeated when `lean-toolchain` or the Mathlib commit above
-changes, step 4 also when `Informalize.lean` or `Export.lean` does.
+changes, step 4 also when `Informalize.lean`, `Formalize.lean` or `Export.lean`
+does (it builds all three), and then "Restart File" in VS Code. When Informath
+changes (`git pull` in `informath`): step 3 (`stack install`) and a restart of
+the server (step 5). The proof texts also use Informath's Python scripts
+(`scripts/lean/`, `scripts/proof_units.py`), which the server reads from
+`INFORMATH_ROOT` at each request, so a pull is enough for them.
 
 ## How it works
 
 1. The declaration is taken from Lean's environment, where the editor has already
    elaborated it, and translated to Informath's Dedukti by `Export.lean`'s
    own `exportDecls`, the code of `lake exe export`, for this one declaration. This takes
-   milliseconds; nothing is elaborated again.
+   milliseconds; nothing is elaborated again (except for the proof texts of tactic
+   proofs, see "Proofs").
 2. The Dedukti and the `#HIDE` lines of the export are sent with `curl` to a
    running `RunInformath -server`, with this project's symbol tables, as
    `build-index.py` reads them.
@@ -231,7 +238,12 @@ and in each case `exact t`, the tactics of `by ...`, or `calc`:
 A recursive call is to the theorem itself, as a lemma. The ones with
 `termination_by`, `decreasing_by` or `where` get the note "no proof text".
 A theorem of Mathlib takes 1-3 seconds. The server must be RunInformath of
-17 December 2026 or later (`-proof-text -json`, `basetext` and `leantactics`).
+17 December 2026 or later (`-proof-text -json`, `basetext` and `leantactics`),
+with Informath's scripts of 18 December or later in its `INFORMATH_ROOT` (two
+unnamed variables of one case, `| _ + 1, _ + 1`, as n' and n'', not both n').
+For debugging, the environment variable `INFORMALIZE_STEPS=<file>` (of the
+editor or of `lake env lean`) makes the request of the tactic steps be written to
+that file.
 
 ## Entries in Lean: `informal`
 
