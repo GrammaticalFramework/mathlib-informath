@@ -318,34 +318,8 @@ def proofTexts (dk deps hide : String) (env : Environment) (opts : Options) :
   let body ← ask dk hide opts proofFlags base
   return proofLines body
 
-/-! ## Tactic proofs: their steps, from the declaration elaborated again
-
-A tactic proof is not in the environment, only the term it makes. Its steps are
-in the info trees of its elaboration, which the editor does not keep for later
-commands; so the declaration is elaborated again, as `lake exe export --tactics`
-does for a whole module, but alone: its source file (that of the module, found
-next to its .olean, or the file being edited) is parsed up to it, and only the
-commands that make its scope are elaborated (namespace, section, end, open,
-variable, universe, set_option, include, omit, and the local notations and
-attributes), from the top scope. The declaration itself is elaborated under
-another name, without its attributes (`to_additive` would make a twin), with
-info trees and without asynchronous proofs; all of it in a state that is
-restored afterwards. The steps are written as Export.lean's `elaborate` writes
-them, for the server, whose `leantactics` input makes them proof units as
-`-from-formalism=lean` does (Informath's scripts/lean/lean-tactic-units.py). -/
-
-/-- Whether a command makes the scope of the declarations after it. -/
-def scopeCommand (cmd : Syntax) : Bool :=
-  let k := cmd.getKind
-  [``Lean.Parser.Command.namespace, ``Lean.Parser.Command.section, ``Lean.Parser.Command.end,
-   ``Lean.Parser.Command.open, ``Lean.Parser.Command.variable, ``Lean.Parser.Command.universe,
-   ``Lean.Parser.Command.set_option, ``Lean.Parser.Command.include, ``Lean.Parser.Command.omit].contains k ||
-  -- local notations, macros and attributes (attribute [local instance] f); not the
-  -- scoped ones, which `namespace` and `open` bring from the environment (again,
-  -- they would make their notations ambiguous)
-  ([``Lean.Parser.Command.notation, ``Lean.Parser.Command.mixfix, ``Lean.Parser.Command.attribute,
-    ``Lean.Parser.Command.macro_rules, ``Lean.Parser.Command.macro, ``Lean.Parser.Command.syntax].contains k &&
-   (cmd.find? fun s => s.isAtom && s.getAtomVal == "local").isSome)
+/-! ## Tactic proofs: their steps, from the declaration elaborated again (Export's
+`reelaborate`, as the server's `leantactics` input wants them) -/
 
 /-- How many times `to_additive` translates the original of `n` to make it: 0 for a
 declaration of its own, 1 for an additive twin, 2 for the twin of a twin. -/
@@ -363,178 +337,18 @@ def twinDepth (env : Environment) (n : Name) : Nat := Id.run do
     | none => break
   return k
 
-/-- The declaration command renamed (its declId gets `_informalize`) and without
-its attributes. -/
-def prepareDecl (cmd : Syntax) : Syntax :=
-  Id.run <| cmd.replaceM fun s => pure <|
-    if s.isOfKind ``Lean.Parser.Command.declId then
-      some (s.setArg 0 (mkIdentFrom s[0] (s[0].getId.appendAfter "_informalize")))
-    else if s.isOfKind ``Lean.Parser.Command.declModifiers then
-      some (s.setArg 1 mkNullNode)
-    else none
-
-/-- The names for `intro` of the `k` arguments that the equations of `n` match:
-the binders of its type after those of its value's other arguments, the
-unnamed ones (and hypotheses named `a` by Lean) as h, h', ... and x, x', ... -/
-def matchedNames (n : Name) (k : Nat) : MetaM (Option (Array String)) := do
-  let .thmInfo ti ← getConstInfo n | return none
-  Meta.lambdaTelescope ti.value fun xs _ => do
-    if xs.size < k then return none
-    Meta.forallBoundedTelescope ti.type xs.size fun ys _ => do
-      if ys.size < xs.size then return none
-      let start := xs.size - k
-      let mut used : Std.HashSet String := {}
-      for y in ys[0:start] do
-        used := used.insert (← y.fvarId!.getUserName).eraseMacroScopes.toString
-      let mut out := #[]
-      for y in ys[start:] do
-        let u ← y.fvarId!.getUserName
-        let isProp ← Meta.isProp (← Meta.inferType y)
-        let base :=
-          if !u.hasMacroScopes && !u.isAnonymous && !(isProp && u == `a) && u.isAtomic then
-            u.toString
-          else if isProp then "h" else "x"
-        let mut s := base
-        while used.contains s do s := s ++ "'"
-        used := used.insert s
-        out := out.push s
-      return some out
-
-/-- Whether the source of `n` is by equations (`| pats => t` alternatives): a line
-that starts with `|` before its `:=`, if any (a `:=` inside them is not the
-definiens, which Export's `termDefiniens` takes it for). -/
-def byEquations (n : Name) : CoreM Bool := do
-  let some r ← findDeclarationRanges? n | return false
-  let (_, src) ← sourceLines n
-  let lines := (src.extract (r.selectionRange.pos.line - 1) r.range.endPos.line).toList
-  let text := "\n".intercalate lines
-  let before := match afterAssign 0 text.toList with
-    | some rest => text.toList.take (text.length - rest.length)
-    | none => text.toList
-  return ((String.ofList before).splitOn "\n").drop 1 |>.any fun l => (strip l).startsWith "| "
-
-/-- A declaration by equations (`| pats => t` alternatives, without `termination_by`
-or `where`) written as a tactic proof, `intro` and `match` with `exact t` in each
-case, which the tactic steps of the proof text can show; none for others. -/
-def eqnsAsTactics (n : Name) (cmd : Syntax) (text : String) (fileMap : FileMap) (apart := false) :
-    MetaM (Option String) := do
-  let some dv := cmd.find? (·.isOfKind ``Lean.Parser.Command.declValEqns) | return none
-  let mw := dv[0]
-  if mw[1].getPos?.isSome || mw[2].getPos?.isSome then return none
-  let alts := mw[0][0].getArgs
-  let some alt0 := alts[0]? | return none
-  let some grp := alt0[1].getSepArgs[0]? | return none
-  let k := grp.getSepArgs.size
-  let some names ← matchedNames n k | return none
-  let some a := cmd.getPos? | return none
-  let some b := dv.getPos? | return none
-  let head := (String.Pos.Raw.extract text a b).trimAsciiEnd.toString
-  let mut out := s!"{head} := by\n  intro {" ".intercalate names.toList}\n  match {", ".intercalate names.toList} with\n"
-  for alt in alts do
-    let rhs := alt[3]
-    let some p := alt.getPos? | return none
-    let some q := rhs.getPos? | return none
-    let pats := " ".intercalate ((strip (String.Pos.Raw.extract text p q)).splitToList Char.isWhitespace |>.filter (· ≠ ""))
-    out := out ++ s!"  {pats}\n"
-    -- `by tacs`: the tactics themselves; `calc`: the tactic calc; others: exact t
-    let (body, pre) :=
-      if rhs.isOfKind ``Lean.Parser.Term.byTactic then (rhs[1], "")
-      else if rhs.isOfKind ``Lean.calc then (rhs, "")
-      else (rhs, "exact ")
-    let some q := body.getPos? | return none
-    let some r := body.getTailPos? | return none
-    let lines := (String.Pos.Raw.extract text q r).splitOn "\n"
-    let col := 4 + pre.length
-    if lines.length == 1 then
-      out := out ++ s!"    {pre}{lines.head!}\n"
-    else
-      let indent := fun (l : String) => (l.toList.takeWhile (· == ' ')).length
-      let c0 := (fileMap.toPosition q).column
-      let rest := lines.tail!
-      let m := rest.foldl (fun m l => if (strip l).isEmpty then m else min m (indent l)) c0
-      -- after `exact `, the other lines where they were relative to the first one
-      -- if they can stay right of `exact`, else at column 6 or more; with `apart`,
-      -- the term on the next line (tactics: at column 4, as they were)
-      let sameLine := pre.isEmpty || !apart
-      -- (a calc with its steps to the left of its first line: they go to column 6)
-      let shift := fun (c : Nat) => if sameLine && m + col ≥ c0 + 6 then c + col - c0 else c + 6 - m
-      out := out ++ (if sameLine then "    " ++ pre else "    exact\n" ++ "".pushn ' ' (shift c0)) ++ lines.head! ++ "\n"
-      for l in rest do
-        out := out ++ (if (strip l).isEmpty then "" else "".pushn ' ' (shift (indent l)) ++ (l.drop (indent l)).toString) ++ "\n"
-  return some out
-
 /-- The steps of the tactic proof of `n` as JSON (as in <mod>-tactics.json), by
-elaborating its declaration again; none if its source cannot be found or it
-has no tactic steps. A proof by equations is elaborated as the tactic proof
-of `eqnsAsTactics`. -/
+elaborating its declaration again (Export's `reelaborate`); none if its source
+cannot be found or it has no tactic steps. -/
 def tacticStepsOf (n : Name) (mapping : Std.HashMap Name String) (keepAll binders : Std.HashSet Name) :
     CommandElabM (Array String) := do
-  let env ← getEnv
-  let some ranges ← liftCoreM (findDeclarationRanges? n) | return #[]
   let (mod, lines) ← liftCoreM (sourceLines n)
   if lines.isEmpty then return #[]
-  let text := "\n".intercalate lines.toList
-  let inputCtx := Parser.mkInputContext text s!"<{mod}>"
-  let fileMap := inputCtx.fileMap
-  let declPos := (fileMap.ofPosition ranges.range.pos).byteIdx
-  let k := twinDepth env n
-  let saved ← get
+  let some (steps, text, fileMap) ← reelaborate n ("\n".intercalate lines.toList) s!"<{mod}>" | return #[]
+  let k := twinDepth (← getEnv) n
   let mut out := #[]
-  try
-    let (_, pst, _) ← Parser.parseHeader inputCtx
-    modify fun st => { st with scopes := [{ header := "", opts := ({} : Options).setBool `Elab.async false }] }
-    let mut mps := pst
-    let mut found : Option Syntax := none
-    for _ in [0:1000000] do
-      let scope ← getScope
-      let env' ← getEnv
-      let pmctx : Parser.ParserModuleContext :=
-        { env := env', options := scope.opts, currNamespace := scope.currNamespace, openDecls := scope.openDecls }
-      let (cmd, mps', _) := Parser.parseCommand inputCtx pmctx mps {}
-      if mps'.pos.byteIdx ≤ mps.pos.byteIdx then break
-      mps := mps'
-      if cmd.isOfKind ``Lean.Parser.Command.eoi then break
-      let a := (cmd.getPos?.map (·.byteIdx)).getD 0
-      let b := (cmd.getTailPos?.map (·.byteIdx)).getD 0
-      if a ≤ declPos && declPos ≤ b then
-        found := some cmd
-        break
-      if scopeCommand cmd then
-        withReader ({ · with fileMap }) (elabCommand cmd)
-    let some cmd := found | return #[]
-    -- a proof by equations: its tactic version, parsed in the same scope
-    let scope ← getScope
-    let pmctx : Parser.ParserModuleContext :=
-      { env := ← getEnv, options := scope.opts, currNamespace := scope.currNamespace, openDecls := scope.openDecls }
-    -- (the first layout that parses)
-    let mut alt : Option (Syntax × String × FileMap) := none
-    for apart in [false, true] do
-      if alt.isNone then
-        if let some t ← liftTermElabM (eqnsAsTactics n cmd text fileMap apart) then
-          let ictx := Parser.mkInputContext t s!"<{mod}>"
-          let (c, _, log) := Parser.parseCommand ictx pmctx {} {}
-          if !log.hasErrors then alt := some (c, t, ictx.fileMap)
-    let (cmd, text, fileMap) := alt.getD (cmd, text, fileMap)
-    modify fun st => { st with infoState := { enabled := true }, messages := {} }
-    withReader ({ · with fileMap }) (elabCommand (prepareDecl cmd))
-    let trees := (← get).infoState.trees
-    for t in trees do
-      let ((), steps) ← liftM ((tacticSteps none false t).run #[] : IO _)
-      for (ci, ti) in steps do
-        let some pos := ti.stx.getPos? (canonicalOnly := true) | continue
-        let endPos := (ti.stx.getTailPos? (canonicalOnly := true)).getD pos
-        let p := fileMap.toPosition pos
-        let e := fileMap.toPosition endPos
-        let tac := String.Pos.Raw.extract text pos endPos
-        let before ← match ti.goalsBefore with
-          | g :: _ => goalJson ci ti.mctxBefore g mapping keepAll binders k
-          | [] => pure "null"
-        let mut after := #[]
-        for g in ti.goalsAfter do
-          after := after.push (← goalJson ci ti.mctxAfter g mapping keepAll binders k)
-        out := out.push s!"\{\"line\": {p.line}, \"col\": {p.column}, \"endLine\": {e.line}, \"decl\": {jsonStr n.toString}, \"kind\": {jsonStr ti.stx.getKind.toString}, \"nBefore\": {ti.goalsBefore.length}, \"tactic\": {jsonStr tac}, \"before\": {before}, \"after\": [{", ".intercalate after.toList}]}"
-  finally
-    set saved
+  for (ci, ti) in steps do
+    if let some j ← stepJson ci ti text fileMap n k mapping keepAll binders then out := out.push j
   return out
 
 /-- The proof texts of the tactic proofs of the theorems `ns`, by the server's
@@ -886,10 +700,7 @@ elab "#informalize" ids:(ppSpace ident)* : command => do
     if !informalize.proofs.get opts then pure {} else
       try
         -- (not the proofs with a sorry, which the server cannot read)
-        -- (nor those by equations, which go the tactic way)
-        let eqns ← names.filterM fun n => liftCoreM (Informalize.byEquations n)
-        let dkProofs := Informalize.statementsOnly env dkFull fun ci =>
-          (ci.value? (allowOpaque := true)).any (·.hasSorry) || eqns.contains ci.name
+        let dkProofs := Informalize.statementsOnly env dkFull fun ci => (ci.value? (allowOpaque := true)).any (·.hasSorry)
         let ps ← Informalize.proofTexts dkProofs deps hide env opts
         let labelOf := fun (d : String) => (lean.get? d).map toString |>.getD d
         let byTerms := ps.map (labelOf ·.1)

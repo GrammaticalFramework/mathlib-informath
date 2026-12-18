@@ -1099,6 +1099,17 @@ def termDefiniens (src : Array String) (r : DeclarationRanges) : Bool :=
     | [] => false
     | _ => true
 
+/-- Whether the source is by equations (`| pats => t` alternatives): a line that
+starts with `|` before the first `:=`, if any. A `:=` inside the alternatives
+(`have h := ...`) is then not a definiens, which `termDefiniens` takes it for. -/
+def byEquationsSource (src : Array String) (r : DeclarationRanges) : Bool :=
+  let lines := (src.extract (r.selectionRange.pos.line - 1) r.range.endPos.line).toList
+  let text := "\n".intercalate lines
+  let before := match afterAssign 0 text.toList with
+    | some rest => text.toList.take (text.length - rest.length)
+    | none => text.toList
+  ((String.ofList before).splitOn "\n").drop 1 |>.any fun l => (strip l).startsWith "| "
+
 /-- A class is declared as a predicate: its instance arguments are exported
 as hypotheses Proof (C α), "Let α be a commutative monoid". -/
 def asPredicate (env : Environment) (n : Name) (s : String) : String :=
@@ -1258,7 +1269,9 @@ def exportDecls (env : Environment) (mapping : Std.HashMap Name String)
     let isThm0 := ci matches .thmInfo _
     let usedInstances ← match ci.value? (allowOpaque := true) with
       | some v => do
-        if !(termDefiniens src (lineOf.getD (original 3 n) (lineOf.get! n)) && !isClass env n) then pure {} else
+        let r0 := lineOf.getD (original 3 n) (lineOf.get! n)
+        -- (a theorem by equations is a tactic proof: `--tactics` elaborates it as one)
+        if !(termDefiniens src r0 && !(isThm0 && byEquationsSource src r0) && !isClass env n) then pure {} else
         let r ← (((value ci.type v).run {mapping, binders, keepAll, proofMode := isThm0, keepImplicit := true}).run' {} {}).toIO ctx st |>.toBaseIO
         pure (match r with | .ok ((_, stt), _) => stt.usedInstances | .error _ => {})
       | none => pure {}
@@ -1293,7 +1306,8 @@ def exportDecls (env : Environment) (mapping : Std.HashMap Name String)
       let isThm := ci matches .thmInfo _
       let mut defn := ""
       if let some v := ci.value? (allowOpaque := true) then
-        if termDefiniens src (lineOf.getD orig r) && !isClass env n then
+        if termDefiniens src (lineOf.getD orig r) && !(isThm && byEquationsSource src (lineOf.getD orig r))
+            && !isClass env n then
           let vres ← (((value ci.type v).run {mapping, binders, keepAll, proofMode := isThm, keepImplicit := true, usedInstances}).run' {} {}).toIO ctx st
                      |>.toBaseIO
           if (← IO.getEnv "EXPORT_DEBUG").isSome then
@@ -2186,6 +2200,208 @@ partial def tacticSteps (ctx? : Option ContextInfo) (inSeq : Bool) :
     | _ => cs.forM (tacticSteps ctx? inSeq)
   | .hole _ => pure ()
 
+/-! ## Proofs elaborated again, alone
+
+A tactic proof is not in the environment, only the term it makes. Its steps are
+in the info trees of its elaboration, which the editor does not keep for later
+commands; so `#informalize` (Informalize.lean) elaborates the declaration
+again, as `elaborate` does for a whole module, but alone: its source file is
+parsed up to it, and only the commands that make its scope are elaborated
+(namespace, section, end, open, variable, universe, set_option, include, omit,
+and the local notations and attributes), from the top scope. The declaration
+itself is elaborated under another name, without its attributes (`to_additive`
+would make a twin), with info trees and without asynchronous proofs; all of it
+in a state that is restored afterwards.
+
+A proof by pattern matching (`| 0, h => t`) has no tactic steps; it is
+elaborated again as the tactic proof it amounts to (`eqnsAsTactics`), by
+`#informalize` and, after the module, by `elaborate`. -/
+
+open Lean.Elab Command in
+/-- Whether a command makes the scope of the declarations after it. -/
+def scopeCommand (cmd : Syntax) : Bool :=
+  let k := cmd.getKind
+  [``Lean.Parser.Command.namespace, ``Lean.Parser.Command.section, ``Lean.Parser.Command.end,
+   ``Lean.Parser.Command.open, ``Lean.Parser.Command.variable, ``Lean.Parser.Command.universe,
+   ``Lean.Parser.Command.set_option, ``Lean.Parser.Command.include, ``Lean.Parser.Command.omit].contains k ||
+  -- local notations, macros and attributes (attribute [local instance] f); not the
+  -- scoped ones, which `namespace` and `open` bring from the environment (again,
+  -- they would make their notations ambiguous)
+  ([``Lean.Parser.Command.notation, ``Lean.Parser.Command.mixfix, ``Lean.Parser.Command.attribute,
+    ``Lean.Parser.Command.macro_rules, ``Lean.Parser.Command.macro, ``Lean.Parser.Command.syntax].contains k &&
+   (cmd.find? fun s => s.isAtom && s.getAtomVal == "local").isSome)
+
+/-- The declaration command renamed (its declId gets `_informalize`) and without
+its attributes. -/
+def prepareDecl (cmd : Syntax) : Syntax :=
+  Id.run <| cmd.replaceM fun s => pure <|
+    if s.isOfKind ``Lean.Parser.Command.declId then
+      some (s.setArg 0 (mkIdentFrom s[0] (s[0].getId.appendAfter "_informalize")))
+    else if s.isOfKind ``Lean.Parser.Command.declModifiers then
+      some (s.setArg 1 mkNullNode)
+    else none
+
+/-- The names for `intro` of the `k` arguments that the equations of `n` match:
+the binders of its type after those of its value's other arguments, the
+unnamed ones (and hypotheses named `a` by Lean) as h, h', ... and x, x', ... -/
+def matchedNames (n : Name) (k : Nat) : MetaM (Option (Array String)) := do
+  let .thmInfo ti ← getConstInfo n | return none
+  Meta.lambdaTelescope ti.value fun xs _ => do
+    if xs.size < k then return none
+    Meta.forallBoundedTelescope ti.type xs.size fun ys _ => do
+      if ys.size < xs.size then return none
+      let start := xs.size - k
+      let mut used : Std.HashSet String := {}
+      for y in ys[0:start] do
+        used := used.insert (← y.fvarId!.getUserName).eraseMacroScopes.toString
+      let mut out := #[]
+      for y in ys[start:] do
+        let u ← y.fvarId!.getUserName
+        let isProp ← Meta.isProp (← Meta.inferType y)
+        let base :=
+          if !u.hasMacroScopes && !u.isAnonymous && !(isProp && u == `a) && u.isAtomic then
+            u.toString
+          else if isProp then "h" else "x"
+        let mut s := base
+        while used.contains s do s := s ++ "'"
+        used := used.insert s
+        out := out.push s
+      return some out
+
+/-- A declaration by equations (`| pats => t` alternatives, without `termination_by`
+or `where`) written as a tactic proof, `intro` and `match` with `exact t` in each
+case, which the tactic steps of the proof text can show; none for others. -/
+def eqnsAsTactics (n : Name) (cmd : Syntax) (text : String) (fileMap : FileMap) (apart := false) :
+    MetaM (Option String) := do
+  let some dv := cmd.find? (·.isOfKind ``Lean.Parser.Command.declValEqns) | return none
+  let mw := dv[0]
+  if mw[1].getPos?.isSome || mw[2].getPos?.isSome then return none
+  let alts := mw[0][0].getArgs
+  let some alt0 := alts[0]? | return none
+  let some grp := alt0[1].getSepArgs[0]? | return none
+  let k := grp.getSepArgs.size
+  let some names ← matchedNames n k | return none
+  let some a := cmd.getPos? | return none
+  let some b := dv.getPos? | return none
+  let head := (String.Pos.Raw.extract text a b).trimAsciiEnd.toString
+  let mut out := s!"{head} := by\n  intro {" ".intercalate names.toList}\n  match {", ".intercalate names.toList} with\n"
+  for alt in alts do
+    let rhs := alt[3]
+    let some p := alt.getPos? | return none
+    let some q := rhs.getPos? | return none
+    let pats := " ".intercalate ((strip (String.Pos.Raw.extract text p q)).splitToList Char.isWhitespace |>.filter (· ≠ ""))
+    out := out ++ s!"  {pats}\n"
+    -- `by tacs`: the tactics themselves; `calc`: the tactic calc; others: exact t
+    let (body, pre) :=
+      if rhs.isOfKind ``Lean.Parser.Term.byTactic then (rhs[1], "")
+      else if rhs.isOfKind ``Lean.calc then (rhs, "")
+      else (rhs, "exact ")
+    let some q := body.getPos? | return none
+    let some r := body.getTailPos? | return none
+    let lines := (String.Pos.Raw.extract text q r).splitOn "\n"
+    let col := 4 + pre.length
+    if lines.length == 1 then
+      out := out ++ s!"    {pre}{lines.head!}\n"
+    else
+      let indent := fun (l : String) => (l.toList.takeWhile (· == ' ')).length
+      let c0 := (fileMap.toPosition q).column
+      let rest := lines.tail!
+      let m := rest.foldl (fun m l => if (strip l).isEmpty then m else min m (indent l)) c0
+      -- after `exact `, the other lines where they were relative to the first one
+      -- if they can stay right of `exact`, else at column 6 or more; with `apart`,
+      -- the term on the next line (tactics: at column 4, as they were)
+      let sameLine := pre.isEmpty || !apart
+      -- (a calc with its steps to the left of its first line: they go to column 6)
+      let keep := if pre.isEmpty then m ≥ c0 else m + col ≥ c0 + 6
+      let shift := fun (c : Nat) => if sameLine && keep then c + col - c0 else c + 6 - m
+      out := out ++ (if sameLine then "    " ++ pre else "    exact\n" ++ "".pushn ' ' (shift c0)) ++ lines.head! ++ "\n"
+      for l in rest do
+        out := out ++ (if (strip l).isEmpty then "" else "".pushn ' ' (shift (indent l)) ++ (l.drop (indent l)).toString) ++ "\n"
+  return some out
+
+open Lean.Elab Command in
+/-- The declaration `n` elaborated again, alone: its source `text` (of a file
+named `fileName`) parsed up to it, with only the commands that make its scope
+elaborated, from the top scope; the declaration itself under another name,
+without its attributes, with info trees and without asynchronous proofs; and
+a proof by equations as the tactic proof of `eqnsAsTactics` (with `eqnsOnly`,
+nothing for the others). The steps of its tactic proof, and the text and map
+of the source they are in; all of it in a state that is restored afterwards. -/
+def reelaborate (n : Name) (text fileName : String) (eqnsOnly := false) :
+    CommandElabM (Option (Array (ContextInfo × TacticInfo) × String × FileMap)) := do
+  let some ranges ← liftCoreM (findDeclarationRanges? n) | return none
+  let inputCtx := Parser.mkInputContext text fileName
+  let fileMap := inputCtx.fileMap
+  let declPos := (fileMap.ofPosition ranges.range.pos).byteIdx
+  let saved ← get
+  try
+    let (_, pst, _) ← Parser.parseHeader inputCtx
+    modify fun st => { st with scopes := [{ header := "", opts := ({} : Options).setBool `Elab.async false }] }
+    let mut mps := pst
+    let mut found : Option Syntax := none
+    for _ in [0:1000000] do
+      let scope ← getScope
+      let env' ← getEnv
+      let pmctx : Parser.ParserModuleContext :=
+        { env := env', options := scope.opts, currNamespace := scope.currNamespace, openDecls := scope.openDecls }
+      let (cmd, mps', _) := Parser.parseCommand inputCtx pmctx mps {}
+      if mps'.pos.byteIdx ≤ mps.pos.byteIdx then break
+      mps := mps'
+      if cmd.isOfKind ``Lean.Parser.Command.eoi then break
+      let a := (cmd.getPos?.map (·.byteIdx)).getD 0
+      let b := (cmd.getTailPos?.map (·.byteIdx)).getD 0
+      if a ≤ declPos && declPos ≤ b then
+        found := some cmd
+        break
+      if scopeCommand cmd then
+        withReader ({ · with fileMap }) (elabCommand cmd)
+    let some cmd := found | return none
+    -- a proof by equations: its tactic version, parsed in the same scope
+    let scope ← getScope
+    let pmctx : Parser.ParserModuleContext :=
+      { env := ← getEnv, options := scope.opts, currNamespace := scope.currNamespace, openDecls := scope.openDecls }
+    -- (the first layout that parses)
+    let mut alt : Option (Syntax × String × FileMap) := none
+    for apart in [false, true] do
+      if alt.isNone then
+        if let some t ← liftTermElabM (eqnsAsTactics n cmd text fileMap apart) then
+          let ictx := Parser.mkInputContext t fileName
+          let (c, _, log) := Parser.parseCommand ictx pmctx {} {}
+          if !log.hasErrors then alt := some (c, t, ictx.fileMap)
+          if (← IO.getEnv "EXPORT_DEBUG").isSome then IO.eprintln s!"{n} (apart := {apart}):\n{t}"
+    if eqnsOnly && alt.isNone then return none
+    let (cmd, text, fileMap) := alt.getD (cmd, text, fileMap)
+    modify fun st => { st with infoState := { enabled := true }, messages := {} }
+    withReader ({ · with fileMap }) (elabCommand (prepareDecl cmd))
+    if (← IO.getEnv "EXPORT_DEBUG").isSome then
+      for m in (← get).messages.toList do IO.eprintln s!"{n}: {← m.toString}"
+    let mut out := #[]
+    for t in (← get).infoState.trees do
+      let ((), steps) ← liftM ((tacticSteps none false t).run #[] : IO _)
+      out := out ++ steps
+    return some (out, text, fileMap)
+  finally
+    set saved
+
+open Lean.Elab in
+/-- A step as a JSON line of <mod>-tactics.json, of the declaration `decl`, its
+goals translated `k` times by `to_additive`. -/
+def stepJson (ci : ContextInfo) (ti : TacticInfo) (text : String) (fileMap : FileMap) (decl : Name)
+    (k : Nat) (mapping : Std.HashMap Name String) (keepAll binders : Std.HashSet Name) :
+    IO (Option String) := do
+  let some pos := ti.stx.getPos? (canonicalOnly := true) | return none
+  let endPos := (ti.stx.getTailPos? (canonicalOnly := true)).getD pos
+  let p := fileMap.toPosition pos
+  let e := fileMap.toPosition endPos
+  let tac := String.Pos.Raw.extract text pos endPos
+  let before ← match ti.goalsBefore with
+    | g :: _ => goalJson ci ti.mctxBefore g mapping keepAll binders k
+    | [] => pure "null"
+  let mut after := #[]
+  for g in ti.goalsAfter do
+    after := after.push (← goalJson ci ti.mctxAfter g mapping keepAll binders k)
+  return some s!"\{\"line\": {p.line}, \"col\": {p.column}, \"endLine\": {e.line}, \"decl\": {jsonStr decl.toString}, \"kind\": {jsonStr ti.stx.getKind.toString}, \"nBefore\": {ti.goalsBefore.length}, \"tactic\": {jsonStr tac}, \"before\": {before}, \"after\": [{", ".intercalate after.toList}]}"
+
 open Lean.Elab in
 /-- Elaborate a source file with info trees: the environment it makes, its
 messages, and the steps of its tactic proofs as JSON lines. -/
@@ -2198,7 +2414,7 @@ def elaborate (path : System.FilePath) (mapping : Std.HashMap Name String)
   let cmdState := { Command.mkState env messages {} with infoState := { enabled := true } }
   let s ← IO.processCommands inputCtx parserState cmdState
   let fileMap := inputCtx.fileMap
-  let mut out := #[]
+  let mut out : Array (Name × String) := #[]
   for t in s.commandState.infoState.trees do
     let ((), steps) ← (tacticSteps none false t).run #[]
     for (ci, ti) in steps do
@@ -2226,8 +2442,38 @@ def elaborate (path : System.FilePath) (mapping : Std.HashMap Name String)
         let mut after := #[]
         for g in ti.goalsAfter do
           after := after.push (← goalJson ci ti.mctxAfter g mapping keepAll binders k)
-        out := out.push s!"\{\"line\": {p.line}, \"col\": {p.column}, \"endLine\": {e.line}, \"decl\": {jsonStr decls[k]!.toString}, \"kind\": {jsonStr ti.stx.getKind.toString}, \"nBefore\": {ti.goalsBefore.length}, \"tactic\": {jsonStr text}, \"before\": {before}, \"after\": [{", ".intercalate after.toList}]}"
-  return (s.commandState.env, s.commandState.messages, out)
+        out := out.push (decls[k]!, s!"\{\"line\": {p.line}, \"col\": {p.column}, \"endLine\": {e.line}, \"decl\": {jsonStr decls[k]!.toString}, \"kind\": {jsonStr ti.stx.getKind.toString}, \"nBefore\": {ti.goalsBefore.length}, \"tactic\": {jsonStr text}, \"before\": {before}, \"after\": [{", ".intercalate after.toList}]}")
+  -- the theorems by equations, elaborated again as tactic proofs (not their
+  -- additive twins, which get the steps of their originals, translated)
+  let env := s.commandState.env
+  let src := input.splitOn "\n" |>.toArray
+  let twinOf := fun (n : Name) =>
+    Mathlib.Tactic.Translate.findTranslationName? env Mathlib.Tactic.ToAdditive.data n
+  let mut twins : Std.HashSet Name := {}
+  for (n, _) in env.constants.map₂.toList do
+    if let some t := twinOf n then twins := twins.insert t
+  let cmdCtx : Command.Context := { fileName := path.toString, fileMap, snap? := none, cancelTk? := none }
+  let only ← onlyDecls.get
+  for (n, ci) in env.constants.map₂.toList do
+    unless ci matches .thmInfo _ do continue
+    if n.isInternal || twins.contains n then continue
+    let some r := declRangeExt.find? env n | continue
+    unless byEquationsSource src r do continue
+    let mut decls := #[n]
+    while decls.size < 3 do
+      match twinOf decls.back! with
+      | some t => decls := decls.push t
+      | none => break
+    if !only.isEmpty && !decls.any (only.contains ·.toString) then continue
+    let res ← ((reelaborate n input path.toString (eqnsOnly := true)).run cmdCtx |>.run' s.commandState).toBaseIO
+    let .ok (some (steps, text, fm)) := res | continue
+    -- these steps instead of those of the module (the tactics of its `by` cases)
+    out := out.filter fun (d, _) => !decls.contains d
+    for k in [0:decls.size] do
+      for (ci, ti) in steps do
+        if let some j ← stepJson ci ti text fm decls[k]! k mapping keepAll binders then
+          out := out.push (decls[k]!, j)
+  return (s.commandState.env, s.commandState.messages, out.map (·.2))
 
 def writeTactics (outDir : String) (mod : Name) (steps : Array String) : IO Unit := do
   IO.FS.createDirAll outDir

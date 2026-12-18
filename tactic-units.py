@@ -79,10 +79,25 @@ BASE_NAMES = {'sigma', 'pi'}
 WORD = re.compile(r"[\w']+")
 
 
+# the names given to the names with macro scopes in the proof at hand: two of
+# them with the same name (the n✝ and n✝¹ of `| _ + 1, _ + 1`) are n' and n''
+HYGIENIC = {}
+
+
+def hygienic(m):
+    full = m.group(0)
+    if full not in HYGIENIC:
+        name = m.group(1) + "'"
+        while name in HYGIENIC.values():
+            name += "'"
+        HYGIENIC[full] = name
+    return HYGIENIC[full]
+
+
 def clean(s, sorts=()):
     """Names with Lean's macro scopes (m._@.M._hyg.42, shown as m✝) as m',
     and non-ASCII letters in ASCII; the names of types (sorts) as Latin capitals."""
-    s = HYGIENE.sub(lambda m: m.group(1) + "'", s)
+    s = HYGIENE.sub(hygienic, s)
     def word(m):
         w = m.group(0)
         table = LATIN if w in sorts else {}
@@ -183,6 +198,7 @@ def first_line(tactic):
 def units_of_proof(steps):
     """The proof units of the steps of one proof, in order, with their depths."""
     units, seen = [], set()
+    HYGIENIC.clear()
     groups = []          # the assumptions made: sets of hypotheses, or [] for one that substitutes
     open_substs = []     # those that substitute (rintro rfl), open until a goal is closed
 
@@ -222,7 +238,10 @@ def units_of_proof(steps):
         if name in INDUCTION:
             add({'unit': 'induction', 'by': st['tactic']}, hb)
             continue
-        if len(new_goals) > 1 and (name in CASES or '|' in st['tactic']):
+        # cases h with | inl hp => ... (and the match of a proof by pattern
+        # matching): the alternatives are the step's own nested steps, which close the goal
+        alternatives = re.search(r'\bwith\s*\|', ' '.join(st['tactic'].split()))
+        if (len(new_goals) > 1 or alternatives) and (name in CASES or '|' in st['tactic']):
             add({'unit': 'cases', 'by': st['tactic']}, hb)
             continue
         derived = name in DERIVED or ' at ' in st['tactic']
