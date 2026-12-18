@@ -70,3 +70,10 @@ theorem my_cases (n : ℕ) : n = 0 ∨ 0 < n := by
     exact Nat.succ_pos m
 set_option informalize.proofs true in
 #informalize lt_of_lt_of_le Set.Subset.trans four_isSquare my_cases mul_inv_cancel
+
+-- proofs by pattern matching, as intro, match and a tactic proof of each case
+theorem my_le_double : ∀ n : ℕ, n ≤ n + n
+  | 0 => le_refl 0
+  | n + 1 => by omega
+set_option informalize.proofs true in
+#informalize Nat.Prime.two_le my_le_double

@@ -209,8 +209,27 @@ theorem my_cases (n : ℕ) : n = 0 ∨ 0 < n := by
 ```
 
 An unfinished proof shows its steps up to the `sorry`. An additive twin made by
-`to_additive` gets the steps of its original, translated. A proof by pattern
-matching (`| 0, h => ...`) is neither, and gets the note "no proof text".
+`to_additive` gets the steps of its original, translated.
+
+A proof by pattern matching (`| 0, h => ...`) is elaborated as the tactic proof
+it amounts to: `intro` of the arguments that the patterns match, `match` on them,
+and in each case `exact t`, the tactics of `by ...`, or `calc`:
+
+```lean
+#informalize Nat.Prime.two_le
+-- Nat.Prime.two_le. Let p be a prime natural number. Then 2 ≤ p.
+-- Proof.
+-- 1. Let p ∈ ℕ. Assume that p is prime (h).   [intro p h]
+-- 2. We reason by cases:   [match p, h with]
+--   3. Assume that 0 is prime (h).
+--   4. By (h), 2 ≤ 0.   [exact (not_prime_zero h).elim]
+--   5. Assume that 1 is prime (h).
+--   6. By (h), 2 ≤ 1.   [exact (not_prime_one h).elim]
+-- 7. 2 ≤ n' + 2.   [exact le_add_left 2 _]
+```
+
+A recursive call is to the theorem itself, as a lemma. The ones with
+`termination_by`, `decreasing_by` or `where` get the note "no proof text".
 A theorem of Mathlib takes 1-3 seconds. The server must be RunInformath of
 17 December 2026 or later (`-proof-text -json`, `basetext` and `leantactics`).
 
@@ -343,5 +362,4 @@ plain text with the LaTeX as it is.
 - The declaration under the cursor, by a code action or a hover, instead of a command.
 - `#formalize` of parts of statements: a proposition, a term or a type, as a term
   elaborated in the local context, against the expected type.
-- Proofs by pattern matching, by their equations as for definitions.
 - A Lake dependency for other projects (`require` of this package).
