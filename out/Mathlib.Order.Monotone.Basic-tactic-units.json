@@ -259,6 +259,46 @@
   ]
  },
  {
+  "name": "StrictMonoOn__compares",
+  "lean": "StrictMonoOn.compares",
+  "steps": [
+   {
+    "unit": "hypos",
+    "hypos": [
+     [
+      "o",
+      "Elem Ordering"
+     ]
+    ],
+    "by": "intro o",
+    "depth": 1
+   },
+   {
+    "unit": "cases",
+    "by": "match o with",
+    "depth": 1
+   },
+   {
+    "unit": "conclusion",
+    "prop": "iff (Ordering__Compares Y Ordering__lt (f a) (f b)) (Ordering__Compares X Ordering__lt a b)",
+    "by": "exact hf.lt_iff_lt ha hb",
+    "depth": 1
+   },
+   {
+    "unit": "conclusion",
+    "prop": "iff (Ordering__Compares Y Ordering__eq (f a) (f b)) (Ordering__Compares X Ordering__eq a b)",
+    "by": "exact ⟨fun h ↦ ((hf.le_iff_le ha hb).1 h.le).antisymm",
+    "depth": 1
+   },
+   {
+    "unit": "conclusion",
+    "prop": "iff (Ordering__Compares Y Ordering__gt (f a) (f b)) (Ordering__Compares X Ordering__gt a b)",
+    "by": "exact hf.lt_iff_lt hb ha",
+    "depth": 1
+   }
+  ]
+ },
+ {
   "name": "Monotone__eq_of_ge_of_le",
   "lean": "Monotone.eq_of_ge_of_le",
   "steps": [
@@ -569,11 +609,11 @@
     "hypos": [
      [
       "f",
-      "(Elem Nat -> Elem (Subtype Nat (n3 => P n3)))"
+      "(Elem Nat -> Elem (Subtype Nat (n2 => P n2)))"
      ],
      [
       "hf",
-      "Proof (StrictMono Nat (Subtype Nat (n4 => P n4)) f)"
+      "Proof (StrictMono Nat (Subtype Nat (n3 => P n3)) f)"
      ]
     ],
     "by": "obtain ⟨f, hf, _⟩ := Nat.exists_strictMono' (⟨(h 0).choose, (h 0).choose_spec.2⟩ : {n // P n})",
@@ -581,7 +621,7 @@
    },
    {
     "unit": "conclusion",
-    "prop": "exists (Elem Nat -> Elem Nat) (phi => and (StrictMono Nat Nat phi) (forall Nat (n15 => P (phi n15))))",
+    "prop": "exists (Elem Nat -> Elem Nat) (phi => and (StrictMono Nat Nat phi) (forall Nat (n14 => P (phi n14))))",
     "by": "exact Exists.intro (fun n ↦ (f n).1) ⟨hf, fun n ↦ (f n).2⟩",
     "depth": 0
    }
@@ -1030,7 +1070,7 @@
     "hypos": [
      [
       "hab",
-      "Proof (Leq x' x')"
+      "Proof (Leq x' x'')"
      ]
     ],
     "by": "",
@@ -1038,7 +1078,7 @@
    },
    {
     "unit": "conclusion",
-    "prop": "Leq (plus x' 1) (plus x' 1)",
+    "prop": "Leq (plus x' 1) (plus x'' 1)",
     "by": "lia",
     "depth": 4
    },

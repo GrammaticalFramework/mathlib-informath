@@ -1,5 +1,60 @@
 [
  {
+  "name": "IsSMulRegular__polynomial",
+  "lean": "IsSMulRegular.polynomial",
+  "steps": [
+   {
+    "unit": "hypos",
+    "hypos": [
+     [
+      "a1",
+      "Elem (Polynomial R)"
+     ],
+     [
+      "a2",
+      "Elem (Polynomial R)"
+     ],
+     [
+      "h",
+      "Proof (Eqt (Polynomial R) (HSMul__hSMul S (Polynomial R) (Polynomial R) a a1) (HSMul__hSMul S (Polynomial R) (Polynomial R) a a2))"
+     ]
+    ],
+    "by": "intro a₁ a₂ h",
+    "depth": 1
+   },
+   {
+    "unit": "cases",
+    "by": "match a₁, a₂, h with",
+    "depth": 1
+   },
+   {
+    "unit": "hypos",
+    "hypos": [
+     [
+      "_x",
+      "Elem (Finsupp Nat R)"
+     ],
+     [
+      "_y",
+      "Elem (Finsupp Nat R)"
+     ],
+     [
+      "h",
+      "Proof (Eqt (Polynomial R) (HSMul__hSMul S (Polynomial R) (Polynomial R) a (AddMonoidAlgebra__ofCoeff R Nat _x)) (HSMul__hSMul S (Polynomial R) (Polynomial R) a (AddMonoidAlgebra__ofCoeff R Nat _y)))"
+     ]
+    ],
+    "by": "",
+    "depth": 2
+   },
+   {
+    "unit": "conclusion",
+    "prop": "Eqt (Polynomial R) (AddMonoidAlgebra__ofCoeff R Nat _x) (AddMonoidAlgebra__ofCoeff R Nat _y)",
+    "by": "exact congr_arg _ <| ha.finsupp (ofCoeff_injective h)",
+    "depth": 2
+   }
+  ]
+ },
+ {
   "name": "Polynomial__support_eq_empty",
   "lean": "Polynomial.support_eq_empty",
   "steps": [
@@ -574,11 +629,33 @@
   "lean": "Polynomial.C_mul_X_pow_eq_monomial",
   "steps": [
    {
+    "unit": "hypos",
+    "hypos": [
+     [
+      "n",
+      "Elem Nat"
+     ]
+    ],
+    "by": "intro n",
+    "depth": 1
+   },
+   {
+    "unit": "cases",
+    "by": "match n with",
+    "depth": 1
+   },
+   {
+    "unit": "conclusion",
+    "prop": "Eqt (Polynomial R) (times (Polynomial__C__app a) (pow (Polynomial__X R) 0)) (Polynomial__monomial__app 0 a)",
+    "by": "exact mul_one _",
+    "depth": 1
+   },
+   {
     "unit": "conclusion",
     "prop": "Eqt (Polynomial R) (times (Polynomial__C__app a) (pow (Polynomial__X R) (plus n 1))) (Polynomial__monomial__app (plus n 1) a)",
     "by": "rw [pow_succ, ← mul_assoc, C_mul_X_pow_eq_monomial, X, monomial_mul_monomial, mul_one]",
     "method": "rewriting",
-    "depth": 0
+    "depth": 1
    }
   ]
  },
@@ -831,8 +908,7 @@
   "lean": "Polynomial.induction_on",
   "steps": [
    {
-    "unit": "verify",
-    "prop": "(forall Nat (n1 => forall R (a2 => motive (times (Polynomial__C__app a2) (pow (Polynomial__X R) n1)))))",
+    "unit": "cases",
     "by": "have A : ∀ {n : ℕ} {a}, motive (Polynomial.C a * X ^ n)",
     "depth": 0
    },

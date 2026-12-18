@@ -45,6 +45,42 @@
   ]
  },
  {
+  "name": "ZMod__val_zero",
+  "lean": "ZMod.val_zero",
+  "steps": [
+   {
+    "unit": "hypos",
+    "hypos": [
+     [
+      "n",
+      "Elem Nat"
+     ]
+    ],
+    "by": "intro n",
+    "depth": 1
+   },
+   {
+    "unit": "cases",
+    "by": "match n with",
+    "depth": 1
+   },
+   {
+    "unit": "conclusion",
+    "prop": "Eq (ZMod__val 0 0) 0",
+    "by": "exact rfl",
+    "method": "definition",
+    "depth": 1
+   },
+   {
+    "unit": "conclusion",
+    "prop": "Eq (ZMod__val (plus n' 1) 0) 0",
+    "by": "exact rfl",
+    "method": "definition",
+    "depth": 1
+   }
+  ]
+ },
+ {
   "name": "ZMod__val_natCast",
   "lean": "ZMod.val_natCast",
   "steps": [
@@ -492,6 +528,55 @@
     "by": "rw [Int.cast_natCast, natCast_zmod_val]",
     "method": "rewriting",
     "depth": 1
+   }
+  ]
+ },
+ {
+  "name": "ZMod__cast_id",
+  "lean": "ZMod.cast_id",
+  "steps": [
+   {
+    "unit": "hypos",
+    "hypos": [
+     [
+      "n",
+      "Elem Nat"
+     ],
+     [
+      "i",
+      "Elem (ZMod n)"
+     ]
+    ],
+    "by": "intro n i",
+    "depth": 1
+   },
+   {
+    "unit": "cases",
+    "by": "match n, i with",
+    "depth": 1
+   },
+   {
+    "unit": "conclusion",
+    "prop": "Eqt (ZMod 0) (ZMod__cast (ZMod 0) 0 x') x'",
+    "by": "exact Int.cast_id",
+    "depth": 1
+   },
+   {
+    "unit": "hypos",
+    "hypos": [
+     [
+      "i",
+      "Elem (ZMod (plus n' 1))"
+     ]
+    ],
+    "by": "",
+    "depth": 2
+   },
+   {
+    "unit": "conclusion",
+    "prop": "Eqt (ZMod (plus n' 1)) (ZMod__cast (ZMod (plus n' 1)) (plus n' 1) i) i",
+    "by": "exact natCast_zmod_val i",
+    "depth": 2
    }
   ]
  },
@@ -1257,16 +1342,53 @@
   "lean": "ZMod.val_eq_zero",
   "steps": [
    {
+    "unit": "hypos",
+    "hypos": [
+     [
+      "n",
+      "Elem Nat"
+     ],
+     [
+      "a",
+      "Elem (ZMod n)"
+     ]
+    ],
+    "by": "intro n a",
+    "depth": 1
+   },
+   {
+    "unit": "cases",
+    "by": "match n, a with",
+    "depth": 1
+   },
+   {
+    "unit": "conclusion",
+    "prop": "iff (Eq (ZMod__val 0 x') 0) (Eqt (ZMod 0) x' 0)",
+    "by": "exact Int.natAbs_eq_zero",
+    "depth": 1
+   },
+   {
+    "unit": "hypos",
+    "hypos": [
+     [
+      "a",
+      "Elem (ZMod (plus n 1))"
+     ]
+    ],
+    "by": "",
+    "depth": 2
+   },
+   {
     "unit": "enough",
     "prop": "iff (Eq (ZMod__val (plus n 1) a) 0) (Eq (Fin__val (plus n 1) a) (Fin__val (plus n 1) 0))",
     "by": "rw [Fin.ext_iff]",
-    "depth": 0
+    "depth": 2
    },
    {
     "unit": "conclusion",
     "prop": "iff (Eq (ZMod__val (plus n 1) a) 0) (Eq (Fin__val (plus n 1) a) (Fin__val (plus n 1) 0))",
     "by": "exact Iff.rfl",
-    "depth": 0
+    "depth": 2
    }
   ]
  },
@@ -1806,8 +1928,7 @@
   "lean": "ZMod.cast_injective_of_le",
   "steps": [
    {
-    "unit": "conclusion",
-    "prop": "Function__Injective (ZMod m) (ZMod n) (ZMod__cast (ZMod n) m)",
+    "unit": "cases",
     "by": "cases m with",
     "depth": 0
    },
@@ -1919,11 +2040,46 @@
   "lean": "ZMod.natCast_toNat",
   "steps": [
    {
+    "unit": "hypos",
+    "hypos": [
+     [
+      "z",
+      "Elem Int"
+     ],
+     [
+      "_h",
+      "Proof (Leq 0 z)"
+     ]
+    ],
+    "by": "intro z _h",
+    "depth": 1
+   },
+   {
+    "unit": "cases",
+    "by": "match z, _h with",
+    "depth": 1
+   },
+   {
+    "unit": "hypos",
+    "hypos": [
+     [
+      "n",
+      "Elem Nat"
+     ],
+     [
+      "_h",
+      "Proof (Leq 0 (Nat__cast Int n))"
+     ]
+    ],
+    "by": "",
+    "depth": 2
+   },
+   {
     "unit": "conclusion",
     "prop": "Eqt (ZMod p) (Nat__cast (ZMod p) (Int__toNat (Nat__cast Int n))) (Int__cast (ZMod p) (Nat__cast Int n))",
     "by": "simp only [Int.cast_natCast, Int.toNat_natCast]",
     "method": "simplification",
-    "depth": 0
+    "depth": 2
    },
    {
     "unit": "hypos",
@@ -1934,14 +2090,14 @@
      ]
     ],
     "by": "",
-    "depth": 1
+    "depth": 2
    },
    {
     "unit": "conclusion",
     "prop": "Eqt (ZMod p) (Nat__cast (ZMod p) (Int__toNat (Int__negSucc n))) (Int__cast (ZMod p) (Int__negSucc n))",
     "by": "simp at h",
     "method": "simplification",
-    "depth": 1
+    "depth": 2
    }
   ]
  },
@@ -2048,20 +2204,53 @@
   "lean": "ZMod.val_one''",
   "steps": [
    {
-    "unit": "conclusion",
-    "prop": "Eq (ZMod__val 1 1) 1",
-    "by": "cases hn rfl",
-    "depth": 0
-   },
-   {
     "unit": "hypos",
     "hypos": [
      [
       "n",
       "Elem Nat"
+     ],
+     [
+      "h",
+      "Proof (Neq n 1)"
+     ]
+    ],
+    "by": "intro n h",
+    "depth": 1
+   },
+   {
+    "unit": "cases",
+    "by": "match n, h with",
+    "depth": 1
+   },
+   {
+    "unit": "conclusion",
+    "prop": "Eq (ZMod__val 0 1) 1",
+    "by": "exact rfl",
+    "method": "definition",
+    "depth": 1
+   },
+   {
+    "unit": "hypos",
+    "hypos": [
+     [
+      "hn",
+      "Proof (Neq 1 1)"
      ]
     ],
     "by": "",
+    "depth": 2
+   },
+   {
+    "unit": "conclusion",
+    "prop": "Eq (ZMod__val 1 1) 1",
+    "by": "cases hn rfl",
+    "depth": 2
+   },
+   {
+    "unit": "conclusion",
+    "prop": "Eq (ZMod__val (plus n 2) 1) 1",
+    "by": "exact haveI : Fact (1 < n + 2) := ⟨by simp⟩",
     "depth": 1
    },
    {
@@ -2426,11 +2615,39 @@
   "lean": "ZMod.inv_zero",
   "steps": [
    {
+    "unit": "hypos",
+    "hypos": [
+     [
+      "n",
+      "Elem Nat"
+     ]
+    ],
+    "by": "intro n",
+    "depth": 1
+   },
+   {
+    "unit": "cases",
+    "by": "match n with",
+    "depth": 1
+   },
+   {
+    "unit": "conclusion",
+    "prop": "Eqt (ZMod 0) (Inv__inv (ZMod 0) 0) 0",
+    "by": "exact Int.sign_zero",
+    "depth": 1
+   },
+   {
+    "unit": "conclusion",
+    "prop": "Eqt (ZMod (plus n 1)) (Inv__inv (ZMod (plus n 1)) 0) 0",
+    "by": "exact show (Nat.gcdA _ (n + 1) : ZMod (n + 1)) = 0 by",
+    "depth": 1
+   },
+   {
     "unit": "conclusion",
     "prop": "Eqt (ZMod (plus n 1)) (Int__cast (ZMod (plus n 1)) (Nat__gcdA (ZMod__val (plus n 1) 0) (plus n 1))) 0",
     "by": "simp [Nat.gcdA, Nat.xgcd, Nat.xgcdAux, Nat.strongRec_eq]",
     "method": "simplification",
-    "depth": 0
+    "depth": 1
    }
   ]
  },
@@ -3163,11 +3380,46 @@
   "lean": "ZMod.val_eq_one",
   "steps": [
    {
+    "unit": "hypos",
+    "hypos": [
+     [
+      "n",
+      "Elem Nat"
+     ],
+     [
+      "h",
+      "Proof (Lt 1 n)"
+     ],
+     [
+      "a",
+      "Elem (ZMod n)"
+     ]
+    ],
+    "by": "intro n h a",
+    "depth": 1
+   },
+   {
+    "unit": "cases",
+    "by": "match n, h, a with",
+    "depth": 1
+   },
+   {
+    "unit": "hypos",
+    "hypos": [
+     [
+      "hn",
+      "Proof (Lt 1 0)"
+     ]
+    ],
+    "by": "",
+    "depth": 2
+   },
+   {
     "unit": "conclusion",
     "prop": "iff (Eq (ZMod__val 0 x') 1) (Eqt (ZMod 0) x' 1)",
     "by": "simp at hn",
     "method": "simplification",
-    "depth": 0
+    "depth": 2
    },
    {
     "unit": "hypos",
@@ -3178,29 +3430,18 @@
      ]
     ],
     "by": "",
-    "depth": 1
+    "depth": 2
    },
    {
     "unit": "conclusion",
-    "prop": "iff (Eq (ZMod__val 1 x') 1) (Eqt (ZMod 1) x' 1)",
+    "prop": "iff (Eq (ZMod__val 1 x'') 1) (Eqt (ZMod 1) x'' 1)",
     "by": "simp at hn",
     "method": "simplification",
-    "depth": 1
-   },
-   {
-    "unit": "hypos",
-    "hypos": [
-     [
-      "n",
-      "Elem Nat"
-     ]
-    ],
-    "by": "",
-    "depth": 1
+    "depth": 2
    },
    {
     "unit": "conclusion",
-    "prop": "iff (Eq (ZMod__val (plus n 2) x') 1) (Eqt (ZMod (plus n 2)) x' 1)",
+    "prop": "iff (Eq (ZMod__val (plus n 2) x''') 1) (Eqt (ZMod (plus n 2)) x''' 1)",
     "by": "simp only [val, ZMod, Fin.ext_iff, Fin.val_one]",
     "method": "simplification",
     "depth": 1
@@ -3358,7 +3599,7 @@
     "hypos": [
      [
       "he",
-      "Proof (Eq (times 2 (ZMod__val (plus n' 1) a)) (times (plus n' 1) (plus (plus n' 1) 1)))"
+      "Proof (Eq (times 2 (ZMod__val (plus n' 1) a)) (times (plus n' 1) (plus (plus n'' 1) 1)))"
      ]
     ],
     "by": "",
@@ -3372,19 +3613,19 @@
    },
    {
     "unit": "enough",
-    "prop": "Leq (times (plus n' 1) 2) (times (plus n' 1) (plus (plus n' 1) 1))",
+    "prop": "Leq (times (plus n' 1) 2) (times (plus n' 1) (plus (plus n'' 1) 1))",
     "by": "rw [he, mul_comm]",
     "depth": 2
    },
    {
     "unit": "enough",
-    "prop": "Leq 2 (plus (plus n' 1) 1)",
+    "prop": "Leq 2 (plus (plus n'' 1) 1)",
     "by": "apply Nat.mul_le_mul_left",
     "depth": 2
    },
    {
     "unit": "conclusion",
-    "prop": "Leq 2 (plus (plus n' 1) 1)",
+    "prop": "Leq 2 (plus (plus n'' 1) 1)",
     "by": "simp",
     "method": "simplification",
     "depth": 2

@@ -666,19 +666,19 @@
   "steps": [
    {
     "unit": "enough",
-    "prop": "iff (Setoid__r X x' x') (LeftCosetEquivalence X (SetLike__coe (Subgroup X) X s) x' x')",
+    "prop": "iff (Setoid__r X x' x'') (LeftCosetEquivalence X (SetLike__coe (Subgroup X) X s) x' x'')",
     "by": "ext",
     "depth": 0
    },
    {
     "unit": "enough",
-    "prop": "iff (Membership__mem X (Subgroup X) s (times (Inv__inv X x') x')) (LeftCosetEquivalence X (SetLike__coe (Subgroup X) X s) x' x')",
+    "prop": "iff (Membership__mem X (Subgroup X) s (times (Inv__inv X x') x'')) (LeftCosetEquivalence X (SetLike__coe (Subgroup X) X s) x' x'')",
     "by": "rw [leftRel_eq]",
     "depth": 0
    },
    {
     "unit": "conclusion",
-    "prop": "iff (Membership__mem X (Subgroup X) s (times (Inv__inv X x') x')) (LeftCosetEquivalence X (SetLike__coe (Subgroup X) X s) x' x')",
+    "prop": "iff (Membership__mem X (Subgroup X) s (times (Inv__inv X x') x'')) (LeftCosetEquivalence X (SetLike__coe (Subgroup X) X s) x' x'')",
     "by": "exact (leftCoset_eq_iff s).symm",
     "depth": 0
    }
@@ -850,19 +850,19 @@
   "steps": [
    {
     "unit": "enough",
-    "prop": "iff (Setoid__r X x' x') (RightCosetEquivalence X (SetLike__coe (Subgroup X) X s) x' x')",
+    "prop": "iff (Setoid__r X x' x'') (RightCosetEquivalence X (SetLike__coe (Subgroup X) X s) x' x'')",
     "by": "ext",
     "depth": 0
    },
    {
     "unit": "enough",
-    "prop": "iff (Membership__mem X (Subgroup X) s (times x' (Inv__inv X x'))) (RightCosetEquivalence X (SetLike__coe (Subgroup X) X s) x' x')",
+    "prop": "iff (Membership__mem X (Subgroup X) s (times x'' (Inv__inv X x'))) (RightCosetEquivalence X (SetLike__coe (Subgroup X) X s) x' x'')",
     "by": "rw [rightRel_eq]",
     "depth": 0
    },
    {
     "unit": "conclusion",
-    "prop": "iff (Membership__mem X (Subgroup X) s (times x' (Inv__inv X x'))) (RightCosetEquivalence X (SetLike__coe (Subgroup X) X s) x' x')",
+    "prop": "iff (Membership__mem X (Subgroup X) s (times x'' (Inv__inv X x'))) (RightCosetEquivalence X (SetLike__coe (Subgroup X) X s) x' x'')",
     "by": "exact (rightCoset_eq_iff s).symm",
     "depth": 0
    }

@@ -224,7 +224,7 @@ LT__lt__le : (X : Set) -> (_ : Proof (Preorder X)) -> (a : Elem X) -> (b : Elem 
 
 (; doc: For holding onto the hole's value along with the value of either the LHS or RHS of the hole. These occur wrapped in metadata so that they always appear as function application with exactly four arguments.  Note that there is no relation between `val` and the proof. We need to decouple these to support letting the proof's elaboration be deferred until we know whether we want an iff, eq, or heq, while also allowing it to choose to elaborate as an iff, eq, or heq. Later, the congruence generator handles any discrepancies. See `CongrResult` below. ;)
 (; //LEAN:Mathlib.Tactic.TermCongr.cHole ;)
-Mathlib__Tactic__TermCongr__cHole : (X : Set) -> (val : Elem X) -> (p : Prop) -> (_pf : Proof p) -> Elem X.
+Mathlib__Tactic__TermCongr__cHole : (X : Set) -> (val : Elem X) -> (p : Prop) -> (pf : Proof p) -> Elem X.
 
 (; doc: The membership relation `a ∈ s : Prop` where `a : α`, `s : γ`.  Conventions for notations in identifiers:   * The recommended spelling of `∈` in identifiers is `mem`. ;)
 (; //LEAN:Membership.mem ;)

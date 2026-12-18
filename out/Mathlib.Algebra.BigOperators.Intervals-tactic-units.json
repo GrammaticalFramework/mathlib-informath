@@ -382,7 +382,7 @@
   "steps": [
    {
     "unit": "enough",
-    "prop": "Eqt M (Finset__sum (Sigma Nat (i => Nat)) M (Finset__sigma Nat (a => Nat) (Finset__Ico Nat a b) (i1 => Finset__Ico Nat i1 b)) (x3 => f (Sigma__fst Nat (i2 => Nat) x3) (Sigma__snd Nat (i3 => Nat) x3))) (Finset__sum (Sigma Nat (i4 => Nat)) M (Finset__sigma Nat (a1 => Nat) (Finset__Ico Nat a b) (j => Finset__Ico Nat a (plus j 1))) (x4 => f (Sigma__snd Nat (i5 => Nat) x4) (Sigma__fst Nat (i6 => Nat) x4)))",
+    "prop": "Eqt M (Finset__sum (Sigma Nat (i => Nat)) M (Finset__sigma Nat (a => Nat) (Finset__Ico Nat a b) (i1 => Finset__Ico Nat i1 b)) (x2 => f (Sigma__fst Nat (i2 => Nat) x2) (Sigma__snd Nat (i3 => Nat) x2))) (Finset__sum (Sigma Nat (i4 => Nat)) M (Finset__sigma Nat (a1 => Nat) (Finset__Ico Nat a b) (j => Finset__Ico Nat a (plus j 1))) (x3 => f (Sigma__snd Nat (i5 => Nat) x3) (Sigma__fst Nat (i6 => Nat) x3)))",
     "by": "rw [Finset.sum_sigma', Finset.sum_sigma']",
     "depth": 0
    }
@@ -394,7 +394,7 @@
   "steps": [
    {
     "unit": "enough",
-    "prop": "Eqt M (Finset__sum (Sigma Nat (i => Nat)) M (Finset__sigma Nat (a => Nat) (Finset__Ico Nat a b) (i1 => Finset__Ico Nat (plus i1 1) b)) (x3 => f (Sigma__fst Nat (i2 => Nat) x3) (Sigma__snd Nat (i3 => Nat) x3))) (Finset__sum (Sigma Nat (i4 => Nat)) M (Finset__sigma Nat (a1 => Nat) (Finset__Ico Nat a b) (Finset__Ico__part1 a)) (x4 => f (Sigma__snd Nat (i5 => Nat) x4) (Sigma__fst Nat (i6 => Nat) x4)))",
+    "prop": "Eqt M (Finset__sum (Sigma Nat (i => Nat)) M (Finset__sigma Nat (a => Nat) (Finset__Ico Nat a b) (i1 => Finset__Ico Nat (plus i1 1) b)) (x2 => f (Sigma__fst Nat (i2 => Nat) x2) (Sigma__snd Nat (i3 => Nat) x2))) (Finset__sum (Sigma Nat (i4 => Nat)) M (Finset__sigma Nat (a1 => Nat) (Finset__Ico Nat a b) (Finset__Ico__part1 a)) (x3 => f (Sigma__snd Nat (i5 => Nat) x3) (Sigma__fst Nat (i6 => Nat) x3)))",
     "by": "rw [Finset.sum_sigma', Finset.sum_sigma']",
     "depth": 0
    }
@@ -894,11 +894,34 @@
   "lean": "Finset.prod_Ico_id_eq_factorial",
   "steps": [
    {
+    "unit": "hypos",
+    "hypos": [
+     [
+      "n",
+      "Elem Nat"
+     ]
+    ],
+    "by": "intro n",
+    "depth": 1
+   },
+   {
+    "unit": "cases",
+    "by": "match n with",
+    "depth": 1
+   },
+   {
+    "unit": "conclusion",
+    "prop": "Eq (Finset__prod Nat Nat (Finset__Ico Nat 1 (plus 0 1)) (x => x)) (factorial 0)",
+    "by": "exact rfl",
+    "method": "definition",
+    "depth": 1
+   },
+   {
     "unit": "conclusion",
     "prop": "Eq (Finset__prod Nat Nat (Finset__Ico Nat 1 (plus (plus n 1) 1)) (x => x)) (factorial (plus n 1))",
     "by": "rw [prod_Ico_succ_top <| Nat.succ_le_succ <| Nat.zero_le n, Nat.factorial_succ,",
     "method": "rewriting",
-    "depth": 0
+    "depth": 1
    }
   ]
  },
@@ -921,7 +944,7 @@
   "steps": [
    {
     "unit": "enough",
-    "prop": "Eqt M (Finset__prod (Sigma Nat (i => Nat)) M (Finset__sigma Nat (a => Nat) (Finset__range n) (m => Finset__range (plus m 1))) (x3 => f (Sigma__snd Nat (i1 => Nat) x3) (minus (Sigma__fst Nat (i2 => Nat) x3) (Sigma__snd Nat (i3 => Nat) x3)))) (Finset__prod (Sigma Nat (i4 => Nat)) M (Finset__sigma Nat (a1 => Nat) (Finset__range n) (m1 => Finset__range (minus n m1))) (x4 => f (Sigma__fst Nat (i5 => Nat) x4) (Sigma__snd Nat (i6 => Nat) x4)))",
+    "prop": "Eqt M (Finset__prod (Sigma Nat (i => Nat)) M (Finset__sigma Nat (a => Nat) (Finset__range n) (m => Finset__range (plus m 1))) (x2 => f (Sigma__snd Nat (i1 => Nat) x2) (minus (Sigma__fst Nat (i2 => Nat) x2) (Sigma__snd Nat (i3 => Nat) x2)))) (Finset__prod (Sigma Nat (i4 => Nat)) M (Finset__sigma Nat (a1 => Nat) (Finset__range n) (m1 => Finset__range (minus n m1))) (x3 => f (Sigma__fst Nat (i5 => Nat) x3) (Sigma__snd Nat (i6 => Nat) x3)))",
     "by": "rw [prod_sigma', prod_sigma']",
     "depth": 0
    },
@@ -945,7 +968,7 @@
   "steps": [
    {
     "unit": "enough",
-    "prop": "Eqt M (Finset__sum (Sigma Nat (i => Nat)) M (Finset__sigma Nat (a => Nat) (Finset__range n) (m => Finset__range (plus m 1))) (x3 => f (Sigma__snd Nat (i1 => Nat) x3) (minus (Sigma__fst Nat (i2 => Nat) x3) (Sigma__snd Nat (i3 => Nat) x3)))) (Finset__sum (Sigma Nat (i4 => Nat)) M (Finset__sigma Nat (a1 => Nat) (Finset__range n) (m1 => Finset__range (minus n m1))) (x4 => f (Sigma__fst Nat (i5 => Nat) x4) (Sigma__snd Nat (i6 => Nat) x4)))",
+    "prop": "Eqt M (Finset__sum (Sigma Nat (i => Nat)) M (Finset__sigma Nat (a => Nat) (Finset__range n) (m => Finset__range (plus m 1))) (x2 => f (Sigma__snd Nat (i1 => Nat) x2) (minus (Sigma__fst Nat (i2 => Nat) x2) (Sigma__snd Nat (i3 => Nat) x2)))) (Finset__sum (Sigma Nat (i4 => Nat)) M (Finset__sigma Nat (a1 => Nat) (Finset__range n) (m1 => Finset__range (minus n m1))) (x3 => f (Sigma__fst Nat (i5 => Nat) x3) (Sigma__snd Nat (i6 => Nat) x3)))",
     "by": "rw [prod_sigma', prod_sigma']",
     "depth": 0
    },

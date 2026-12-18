@@ -278,7 +278,7 @@ Filter__sets : (X : Set) -> (self : Elem (Filter X)) -> Elem (powerset (powerset
 
 (; doc: For a two-argument function `f`, `swap f` is the same function but taking the arguments in the reverse order. `swap f y x = f x y`.  ;)
 (; //LEAN:Function.swap ;)
-Function__swap : (X : Set) -> (Y : Set) -> (phi : (Elem X -> (Elem Y -> Set))) -> (f : ((x1 : Elem X) -> ((y2 : Elem Y) -> Elem (phi x1 y2)))) -> (y : Elem Y) -> (x : Elem X) -> Elem (phi x y).
+Function__swap : (X : Set) -> (Y : Set) -> (phi : (Elem X -> (Elem Y -> Set))) -> (f : ((x1 : Elem X) -> ((y1 : Elem Y) -> Elem (phi x1 y1)))) -> (y : Elem Y) -> (x : Elem X) -> Elem (phi x y).
 
 (; //LEAN:Iff.rfl ;)
 Iff__rfl : (a : Prop) -> Proof (iff a a).

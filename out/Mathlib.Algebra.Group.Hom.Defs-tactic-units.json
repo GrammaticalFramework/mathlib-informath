@@ -286,13 +286,6 @@
   "lean": "map_pow",
   "steps": [
    {
-    "unit": "conclusion",
-    "prop": "Eqt H (f (pow a 0)) (pow (f a) 0)",
-    "by": "rw [pow_zero, pow_zero, map_one]",
-    "method": "rewriting",
-    "depth": 0
-   },
-   {
     "unit": "hypos",
     "hypos": [
      [
@@ -300,7 +293,19 @@
       "Elem Nat"
      ]
     ],
-    "by": "",
+    "by": "intro n",
+    "depth": 1
+   },
+   {
+    "unit": "cases",
+    "by": "match n with",
+    "depth": 1
+   },
+   {
+    "unit": "conclusion",
+    "prop": "Eqt H (f (pow a 0)) (pow (f a) 0)",
+    "by": "rw [pow_zero, pow_zero, map_one]",
+    "method": "rewriting",
     "depth": 1
    },
    {
@@ -317,6 +322,11 @@
   "lean": "map_nsmul",
   "steps": [
    {
+    "unit": "cases",
+    "by": "match n with",
+    "depth": 0
+   },
+   {
     "unit": "conclusion",
     "prop": "Eqt H (f (HSMul__hSMul Nat G G 0 a)) (HSMul__hSMul Nat H H 0 (f a))",
     "by": "rw [pow_zero, pow_zero, map_one]",
@@ -324,22 +334,11 @@
     "depth": 0
    },
    {
-    "unit": "hypos",
-    "hypos": [
-     [
-      "n",
-      "Elem Nat"
-     ]
-    ],
-    "by": "",
-    "depth": 1
-   },
-   {
     "unit": "conclusion",
     "prop": "Eqt H (f (HSMul__hSMul Nat G G (plus n 1) a)) (HSMul__hSMul Nat H H (plus n 1) (f a))",
     "by": "rw [pow_succ, pow_succ, map_mul, map_pow f a n]",
     "method": "rewriting",
-    "depth": 1
+    "depth": 0
    }
   ]
  },
@@ -386,18 +385,45 @@
   "lean": "map_zpow'",
   "steps": [
    {
+    "unit": "hypos",
+    "hypos": [
+     [
+      "n",
+      "Elem Int"
+     ]
+    ],
+    "by": "intro n",
+    "depth": 1
+   },
+   {
+    "unit": "cases",
+    "by": "match n with",
+    "depth": 1
+   },
+   {
+    "unit": "hypos",
+    "hypos": [
+     [
+      "n",
+      "Elem Nat"
+     ]
+    ],
+    "by": "",
+    "depth": 2
+   },
+   {
     "unit": "conclusion",
     "prop": "Eqt H (f (pow a (Nat__cast Int n))) (pow (f a) (Nat__cast Int n))",
     "by": "rw [zpow_natCast, map_pow, zpow_natCast]",
     "method": "rewriting",
-    "depth": 0
+    "depth": 2
    },
    {
     "unit": "conclusion",
     "prop": "Eqt H (f (pow a (Int__negSucc n))) (pow (f a) (Int__negSucc n))",
     "by": "rw [zpow_negSucc, hf, map_pow, ← zpow_negSucc]",
     "method": "rewriting",
-    "depth": 0
+    "depth": 2
    }
   ]
  },
@@ -406,18 +432,34 @@
   "lean": "map_zsmul'",
   "steps": [
    {
+    "unit": "cases",
+    "by": "match n with",
+    "depth": 0
+   },
+   {
+    "unit": "hypos",
+    "hypos": [
+     [
+      "n",
+      "Elem Nat"
+     ]
+    ],
+    "by": "",
+    "depth": 1
+   },
+   {
     "unit": "conclusion",
     "prop": "Eqt H (f (HSMul__hSMul Int G G (Nat__cast Int n) a)) (HSMul__hSMul Int H H (Nat__cast Int n) (f a))",
     "by": "rw [zpow_natCast, map_pow, zpow_natCast]",
     "method": "rewriting",
-    "depth": 0
+    "depth": 1
    },
    {
     "unit": "conclusion",
     "prop": "Eqt H (f (HSMul__hSMul Int G G (Int__negSucc n) a)) (HSMul__hSMul Int H H (Int__negSucc n) (f a))",
     "by": "rw [zpow_negSucc, hf, map_pow, ← zpow_negSucc]",
     "method": "rewriting",
-    "depth": 0
+    "depth": 1
    }
   ]
  },

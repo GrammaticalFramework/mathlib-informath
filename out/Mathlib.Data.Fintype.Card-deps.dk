@@ -7,7 +7,7 @@ Fin__part1 : (Elem Nat -> Set).
 Membership__mem__part1 : (a1 : Elem (powerset X)) -> (Elem X -> Prop).
 
 (; a constant with an instance argument that the statement gives ;)
-Subtype__mk__part1 : ((val : Elem X) -> (Proof (p val) -> Elem (Subtype X (x5 => p x5)))).
+Subtype__mk__part1 : ((val : Elem X) -> (Proof (p val) -> Elem (Subtype X (x2 => p x2)))).
 
 (; a constant with an instance argument that the statement gives ;)
 Subtype__val__part1 : (Elem (Subtype X (x4 => p x4)) -> Elem X).

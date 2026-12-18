@@ -107,7 +107,7 @@ Finset__sum_add_distrib : (I : Set) -> (M : Set) -> (s : Elem (Finset I)) -> (_ 
 Finset__sum_congr : (I : Set) -> (M : Set) -> (s1 : Elem (Finset I)) -> (s2 : Elem (Finset I)) -> (_ : Proof (AddCommMonoid M)) -> (f : (Elem I -> Elem M)) -> (g : (Elem I -> Elem M)) -> (h : Proof (Eqt (Finset I) s1 s2)) -> (h1 : Proof (forall I (x3 => if (Membership__mem I (Finset I) s2 x3) (Eqt M (f x3) (g x3))))) -> Proof (Eqt M (Finset__sum I M s1 (x1 => f x1)) (Finset__sum I M s2 (x2 => g x2))).
 
 (; //LEAN:Finset.sum_const ;)
-Finset__sum_const : (I : Set) -> (M : Set) -> (s : Elem (Finset I)) -> (_ : Proof (AddCommMonoid M)) -> (b : Elem M) -> Proof (Eqt M (Finset__sum I M s (_x => b)) (HSMul__hSMul Nat M M (Finset__card I s) b)).
+Finset__sum_const : (I : Set) -> (M : Set) -> (s : Elem (Finset I)) -> (_ : Proof (AddCommMonoid M)) -> (b : Elem M) -> Proof (Eqt M (Finset__sum I M s (x1 => b)) (HSMul__hSMul Nat M M (Finset__card I s) b)).
 
 (; //LEAN:Finset.sum_eq_sum_Ico_succ_bot ;)
 Finset__sum_eq_sum_Ico_succ_bot : (M : Set) -> (_ : Proof (AddCommMonoid M)) -> (a : Elem Nat) -> (b : Elem Nat) -> (hab : Proof (Lt a b)) -> (f : (Elem Nat -> Elem M)) -> Proof (Eqt M (Finset__sum Nat M (Finset__Ico Nat a b) (k => f k)) (plus (f a) (Finset__sum Nat M (Finset__Ico Nat (plus a 1) b) (k1 => f k1)))).

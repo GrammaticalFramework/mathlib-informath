@@ -1962,13 +1962,13 @@
   "steps": [
    {
     "unit": "enough",
-    "prop": "Eqt M (Finset__prod Nat M (Nat__divisors n) (x3 => f (Prod__fst Nat Nat (Function__Embedding__mk__app (d1 => Prod__mk Nat Nat d1 (div n d1)) (forallI Nat (x6 => forall Nat (x8 => if (Eqt (Prod Nat Nat) (Prod__mk Nat Nat x6 (div n x6)) (Prod__mk Nat Nat x8 (div n x8))) (Eq (Prod__fst Nat Nat (Prod__mk Nat Nat x6 (div n x6))) (Prod__fst Nat Nat (Prod__mk Nat Nat x8 (div n x8)))))) (x6 => forallI Nat (x7 => if (Eqt (Prod Nat Nat) (Prod__mk Nat Nat x6 (div n x6)) (Prod__mk Nat Nat x7 (div n x7))) (Eq (Prod__fst Nat Nat (Prod__mk Nat Nat x6 (div n x6))) (Prod__fst Nat Nat (Prod__mk Nat Nat x7 (div n x7))))) (x7 => congr_arg (Prod Nat Nat) Nat (Prod__mk Nat Nat x6 (div n x6)) (Prod__mk Nat Nat x7 (div n x7)) Prod__fst__part1))) x3)) (Prod__snd Nat Nat (Function__Embedding__mk__app (d2 => Prod__mk Nat Nat d2 (div n d2)) (forallI Nat (x9 => forall Nat (x11 => if (Eqt (Prod Nat Nat) (Prod__mk Nat Nat x9 (div n x9)) (Prod__mk Nat Nat x11 (div n x11))) (Eq (Prod__fst Nat Nat (Prod__mk Nat Nat x9 (div n x9))) (Prod__fst Nat Nat (Prod__mk Nat Nat x11 (div n x11)))))) (x9 => forallI Nat (x10 => if (Eqt (Prod Nat Nat) (Prod__mk Nat Nat x9 (div n x9)) (Prod__mk Nat Nat x10 (div n x10))) (Eq (Prod__fst Nat Nat (Prod__mk Nat Nat x9 (div n x9))) (Prod__fst Nat Nat (Prod__mk Nat Nat x10 (div n x10))))) (x10 => congr_arg (Prod Nat Nat) Nat (Prod__mk Nat Nat x9 (div n x9)) (Prod__mk Nat Nat x10 (div n x10)) Prod__fst__part1))) x3)))) (Finset__prod Nat M (Nat__divisors n) (i => f i (div n i)))",
+    "prop": "Eqt M (Finset__prod Nat M (Nat__divisors n) (x2 => f (Prod__fst Nat Nat (Function__Embedding__mk__app (d1 => Prod__mk Nat Nat d1 (div n d1)) (forallI Nat (x5 => forall Nat (x7 => if (Eqt (Prod Nat Nat) (Prod__mk Nat Nat x5 (div n x5)) (Prod__mk Nat Nat x7 (div n x7))) (Eq (Prod__fst Nat Nat (Prod__mk Nat Nat x5 (div n x5))) (Prod__fst Nat Nat (Prod__mk Nat Nat x7 (div n x7)))))) (x5 => forallI Nat (x6 => if (Eqt (Prod Nat Nat) (Prod__mk Nat Nat x5 (div n x5)) (Prod__mk Nat Nat x6 (div n x6))) (Eq (Prod__fst Nat Nat (Prod__mk Nat Nat x5 (div n x5))) (Prod__fst Nat Nat (Prod__mk Nat Nat x6 (div n x6))))) (x6 => congr_arg (Prod Nat Nat) Nat (Prod__mk Nat Nat x5 (div n x5)) (Prod__mk Nat Nat x6 (div n x6)) Prod__fst__part1))) x2)) (Prod__snd Nat Nat (Function__Embedding__mk__app (d2 => Prod__mk Nat Nat d2 (div n d2)) (forallI Nat (x8 => forall Nat (x10 => if (Eqt (Prod Nat Nat) (Prod__mk Nat Nat x8 (div n x8)) (Prod__mk Nat Nat x10 (div n x10))) (Eq (Prod__fst Nat Nat (Prod__mk Nat Nat x8 (div n x8))) (Prod__fst Nat Nat (Prod__mk Nat Nat x10 (div n x10)))))) (x8 => forallI Nat (x9 => if (Eqt (Prod Nat Nat) (Prod__mk Nat Nat x8 (div n x8)) (Prod__mk Nat Nat x9 (div n x9))) (Eq (Prod__fst Nat Nat (Prod__mk Nat Nat x8 (div n x8))) (Prod__fst Nat Nat (Prod__mk Nat Nat x9 (div n x9))))) (x9 => congr_arg (Prod Nat Nat) Nat (Prod__mk Nat Nat x8 (div n x8)) (Prod__mk Nat Nat x9 (div n x9)) Prod__fst__part1))) x2)))) (Finset__prod Nat M (Nat__divisors n) (i => f i (div n i)))",
     "by": "rw [← map_div_right_divisors, Finset.prod_map]",
     "depth": 0
    },
    {
     "unit": "conclusion",
-    "prop": "Eqt M (Finset__prod Nat M (Nat__divisors n) (x3 => f (Prod__fst Nat Nat (Function__Embedding__mk__app (d1 => Prod__mk Nat Nat d1 (div n d1)) (forallI Nat (x6 => forall Nat (x8 => if (Eqt (Prod Nat Nat) (Prod__mk Nat Nat x6 (div n x6)) (Prod__mk Nat Nat x8 (div n x8))) (Eq (Prod__fst Nat Nat (Prod__mk Nat Nat x6 (div n x6))) (Prod__fst Nat Nat (Prod__mk Nat Nat x8 (div n x8)))))) (x6 => forallI Nat (x7 => if (Eqt (Prod Nat Nat) (Prod__mk Nat Nat x6 (div n x6)) (Prod__mk Nat Nat x7 (div n x7))) (Eq (Prod__fst Nat Nat (Prod__mk Nat Nat x6 (div n x6))) (Prod__fst Nat Nat (Prod__mk Nat Nat x7 (div n x7))))) (x7 => congr_arg (Prod Nat Nat) Nat (Prod__mk Nat Nat x6 (div n x6)) (Prod__mk Nat Nat x7 (div n x7)) Prod__fst__part1))) x3)) (Prod__snd Nat Nat (Function__Embedding__mk__app (d2 => Prod__mk Nat Nat d2 (div n d2)) (forallI Nat (x9 => forall Nat (x11 => if (Eqt (Prod Nat Nat) (Prod__mk Nat Nat x9 (div n x9)) (Prod__mk Nat Nat x11 (div n x11))) (Eq (Prod__fst Nat Nat (Prod__mk Nat Nat x9 (div n x9))) (Prod__fst Nat Nat (Prod__mk Nat Nat x11 (div n x11)))))) (x9 => forallI Nat (x10 => if (Eqt (Prod Nat Nat) (Prod__mk Nat Nat x9 (div n x9)) (Prod__mk Nat Nat x10 (div n x10))) (Eq (Prod__fst Nat Nat (Prod__mk Nat Nat x9 (div n x9))) (Prod__fst Nat Nat (Prod__mk Nat Nat x10 (div n x10))))) (x10 => congr_arg (Prod Nat Nat) Nat (Prod__mk Nat Nat x9 (div n x9)) (Prod__mk Nat Nat x10 (div n x10)) Prod__fst__part1))) x3)))) (Finset__prod Nat M (Nat__divisors n) (i => f i (div n i)))",
+    "prop": "Eqt M (Finset__prod Nat M (Nat__divisors n) (x2 => f (Prod__fst Nat Nat (Function__Embedding__mk__app (d1 => Prod__mk Nat Nat d1 (div n d1)) (forallI Nat (x5 => forall Nat (x7 => if (Eqt (Prod Nat Nat) (Prod__mk Nat Nat x5 (div n x5)) (Prod__mk Nat Nat x7 (div n x7))) (Eq (Prod__fst Nat Nat (Prod__mk Nat Nat x5 (div n x5))) (Prod__fst Nat Nat (Prod__mk Nat Nat x7 (div n x7)))))) (x5 => forallI Nat (x6 => if (Eqt (Prod Nat Nat) (Prod__mk Nat Nat x5 (div n x5)) (Prod__mk Nat Nat x6 (div n x6))) (Eq (Prod__fst Nat Nat (Prod__mk Nat Nat x5 (div n x5))) (Prod__fst Nat Nat (Prod__mk Nat Nat x6 (div n x6))))) (x6 => congr_arg (Prod Nat Nat) Nat (Prod__mk Nat Nat x5 (div n x5)) (Prod__mk Nat Nat x6 (div n x6)) Prod__fst__part1))) x2)) (Prod__snd Nat Nat (Function__Embedding__mk__app (d2 => Prod__mk Nat Nat d2 (div n d2)) (forallI Nat (x8 => forall Nat (x10 => if (Eqt (Prod Nat Nat) (Prod__mk Nat Nat x8 (div n x8)) (Prod__mk Nat Nat x10 (div n x10))) (Eq (Prod__fst Nat Nat (Prod__mk Nat Nat x8 (div n x8))) (Prod__fst Nat Nat (Prod__mk Nat Nat x10 (div n x10)))))) (x8 => forallI Nat (x9 => if (Eqt (Prod Nat Nat) (Prod__mk Nat Nat x8 (div n x8)) (Prod__mk Nat Nat x9 (div n x9))) (Eq (Prod__fst Nat Nat (Prod__mk Nat Nat x8 (div n x8))) (Prod__fst Nat Nat (Prod__mk Nat Nat x9 (div n x9))))) (x9 => congr_arg (Prod Nat Nat) Nat (Prod__mk Nat Nat x8 (div n x8)) (Prod__mk Nat Nat x9 (div n x9)) Prod__fst__part1))) x2)))) (Finset__prod Nat M (Nat__divisors n) (i => f i (div n i)))",
     "by": "rfl",
     "method": "definition",
     "depth": 0
@@ -1981,13 +1981,13 @@
   "steps": [
    {
     "unit": "enough",
-    "prop": "Eqt M (Finset__sum Nat M (Nat__divisors n) (x3 => f (Prod__fst Nat Nat (Function__Embedding__mk__app (d1 => Prod__mk Nat Nat d1 (div n d1)) (forallI Nat (x6 => forall Nat (x8 => if (Eqt (Prod Nat Nat) (Prod__mk Nat Nat x6 (div n x6)) (Prod__mk Nat Nat x8 (div n x8))) (Eq (Prod__fst Nat Nat (Prod__mk Nat Nat x6 (div n x6))) (Prod__fst Nat Nat (Prod__mk Nat Nat x8 (div n x8)))))) (x6 => forallI Nat (x7 => if (Eqt (Prod Nat Nat) (Prod__mk Nat Nat x6 (div n x6)) (Prod__mk Nat Nat x7 (div n x7))) (Eq (Prod__fst Nat Nat (Prod__mk Nat Nat x6 (div n x6))) (Prod__fst Nat Nat (Prod__mk Nat Nat x7 (div n x7))))) (x7 => congr_arg (Prod Nat Nat) Nat (Prod__mk Nat Nat x6 (div n x6)) (Prod__mk Nat Nat x7 (div n x7)) Prod__fst__part1))) x3)) (Prod__snd Nat Nat (Function__Embedding__mk__app (d2 => Prod__mk Nat Nat d2 (div n d2)) (forallI Nat (x9 => forall Nat (x11 => if (Eqt (Prod Nat Nat) (Prod__mk Nat Nat x9 (div n x9)) (Prod__mk Nat Nat x11 (div n x11))) (Eq (Prod__fst Nat Nat (Prod__mk Nat Nat x9 (div n x9))) (Prod__fst Nat Nat (Prod__mk Nat Nat x11 (div n x11)))))) (x9 => forallI Nat (x10 => if (Eqt (Prod Nat Nat) (Prod__mk Nat Nat x9 (div n x9)) (Prod__mk Nat Nat x10 (div n x10))) (Eq (Prod__fst Nat Nat (Prod__mk Nat Nat x9 (div n x9))) (Prod__fst Nat Nat (Prod__mk Nat Nat x10 (div n x10))))) (x10 => congr_arg (Prod Nat Nat) Nat (Prod__mk Nat Nat x9 (div n x9)) (Prod__mk Nat Nat x10 (div n x10)) Prod__fst__part1))) x3)))) (Finset__sum Nat M (Nat__divisors n) (i => f i (div n i)))",
+    "prop": "Eqt M (Finset__sum Nat M (Nat__divisors n) (x2 => f (Prod__fst Nat Nat (Function__Embedding__mk__app (d1 => Prod__mk Nat Nat d1 (div n d1)) (forallI Nat (x5 => forall Nat (x7 => if (Eqt (Prod Nat Nat) (Prod__mk Nat Nat x5 (div n x5)) (Prod__mk Nat Nat x7 (div n x7))) (Eq (Prod__fst Nat Nat (Prod__mk Nat Nat x5 (div n x5))) (Prod__fst Nat Nat (Prod__mk Nat Nat x7 (div n x7)))))) (x5 => forallI Nat (x6 => if (Eqt (Prod Nat Nat) (Prod__mk Nat Nat x5 (div n x5)) (Prod__mk Nat Nat x6 (div n x6))) (Eq (Prod__fst Nat Nat (Prod__mk Nat Nat x5 (div n x5))) (Prod__fst Nat Nat (Prod__mk Nat Nat x6 (div n x6))))) (x6 => congr_arg (Prod Nat Nat) Nat (Prod__mk Nat Nat x5 (div n x5)) (Prod__mk Nat Nat x6 (div n x6)) Prod__fst__part1))) x2)) (Prod__snd Nat Nat (Function__Embedding__mk__app (d2 => Prod__mk Nat Nat d2 (div n d2)) (forallI Nat (x8 => forall Nat (x10 => if (Eqt (Prod Nat Nat) (Prod__mk Nat Nat x8 (div n x8)) (Prod__mk Nat Nat x10 (div n x10))) (Eq (Prod__fst Nat Nat (Prod__mk Nat Nat x8 (div n x8))) (Prod__fst Nat Nat (Prod__mk Nat Nat x10 (div n x10)))))) (x8 => forallI Nat (x9 => if (Eqt (Prod Nat Nat) (Prod__mk Nat Nat x8 (div n x8)) (Prod__mk Nat Nat x9 (div n x9))) (Eq (Prod__fst Nat Nat (Prod__mk Nat Nat x8 (div n x8))) (Prod__fst Nat Nat (Prod__mk Nat Nat x9 (div n x9))))) (x9 => congr_arg (Prod Nat Nat) Nat (Prod__mk Nat Nat x8 (div n x8)) (Prod__mk Nat Nat x9 (div n x9)) Prod__fst__part1))) x2)))) (Finset__sum Nat M (Nat__divisors n) (i => f i (div n i)))",
     "by": "rw [← map_div_right_divisors, Finset.prod_map]",
     "depth": 0
    },
    {
     "unit": "conclusion",
-    "prop": "Eqt M (Finset__sum Nat M (Nat__divisors n) (x3 => f (Prod__fst Nat Nat (Function__Embedding__mk__app (d1 => Prod__mk Nat Nat d1 (div n d1)) (forallI Nat (x6 => forall Nat (x8 => if (Eqt (Prod Nat Nat) (Prod__mk Nat Nat x6 (div n x6)) (Prod__mk Nat Nat x8 (div n x8))) (Eq (Prod__fst Nat Nat (Prod__mk Nat Nat x6 (div n x6))) (Prod__fst Nat Nat (Prod__mk Nat Nat x8 (div n x8)))))) (x6 => forallI Nat (x7 => if (Eqt (Prod Nat Nat) (Prod__mk Nat Nat x6 (div n x6)) (Prod__mk Nat Nat x7 (div n x7))) (Eq (Prod__fst Nat Nat (Prod__mk Nat Nat x6 (div n x6))) (Prod__fst Nat Nat (Prod__mk Nat Nat x7 (div n x7))))) (x7 => congr_arg (Prod Nat Nat) Nat (Prod__mk Nat Nat x6 (div n x6)) (Prod__mk Nat Nat x7 (div n x7)) Prod__fst__part1))) x3)) (Prod__snd Nat Nat (Function__Embedding__mk__app (d2 => Prod__mk Nat Nat d2 (div n d2)) (forallI Nat (x9 => forall Nat (x11 => if (Eqt (Prod Nat Nat) (Prod__mk Nat Nat x9 (div n x9)) (Prod__mk Nat Nat x11 (div n x11))) (Eq (Prod__fst Nat Nat (Prod__mk Nat Nat x9 (div n x9))) (Prod__fst Nat Nat (Prod__mk Nat Nat x11 (div n x11)))))) (x9 => forallI Nat (x10 => if (Eqt (Prod Nat Nat) (Prod__mk Nat Nat x9 (div n x9)) (Prod__mk Nat Nat x10 (div n x10))) (Eq (Prod__fst Nat Nat (Prod__mk Nat Nat x9 (div n x9))) (Prod__fst Nat Nat (Prod__mk Nat Nat x10 (div n x10))))) (x10 => congr_arg (Prod Nat Nat) Nat (Prod__mk Nat Nat x9 (div n x9)) (Prod__mk Nat Nat x10 (div n x10)) Prod__fst__part1))) x3)))) (Finset__sum Nat M (Nat__divisors n) (i => f i (div n i)))",
+    "prop": "Eqt M (Finset__sum Nat M (Nat__divisors n) (x2 => f (Prod__fst Nat Nat (Function__Embedding__mk__app (d1 => Prod__mk Nat Nat d1 (div n d1)) (forallI Nat (x5 => forall Nat (x7 => if (Eqt (Prod Nat Nat) (Prod__mk Nat Nat x5 (div n x5)) (Prod__mk Nat Nat x7 (div n x7))) (Eq (Prod__fst Nat Nat (Prod__mk Nat Nat x5 (div n x5))) (Prod__fst Nat Nat (Prod__mk Nat Nat x7 (div n x7)))))) (x5 => forallI Nat (x6 => if (Eqt (Prod Nat Nat) (Prod__mk Nat Nat x5 (div n x5)) (Prod__mk Nat Nat x6 (div n x6))) (Eq (Prod__fst Nat Nat (Prod__mk Nat Nat x5 (div n x5))) (Prod__fst Nat Nat (Prod__mk Nat Nat x6 (div n x6))))) (x6 => congr_arg (Prod Nat Nat) Nat (Prod__mk Nat Nat x5 (div n x5)) (Prod__mk Nat Nat x6 (div n x6)) Prod__fst__part1))) x2)) (Prod__snd Nat Nat (Function__Embedding__mk__app (d2 => Prod__mk Nat Nat d2 (div n d2)) (forallI Nat (x8 => forall Nat (x10 => if (Eqt (Prod Nat Nat) (Prod__mk Nat Nat x8 (div n x8)) (Prod__mk Nat Nat x10 (div n x10))) (Eq (Prod__fst Nat Nat (Prod__mk Nat Nat x8 (div n x8))) (Prod__fst Nat Nat (Prod__mk Nat Nat x10 (div n x10)))))) (x8 => forallI Nat (x9 => if (Eqt (Prod Nat Nat) (Prod__mk Nat Nat x8 (div n x8)) (Prod__mk Nat Nat x9 (div n x9))) (Eq (Prod__fst Nat Nat (Prod__mk Nat Nat x8 (div n x8))) (Prod__fst Nat Nat (Prod__mk Nat Nat x9 (div n x9))))) (x9 => congr_arg (Prod Nat Nat) Nat (Prod__mk Nat Nat x8 (div n x8)) (Prod__mk Nat Nat x9 (div n x9)) Prod__fst__part1))) x2)))) (Finset__sum Nat M (Nat__divisors n) (i => f i (div n i)))",
     "by": "rfl",
     "method": "definition",
     "depth": 0
@@ -2000,13 +2000,13 @@
   "steps": [
    {
     "unit": "enough",
-    "prop": "Eqt M (Finset__prod (Prod Nat Nat) M (Nat__divisorsAntidiagonal n) (x3 => f (Prod__fst Nat Nat (Equiv__toEmbedding__app (Equiv__prodComm Nat Nat) x3)) (Prod__snd Nat Nat (Equiv__toEmbedding__app (Equiv__prodComm Nat Nat) x3)))) (Finset__prod Nat M (Nat__divisors n) (i => f (div n i) i))",
+    "prop": "Eqt M (Finset__prod (Prod Nat Nat) M (Nat__divisorsAntidiagonal n) (x2 => f (Prod__fst Nat Nat (Equiv__toEmbedding__app (Equiv__prodComm Nat Nat) x2)) (Prod__snd Nat Nat (Equiv__toEmbedding__app (Equiv__prodComm Nat Nat) x2)))) (Finset__prod Nat M (Nat__divisors n) (i => f (div n i) i))",
     "by": "rw [← map_swap_divisorsAntidiagonal, Finset.prod_map]",
     "depth": 0
    },
    {
     "unit": "conclusion",
-    "prop": "Eqt M (Finset__prod (Prod Nat Nat) M (Nat__divisorsAntidiagonal n) (x3 => f (Prod__fst Nat Nat (Equiv__toEmbedding__app (Equiv__prodComm Nat Nat) x3)) (Prod__snd Nat Nat (Equiv__toEmbedding__app (Equiv__prodComm Nat Nat) x3)))) (Finset__prod Nat M (Nat__divisors n) (i => f (div n i) i))",
+    "prop": "Eqt M (Finset__prod (Prod Nat Nat) M (Nat__divisorsAntidiagonal n) (x2 => f (Prod__fst Nat Nat (Equiv__toEmbedding__app (Equiv__prodComm Nat Nat) x2)) (Prod__snd Nat Nat (Equiv__toEmbedding__app (Equiv__prodComm Nat Nat) x2)))) (Finset__prod Nat M (Nat__divisors n) (i => f (div n i) i))",
     "by": "exact prod_divisorsAntidiagonal fun i j => f j i",
     "depth": 0
    }
@@ -2018,13 +2018,13 @@
   "steps": [
    {
     "unit": "enough",
-    "prop": "Eqt M (Finset__sum (Prod Nat Nat) M (Nat__divisorsAntidiagonal n) (x3 => f (Prod__fst Nat Nat (Equiv__toEmbedding__app (Equiv__prodComm Nat Nat) x3)) (Prod__snd Nat Nat (Equiv__toEmbedding__app (Equiv__prodComm Nat Nat) x3)))) (Finset__sum Nat M (Nat__divisors n) (i => f (div n i) i))",
+    "prop": "Eqt M (Finset__sum (Prod Nat Nat) M (Nat__divisorsAntidiagonal n) (x2 => f (Prod__fst Nat Nat (Equiv__toEmbedding__app (Equiv__prodComm Nat Nat) x2)) (Prod__snd Nat Nat (Equiv__toEmbedding__app (Equiv__prodComm Nat Nat) x2)))) (Finset__sum Nat M (Nat__divisors n) (i => f (div n i) i))",
     "by": "rw [← map_swap_divisorsAntidiagonal, Finset.prod_map]",
     "depth": 0
    },
    {
     "unit": "conclusion",
-    "prop": "Eqt M (Finset__sum (Prod Nat Nat) M (Nat__divisorsAntidiagonal n) (x3 => f (Prod__fst Nat Nat (Equiv__toEmbedding__app (Equiv__prodComm Nat Nat) x3)) (Prod__snd Nat Nat (Equiv__toEmbedding__app (Equiv__prodComm Nat Nat) x3)))) (Finset__sum Nat M (Nat__divisors n) (i => f (div n i) i))",
+    "prop": "Eqt M (Finset__sum (Prod Nat Nat) M (Nat__divisorsAntidiagonal n) (x2 => f (Prod__fst Nat Nat (Equiv__toEmbedding__app (Equiv__prodComm Nat Nat) x2)) (Prod__snd Nat Nat (Equiv__toEmbedding__app (Equiv__prodComm Nat Nat) x2)))) (Finset__sum Nat M (Nat__divisors n) (i => f (div n i) i))",
     "by": "exact prod_divisorsAntidiagonal fun i j => f j i",
     "depth": 0
    }
@@ -2641,116 +2641,116 @@
    },
    {
     "unit": "conclusion",
-    "prop": "iff (Membership__mem (Prod Int Int) (Finset (Prod Int Int)) (Int__divisorsAntidiag (Int__ofNat a')) (Prod__mk Int Int (Int__ofNat a') (Int__ofNat a'))) (and (Eq (times (Prod__fst Int Int (Prod__mk Int Int (Int__ofNat a') (Int__ofNat a'))) (Prod__snd Int Int (Prod__mk Int Int (Int__ofNat a') (Int__ofNat a')))) (Int__ofNat a')) (Neq (Int__ofNat a') 0))",
+    "prop": "iff (Membership__mem (Prod Int Int) (Finset (Prod Int Int)) (Int__divisorsAntidiag (Int__ofNat a')) (Prod__mk Int Int (Int__ofNat a'') (Int__ofNat a'''))) (and (Eq (times (Prod__fst Int Int (Prod__mk Int Int (Int__ofNat a'') (Int__ofNat a'''))) (Prod__snd Int Int (Prod__mk Int Int (Int__ofNat a'') (Int__ofNat a''')))) (Int__ofNat a')) (Neq (Int__ofNat a') 0))",
     "by": "case ofNat.negSucc.negSucc =>",
     "depth": 0
    },
    {
     "unit": "enough",
-    "prop": "if (not (Eq a' 0)) (iff (Eq (times (plus a' 1) (plus a' 1)) a') (Eq (times (Int__negSucc a') (Int__negSucc a')) (Nat__cast Int a')))",
+    "prop": "if (not (Eq a' 0)) (iff (Eq (times (plus a'''' 1) (plus a''''' 1)) a') (Eq (times (Int__negSucc a'''') (Int__negSucc a''''')) (Nat__cast Int a')))",
     "by": "simp [divisorsAntidiag]",
     "depth": 0
    },
    {
     "unit": "conclusion",
-    "prop": "if (not (Eq a' 0)) (iff (Eq (times (plus a' 1) (plus a' 1)) a') (Eq (times (Int__negSucc a') (Int__negSucc a')) (Nat__cast Int a')))",
+    "prop": "if (not (Eq a' 0)) (iff (Eq (times (plus a'''' 1) (plus a''''' 1)) a') (Eq (times (Int__negSucc a'''') (Int__negSucc a''''')) (Nat__cast Int a')))",
     "by": "grind [Nat.cast_inj]",
     "method": "routine",
     "depth": 0
    },
    {
     "unit": "conclusion",
-    "prop": "iff (Membership__mem (Prod Int Int) (Finset (Prod Int Int)) (Int__divisorsAntidiag (Int__ofNat a')) (Prod__mk Int Int (Int__ofNat a') (Int__ofNat a'))) (and (Eq (times (Prod__fst Int Int (Prod__mk Int Int (Int__ofNat a') (Int__ofNat a'))) (Prod__snd Int Int (Prod__mk Int Int (Int__ofNat a') (Int__ofNat a')))) (Int__ofNat a')) (Neq (Int__ofNat a') 0))",
+    "prop": "iff (Membership__mem (Prod Int Int) (Finset (Prod Int Int)) (Int__divisorsAntidiag (Int__ofNat a')) (Prod__mk Int Int (Int__ofNat a'') (Int__ofNat a'''))) (and (Eq (times (Prod__fst Int Int (Prod__mk Int Int (Int__ofNat a'') (Int__ofNat a'''))) (Prod__snd Int Int (Prod__mk Int Int (Int__ofNat a'') (Int__ofNat a''')))) (Int__ofNat a')) (Neq (Int__ofNat a') 0))",
     "by": "all_goals",
     "depth": 0
    },
    {
     "unit": "enough",
-    "prop": "iff (or (and (Eq (times a' a') a') (not (Eq a' 0))) (and (and (Eq 0 a') (not (Eq a' 0))) (and (Eq a' 0) (Eq a' 0)))) (and (Eq (times (Nat__cast Int a') (Nat__cast Int a')) (Nat__cast Int a')) (not (Eq a' 0)))",
+    "prop": "iff (or (and (Eq (times a'' a''') a') (not (Eq a' 0))) (and (and (Eq 0 a') (not (Eq a' 0))) (and (Eq a'' 0) (Eq a''' 0)))) (and (Eq (times (Nat__cast Int a'') (Nat__cast Int a''')) (Nat__cast Int a')) (not (Eq a' 0)))",
     "by": "simp [divisorsAntidiag]",
     "depth": 0
    },
    {
     "unit": "conclusion",
-    "prop": "iff (or (and (Eq (times a' a') a') (not (Eq a' 0))) (and (and (Eq 0 a') (not (Eq a' 0))) (and (Eq a' 0) (Eq a' 0)))) (and (Eq (times (Nat__cast Int a') (Nat__cast Int a')) (Nat__cast Int a')) (not (Eq a' 0)))",
+    "prop": "iff (or (and (Eq (times a'' a''') a') (not (Eq a' 0))) (and (and (Eq 0 a') (not (Eq a' 0))) (and (Eq a'' 0) (Eq a''' 0)))) (and (Eq (times (Nat__cast Int a'') (Nat__cast Int a''')) (Nat__cast Int a')) (not (Eq a' 0)))",
     "by": "grind",
     "method": "routine",
     "depth": 0
    },
    {
     "unit": "enough",
-    "prop": "iff (and (and (Eq 0 a') (not (Eq a' 0))) (Eq a' 0)) (and (Eq (times (Nat__cast Int a') (Int__negSucc a')) (Nat__cast Int a')) (not (Eq a' 0)))",
+    "prop": "iff (and (and (Eq 0 a') (not (Eq a' 0))) (Eq a'' 0)) (and (Eq (times (Nat__cast Int a'') (Int__negSucc a'''''')) (Nat__cast Int a')) (not (Eq a' 0)))",
     "by": "simp [divisorsAntidiag]",
     "depth": 0
    },
    {
     "unit": "conclusion",
-    "prop": "iff (and (and (Eq 0 a') (not (Eq a' 0))) (Eq a' 0)) (and (Eq (times (Nat__cast Int a') (Int__negSucc a')) (Nat__cast Int a')) (not (Eq a' 0)))",
+    "prop": "iff (and (and (Eq 0 a') (not (Eq a' 0))) (Eq a'' 0)) (and (Eq (times (Nat__cast Int a'') (Int__negSucc a'''''')) (Nat__cast Int a')) (not (Eq a' 0)))",
     "by": "grind",
     "method": "routine",
     "depth": 0
    },
    {
     "unit": "enough",
-    "prop": "iff (and (and (Eq 0 a') (not (Eq a' 0))) (Eq a' 0)) (and (Eq (times (Int__negSucc a') (Nat__cast Int a')) (Nat__cast Int a')) (not (Eq a' 0)))",
+    "prop": "iff (and (and (Eq 0 a') (not (Eq a' 0))) (Eq a''''''' 0)) (and (Eq (times (Int__negSucc a'''') (Nat__cast Int a''''''')) (Nat__cast Int a')) (not (Eq a' 0)))",
     "by": "simp [divisorsAntidiag]",
     "depth": 0
    },
    {
     "unit": "conclusion",
-    "prop": "iff (and (and (Eq 0 a') (not (Eq a' 0))) (Eq a' 0)) (and (Eq (times (Int__negSucc a') (Nat__cast Int a')) (Nat__cast Int a')) (not (Eq a' 0)))",
+    "prop": "iff (and (and (Eq 0 a') (not (Eq a' 0))) (Eq a''''''' 0)) (and (Eq (times (Int__negSucc a'''') (Nat__cast Int a''''''')) (Nat__cast Int a')) (not (Eq a' 0)))",
     "by": "grind",
     "method": "routine",
     "depth": 0
    },
    {
     "unit": "enough",
-    "prop": "not (Eq (times (Nat__cast Int a') (Nat__cast Int a')) (Int__negSucc a'))",
+    "prop": "not (Eq (times (Nat__cast Int a'''''''') (Nat__cast Int a''''''''')) (Int__negSucc a''''''''''))",
     "by": "simp [divisorsAntidiag]",
     "depth": 0
    },
    {
     "unit": "conclusion",
-    "prop": "not (Eq (times (Nat__cast Int a') (Nat__cast Int a')) (Int__negSucc a'))",
+    "prop": "not (Eq (times (Nat__cast Int a'''''''') (Nat__cast Int a''''''''')) (Int__negSucc a''''''''''))",
     "by": "grind",
     "method": "routine",
     "depth": 0
    },
    {
     "unit": "enough",
-    "prop": "iff (Eq (times a' (plus a' 1)) (plus a' 1)) (Eq (times (Nat__cast Int a') (Int__negSucc a')) (Int__negSucc a'))",
+    "prop": "iff (Eq (times a'''''''' (plus a''''''''''' 1)) (plus a'''''''''' 1)) (Eq (times (Nat__cast Int a'''''''') (Int__negSucc a''''''''''')) (Int__negSucc a''''''''''))",
     "by": "simp [divisorsAntidiag]",
     "depth": 0
    },
    {
     "unit": "conclusion",
-    "prop": "iff (Eq (times a' (plus a' 1)) (plus a' 1)) (Eq (times (Nat__cast Int a') (Int__negSucc a')) (Int__negSucc a'))",
+    "prop": "iff (Eq (times a'''''''' (plus a''''''''''' 1)) (plus a'''''''''' 1)) (Eq (times (Nat__cast Int a'''''''') (Int__negSucc a''''''''''')) (Int__negSucc a''''''''''))",
     "by": "grind",
     "method": "routine",
     "depth": 0
    },
    {
     "unit": "enough",
-    "prop": "iff (Eq (times (plus a' 1) a') (plus a' 1)) (Eq (times (Int__negSucc a') (Nat__cast Int a')) (Int__negSucc a'))",
+    "prop": "iff (Eq (times (plus a'''''''''''' 1) a''''''''''''') (plus a'''''''''' 1)) (Eq (times (Int__negSucc a'''''''''''') (Nat__cast Int a''''''''''''')) (Int__negSucc a''''''''''))",
     "by": "simp [divisorsAntidiag]",
     "depth": 0
    },
    {
     "unit": "conclusion",
-    "prop": "iff (Eq (times (plus a' 1) a') (plus a' 1)) (Eq (times (Int__negSucc a') (Nat__cast Int a')) (Int__negSucc a'))",
+    "prop": "iff (Eq (times (plus a'''''''''''' 1) a''''''''''''') (plus a'''''''''' 1)) (Eq (times (Int__negSucc a'''''''''''') (Nat__cast Int a''''''''''''')) (Int__negSucc a''''''''''))",
     "by": "grind",
     "method": "routine",
     "depth": 0
    },
    {
     "unit": "enough",
-    "prop": "not (Eq (times (Int__negSucc a') (Int__negSucc a')) (Int__negSucc a'))",
+    "prop": "not (Eq (times (Int__negSucc a'''''''''''') (Int__negSucc a'''''''''''''')) (Int__negSucc a''''''''''))",
     "by": "simp [divisorsAntidiag]",
     "depth": 0
    },
    {
     "unit": "conclusion",
-    "prop": "not (Eq (times (Int__negSucc a') (Int__negSucc a')) (Int__negSucc a'))",
+    "prop": "not (Eq (times (Int__negSucc a'''''''''''') (Int__negSucc a'''''''''''''')) (Int__negSucc a''''''''''))",
     "by": "grind",
     "method": "routine",
     "depth": 0

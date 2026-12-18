@@ -127,7 +127,7 @@ List__foldl : (X : Set) -> (Y : Set) -> (f : (Elem X -> (Elem Y -> Elem X))) -> 
 List__foldr : (X : Set) -> (Y : Set) -> (f : (Elem X -> (Elem Y -> Elem Y))) -> (init : Elem Y) -> (l : Elem (List X)) -> Elem Y.
 
 (; //LEAN:List.recOn ;)
-List__recOn : (X : Set) -> (motive : (Elem (List X) -> Set)) -> (t : Elem (List X)) -> (nil : Elem (motive (List__nil X))) -> (cons : ((head : Elem X) -> ((tail1 : Elem (List X)) -> (Elem (motive tail1) -> Elem (motive (List__cons X head tail1)))))) -> Elem (motive t).
+List__recOn : (X : Set) -> (motive : (Elem (List X) -> Set)) -> (t : Elem (List X)) -> (nil : Elem (motive (List__nil X))) -> (cons : ((head : Elem X) -> ((tail : Elem (List X)) -> (Elem (motive tail) -> Elem (motive (List__cons X head tail)))))) -> Elem (motive t).
 
 (; doc: The membership relation `a ∈ s : Prop` where `a : α`, `s : γ`.  Conventions for notations in identifiers:   * The recommended spelling of `∈` in identifiers is `mem`. ;)
 (; //LEAN:Membership.mem ;)
@@ -290,7 +290,7 @@ eq_comm : (X : Set) -> (a : Elem X) -> (b : Elem X) -> Proof (iff (Eqt X a b) (E
 forall_comm : (X : Set) -> (Y : Set) -> (p : (Elem X -> (Elem Y -> Prop))) -> Proof (iff (forall X (a => forall Y (b => p a b))) (forall Y (b1 => forall X (a1 => p a1 b1)))).
 
 (; //LEAN:forall₂_comm ;)
-forall_u2082__comm : (X : Set) -> (X1 : Set) -> (kappa1 : (Elem X -> Set)) -> (kappa2 : (Elem X1 -> Set)) -> (p : ((i12 : Elem X) -> (Elem (kappa1 i12) -> ((i25 : Elem X1) -> (Elem (kappa2 i25) -> Prop))))) -> Proof (iff (forall X (i1 => forall (kappa1 i1) (j1 => forall X1 (i2 => forall (kappa2 i2) (j2 => p i1 j1 i2 j2))))) (forall X1 (i21 => forall (kappa2 i21) (j21 => forall X (i11 => forall (kappa1 i11) (j11 => p i11 j11 i21 j21)))))).
+forall_u2082__comm : (X : Set) -> (X1 : Set) -> (kappa1 : (Elem X -> Set)) -> (kappa2 : (Elem X1 -> Set)) -> (p : ((i12 : Elem X) -> (Elem (kappa1 i12) -> ((i22 : Elem X1) -> (Elem (kappa2 i22) -> Prop))))) -> Proof (iff (forall X (i1 => forall (kappa1 i1) (j1 => forall X1 (i2 => forall (kappa2 i2) (j2 => p i1 j1 i2 j2))))) (forall X1 (i21 => forall (kappa2 i21) (j21 => forall X (i11 => forall (kappa1 i11) (j11 => p i11 j11 i21 j21)))))).
 
 (; doc: The identity function. `id` takes an implicit argument `α : Sort u` (a type in any universe), and an argument `a : α`, and returns `a`.  Although this may look like a useless function, one application of the identity function is to explicitly put a type on an expression. If `e` has type `T`, and `T'` is definitionally equal to `T`, then `@id T' e` typechecks, and Lean knows that this expression has type `T'` rather than `T`. This can make a difference for typeclass inference, since `T` and `T'` may have different typeclass instances on them. `show T' from e` is sugar for an `@id T' e` expression. ;)
 (; //LEAN:id ;)

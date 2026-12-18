@@ -134,11 +134,11 @@ def map_ne_zero_iff : (R : Set) -> (S : Set) -> (F : Set) -> (f : Elem F) -> (hf
 
 (; //LEAN:ne_zero_of_map ;)
 def ne_zero_of_map : (R : Set) -> (S : Set) -> (F : Set) -> (f : Elem F) -> (x3 : Elem R) -> (hx : Proof (Neq (f x3) 0)) -> Proof (Neq x3 0) :=
-  R => S => F => f => x3 => hx => ne_of_apply_ne R S f x3 0 (Eq__mpr (Neq (f x3) (f 0)) (Neq (f x3) 0) (id (Eqt Prop (Neq (f x3) (f 0)) (Neq (f x3) 0)) (congrArg S Prop (f 0) 0 (_a => Neq (f x3) _a) (map_zero R S F f))) hx).
+  R => S => F => f => x3 => hx => ne_of_apply_ne R S f x3 0 (Eq__mpr (Neq (f x3) (f 0)) (Neq (f x3) 0) (id (Eqt Prop (Neq (f x3) (f 0)) (Neq (f x3) 0)) (congrArg S Prop (f 0) 0 (a => Neq (f x3) a) (map_zero R S F f))) hx).
 
 (; //LEAN:ne_one_of_map ;)
 def ne_one_of_map : (R : Set) -> (S : Set) -> (F : Set) -> (f : Elem F) -> (x3 : Elem R) -> (hx : Proof (Neq (f x3) 1)) -> Proof (Neq x3 1) :=
-  R => S => F => f => x3 => hx => ne_of_apply_ne R S f x3 1 (Eq__mpr (Neq (f x3) (f 1)) (Neq (f x3) 1) (id (Eqt Prop (Neq (f x3) (f 1)) (Neq (f x3) 1)) (congrArg S Prop (f 1) 1 (_a => Neq (f x3) _a) (map_one R S F f))) hx).
+  R => S => F => f => x3 => hx => ne_of_apply_ne R S f x3 1 (Eq__mpr (Neq (f x3) (f 1)) (Neq (f x3) 1) (id (Eqt Prop (Neq (f x3) (f 1)) (Neq (f x3) 1)) (congrArg S Prop (f 1) 1 (a => Neq (f x3) a) (map_one R S F f))) hx).
 
 (; //LEAN:OneHomClass.toOneHom ;)
 def OneHomClass__toOneHom : (M : Set) -> (N : Set) -> (F : Set) -> (f : Elem F) -> Elem (OneHom M N) :=

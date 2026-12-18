@@ -16,7 +16,7 @@
    },
    {
     "unit": "conclusion",
-    "prop": "and ((forall X (x6 => forall X (y2 => Eqt ENNReal (edist' x6 y2) (ENNReal__ofReal (Dist__dist X x6 y2)))))) (and ((Eqt (Filter (Prod X X)) (uniformity X) (iInf (Filter (Prod X X)) Real (epsilon => iInf (Filter (Prod X X)) (Gt epsilon 0) (h => Filter__principal (Prod X X) (Set__ofPred (Prod X X) (p => Lt (Dist__dist X (Prod__fst X X p) (Prod__snd X X p)) epsilon))))))) ((Eqt (powerset (powerset X)) (Filter__sets X (Bornology__cobounded X)) (Set__ofPred (powerset X) (s => exists Real (C => forall X (x7 => if (Membership__mem X (powerset X) (Compl__compl (powerset X) s) x7) (forall X (y3 => if (Membership__mem X (powerset X) (Compl__compl (powerset X) s) y3) (Leq (Dist__dist X x7 y3) C))))))))))",
+    "prop": "and ((forall X (x5 => forall X (y2 => Eqt ENNReal (edist' x5 y2) (ENNReal__ofReal (Dist__dist X x5 y2)))))) (and ((Eqt (Filter (Prod X X)) (uniformity X) (iInf (Filter (Prod X X)) Real (epsilon => iInf (Filter (Prod X X)) (Gt epsilon 0) (h => Filter__principal (Prod X X) (Set__ofPred (Prod X X) (p => Lt (Dist__dist X (Prod__fst X X p) (Prod__snd X X p)) epsilon))))))) ((Eqt (powerset (powerset X)) (Filter__sets X (Bornology__cobounded X)) (Set__ofPred (powerset X) (s => exists Real (C => forall X (x6 => if (Membership__mem X (powerset X) (Compl__compl (powerset X) s) x6) (forall X (y3 => if (Membership__mem X (powerset X) (Compl__compl (powerset X) s) y3) (Leq (Dist__dist X x6 y3) C))))))))))",
     "by": "obtain ⟨_, _, _, _, hed, _, hU, _, hB⟩ := m",
     "depth": 1
    },
@@ -39,19 +39,19 @@
    },
    {
     "unit": "conclusion",
-    "prop": "and ((forall X (x14 => forall X (y6 => Eqt ENNReal (edist' x14 y6) (ENNReal__ofReal (Dist__dist X x14 y6)))))) (and ((Eqt (Filter (Prod X X)) (uniformity X) (iInf (Filter (Prod X X)) Real (epsilon1 => iInf (Filter (Prod X X)) (Gt epsilon1 0) (h3 => Filter__principal (Prod X X) (Set__ofPred (Prod X X) (p1 => Lt (Dist__dist X (Prod__fst X X p1) (Prod__snd X X p1)) epsilon1))))))) ((Eqt (powerset (powerset X)) (Filter__sets X (Bornology__cobounded X)) (Set__ofPred (powerset X) (s1 => exists Real (C1 => forall X (x15 => if (Membership__mem X (powerset X) (Compl__compl (powerset X) s1) x15) (forall X (y7 => if (Membership__mem X (powerset X) (Compl__compl (powerset X) s1) y7) (Leq (Dist__dist X x15 y7) C1))))))))))",
+    "prop": "and ((forall X (x12 => forall X (y6 => Eqt ENNReal (edist'' x12 y6) (ENNReal__ofReal (Dist__dist X x12 y6)))))) (and ((Eqt (Filter (Prod X X)) (uniformity X) (iInf (Filter (Prod X X)) Real (epsilon1 => iInf (Filter (Prod X X)) (Gt epsilon1 0) (h3 => Filter__principal (Prod X X) (Set__ofPred (Prod X X) (p1 => Lt (Dist__dist X (Prod__fst X X p1) (Prod__snd X X p1)) epsilon1))))))) ((Eqt (powerset (powerset X)) (Filter__sets X (Bornology__cobounded X)) (Set__ofPred (powerset X) (s1 => exists Real (C1 => forall X (x13 => if (Membership__mem X (powerset X) (Compl__compl (powerset X) s1) x13) (forall X (y7 => if (Membership__mem X (powerset X) (Compl__compl (powerset X) s1) y7) (Leq (Dist__dist X x13 y7) C1))))))))))",
     "by": "obtain ⟨_, _, _, _, hed', _, hU', _, hB'⟩ := m'",
     "depth": 2
    },
    {
     "unit": "enough",
-    "prop": "Eqt (PseudoMetricSpace__on X) (PseudoMetricSpace__mk X dist_self' dist_comm' dist_triangle' edist' hed toUniformSpace' hU toBornology' hB) (PseudoMetricSpace__mk X dist_self' dist_comm' dist_triangle' edist' hed' toUniformSpace' hU' toBornology' hB')",
+    "prop": "Eqt (PseudoMetricSpace__on X) (PseudoMetricSpace__mk X dist_self' dist_comm' dist_triangle' edist' hed toUniformSpace' hU toBornology' hB) (PseudoMetricSpace__mk X dist_self'' dist_comm'' dist_triangle'' edist'' hed' toUniformSpace'' hU' toBornology'' hB')",
     "by": "obtain ⟨_, _, _, _, hed', _, hU', _, hB'⟩ := m'",
     "depth": 2
    },
    {
     "unit": "enough",
-    "prop": "and (Eqt (Elem X -> (Elem X -> Elem ENNReal)) edist' edist') (and (Eqt (UniformSpace__on X) toUniformSpace' toUniformSpace') (Eqt (Bornology__on X) toBornology' toBornology'))",
+    "prop": "and (Eqt (Elem X -> (Elem X -> Elem ENNReal)) edist' edist'') (and (Eqt (UniformSpace__on X) toUniformSpace' toUniformSpace'') (Eqt (Bornology__on X) toBornology' toBornology''))",
     "by": "congr",
     "depth": 2
    },
@@ -72,20 +72,20 @@
    },
    {
     "unit": "enough",
-    "prop": "Eqt ENNReal (edist' x y) (edist' x y)",
+    "prop": "Eqt ENNReal (edist' x y) (edist'' x y)",
     "by": "ext x y : 2",
     "depth": 2
    },
    {
     "unit": "conclusion",
-    "prop": "Eqt ENNReal (edist' x y) (edist' x y)",
+    "prop": "Eqt ENNReal (edist' x y) (edist'' x y)",
     "by": "rw [hed, hed']",
     "method": "rewriting",
     "depth": 3
    },
    {
     "unit": "conclusion",
-    "prop": "Eqt (UniformSpace__on X) toUniformSpace' toUniformSpace'",
+    "prop": "Eqt (UniformSpace__on X) toUniformSpace' toUniformSpace''",
     "by": "exact UniformSpace.ext (hU.trans hU'.symm)",
     "depth": 2
    },
@@ -1498,13 +1498,13 @@
   "steps": [
    {
     "unit": "enough",
-    "prop": "Eq (Dist__dist X x' x') (Dist__dist X x' x')",
+    "prop": "Eq (Dist__dist X x' x'') (Dist__dist X x' x'')",
     "by": "ext",
     "depth": 0
    },
    {
     "unit": "conclusion",
-    "prop": "Eq (Dist__dist X x' x') (Dist__dist X x' x')",
+    "prop": "Eq (Dist__dist X x' x'') (Dist__dist X x' x'')",
     "by": "rfl",
     "method": "definition",
     "depth": 0
@@ -1517,13 +1517,13 @@
   "steps": [
    {
     "unit": "enough",
-    "prop": "Eq (Dist__dist Z x' x') (Dist__dist Z x' x')",
+    "prop": "Eq (Dist__dist Z x' x'') (Dist__dist Z x' x'')",
     "by": "ext",
     "depth": 0
    },
    {
     "unit": "conclusion",
-    "prop": "Eq (Dist__dist Z x' x') (Dist__dist Z x' x')",
+    "prop": "Eq (Dist__dist Z x' x'') (Dist__dist Z x' x'')",
     "by": "rfl",
     "method": "definition",
     "depth": 0
@@ -1536,13 +1536,13 @@
   "steps": [
    {
     "unit": "enough",
-    "prop": "Eq (Dist__dist X x' x') (Dist__dist X x' x')",
+    "prop": "Eq (Dist__dist X x' x'') (Dist__dist X x' x'')",
     "by": "ext",
     "depth": 0
    },
    {
     "unit": "conclusion",
-    "prop": "Eq (Dist__dist X x' x') (Dist__dist X x' x')",
+    "prop": "Eq (Dist__dist X x' x'') (Dist__dist X x' x'')",
     "by": "rfl",
     "method": "definition",
     "depth": 0

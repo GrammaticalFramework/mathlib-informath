@@ -530,7 +530,7 @@ QuotientAddGroup__equivQuotientZSMulOfEquiv___proof_4 : (A : Set) -> (B : Set) -
 QuotientAddGroup__homQuotientZSMulOfHom___proof_2 : (A : Set) -> (B : Set) -> (_ : Proof (AddCommGroup A)) -> (_ : Proof (AddCommGroup B)) -> (f : Elem (AddMonoidHom A B)) -> (n : Elem Int) -> (g : Elem A) -> (h : Proof (Membership__mem A (AddSubgroup A) (AddMonoidHom__range A A (zsmulAddGroupHom A n)) g)) -> Proof (Membership__mem A (AddSubgroup A) (AddMonoidHom__ker A (HasQuotient__Quotient B (AddSubgroup B) (AddMonoidHom__range B B (zsmulAddGroupHom B n))) (AddMonoidHom__comp A B (HasQuotient__Quotient B (AddSubgroup B) (AddMonoidHom__range B B (zsmulAddGroupHom B n))) (QuotientAddGroup__mk' B (AddMonoidHom__range B B (zsmulAddGroupHom B n))) f)) g).
 
 (; //LEAN:QuotientAddGroup.kerLift._proof_2 ;)
-QuotientAddGroup__kerLift___proof_2 : (G : Set) -> (_ : Proof (AddGroup G)) -> (H : Set) -> (_ : Proof (AddGroup H)) -> (phi : Elem (AddMonoidHom G H)) -> (_g : Elem G) -> (h : Proof (Membership__mem G (AddSubgroup G) (AddMonoidHom__ker G H phi) _g)) -> Proof (Eqt H (phi _g) 0).
+QuotientAddGroup__kerLift___proof_2 : (G : Set) -> (_ : Proof (AddGroup G)) -> (H : Set) -> (_ : Proof (AddGroup H)) -> (phi : Elem (AddMonoidHom G H)) -> (g : Elem G) -> (h : Proof (Membership__mem G (AddSubgroup G) (AddMonoidHom__ker G H phi) g)) -> Proof (Eqt H (phi g) 0).
 
 (; doc: The equivalence relation corresponding to the partition of a group by left cosets of a subgroup. ;)
 (; //LEAN:QuotientAddGroup.leftRel ;)
@@ -572,13 +572,13 @@ QuotientAddGroup__prodEquiv___proof_10 : (G : Set) -> (x : Elem (AddGroup__on G)
 QuotientAddGroup__prodEquiv___proof_8 : (G : Set) -> (x : Elem (AddGroup__on G)) -> (H : Set) -> (x1 : Elem (AddGroup__on H)) -> (A : Elem (AddSubgroup G)) -> (B : Elem (AddSubgroup H)) -> (a : Elem (Prod G H)) -> (b : Elem (Prod G H)) -> (h : Proof (Setoid__r__in (Prod G H) (QuotientAddGroup__leftRel (Prod G H) (AddSubgroup__prod G H A B)) a b)) -> Proof (Eqt (Prod (HasQuotient__Quotient G (AddSubgroup G) A) (HasQuotient__Quotient H (AddSubgroup H) B)) (QuotientAddGroup__prodEquiv__match_1 G H (x2 => Prod (HasQuotient__Quotient G (AddSubgroup G) A) (HasQuotient__Quotient H (AddSubgroup H) B)) a (g => h1 => Prod__mk (HasQuotient__Quotient G (AddSubgroup G) A) (HasQuotient__Quotient H (AddSubgroup H) B) (QuotientAddGroup__mk G A g) (QuotientAddGroup__mk H B h1))) (QuotientAddGroup__prodEquiv__match_1 G H (x3 => Prod (HasQuotient__Quotient G (AddSubgroup G) A) (HasQuotient__Quotient H (AddSubgroup H) B)) b (g1 => h2 => Prod__mk (HasQuotient__Quotient G (AddSubgroup G) A) (HasQuotient__Quotient H (AddSubgroup H) B) (QuotientAddGroup__mk G A g1) (QuotientAddGroup__mk H B h2)))).
 
 (; //LEAN:QuotientAddGroup.prodEquiv.match_1 ;)
-QuotientAddGroup__prodEquiv__match_1 : (G : Set) -> (H : Set) -> (motive : (Elem (Prod G H) -> Set)) -> (x : Elem (Prod G H)) -> (h_1 : ((g : Elem G) -> ((h1 : Elem H) -> Elem (motive (Prod__mk G H g h1))))) -> Elem (motive x).
+QuotientAddGroup__prodEquiv__match_1 : (G : Set) -> (H : Set) -> (motive : (Elem (Prod G H) -> Set)) -> (x : Elem (Prod G H)) -> (h_1 : ((g : Elem G) -> ((h : Elem H) -> Elem (motive (Prod__mk G H g h))))) -> Elem (motive x).
 
 (; //LEAN:QuotientAddGroup.quotientAddEquivOfEq._proof_1 ;)
 QuotientAddGroup__quotientAddEquivOfEq___proof_1 : (G : Set) -> (_ : Proof (AddGroup G)) -> (M : Elem (AddSubgroup G)) -> (N : Elem (AddSubgroup G)) -> (_ : Proof (AddSubgroup__Normal G M)) -> (_ : Proof (AddSubgroup__Normal G N)) -> (h2 : Proof (Eqt (AddSubgroup G) M N)) -> (q : Elem (HasQuotient__Quotient G (AddSubgroup G) M)) -> (r : Elem (HasQuotient__Quotient G (AddSubgroup G) M)) -> Proof (Eqt (HasQuotient__Quotient G (AddSubgroup G) N) (Equiv__toFun (HasQuotient__Quotient G (AddSubgroup G) M) (HasQuotient__Quotient G (AddSubgroup G) N) (AddSubgroup__quotientEquivOfEq G M N h2) (plus q r)) (plus (Equiv__toFun (HasQuotient__Quotient G (AddSubgroup G) M) (HasQuotient__Quotient G (AddSubgroup G) N) (AddSubgroup__quotientEquivOfEq G M N h2) q) (Equiv__toFun (HasQuotient__Quotient G (AddSubgroup G) M) (HasQuotient__Quotient G (AddSubgroup G) N) (AddSubgroup__quotientEquivOfEq G M N h2) r))).
 
 (; //LEAN:QuotientAddGroup.quotientBot._proof_1 ;)
-QuotientAddGroup__quotientBot___proof_1 : (G : Set) -> (_ : Proof (AddGroup G)) -> (_x : Elem G) -> Proof (Eqt G (AddMonoidHom__id__app G (id G _x)) (AddMonoidHom__id__app G (id G _x))).
+QuotientAddGroup__quotientBot___proof_1 : (G : Set) -> (_ : Proof (AddGroup G)) -> (x1 : Elem G) -> Proof (Eqt G (AddMonoidHom__id__app G (id G x1)) (AddMonoidHom__id__app G (id G x1))).
 
 (; //LEAN:QuotientAddGroup.quotientInfEquivSumNormalizerQuotient._proof_1 ;)
 QuotientAddGroup__quotientInfEquivSumNormalizerQuotient___proof_1 : (G : Set) -> (_ : Proof (AddGroup G)) -> (H : Elem (AddSubgroup G)) -> (N : Elem (AddSubgroup G)) -> Proof (Leq H (Max__max (AddSubgroup G) H N)).
@@ -664,7 +664,7 @@ QuotientGroup__equivQuotientZPowOfEquiv___proof_4 : (A : Set) -> (B : Set) -> (_
 QuotientGroup__homQuotientZPowOfHom___proof_2 : (A : Set) -> (B : Set) -> (_ : Proof (CommGroup A)) -> (_ : Proof (CommGroup B)) -> (f : Elem (MonoidHom A B)) -> (n : Elem Int) -> (g : Elem A) -> (h : Proof (Membership__mem A (Subgroup A) (MonoidHom__range A A (zpowGroupHom A n)) g)) -> Proof (Membership__mem A (Subgroup A) (MonoidHom__ker A (HasQuotient__Quotient B (Subgroup B) (MonoidHom__range B B (zpowGroupHom B n))) (MonoidHom__comp A B (HasQuotient__Quotient B (Subgroup B) (MonoidHom__range B B (zpowGroupHom B n))) (QuotientGroup__mk' B (MonoidHom__range B B (zpowGroupHom B n))) f)) g).
 
 (; //LEAN:QuotientGroup.kerLift._proof_2 ;)
-QuotientGroup__kerLift___proof_2 : (G : Set) -> (_ : Proof (Group G)) -> (H : Set) -> (_ : Proof (Group H)) -> (phi : Elem (MonoidHom G H)) -> (_g : Elem G) -> (h : Proof (Membership__mem G (Subgroup G) (MonoidHom__ker G H phi) _g)) -> Proof (Eqt H (phi _g) 1).
+QuotientGroup__kerLift___proof_2 : (G : Set) -> (_ : Proof (Group G)) -> (H : Set) -> (_ : Proof (Group H)) -> (phi : Elem (MonoidHom G H)) -> (g : Elem G) -> (h : Proof (Membership__mem G (Subgroup G) (MonoidHom__ker G H phi) g)) -> Proof (Eqt H (phi g) 1).
 
 (; doc: The equivalence relation corresponding to the partition of a group by left cosets of a subgroup. ;)
 (; //LEAN:QuotientGroup.leftRel ;)
@@ -719,13 +719,13 @@ QuotientGroup__prodEquiv___proof_10 : (G : Set) -> (x : Elem (Group__on G)) -> (
 QuotientGroup__prodEquiv___proof_8 : (G : Set) -> (x : Elem (Group__on G)) -> (H : Set) -> (x1 : Elem (Group__on H)) -> (A : Elem (Subgroup G)) -> (B : Elem (Subgroup H)) -> (a : Elem (Prod G H)) -> (b : Elem (Prod G H)) -> (h : Proof (Setoid__r__in (Prod G H) (QuotientGroup__leftRel (Prod G H) (Subgroup__prod G H A B)) a b)) -> Proof (Eqt (Prod (HasQuotient__Quotient G (Subgroup G) A) (HasQuotient__Quotient H (Subgroup H) B)) (QuotientGroup__prodEquiv__match_1 G H (x2 => Prod (HasQuotient__Quotient G (Subgroup G) A) (HasQuotient__Quotient H (Subgroup H) B)) a (g => h1 => Prod__mk (HasQuotient__Quotient G (Subgroup G) A) (HasQuotient__Quotient H (Subgroup H) B) (QuotientGroup__mk G A g) (QuotientGroup__mk H B h1))) (QuotientGroup__prodEquiv__match_1 G H (x3 => Prod (HasQuotient__Quotient G (Subgroup G) A) (HasQuotient__Quotient H (Subgroup H) B)) b (g1 => h2 => Prod__mk (HasQuotient__Quotient G (Subgroup G) A) (HasQuotient__Quotient H (Subgroup H) B) (QuotientGroup__mk G A g1) (QuotientGroup__mk H B h2)))).
 
 (; //LEAN:QuotientGroup.prodEquiv.match_1 ;)
-QuotientGroup__prodEquiv__match_1 : (G : Set) -> (H : Set) -> (motive : (Elem (Prod G H) -> Set)) -> (x : Elem (Prod G H)) -> (h_1 : ((g : Elem G) -> ((h1 : Elem H) -> Elem (motive (Prod__mk G H g h1))))) -> Elem (motive x).
+QuotientGroup__prodEquiv__match_1 : (G : Set) -> (H : Set) -> (motive : (Elem (Prod G H) -> Set)) -> (x : Elem (Prod G H)) -> (h_1 : ((g : Elem G) -> ((h : Elem H) -> Elem (motive (Prod__mk G H g h))))) -> Elem (motive x).
 
 (; //LEAN:QuotientGroup.prodMulEquiv._proof_1 ;)
 QuotientGroup__prodMulEquiv___proof_1 : (G : Set) -> (_ : Proof (Group G)) -> (H : Set) -> (_ : Proof (Group H)) -> (A : Elem (Subgroup G)) -> (B : Elem (Subgroup H)) -> (_ : Proof (Subgroup__Normal G A)) -> (_ : Proof (Subgroup__Normal H B)) -> (q1 : Elem (HasQuotient__Quotient (Prod G H) (Subgroup (Prod G H)) (Subgroup__prod G H A B))) -> (q2 : Elem (HasQuotient__Quotient (Prod G H) (Subgroup (Prod G H)) (Subgroup__prod G H A B))) -> Proof (Eqt (Prod (HasQuotient__Quotient G (Subgroup G) A) (HasQuotient__Quotient H (Subgroup H) B)) (Equiv__toFun (HasQuotient__Quotient (Prod G H) (Subgroup (Prod G H)) (Subgroup__prod G H A B)) (Prod (HasQuotient__Quotient G (Subgroup G) A) (HasQuotient__Quotient H (Subgroup H) B)) (QuotientGroup__prodEquiv G H A B) (times q1 q2)) (times (Equiv__toFun (HasQuotient__Quotient (Prod G H) (Subgroup (Prod G H)) (Subgroup__prod G H A B)) (Prod (HasQuotient__Quotient G (Subgroup G) A) (HasQuotient__Quotient H (Subgroup H) B)) (QuotientGroup__prodEquiv G H A B) q1) (Equiv__toFun (HasQuotient__Quotient (Prod G H) (Subgroup (Prod G H)) (Subgroup__prod G H A B)) (Prod (HasQuotient__Quotient G (Subgroup G) A) (HasQuotient__Quotient H (Subgroup H) B)) (QuotientGroup__prodEquiv G H A B) q2))).
 
 (; //LEAN:QuotientGroup.quotientBot._proof_1 ;)
-QuotientGroup__quotientBot___proof_1 : (G : Set) -> (_ : Proof (Group G)) -> (_x : Elem G) -> Proof (Eqt G (MonoidHom__id__app G (id G _x)) (MonoidHom__id__app G (id G _x))).
+QuotientGroup__quotientBot___proof_1 : (G : Set) -> (_ : Proof (Group G)) -> (x1 : Elem G) -> Proof (Eqt G (MonoidHom__id__app G (id G x1)) (MonoidHom__id__app G (id G x1))).
 
 (; //LEAN:QuotientGroup.quotientInfEquivProdNormalizerQuotient._proof_1 ;)
 QuotientGroup__quotientInfEquivProdNormalizerQuotient___proof_1 : (G : Set) -> (_ : Proof (Group G)) -> (H : Elem (Subgroup G)) -> (N : Elem (Subgroup G)) -> Proof (Leq H (Max__max (Subgroup G) H N)).

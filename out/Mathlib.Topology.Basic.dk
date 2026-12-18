@@ -53,7 +53,7 @@ def isOpen_biInter_finset : (X : Set) -> (X1 : Set) -> (_ : Proof (TopologicalSp
   X => X1 => x => s => f => h => Set__Finite__isOpen_biInter X X1 (SetLike__coe (Finset X1) X1 s) f (Finset__finite_toSet X1 s) h.
 
 (; //LEAN:isOpen_const ;)
-isOpen_const : (X : Set) -> (_ : Proof (TopologicalSpace X)) -> (p : Prop) -> Proof (IsOpen X (Set__ofPred X (_x => p))).
+isOpen_const : (X : Set) -> (_ : Proof (TopologicalSpace X)) -> (p : Prop) -> Proof (IsOpen X (Set__ofPred X (x1 => p))).
 
 (; //LEAN:IsOpen.and ;)
 def IsOpen__and : (X : Set) -> (p1 : (Elem X -> Prop)) -> (p2 : (Elem X -> Prop)) -> (_ : Proof (TopologicalSpace X)) -> (h : Proof (IsOpen X (Set__ofPred X (x3 => p1 x3)))) -> (h1 : Proof (IsOpen X (Set__ofPred X (x2 => p2 x2)))) -> Proof (IsOpen X (Set__ofPred X (x1 => and (p1 x1) (p2 x1)))) :=
@@ -71,8 +71,8 @@ def TopologicalSpace__ext_isClosed : (X : Set) -> (t1 : Elem (TopologicalSpace__
   X => t1 => t2 => iffEr (Eqt (TopologicalSpace__on X) t1 t2) (forall (powerset X) (s => iff (IsClosed__in X t1 s) (IsClosed__in X t2 s))) (TopologicalSpace__ext_iff_isClosed X t1 t2).
 
 (; //LEAN:isClosed_const ;)
-def isClosed_const : (X : Set) -> (_ : Proof (TopologicalSpace X)) -> (p : Prop) -> Proof (IsClosed X (Set__ofPred X (_x => p))) :=
-  X => x => p => IsClosed__mk X (Set__ofPred X (_x => p)) (isOpen_const X (not p)).
+def isClosed_const : (X : Set) -> (_ : Proof (TopologicalSpace X)) -> (p : Prop) -> Proof (IsClosed X (Set__ofPred X (x1 => p))) :=
+  X => x => p => IsClosed__mk X (Set__ofPred X (x1 => p)) (isOpen_const X (not p)).
 
 (; //LEAN:isClosed_empty ;)
 def isClosed_empty : (X : Set) -> (_ : Proof (TopologicalSpace X)) -> Proof (IsClosed X (EmptyCollection__emptyCollection (powerset X))) :=

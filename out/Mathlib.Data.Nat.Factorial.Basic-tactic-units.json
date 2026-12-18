@@ -1,5 +1,39 @@
 [
  {
+  "name": "Nat__factorial_pos",
+  "lean": "Nat.factorial_pos",
+  "steps": [
+   {
+    "unit": "hypos",
+    "hypos": [
+     [
+      "n",
+      "Elem Nat"
+     ]
+    ],
+    "by": "intro n",
+    "depth": 1
+   },
+   {
+    "unit": "cases",
+    "by": "match n with",
+    "depth": 1
+   },
+   {
+    "unit": "conclusion",
+    "prop": "Lt 0 (factorial 0)",
+    "by": "exact Nat.zero_lt_one",
+    "depth": 1
+   },
+   {
+    "unit": "conclusion",
+    "prop": "Lt 0 (factorial (succ n))",
+    "by": "exact Nat.mul_pos (succ_pos _) (factorial_pos n)",
+    "depth": 1
+   }
+  ]
+ },
+ {
   "name": "Nat__factorial_dvd_factorial",
   "lean": "Nat.factorial_dvd_factorial",
   "steps": [
@@ -34,25 +68,85 @@
   ]
  },
  {
-  "name": "Nat__factorial_mul_pow_le_factorial",
-  "lean": "Nat.factorial_mul_pow_le_factorial",
+  "name": "Nat__dvd_factorial",
+  "lean": "Nat.dvd_factorial",
   "steps": [
    {
-    "unit": "conclusion",
-    "prop": "Leq (times (factorial m) (pow (plus m 1) 0)) (factorial (plus m 0))",
-    "by": "simp",
-    "method": "simplification",
-    "depth": 0
+    "unit": "hypos",
+    "hypos": [
+     [
+      "m",
+      "Elem Nat"
+     ],
+     [
+      "n",
+      "Elem Nat"
+     ],
+     [
+      "h",
+      "Proof (Lt 0 m)"
+     ],
+     [
+      "h'",
+      "Proof (Leq m n)"
+     ]
+    ],
+    "by": "intro m n h h'",
+    "depth": 1
+   },
+   {
+    "unit": "cases",
+    "by": "match m, n, h, h' with",
+    "depth": 1
    },
    {
     "unit": "hypos",
     "hypos": [
      [
+      "h",
+      "Proof (Leq (succ n') x')"
+     ]
+    ],
+    "by": "",
+    "depth": 2
+   },
+   {
+    "unit": "conclusion",
+    "prop": "divide (succ n') (factorial x')",
+    "by": "exact Nat.dvd_trans (Nat.dvd_mul_right _ _) (factorial_dvd_factorial h)",
+    "depth": 2
+   }
+  ]
+ },
+ {
+  "name": "Nat__factorial_mul_pow_le_factorial",
+  "lean": "Nat.factorial_mul_pow_le_factorial",
+  "steps": [
+   {
+    "unit": "hypos",
+    "hypos": [
+     [
+      "m",
+      "Elem Nat"
+     ],
+     [
       "n",
       "Elem Nat"
      ]
     ],
-    "by": "",
+    "by": "intro m n",
+    "depth": 1
+   },
+   {
+    "unit": "cases",
+    "by": "match m, n with",
+    "depth": 1
+   },
+   {
+    "unit": "conclusion",
+    "prop": "Leq (times (factorial m) (pow (plus m 1) 0)) (factorial (plus m 0))",
+    "by": "simp",
+    "method": "simplification",
     "depth": 1
    },
    {
@@ -347,6 +441,51 @@
   ]
  },
  {
+  "name": "Nat__self_le_factorial",
+  "lean": "Nat.self_le_factorial",
+  "steps": [
+   {
+    "unit": "hypos",
+    "hypos": [
+     [
+      "n",
+      "Elem Nat"
+     ]
+    ],
+    "by": "intro n",
+    "depth": 1
+   },
+   {
+    "unit": "cases",
+    "by": "match n with",
+    "depth": 1
+   },
+   {
+    "unit": "conclusion",
+    "prop": "Leq 0 (factorial 0)",
+    "by": "exact Nat.zero_le _",
+    "depth": 1
+   },
+   {
+    "unit": "hypos",
+    "hypos": [
+     [
+      "k",
+      "Elem Nat"
+     ]
+    ],
+    "by": "",
+    "depth": 2
+   },
+   {
+    "unit": "conclusion",
+    "prop": "Leq (plus k 1) (factorial (plus k 1))",
+    "by": "exact Nat.le_mul_of_pos_right _ (Nat.one_le_of_lt k.factorial_pos)",
+    "depth": 2
+   }
+  ]
+ },
+ {
   "name": "Nat__lt_factorial_self",
   "lean": "Nat.lt_factorial_self",
   "steps": [
@@ -469,8 +608,7 @@
     "depth": 0
    },
    {
-    "unit": "conclusion",
-    "prop": "Leq (plus i (factorial (plus n 1))) (factorial (plus i (plus n 1)))",
+    "unit": "cases",
     "by": "match i with",
     "depth": 0
    },
@@ -556,16 +694,50 @@
   ]
  },
  {
+  "name": "Nat__factorial_le_pow",
+  "lean": "Nat.factorial_le_pow",
+  "steps": [
+   {
+    "unit": "hypos",
+    "hypos": [
+     [
+      "n",
+      "Elem Nat"
+     ]
+    ],
+    "by": "intro n",
+    "depth": 1
+   },
+   {
+    "unit": "cases",
+    "by": "match n with",
+    "depth": 1
+   },
+   {
+    "unit": "conclusion",
+    "prop": "Leq (factorial 0) (pow 0 0)",
+    "by": "exact le_refl _",
+    "depth": 1
+   },
+   {
+    "unit": "conclusion",
+    "prop": "Leq (factorial (plus n 1)) (pow (plus n 1) (plus n 1))",
+    "by": "calc",
+    "depth": 1
+   },
+   {
+    "unit": "conclusion",
+    "prop": "Eq (times (plus n 1) (pow (plus n 1) n)) (pow (plus n 1) (plus n 1))",
+    "by": "rw [pow_succ']",
+    "method": "rewriting",
+    "depth": 1
+   }
+  ]
+ },
+ {
   "name": "Nat__zero_ascFactorial",
   "lean": "Nat.zero_ascFactorial",
   "steps": [
-   {
-    "unit": "conclusion",
-    "prop": "Eq (Nat__ascFactorial 0 (succ 0)) 0",
-    "by": "rw [ascFactorial_succ, ascFactorial_zero, Nat.zero_add, Nat.zero_mul]",
-    "method": "rewriting",
-    "depth": 0
-   },
    {
     "unit": "hypos",
     "hypos": [
@@ -574,7 +746,19 @@
       "Elem Nat"
      ]
     ],
-    "by": "",
+    "by": "intro k",
+    "depth": 1
+   },
+   {
+    "unit": "cases",
+    "by": "match k with",
+    "depth": 1
+   },
+   {
+    "unit": "conclusion",
+    "prop": "Eq (Nat__ascFactorial 0 (succ 0)) 0",
+    "by": "rw [ascFactorial_succ, ascFactorial_zero, Nat.zero_add, Nat.zero_mul]",
+    "method": "rewriting",
     "depth": 1
    },
    {
@@ -591,11 +775,33 @@
   "lean": "Nat.one_ascFactorial",
   "steps": [
    {
+    "unit": "hypos",
+    "hypos": [
+     [
+      "k",
+      "Elem Nat"
+     ]
+    ],
+    "by": "intro k",
+    "depth": 1
+   },
+   {
+    "unit": "cases",
+    "by": "match k with",
+    "depth": 1
+   },
+   {
+    "unit": "conclusion",
+    "prop": "Eq (Nat__ascFactorial 1 0) (factorial 0)",
+    "by": "exact ascFactorial_zero 1",
+    "depth": 1
+   },
+   {
     "unit": "conclusion",
     "prop": "Eq (Nat__ascFactorial 1 (plus k 1)) (factorial (plus k 1))",
     "by": "rw [ascFactorial_succ, one_ascFactorial k, Nat.add_comm, factorial_succ]",
     "method": "rewriting",
-    "depth": 0
+    "depth": 1
    }
   ]
  },
@@ -604,13 +810,6 @@
   "lean": "Nat.succ_ascFactorial",
   "steps": [
    {
-    "unit": "conclusion",
-    "prop": "Eq (times n (Nat__ascFactorial (succ n) 0)) (times (plus n 0) (Nat__ascFactorial n 0))",
-    "by": "rw [Nat.add_zero, ascFactorial_zero, ascFactorial_zero]",
-    "method": "rewriting",
-    "depth": 0
-   },
-   {
     "unit": "hypos",
     "hypos": [
      [
@@ -618,7 +817,19 @@
       "Elem Nat"
      ]
     ],
-    "by": "",
+    "by": "intro k",
+    "depth": 1
+   },
+   {
+    "unit": "cases",
+    "by": "match k with",
+    "depth": 1
+   },
+   {
+    "unit": "conclusion",
+    "prop": "Eq (times n (Nat__ascFactorial (succ n) 0)) (times (plus n 0) (Nat__ascFactorial n 0))",
+    "by": "rw [Nat.add_zero, ascFactorial_zero, ascFactorial_zero]",
+    "method": "rewriting",
     "depth": 1
    },
    {
@@ -635,13 +846,6 @@
   "lean": "Nat.factorial_mul_ascFactorial",
   "steps": [
    {
-    "unit": "conclusion",
-    "prop": "Eq (times (factorial n) (Nat__ascFactorial (plus n 1) 0)) (factorial (plus n 0))",
-    "by": "rw [ascFactorial_zero, Nat.add_zero, Nat.mul_one]",
-    "method": "rewriting",
-    "depth": 0
-   },
-   {
     "unit": "hypos",
     "hypos": [
      [
@@ -649,7 +853,19 @@
       "Elem Nat"
      ]
     ],
-    "by": "",
+    "by": "intro k",
+    "depth": 1
+   },
+   {
+    "unit": "cases",
+    "by": "match k with",
+    "depth": 1
+   },
+   {
+    "unit": "conclusion",
+    "prop": "Eq (times (factorial n) (Nat__ascFactorial (plus n 1) 0)) (factorial (plus n 0))",
+    "by": "rw [ascFactorial_zero, Nat.add_zero, Nat.mul_one]",
+    "method": "rewriting",
     "depth": 1
    },
    {
@@ -691,8 +907,7 @@
   "lean": "Nat.ascFactorial_mul_ascFactorial",
   "steps": [
    {
-    "unit": "conclusion",
-    "prop": "Eq (times (Nat__ascFactorial n l) (Nat__ascFactorial (plus n l) k)) (Nat__ascFactorial n (plus l k))",
+    "unit": "cases",
     "by": "cases n with",
     "depth": 0
    },
@@ -806,13 +1021,6 @@
   "lean": "Nat.pow_succ_le_ascFactorial",
   "steps": [
    {
-    "unit": "conclusion",
-    "prop": "Leq (pow n 0) (Nat__ascFactorial n 0)",
-    "by": "rw [ascFactorial_zero, Nat.pow_zero]",
-    "method": "rewriting",
-    "depth": 0
-   },
-   {
     "unit": "hypos",
     "hypos": [
      [
@@ -820,7 +1028,19 @@
       "Elem Nat"
      ]
     ],
-    "by": "",
+    "by": "intro k",
+    "depth": 1
+   },
+   {
+    "unit": "cases",
+    "by": "match k with",
+    "depth": 1
+   },
+   {
+    "unit": "conclusion",
+    "prop": "Leq (pow n 0) (Nat__ascFactorial n 0)",
+    "by": "rw [ascFactorial_zero, Nat.pow_zero]",
+    "method": "rewriting",
     "depth": 1
    },
    {
@@ -860,10 +1080,26 @@
   "lean": "Nat.pow_lt_ascFactorial",
   "steps": [
    {
+    "unit": "hypos",
+    "hypos": [
+     [
+      "k",
+      "Elem Nat"
+     ]
+    ],
+    "by": "intro k",
+    "depth": 1
+   },
+   {
+    "unit": "cases",
+    "by": "match k with",
+    "depth": 1
+   },
+   {
     "unit": "conclusion",
     "prop": "if (Leq 2 0) (Lt (pow (plus n 1) 0) (Nat__ascFactorial (plus n 1) 0))",
     "by": "rintro ⟨⟩",
-    "depth": 0
+    "depth": 1
    },
    {
     "unit": "hypos",
@@ -875,13 +1111,19 @@
     ],
     "goal": "Lt (pow (plus n 1) 1) (Nat__ascFactorial (plus n 1) 1)",
     "by": "intro",
-    "depth": 1
+    "depth": 2
    },
    {
     "unit": "conclusion",
     "prop": "Lt (pow (plus n 1) 1) (Nat__ascFactorial (plus n 1) 1)",
     "by": "contradiction",
     "method": "routine",
+    "depth": 2
+   },
+   {
+    "unit": "conclusion",
+    "prop": "if (Leq 2 (plus k 2)) (Lt (pow (plus n 1) (plus k 2)) (Nat__ascFactorial (plus n 1) (plus k 2)))",
+    "by": "exact fun _ => pow_lt_ascFactorial' n k",
     "depth": 1
    }
   ]
@@ -891,13 +1133,6 @@
   "lean": "Nat.ascFactorial_le_pow_add",
   "steps": [
    {
-    "unit": "conclusion",
-    "prop": "Leq (Nat__ascFactorial (plus n 1) 0) (pow (plus n 0) 0)",
-    "by": "rw [ascFactorial_zero, Nat.pow_zero]",
-    "method": "rewriting",
-    "depth": 0
-   },
-   {
     "unit": "hypos",
     "hypos": [
      [
@@ -905,7 +1140,19 @@
       "Elem Nat"
      ]
     ],
-    "by": "",
+    "by": "intro k",
+    "depth": 1
+   },
+   {
+    "unit": "cases",
+    "by": "match k with",
+    "depth": 1
+   },
+   {
+    "unit": "conclusion",
+    "prop": "Leq (Nat__ascFactorial (plus n 1) 0) (pow (plus n 0) 0)",
+    "by": "rw [ascFactorial_zero, Nat.pow_zero]",
+    "method": "rewriting",
     "depth": 1
    },
    {
@@ -927,10 +1174,26 @@
   "lean": "Nat.ascFactorial_lt_pow_add",
   "steps": [
    {
+    "unit": "hypos",
+    "hypos": [
+     [
+      "k",
+      "Elem Nat"
+     ]
+    ],
+    "by": "intro k",
+    "depth": 1
+   },
+   {
+    "unit": "cases",
+    "by": "match k with",
+    "depth": 1
+   },
+   {
     "unit": "conclusion",
     "prop": "if (Leq 2 0) (Lt (Nat__ascFactorial (plus n 1) 0) (pow (plus n 0) 0))",
     "by": "rintro ⟨⟩",
-    "depth": 0
+    "depth": 1
    },
    {
     "unit": "hypos",
@@ -942,24 +1205,19 @@
     ],
     "goal": "Lt (Nat__ascFactorial (plus n 1) 1) (pow (plus n 1) 1)",
     "by": "intro",
-    "depth": 1
+    "depth": 2
    },
    {
     "unit": "conclusion",
     "prop": "Lt (Nat__ascFactorial (plus n 1) 1) (pow (plus n 1) 1)",
     "by": "contradiction",
     "method": "routine",
-    "depth": 1
+    "depth": 2
    },
    {
-    "unit": "hypos",
-    "hypos": [
-     [
-      "k",
-      "Elem Nat"
-     ]
-    ],
-    "by": "",
+    "unit": "conclusion",
+    "prop": "if (Leq 2 (plus k 2)) (Lt (Nat__ascFactorial (plus n 1) (plus k 2)) (pow (plus n (plus k 2)) (plus k 2)))",
+    "by": "exact fun _ => by",
     "depth": 1
    },
    {
@@ -1007,13 +1265,6 @@
   "lean": "Nat.succ_descFactorial_succ",
   "steps": [
    {
-    "unit": "conclusion",
-    "prop": "Eq (Nat__descFactorial (plus n 1) (plus 0 1)) (times (plus n 1) (Nat__descFactorial n 0))",
-    "by": "rw [descFactorial_zero, descFactorial_one, Nat.mul_one]",
-    "method": "rewriting",
-    "depth": 0
-   },
-   {
     "unit": "hypos",
     "hypos": [
      [
@@ -1021,7 +1272,19 @@
       "Elem Nat"
      ]
     ],
-    "by": "",
+    "by": "intro k",
+    "depth": 1
+   },
+   {
+    "unit": "cases",
+    "by": "match k with",
+    "depth": 1
+   },
+   {
+    "unit": "conclusion",
+    "prop": "Eq (Nat__descFactorial (plus n 1) (plus 0 1)) (times (plus n 1) (Nat__descFactorial n 0))",
+    "by": "rw [descFactorial_zero, descFactorial_one, Nat.mul_one]",
+    "method": "rewriting",
     "depth": 1
    },
    {
@@ -1038,13 +1301,6 @@
   "lean": "Nat.succ_descFactorial",
   "steps": [
    {
-    "unit": "conclusion",
-    "prop": "Eq (times (minus (plus n 1) 0) (Nat__descFactorial (plus n 1) 0)) (times (plus n 1) (Nat__descFactorial n 0))",
-    "by": "rw [Nat.sub_zero, descFactorial_zero, descFactorial_zero]",
-    "method": "rewriting",
-    "depth": 0
-   },
-   {
     "unit": "hypos",
     "hypos": [
      [
@@ -1052,7 +1308,19 @@
       "Elem Nat"
      ]
     ],
-    "by": "",
+    "by": "intro k",
+    "depth": 1
+   },
+   {
+    "unit": "cases",
+    "by": "match k with",
+    "depth": 1
+   },
+   {
+    "unit": "conclusion",
+    "prop": "Eq (times (minus (plus n 1) 0) (Nat__descFactorial (plus n 1) 0)) (times (plus n 1) (Nat__descFactorial n 0))",
+    "by": "rw [Nat.sub_zero, descFactorial_zero, descFactorial_zero]",
+    "method": "rewriting",
     "depth": 1
    },
    {
@@ -1069,13 +1337,6 @@
   "lean": "Nat.descFactorial_self",
   "steps": [
    {
-    "unit": "conclusion",
-    "prop": "Eq (Nat__descFactorial 0 0) (factorial 0)",
-    "by": "rw [descFactorial_zero, factorial_zero]",
-    "method": "rewriting",
-    "depth": 0
-   },
-   {
     "unit": "hypos",
     "hypos": [
      [
@@ -1083,7 +1344,19 @@
       "Elem Nat"
      ]
     ],
-    "by": "",
+    "by": "intro n",
+    "depth": 1
+   },
+   {
+    "unit": "cases",
+    "by": "match n with",
+    "depth": 1
+   },
+   {
+    "unit": "conclusion",
+    "prop": "Eq (Nat__descFactorial 0 0) (factorial 0)",
+    "by": "rw [descFactorial_zero, factorial_zero]",
+    "method": "rewriting",
     "depth": 1
    },
    {
@@ -1100,13 +1373,6 @@
   "lean": "Nat.descFactorial_eq_zero_iff_lt",
   "steps": [
    {
-    "unit": "conclusion",
-    "prop": "iff (Eq (Nat__descFactorial n 0) 0) (Lt n 0)",
-    "by": "simp only [descFactorial_zero, Nat.one_ne_zero, Nat.not_lt_zero]",
-    "method": "simplification",
-    "depth": 0
-   },
-   {
     "unit": "hypos",
     "hypos": [
      [
@@ -1114,7 +1380,19 @@
       "Elem Nat"
      ]
     ],
-    "by": "",
+    "by": "intro k",
+    "depth": 1
+   },
+   {
+    "unit": "cases",
+    "by": "match k with",
+    "depth": 1
+   },
+   {
+    "unit": "conclusion",
+    "prop": "iff (Eq (Nat__descFactorial n 0) 0) (Lt n 0)",
+    "by": "simp only [descFactorial_zero, Nat.one_ne_zero, Nat.not_lt_zero]",
+    "method": "simplification",
     "depth": 1
    },
    {
@@ -1196,13 +1474,6 @@
   "lean": "Nat.add_descFactorial_eq_ascFactorial",
   "steps": [
    {
-    "unit": "conclusion",
-    "prop": "Eq (Nat__descFactorial (plus n 0) 0) (Nat__ascFactorial (plus n 1) 0)",
-    "by": "rw [ascFactorial_zero, descFactorial_zero]",
-    "method": "rewriting",
-    "depth": 0
-   },
-   {
     "unit": "hypos",
     "hypos": [
      [
@@ -1210,7 +1481,19 @@
       "Elem Nat"
      ]
     ],
-    "by": "",
+    "by": "intro k",
+    "depth": 1
+   },
+   {
+    "unit": "cases",
+    "by": "match k with",
+    "depth": 1
+   },
+   {
+    "unit": "conclusion",
+    "prop": "Eq (Nat__descFactorial (plus n 0) 0) (Nat__ascFactorial (plus n 1) 0)",
+    "by": "rw [ascFactorial_zero, descFactorial_zero]",
+    "method": "rewriting",
     "depth": 1
    },
    {
@@ -1227,13 +1510,6 @@
   "lean": "Nat.add_descFactorial_eq_ascFactorial'",
   "steps": [
    {
-    "unit": "conclusion",
-    "prop": "Eq (Nat__descFactorial (minus (plus n 0) 1) 0) (Nat__ascFactorial n 0)",
-    "by": "rw [ascFactorial_zero, descFactorial_zero]",
-    "method": "rewriting",
-    "depth": 0
-   },
-   {
     "unit": "hypos",
     "hypos": [
      [
@@ -1241,7 +1517,19 @@
       "Elem Nat"
      ]
     ],
-    "by": "",
+    "by": "intro k",
+    "depth": 1
+   },
+   {
+    "unit": "cases",
+    "by": "match k with",
+    "depth": 1
+   },
+   {
+    "unit": "conclusion",
+    "prop": "Eq (Nat__descFactorial (minus (plus n 0) 1) 0) (Nat__ascFactorial n 0)",
+    "by": "rw [ascFactorial_zero, descFactorial_zero]",
+    "method": "rewriting",
     "depth": 1
    },
    {
@@ -1258,37 +1546,71 @@
   "lean": "Nat.factorial_mul_descFactorial",
   "steps": [
    {
+    "unit": "hypos",
+    "hypos": [
+     [
+      "n",
+      "Elem Nat"
+     ],
+     [
+      "k",
+      "Elem Nat"
+     ]
+    ],
+    "by": "intro n k",
+    "depth": 1
+   },
+   {
+    "unit": "cases",
+    "by": "match n, k with",
+    "depth": 1
+   },
+   {
+    "unit": "conclusion",
+    "prop": "if (Leq 0 n) (Eq (times (factorial (minus n 0)) (Nat__descFactorial n 0)) (factorial n))",
+    "by": "exact fun _ => by rw [descFactorial_zero, Nat.mul_one, Nat.sub_zero]",
+    "depth": 1
+   },
+   {
     "unit": "conclusion",
     "prop": "Eq (times (factorial (minus n 0)) (Nat__descFactorial n 0)) (factorial n)",
     "by": "rw [descFactorial_zero, Nat.mul_one, Nat.sub_zero]",
     "method": "rewriting",
-    "depth": 0
+    "depth": 1
+   },
+   {
+    "unit": "conclusion",
+    "prop": "if (Leq (succ k) 0) (Eq (times (factorial (minus 0 (succ k))) (Nat__descFactorial 0 (succ k))) (factorial 0))",
+    "by": "exact fun h => by",
+    "depth": 1
    },
    {
     "unit": "hypos",
     "hypos": [
-     [
-      "k",
-      "Elem Nat"
-     ],
      [
       "h",
       "Proof (Leq (succ k) 0)"
      ]
     ],
     "by": "",
-    "depth": 1
+    "depth": 2
    },
    {
     "unit": "enough",
     "prop": "false",
     "by": "exfalso",
-    "depth": 1
+    "depth": 2
    },
    {
     "unit": "conclusion",
     "prop": "false",
     "by": "exact not_succ_le_zero k h",
+    "depth": 2
+   },
+   {
+    "unit": "conclusion",
+    "prop": "if (Leq (succ k) (succ n)) (Eq (times (factorial (minus (succ n) (succ k))) (Nat__descFactorial (succ n) (succ k))) (factorial (succ n)))",
+    "by": "exact fun h => by",
     "depth": 1
    },
    {
@@ -1300,14 +1622,14 @@
      ]
     ],
     "by": "",
-    "depth": 1
+    "depth": 2
    },
    {
     "unit": "conclusion",
     "prop": "Eq (times (factorial (minus (succ n) (succ k))) (Nat__descFactorial (succ n) (succ k))) (factorial (succ n))",
     "by": "rw [succ_descFactorial_succ, succ_sub_succ, ← Nat.mul_assoc, Nat.mul_comm (n - k)!,",
     "method": "rewriting",
-    "depth": 1
+    "depth": 2
    }
   ]
  },
@@ -1504,13 +1826,6 @@
   "lean": "Nat.pow_sub_le_descFactorial",
   "steps": [
    {
-    "unit": "conclusion",
-    "prop": "Leq (pow (minus (plus n 1) 0) 0) (Nat__descFactorial n 0)",
-    "by": "rw [descFactorial_zero, Nat.pow_zero]",
-    "method": "rewriting",
-    "depth": 0
-   },
-   {
     "unit": "hypos",
     "hypos": [
      [
@@ -1518,7 +1833,19 @@
       "Elem Nat"
      ]
     ],
-    "by": "",
+    "by": "intro k",
+    "depth": 1
+   },
+   {
+    "unit": "cases",
+    "by": "match k with",
+    "depth": 1
+   },
+   {
+    "unit": "conclusion",
+    "prop": "Leq (pow (minus (plus n 1) 0) 0) (Nat__descFactorial n 0)",
+    "by": "rw [descFactorial_zero, Nat.pow_zero]",
+    "method": "rewriting",
     "depth": 1
    },
    {
@@ -1546,100 +1873,6 @@
   "lean": "Nat.pow_sub_lt_descFactorial'",
   "steps": [
    {
-    "unit": "enough",
-    "prop": "Lt (times (minus n (plus 0 1)) (minus n (plus 0 1))) (times (minus n 1) n)",
-    "by": "rw [descFactorial_succ, Nat.pow_succ, Nat.pow_one, descFactorial_one]",
-    "depth": 0
-   },
-   {
-    "unit": "conclusion",
-    "prop": "Lt (times (minus n (plus 0 1)) (minus n (plus 0 1))) (times (minus n 1) n)",
-    "by": "exact Nat.mul_lt_mul_of_pos_left (by lia) (Nat.sub_pos_of_lt h)",
-    "depth": 0
-   },
-   {
-    "unit": "conclusion",
-    "prop": "Lt (minus n (plus 0 1)) n",
-    "by": "lia",
-    "depth": 0
-   },
-   {
-    "unit": "hypos",
-    "hypos": [
-     [
-      "k",
-      "Elem Nat"
-     ],
-     [
-      "h",
-      "Proof (Leq (plus (plus k 1) 2) n)"
-     ]
-    ],
-    "by": "",
-    "depth": 1
-   },
-   {
-    "unit": "enough",
-    "prop": "Lt (times (minus n (plus (plus k 1) 1)) (pow (minus n (plus (plus k 1) 1)) (plus k 2))) (times (minus n (plus k 2)) (Nat__descFactorial n (plus k 2)))",
-    "by": "rw [descFactorial_succ, Nat.pow_succ, Nat.mul_comm]",
-    "depth": 1
-   },
-   {
-    "unit": "enough",
-    "prop": "Lt (pow (minus n (plus (plus k 1) 1)) (plus k 2)) (Nat__descFactorial n (plus k 2))",
-    "by": "refine Nat.mul_lt_mul_of_pos_left ?_ (Nat.sub_pos_of_lt h)",
-    "depth": 1
-   },
-   {
-    "unit": "enough",
-    "prop": "Lt (pow (minus (succ n) (plus (plus k 1) 1)) (plus k 2)) (Nat__descFactorial n (plus k 2))",
-    "by": "refine Nat.lt_of_le_of_lt (Nat.pow_le_pow_left (Nat.sub_le_sub_right n.le_succ _) _) ?_",
-    "depth": 1
-   },
-   {
-    "unit": "enough",
-    "prop": "Lt (pow (minus n (plus k 1)) (plus k 2)) (Nat__descFactorial n (plus k 2))",
-    "by": "rw [succ_sub_succ]",
-    "depth": 1
-   },
-   {
-    "unit": "conclusion",
-    "prop": "Lt (pow (minus n (plus k 1)) (plus k 2)) (Nat__descFactorial n (plus k 2))",
-    "by": "exact pow_sub_lt_descFactorial' (Nat.le_trans (le_succ _) h)",
-    "depth": 1
-   }
-  ]
- },
- {
-  "name": "Nat__pow_sub_lt_descFactorial",
-  "lean": "Nat.pow_sub_lt_descFactorial",
-  "steps": [
-   {
-    "unit": "conclusion",
-    "prop": "if (Leq 2 0) (if (Leq 0 n) (Lt (pow (minus (plus n 1) 0) 0) (Nat__descFactorial n 0)))",
-    "by": "rintro ⟨⟩",
-    "depth": 0
-   },
-   {
-    "unit": "hypos",
-    "hypos": [
-     [
-      "_h",
-      "Proof (Leq 2 1)"
-     ]
-    ],
-    "goal": "if (Leq 1 n) (Lt (pow (minus (plus n 1) 1) 1) (Nat__descFactorial n 1))",
-    "by": "intro",
-    "depth": 1
-   },
-   {
-    "unit": "conclusion",
-    "prop": "if (Leq 1 n) (Lt (pow (minus (plus n 1) 1) 1) (Nat__descFactorial n 1))",
-    "by": "contradiction",
-    "method": "routine",
-    "depth": 1
-   },
-   {
     "unit": "hypos",
     "hypos": [
      [
@@ -1651,34 +1884,90 @@
       "Proof (Leq (plus k 2) n)"
      ]
     ],
-    "by": "",
+    "by": "intro k h",
     "depth": 1
+   },
+   {
+    "unit": "cases",
+    "by": "match k, h with",
+    "depth": 1
+   },
+   {
+    "unit": "hypos",
+    "hypos": [
+     [
+      "h",
+      "Proof (Leq (plus 0 2) n)"
+     ]
+    ],
+    "by": "",
+    "depth": 2
+   },
+   {
+    "unit": "enough",
+    "prop": "Lt (times (minus n (plus 0 1)) (minus n (plus 0 1))) (times (minus n 1) n)",
+    "by": "rw [descFactorial_succ, Nat.pow_succ, Nat.pow_one, descFactorial_one]",
+    "depth": 2
+   },
+   {
+    "unit": "conclusion",
+    "prop": "Lt (times (minus n (plus 0 1)) (minus n (plus 0 1))) (times (minus n 1) n)",
+    "by": "exact Nat.mul_lt_mul_of_pos_left (by lia) (Nat.sub_pos_of_lt h)",
+    "depth": 2
+   },
+   {
+    "unit": "conclusion",
+    "prop": "Lt (minus n (plus 0 1)) n",
+    "by": "lia",
+    "depth": 2
+   },
+   {
+    "unit": "hypos",
+    "hypos": [
+     [
+      "h",
+      "Proof (Leq (plus (plus k 1) 2) n)"
+     ]
+    ],
+    "by": "",
+    "depth": 2
+   },
+   {
+    "unit": "enough",
+    "prop": "Lt (times (minus n (plus (plus k 1) 1)) (pow (minus n (plus (plus k 1) 1)) (plus k 2))) (times (minus n (plus k 2)) (Nat__descFactorial n (plus k 2)))",
+    "by": "rw [descFactorial_succ, Nat.pow_succ, Nat.mul_comm]",
+    "depth": 2
+   },
+   {
+    "unit": "enough",
+    "prop": "Lt (pow (minus n (plus (plus k 1) 1)) (plus k 2)) (Nat__descFactorial n (plus k 2))",
+    "by": "refine Nat.mul_lt_mul_of_pos_left ?_ (Nat.sub_pos_of_lt h)",
+    "depth": 2
+   },
+   {
+    "unit": "enough",
+    "prop": "Lt (pow (minus (succ n) (plus (plus k 1) 1)) (plus k 2)) (Nat__descFactorial n (plus k 2))",
+    "by": "refine Nat.lt_of_le_of_lt (Nat.pow_le_pow_left (Nat.sub_le_sub_right n.le_succ _) _) ?_",
+    "depth": 2
    },
    {
     "unit": "enough",
     "prop": "Lt (pow (minus n (plus k 1)) (plus k 2)) (Nat__descFactorial n (plus k 2))",
     "by": "rw [succ_sub_succ]",
-    "depth": 1
+    "depth": 2
    },
    {
     "unit": "conclusion",
     "prop": "Lt (pow (minus n (plus k 1)) (plus k 2)) (Nat__descFactorial n (plus k 2))",
-    "by": "exact pow_sub_lt_descFactorial' h",
-    "depth": 1
+    "by": "exact pow_sub_lt_descFactorial' (Nat.le_trans (le_succ _) h)",
+    "depth": 2
    }
   ]
  },
  {
-  "name": "Nat__descFactorial_le_pow",
-  "lean": "Nat.descFactorial_le_pow",
+  "name": "Nat__pow_sub_lt_descFactorial",
+  "lean": "Nat.pow_sub_lt_descFactorial",
   "steps": [
-   {
-    "unit": "conclusion",
-    "prop": "Leq (Nat__descFactorial n 0) (pow n 0)",
-    "by": "rw [descFactorial_zero, Nat.pow_zero]",
-    "method": "rewriting",
-    "depth": 0
-   },
    {
     "unit": "hypos",
     "hypos": [
@@ -1687,7 +1976,95 @@
       "Elem Nat"
      ]
     ],
+    "by": "intro k",
+    "depth": 1
+   },
+   {
+    "unit": "cases",
+    "by": "match k with",
+    "depth": 1
+   },
+   {
+    "unit": "conclusion",
+    "prop": "if (Leq 2 0) (if (Leq 0 n) (Lt (pow (minus (plus n 1) 0) 0) (Nat__descFactorial n 0)))",
+    "by": "rintro ⟨⟩",
+    "depth": 1
+   },
+   {
+    "unit": "hypos",
+    "hypos": [
+     [
+      "_h",
+      "Proof (Leq 2 1)"
+     ]
+    ],
+    "goal": "if (Leq 1 n) (Lt (pow (minus (plus n 1) 1) 1) (Nat__descFactorial n 1))",
+    "by": "intro",
+    "depth": 2
+   },
+   {
+    "unit": "conclusion",
+    "prop": "if (Leq 1 n) (Lt (pow (minus (plus n 1) 1) 1) (Nat__descFactorial n 1))",
+    "by": "contradiction",
+    "method": "routine",
+    "depth": 2
+   },
+   {
+    "unit": "conclusion",
+    "prop": "if (Leq 2 (plus k 2)) (if (Leq (plus k 2) n) (Lt (pow (minus (plus n 1) (plus k 2)) (plus k 2)) (Nat__descFactorial n (plus k 2))))",
+    "by": "exact fun _ h => by",
+    "depth": 1
+   },
+   {
+    "unit": "hypos",
+    "hypos": [
+     [
+      "h",
+      "Proof (Leq (plus k 2) n)"
+     ]
+    ],
     "by": "",
+    "depth": 2
+   },
+   {
+    "unit": "enough",
+    "prop": "Lt (pow (minus n (plus k 1)) (plus k 2)) (Nat__descFactorial n (plus k 2))",
+    "by": "rw [succ_sub_succ]",
+    "depth": 2
+   },
+   {
+    "unit": "conclusion",
+    "prop": "Lt (pow (minus n (plus k 1)) (plus k 2)) (Nat__descFactorial n (plus k 2))",
+    "by": "exact pow_sub_lt_descFactorial' h",
+    "depth": 2
+   }
+  ]
+ },
+ {
+  "name": "Nat__descFactorial_le_pow",
+  "lean": "Nat.descFactorial_le_pow",
+  "steps": [
+   {
+    "unit": "hypos",
+    "hypos": [
+     [
+      "k",
+      "Elem Nat"
+     ]
+    ],
+    "by": "intro k",
+    "depth": 1
+   },
+   {
+    "unit": "cases",
+    "by": "match k with",
+    "depth": 1
+   },
+   {
+    "unit": "conclusion",
+    "prop": "Leq (Nat__descFactorial n 0) (pow n 0)",
+    "by": "rw [descFactorial_zero, Nat.pow_zero]",
+    "method": "rewriting",
     "depth": 1
    },
    {
@@ -1709,10 +2086,26 @@
   "lean": "Nat.descFactorial_lt_pow",
   "steps": [
    {
+    "unit": "hypos",
+    "hypos": [
+     [
+      "k",
+      "Elem Nat"
+     ]
+    ],
+    "by": "intro k",
+    "depth": 1
+   },
+   {
+    "unit": "cases",
+    "by": "match k with",
+    "depth": 1
+   },
+   {
     "unit": "conclusion",
     "prop": "if (Leq 2 0) (Lt (Nat__descFactorial n 0) (pow n 0))",
     "by": "rintro ⟨⟩",
-    "depth": 0
+    "depth": 1
    },
    {
     "unit": "hypos",
@@ -1724,24 +2117,19 @@
     ],
     "goal": "Lt (Nat__descFactorial n 1) (pow n 1)",
     "by": "intro",
-    "depth": 1
+    "depth": 2
    },
    {
     "unit": "conclusion",
     "prop": "Lt (Nat__descFactorial n 1) (pow n 1)",
     "by": "contradiction",
     "method": "routine",
-    "depth": 1
+    "depth": 2
    },
    {
-    "unit": "hypos",
-    "hypos": [
-     [
-      "k",
-      "Elem Nat"
-     ]
-    ],
-    "by": "",
+    "unit": "conclusion",
+    "prop": "if (Leq 2 (plus k 2)) (Lt (Nat__descFactorial n (plus k 2)) (pow n (plus k 2)))",
+    "by": "exact fun _ => by",
     "depth": 1
    },
    {
@@ -1844,8 +2232,7 @@
     "depth": 0
    },
    {
-    "unit": "conclusion",
-    "prop": "Eq (Nat__ascFactorial n k) (Nat__ascFactorialBinary n k)",
+    "unit": "cases",
     "by": "fun_induction ascFactorialBinary with",
     "depth": 1
    },
@@ -1858,7 +2245,7 @@
    },
    {
     "unit": "conclusion",
-    "prop": "Eq (Nat__ascFactorial n' 1) n'",
+    "prop": "Eq (Nat__ascFactorial n'' 1) n''",
     "by": "simp [ascFactorial]",
     "method": "simplification",
     "depth": 0

@@ -156,13 +156,13 @@
    },
    {
     "unit": "enough",
-    "prop": "Leq (Finset__sum X Nat s (_x => k)) (Finset__sum Y Nat (Finset__biUnion X Y s f) (_x1 => k))",
+    "prop": "Leq (Finset__sum X Nat s (x2 => k)) (Finset__sum Y Nat (Finset__biUnion X Y s f) (x3 => k))",
     "by": "simp only [← Finset.sum_const]",
     "depth": 1
    },
    {
     "unit": "conclusion",
-    "prop": "Leq (Finset__sum X Nat s (_x => k)) (Finset__sum Y Nat (Finset__biUnion X Y s f) (_x1 => k))",
+    "prop": "Leq (Finset__sum X Nat s (x2 => k)) (Finset__sum Y Nat (Finset__biUnion X Y s f) (x3 => k))",
     "by": "calc ∑ j ∈ s, k",
     "depth": 1
    },

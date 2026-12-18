@@ -121,25 +121,25 @@
    },
    {
     "unit": "enough",
-    "prop": "Eqt (SemilatticeSup__on X) (SemilatticeSup__mk X sup' le_sup_left' le_sup_right' sup_le') (SemilatticeSup__mk X sup' le_sup_left' le_sup_right' sup_le')",
+    "prop": "Eqt (SemilatticeSup__on X) (SemilatticeSup__mk X sup' le_sup_left' le_sup_right' sup_le') (SemilatticeSup__mk X sup'' le_sup_left'' le_sup_right'' sup_le'')",
     "by": "cases B",
     "depth": 0
    },
    {
     "unit": "enough",
-    "prop": "Eqt (Elem X -> (Elem X -> Elem X)) sup' sup'",
+    "prop": "Eqt (Elem X -> (Elem X -> Elem X)) sup' sup''",
     "by": "congr",
     "depth": 0
    },
    {
     "unit": "enough",
-    "prop": "Eqt X (sup' x' x') (sup' x' x')",
+    "prop": "Eqt X (sup' x' x'') (sup'' x' x'')",
     "by": "ext",
     "depth": 0
    },
    {
     "unit": "conclusion",
-    "prop": "Eqt X (sup' x' x') (sup' x' x')",
+    "prop": "Eqt X (sup' x' x'') (sup'' x' x'')",
     "by": "apply SemilatticeSup.ext_sup H",
     "depth": 0
    }
@@ -254,13 +254,19 @@
    },
    {
     "unit": "enough",
-    "prop": "Eqt (Lattice__on X) (Lattice__mk X inf' inf_le_left' inf_le_right' le_inf') (Lattice__mk X inf' inf_le_left' inf_le_right' le_inf')",
+    "prop": "Eqt (Lattice__on X) (Lattice__mk X inf' inf_le_left' inf_le_right' le_inf') (Lattice__mk X inf'' inf_le_left'' inf_le_right'' le_inf'')",
     "by": "cases B",
     "depth": 0
    },
    {
+    "unit": "enough",
+    "prop": "Eqt (Lattice__on X) (Lattice__mk X inf' inf_le_left' inf_le_right' le_inf') (Lattice__mk X inf' inf_le_left'' inf_le_right'' le_inf'')",
+    "by": "cases SemilatticeInf.ext H",
+    "depth": 0
+   },
+   {
     "unit": "conclusion",
-    "prop": "Eqt (Lattice__on X) (Lattice__mk X inf' inf_le_left' inf_le_right' le_inf') (Lattice__mk X inf' inf_le_left' inf_le_right' le_inf')",
+    "prop": "Eqt (Lattice__on X) (Lattice__mk X inf' inf_le_left' inf_le_right' le_inf') (Lattice__mk X inf' inf_le_left'' inf_le_right'' le_inf'')",
     "by": "congr",
     "depth": 0
    }

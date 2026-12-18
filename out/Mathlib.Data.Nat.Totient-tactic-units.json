@@ -78,13 +78,6 @@
   "lean": "Nat.totient_eq_zero",
   "steps": [
    {
-    "unit": "conclusion",
-    "prop": "iff (Eq (Nat__totient 0) 0) (Eq 0 0)",
-    "by": "decide",
-    "method": "computation",
-    "depth": 0
-   },
-   {
     "unit": "hypos",
     "hypos": [
      [
@@ -92,7 +85,25 @@
       "Elem Nat"
      ]
     ],
-    "by": "",
+    "by": "intro n",
+    "depth": 1
+   },
+   {
+    "unit": "cases",
+    "by": "match n with",
+    "depth": 1
+   },
+   {
+    "unit": "conclusion",
+    "prop": "iff (Eq (Nat__totient 0) 0) (Eq 0 0)",
+    "by": "decide",
+    "method": "computation",
+    "depth": 1
+   },
+   {
+    "unit": "conclusion",
+    "prop": "iff (Eq (Nat__totient (plus n 1)) 0) (Eq (plus n 1) 0)",
+    "by": "exact suffices ∃ x < n + 1, (n + 1).gcd x = 1 by simpa [totient, filter_eq_empty_iff]",
     "depth": 1
    },
    {
@@ -1080,27 +1091,6 @@
   "lean": "Nat.totient_eq_one_iff",
   "steps": [
    {
-    "unit": "conclusion",
-    "prop": "iff (Eq (Nat__totient 0) 1) (or (Eq 0 1) (Eq 0 2))",
-    "by": "simp",
-    "method": "simplification",
-    "depth": 0
-   },
-   {
-    "unit": "conclusion",
-    "prop": "iff (Eq (Nat__totient 1) 1) (or (Eq 1 1) (Eq 1 2))",
-    "by": "simp",
-    "method": "simplification",
-    "depth": 0
-   },
-   {
-    "unit": "conclusion",
-    "prop": "iff (Eq (Nat__totient 2) 1) (or (Eq 2 1) (Eq 2 2))",
-    "by": "simp",
-    "method": "simplification",
-    "depth": 0
-   },
-   {
     "unit": "hypos",
     "hypos": [
      [
@@ -1108,7 +1098,33 @@
       "Elem Nat"
      ]
     ],
-    "by": "",
+    "by": "intro n",
+    "depth": 1
+   },
+   {
+    "unit": "cases",
+    "by": "match n with",
+    "depth": 1
+   },
+   {
+    "unit": "conclusion",
+    "prop": "iff (Eq (Nat__totient 0) 1) (or (Eq 0 1) (Eq 0 2))",
+    "by": "simp",
+    "method": "simplification",
+    "depth": 1
+   },
+   {
+    "unit": "conclusion",
+    "prop": "iff (Eq (Nat__totient 1) 1) (or (Eq 1 1) (Eq 1 2))",
+    "by": "simp",
+    "method": "simplification",
+    "depth": 1
+   },
+   {
+    "unit": "conclusion",
+    "prop": "iff (Eq (Nat__totient 2) 1) (or (Eq 2 1) (Eq 2 2))",
+    "by": "simp",
+    "method": "simplification",
     "depth": 1
    },
    {

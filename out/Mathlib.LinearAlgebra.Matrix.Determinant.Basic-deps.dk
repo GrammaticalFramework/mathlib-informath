@@ -174,7 +174,7 @@ Finset__card : (X : Set) -> (s : Elem (Finset X)) -> Elem Nat.
 Finset__prod : (I : Set) -> (M : Set) -> (s : Elem (Finset I)) -> (f : (Elem I -> Elem M)) -> Elem M.
 
 (; //LEAN:Finset.prod_const ;)
-Finset__prod_const : (I : Set) -> (M : Set) -> (s : Elem (Finset I)) -> (_ : Proof (CommMonoid M)) -> (b : Elem M) -> Proof (Eqt M (Finset__prod I M s (_x => b)) (pow b (Finset__card I s))).
+Finset__prod_const : (I : Set) -> (M : Set) -> (s : Elem (Finset I)) -> (_ : Proof (CommMonoid M)) -> (b : Elem M) -> Proof (Eqt M (Finset__prod I M s (x1 => b)) (pow b (Finset__card I s))).
 
 (; doc: `∑ x ∈ s, f x` is the sum of `f x` as `x` ranges over the elements of the finite set `s`.  When the index type is a `Fintype`, the notation `∑ x, f x`, is a shorthand for `∑ x ∈ Finset.univ, f x`. ;)
 (; //LEAN:Finset.sum ;)

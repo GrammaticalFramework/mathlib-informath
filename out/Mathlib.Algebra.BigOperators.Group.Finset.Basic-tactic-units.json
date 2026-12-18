@@ -3178,6 +3178,17 @@
   "lean": "Finset.sum_range_succ'",
   "steps": [
    {
+    "unit": "cases",
+    "by": "match n with",
+    "depth": 0
+   },
+   {
+    "unit": "conclusion",
+    "prop": "Eqt M (Finset__sum Nat M (Finset__range (plus 0 1)) (k => f k)) (plus (Finset__sum Nat M (Finset__range 0) (k1 => f (plus k1 1))) (f 0))",
+    "by": "exact prod_range_succ _ _",
+    "depth": 0
+   },
+   {
     "unit": "conclusion",
     "prop": "Eqt M (Finset__sum Nat M (Finset__range (plus (plus n 1) 1)) (k => f k)) (plus (Finset__sum Nat M (Finset__range (plus n 1)) (k1 => f (plus k1 1))) (f 0))",
     "by": "rw [prod_range_succ _ n, mul_right_comm, ← prod_range_succ' _ n, prod_range_succ]",
@@ -3191,11 +3202,33 @@
   "lean": "Finset.prod_range_succ'",
   "steps": [
    {
+    "unit": "hypos",
+    "hypos": [
+     [
+      "n",
+      "Elem Nat"
+     ]
+    ],
+    "by": "intro n",
+    "depth": 1
+   },
+   {
+    "unit": "cases",
+    "by": "match n with",
+    "depth": 1
+   },
+   {
+    "unit": "conclusion",
+    "prop": "Eqt M (Finset__prod Nat M (Finset__range (plus 0 1)) (k => f k)) (times (Finset__prod Nat M (Finset__range 0) (k1 => f (plus k1 1))) (f 0))",
+    "by": "exact prod_range_succ _ _",
+    "depth": 1
+   },
+   {
     "unit": "conclusion",
     "prop": "Eqt M (Finset__prod Nat M (Finset__range (plus (plus n 1) 1)) (k => f k)) (times (Finset__prod Nat M (Finset__range (plus n 1)) (k1 => f (plus k1 1))) (f 0))",
     "by": "rw [prod_range_succ _ n, mul_right_comm, ← prod_range_succ' _ n, prod_range_succ]",
     "method": "rewriting",
-    "depth": 0
+    "depth": 1
    }
   ]
  },
@@ -4077,7 +4110,7 @@
   "steps": [
    {
     "unit": "conclusion",
-    "prop": "forall Nat (n => Eqt M (pow b n) (Finset__prod Nat M (Finset__range n) (_k => b)))",
+    "prop": "forall Nat (n => Eqt M (pow b n) (Finset__prod Nat M (Finset__range n) (k => b)))",
     "by": "simp",
     "method": "simplification",
     "depth": 0
@@ -4090,7 +4123,7 @@
   "steps": [
    {
     "unit": "conclusion",
-    "prop": "Eqt M (HSMul__hSMul Nat M M n b) (Finset__sum Nat M (Finset__range n) (_k => b))",
+    "prop": "Eqt M (HSMul__hSMul Nat M M n b) (Finset__sum Nat M (Finset__range n) (k => b))",
     "by": "simp",
     "method": "simplification",
     "depth": 0
@@ -4186,8 +4219,7 @@
   "lean": "Finset.prod_involution",
   "steps": [
    {
-    "unit": "conclusion",
-    "prop": "Eqt M (Finset__prod I M s (x1 => f x1)) 1",
+    "unit": "cases",
     "by": "classical",
     "depth": 0
    },
@@ -4268,8 +4300,7 @@
     "depth": 1
    },
    {
-    "unit": "enough",
-    "prop": "Eqt M (Finset__prod I M (SDiff__sdiff (Finset I) s (Insert__insert I (Finset I) x (Singleton__singleton I (Finset I) (g x hx)))) (x2 => f x2)) 1",
+    "unit": "cases",
     "by": "suffices h : ∏ x ∈ s \\ {x, g x hx}, f x = 1 by",
     "depth": 1
    },
@@ -4291,8 +4322,7 @@
     "depth": 2
    },
    {
-    "unit": "conclusion",
-    "prop": "Eqt M (Finset__prod I M (Insert__insert I (Finset I) x (Singleton__singleton I (Finset I) (g x hx))) (x3 => f x3)) 1",
+    "unit": "cases",
     "by": "cases eq_or_ne (g x hx) x with",
     "depth": 2
    },
@@ -4377,8 +4407,7 @@
   "lean": "Finset.sum_involution",
   "steps": [
    {
-    "unit": "conclusion",
-    "prop": "Eqt M (Finset__sum I M s (x1 => f x1)) 0",
+    "unit": "cases",
     "by": "classical",
     "depth": 0
    },
@@ -4459,8 +4488,7 @@
     "depth": 1
    },
    {
-    "unit": "enough",
-    "prop": "Eqt M (Finset__sum I M (SDiff__sdiff (Finset I) s (Insert__insert I (Finset I) x (Singleton__singleton I (Finset I) (g x hx)))) (x2 => f x2)) 0",
+    "unit": "cases",
     "by": "suffices h : ∏ x ∈ s \\ {x, g x hx}, f x = 1 by",
     "depth": 1
    },
@@ -4482,8 +4510,7 @@
     "depth": 2
    },
    {
-    "unit": "conclusion",
-    "prop": "Eqt M (Finset__sum I M (Insert__insert I (Finset I) x (Singleton__singleton I (Finset I) (g x hx))) (x3 => f x3)) 0",
+    "unit": "cases",
     "by": "cases eq_or_ne (g x hx) x with",
     "depth": 2
    },
@@ -6256,13 +6283,13 @@
   "steps": [
    {
     "unit": "enough",
-    "prop": "Eq (Finset__sum I Nat s (x2 => f x2)) (Finset__sum I Nat s (_x => m))",
+    "prop": "Eq (Finset__sum I Nat s (x2 => f x2)) (Finset__sum I Nat s (x3 => m))",
     "by": "rw [← Nat.nsmul_eq_mul, ← sum_const]",
     "depth": 0
    },
    {
     "unit": "conclusion",
-    "prop": "Eq (Finset__sum I Nat s (x2 => f x2)) (Finset__sum I Nat s (_x => m))",
+    "prop": "Eq (Finset__sum I Nat s (x2 => f x2)) (Finset__sum I Nat s (x3 => m))",
     "by": "apply sum_congr rfl h₁",
     "depth": 0
    }
@@ -6490,7 +6517,7 @@
   "steps": [
    {
     "unit": "enough",
-    "prop": "Eqt M (Finset__sum J M (Finset__univ J) (j => Finset__sum (Subtype I (i => Eqt J (g i) j)) M (Finset__univ (Subtype I (i1 => Eqt J (g i1) j))) (_i => f j))) (Finset__sum J M (Finset__univ J) (j1 => Finset__sum I M (Finset__filter I (i2 => Eqt J (g i2) j1) (Finset__univ I)) (i3 => f j1)))",
+    "prop": "Eqt M (Finset__sum J M (Finset__univ J) (j => Finset__sum (Subtype I (i => Eqt J (g i) j)) M (Finset__univ (Subtype I (i1 => Eqt J (g i1) j))) (i2 => f j))) (Finset__sum J M (Finset__univ J) (j1 => Finset__sum I M (Finset__filter I (i3 => Eqt J (g i3) j1) (Finset__univ I)) (i4 => f j1)))",
     "by": "rw [← Finset.prod_fiberwise' _ g f]",
     "depth": 0
    },
@@ -6507,13 +6534,13 @@
    },
    {
     "unit": "enough",
-    "prop": "Eqt M (Finset__sum (Subtype I (i => Eqt J (g i) j)) M (Finset__univ (Subtype I (i1 => Eqt J (g i1) j))) (_i => f j)) (Finset__sum I M (Finset__filter I (i2 => Eqt J (g i2) j) (Finset__univ I)) (i3 => f j))",
+    "prop": "Eqt M (Finset__sum (Subtype I (i => Eqt J (g i) j)) M (Finset__univ (Subtype I (i1 => Eqt J (g i1) j))) (i2 => f j)) (Finset__sum I M (Finset__filter I (i3 => Eqt J (g i3) j) (Finset__univ I)) (i4 => f j))",
     "by": "congr with j",
     "depth": 0
    },
    {
     "unit": "conclusion",
-    "prop": "Eqt M (Finset__sum (Subtype I (i => Eqt J (g i) j)) M (Finset__univ (Subtype I (i1 => Eqt J (g i1) j))) (_i => f j)) (Finset__sum I M (Finset__filter I (i2 => Eqt J (g i2) j) (Finset__univ I)) (i3 => f j))",
+    "prop": "Eqt M (Finset__sum (Subtype I (i => Eqt J (g i) j)) M (Finset__univ (Subtype I (i1 => Eqt J (g i1) j))) (i2 => f j)) (Finset__sum I M (Finset__filter I (i3 => Eqt J (g i3) j) (Finset__univ I)) (i4 => f j))",
     "by": "exact (prod_subtype _ (by simp) fun _ ↦ _).symm",
     "depth": 1
    },
@@ -6543,7 +6570,7 @@
   "steps": [
    {
     "unit": "enough",
-    "prop": "Eqt M (Finset__prod J M (Finset__univ J) (j => Finset__prod (Subtype I (i => Eqt J (g i) j)) M (Finset__univ (Subtype I (i1 => Eqt J (g i1) j))) (_i => f j))) (Finset__prod J M (Finset__univ J) (j1 => Finset__prod I M (Finset__filter I (i2 => Eqt J (g i2) j1) (Finset__univ I)) (i3 => f j1)))",
+    "prop": "Eqt M (Finset__prod J M (Finset__univ J) (j => Finset__prod (Subtype I (i => Eqt J (g i) j)) M (Finset__univ (Subtype I (i1 => Eqt J (g i1) j))) (i2 => f j))) (Finset__prod J M (Finset__univ J) (j1 => Finset__prod I M (Finset__filter I (i3 => Eqt J (g i3) j1) (Finset__univ I)) (i4 => f j1)))",
     "by": "rw [← Finset.prod_fiberwise' _ g f]",
     "depth": 0
    },
@@ -6560,13 +6587,13 @@
    },
    {
     "unit": "enough",
-    "prop": "Eqt M (Finset__prod (Subtype I (i => Eqt J (g i) j)) M (Finset__univ (Subtype I (i1 => Eqt J (g i1) j))) (_i => f j)) (Finset__prod I M (Finset__filter I (i2 => Eqt J (g i2) j) (Finset__univ I)) (i3 => f j))",
+    "prop": "Eqt M (Finset__prod (Subtype I (i => Eqt J (g i) j)) M (Finset__univ (Subtype I (i1 => Eqt J (g i1) j))) (i2 => f j)) (Finset__prod I M (Finset__filter I (i3 => Eqt J (g i3) j) (Finset__univ I)) (i4 => f j))",
     "by": "congr with j",
     "depth": 0
    },
    {
     "unit": "conclusion",
-    "prop": "Eqt M (Finset__prod (Subtype I (i => Eqt J (g i) j)) M (Finset__univ (Subtype I (i1 => Eqt J (g i1) j))) (_i => f j)) (Finset__prod I M (Finset__filter I (i2 => Eqt J (g i2) j) (Finset__univ I)) (i3 => f j))",
+    "prop": "Eqt M (Finset__prod (Subtype I (i => Eqt J (g i) j)) M (Finset__univ (Subtype I (i1 => Eqt J (g i1) j))) (i2 => f j)) (Finset__prod I M (Finset__filter I (i3 => Eqt J (g i3) j) (Finset__univ I)) (i4 => f j))",
     "by": "exact (prod_subtype _ (by simp) fun _ ↦ _).symm",
     "depth": 1
    },
@@ -6769,6 +6796,123 @@
   ]
  },
  {
+  "name": "List__sum_toFinset",
+  "lean": "List.sum_toFinset",
+  "steps": [
+   {
+    "unit": "cases",
+    "by": "match l, _hl with",
+    "depth": 0
+   },
+   {
+    "unit": "conclusion",
+    "prop": "Eqt M (Finset__sum I M (List__toFinset I (List__nil I)) (x1 => f x1)) (List__sum M (List__map I M f (List__nil I)))",
+    "by": "simp",
+    "method": "simplification",
+    "depth": 0
+   },
+   {
+    "unit": "hypos",
+    "hypos": [
+     [
+      "a",
+      "Elem I"
+     ],
+     [
+      "hl",
+      "Proof (List__Nodup I (List__cons I a l))"
+     ]
+    ],
+    "by": "",
+    "depth": 1
+   },
+   {
+    "unit": "hypos",
+    "hypos": [
+     [
+      "notMem",
+      "Proof (not (Membership__mem I (List I) l a))"
+     ]
+    ],
+    "by": "let ⟨notMem, hl⟩ := List.nodup_cons.mp hl",
+    "depth": 2
+   },
+   {
+    "unit": "conclusion",
+    "prop": "Eqt M (Finset__sum I M (List__toFinset I (List__cons I a l)) (x1 => f x1)) (List__sum M (List__map I M f (List__cons I a l)))",
+    "by": "simp [Finset.prod_insert (mt List.mem_toFinset.mp notMem), prod_toFinset _ hl]",
+    "method": "simplification",
+    "depth": 2
+   }
+  ]
+ },
+ {
+  "name": "List__prod_toFinset",
+  "lean": "List.prod_toFinset",
+  "steps": [
+   {
+    "unit": "hypos",
+    "hypos": [
+     [
+      "l",
+      "Elem (List I)"
+     ],
+     [
+      "_hl",
+      "Proof (List__Nodup I l)"
+     ]
+    ],
+    "by": "intro l _hl",
+    "depth": 1
+   },
+   {
+    "unit": "cases",
+    "by": "match l, _hl with",
+    "depth": 1
+   },
+   {
+    "unit": "conclusion",
+    "prop": "Eqt M (Finset__prod I M (List__toFinset I (List__nil I)) (x1 => f x1)) (List__prod M (List__map I M f (List__nil I)))",
+    "by": "simp",
+    "method": "simplification",
+    "depth": 1
+   },
+   {
+    "unit": "hypos",
+    "hypos": [
+     [
+      "a",
+      "Elem I"
+     ],
+     [
+      "hl",
+      "Proof (List__Nodup I (List__cons I a l))"
+     ]
+    ],
+    "by": "",
+    "depth": 2
+   },
+   {
+    "unit": "hypos",
+    "hypos": [
+     [
+      "notMem",
+      "Proof (not (Membership__mem I (List I) l a))"
+     ]
+    ],
+    "by": "let ⟨notMem, hl⟩ := List.nodup_cons.mp hl",
+    "depth": 3
+   },
+   {
+    "unit": "conclusion",
+    "prop": "Eqt M (Finset__prod I M (List__toFinset I (List__cons I a l)) (x1 => f x1)) (List__prod M (List__map I M f (List__cons I a l)))",
+    "by": "simp [Finset.prod_insert (mt List.mem_toFinset.mp notMem), prod_toFinset _ hl]",
+    "method": "simplification",
+    "depth": 3
+   }
+  ]
+ },
+ {
   "name": "List__sum_toFinset_count_eq_length",
   "lean": "List.sum_toFinset_count_eq_length",
   "steps": [
@@ -6797,8 +6941,7 @@
   "lean": "Multiset.prod_map_prod",
   "steps": [
    {
-    "unit": "conclusion",
-    "prop": "Eqt M (Multiset__prod M (Multiset__map I M (i => Finset__prod X M s (a => f i a)) m)) (Finset__prod X M s (a1 => Multiset__prod M (Multiset__map I M (i1 => f i1 a1) m)))",
+    "unit": "cases",
     "by": "classical",
     "depth": 0
    },
@@ -6847,8 +6990,7 @@
   "lean": "Multiset.sum_map_sum",
   "steps": [
    {
-    "unit": "conclusion",
-    "prop": "Eqt M (Multiset__sum M (Multiset__map I M (i => Finset__sum X M s (a => f i a)) m)) (Finset__sum X M s (a1 => Multiset__sum M (Multiset__map I M (i1 => f i1 a1) m)))",
+    "unit": "cases",
     "by": "classical",
     "depth": 0
    },

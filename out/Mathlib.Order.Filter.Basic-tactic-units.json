@@ -1470,7 +1470,7 @@
      ],
      [
       "hf",
-      "Proof (forall X (x5 => if (exists Y (y1 => r x5 y1)) (r x5 (f x5))))"
+      "Proof (forall X (x4 => if (exists Y (y1 => r x4 y1)) (r x4 (f x4))))"
      ]
     ],
     "by": "choose! f hf using fun x (hx : ∃ y, r x y) => hx",
@@ -1478,7 +1478,7 @@
    },
    {
     "unit": "conclusion",
-    "prop": "exists (Elem X -> Elem Y) (f => Filter__Eventually X (x6 => r x6 (f x6)) l)",
+    "prop": "exists (Elem X -> Elem Y) (f => Filter__Eventually X (x5 => r x5 (f x5)) l)",
     "by": "exact ⟨f, h.mono hf⟩",
     "depth": 1
    }

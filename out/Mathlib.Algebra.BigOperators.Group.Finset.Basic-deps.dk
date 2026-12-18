@@ -222,7 +222,7 @@ Finset__mem_univ___simp_1 : (X : Set) -> (_ : Proof (Fintype X)) -> (x1 : Elem X
 Finset__prod : (I : Set) -> (M : Set) -> (s : Elem (Finset I)) -> (f : (Elem I -> Elem M)) -> Elem M.
 
 (; //LEAN:Finset.prod_const_one ;)
-Finset__prod_const_one : (I : Set) -> (M : Set) -> (s : Elem (Finset I)) -> (_ : Proof (CommMonoid M)) -> Proof (Eqt M (Finset__prod I M s (_x => 1)) 1).
+Finset__prod_const_one : (I : Set) -> (M : Set) -> (s : Elem (Finset I)) -> (_ : Proof (CommMonoid M)) -> Proof (Eqt M (Finset__prod I M s (x1 => 1)) 1).
 
 (; doc: `range n` is the set of natural numbers less than `n`. ;)
 (; //LEAN:Finset.range ;)
@@ -243,7 +243,7 @@ Finset__subtype : (X : Set) -> (p : (Elem X -> Prop)) -> (s : Elem (Finset X)) -
 Finset__sum : (I : Set) -> (M : Set) -> (s : Elem (Finset I)) -> (f : (Elem I -> Elem M)) -> Elem M.
 
 (; //LEAN:Finset.sum_const_zero ;)
-Finset__sum_const_zero : (I : Set) -> (M : Set) -> (s : Elem (Finset I)) -> (_ : Proof (AddCommMonoid M)) -> Proof (Eqt M (Finset__sum I M s (_x => 0)) 0).
+Finset__sum_const_zero : (I : Set) -> (M : Set) -> (s : Elem (Finset I)) -> (_ : Proof (AddCommMonoid M)) -> Proof (Eqt M (Finset__sum I M s (x1 => 0)) 0).
 
 (; doc: Given a finset of elements `α ⊕ β`, extract all the elements of the form `α`. This forms a quasi-inverse to `disjSum`, in that it recovers its left input.  See also `List.partitionMap`. ;)
 (; //LEAN:Finset.toLeft ;)
@@ -347,9 +347,6 @@ List : (X : Set) -> Set.
 (; //LEAN:List.Nodup ;)
 List__Nodup : (X : Set) -> (x : Elem (List X)) -> Prop.
 
-(; //LEAN:List.brecOn ;)
-List__brecOn : (X : Set) -> (motive : (Elem (List X) -> Set)) -> (t : Elem (List X)) -> (F_1 : ((t1 : Elem (List X)) -> (Elem (List__below X motive t1) -> Elem (motive t1)))) -> Elem (motive t).
-
 (; doc: Counts the number of times an element occurs in a list.  Examples: * `[1, 1, 2, 3, 5].count 1 = 2` * `[1, 1, 2, 3, 5].count 5 = 1` * `[1, 1, 2, 3, 5].count 4 = 0` ;)
 (; //LEAN:List.count ;)
 List__count : (X : Set) -> (a : Elem X) -> (x1 : Elem (List X)) -> Elem Nat.
@@ -366,15 +363,9 @@ List__map : (X : Set) -> (Y : Set) -> (f : (Elem X -> Elem Y)) -> (l : Elem (Lis
 (; //LEAN:List.prod ;)
 List__prod : (X : Set) -> (x2 : Elem (List X)) -> Elem X.
 
-(; //LEAN:List.prod_toFinset._f ;)
-List__prod_toFinset___f : (I : Set) -> (M : Set) -> (_ : Proof (CommMonoid M)) -> (f : (Elem I -> Elem M)) -> (x2 : Elem (List I)) -> (f1 : Elem (List__below I (x4 => if (List__Nodup I x4) (Eqt M (Finset__prod I M (List__toFinset I x4) (x5 => f x5)) (List__prod M (List__map I M f x4)))) x2)) -> (h : Proof (List__Nodup I x2)) -> Proof (Eqt M (Finset__prod I M (List__toFinset I x2) (x3 => f x3)) (List__prod M (List__map I M f x2))).
-
 (; doc: Computes the sum of the elements of a list.  Examples: * `[a, b, c].sum = a + (b + (c + 0))` * `[1, 2, 5].sum = 8` ;)
 (; //LEAN:List.sum ;)
 List__sum : (X : Set) -> (x2 : Elem (List X)) -> Elem X.
-
-(; //LEAN:List.sum_toFinset._f ;)
-List__sum_toFinset___f : (I : Set) -> (M : Set) -> (_ : Proof (AddCommMonoid M)) -> (f : (Elem I -> Elem M)) -> (x2 : Elem (List I)) -> (f1 : Elem (List__below I (x4 => if (List__Nodup I x4) (Eqt M (Finset__sum I M (List__toFinset I x4) (x5 => f x5)) (List__sum M (List__map I M f x4)))) x2)) -> (h : Proof (List__Nodup I x2)) -> Proof (Eqt M (Finset__sum I M (List__toFinset I x2) (x3 => f x3)) (List__sum M (List__map I M f x2))).
 
 (; doc: `toFinset l` removes duplicates from the list `l` to produce a finset. ;)
 (; //LEAN:List.toFinset ;)

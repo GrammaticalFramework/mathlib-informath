@@ -1402,8 +1402,7 @@
   "lean": "Polynomial.mul_mem_nthRootsFinset",
   "steps": [
    {
-    "unit": "conclusion",
-    "prop": "Membership__mem R (Finset R) (Polynomial__nthRootsFinset n R (times a1 a2)) (times eta1 eta2)",
+    "unit": "cases",
     "by": "cases n with",
     "depth": 0
    },
@@ -1471,8 +1470,7 @@
   "lean": "Polynomial.ne_zero_of_mem_nthRootsFinset",
   "steps": [
    {
-    "unit": "conclusion",
-    "prop": "false",
+    "unit": "cases",
     "by": "cases n with",
     "depth": 0
    },
@@ -2018,7 +2016,7 @@
    },
    {
     "unit": "conclusion",
-    "prop": "Set__Subset (Elem (Fin (plus d 1)) -> Elem R) (Set__image (Polynomial R) (Elem (Fin (plus d 1)) -> Elem R) {|pi|} (Set__ofPred (Polynomial R) (f => and (Leq (Polynomial__natDegree R f) d) (forall Nat (i2 => Membership__mem R (powerset R) U (AddMonoidAlgebra__coeff__app f i2)))))) (Set__pi (Fin (plus d 1)) (i3 => R) (Set__univ (Fin (plus d 1))) (x3 => U))",
+    "prop": "Set__Subset (Elem (Fin (plus d 1)) -> Elem R) (Set__image (Polynomial R) (Elem (Fin (plus d 1)) -> Elem R) {|pi|} (Set__ofPred (Polynomial R) (f => and (Leq (Polynomial__natDegree R f) d) (forall Nat (i2 => Membership__mem R (powerset R) U (AddMonoidAlgebra__coeff__app f i2)))))) (Set__pi (Fin (plus d 1)) (i3 => R) (Set__univ (Fin (plus d 1))) (x2 => U))",
     "by": "exact Set.image_subset_iff.2 fun f hf i _ => hf.2 i",
     "depth": 1
    },

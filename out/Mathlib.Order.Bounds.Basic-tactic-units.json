@@ -1416,6 +1416,46 @@
   ]
  },
  {
+  "name": "lowerBounds_le_upperBounds",
+  "lean": "lowerBounds_le_upperBounds",
+  "steps": [
+   {
+    "unit": "hypos",
+    "hypos": [
+     [
+      "h",
+      "Proof (Set__Nonempty X s)"
+     ]
+    ],
+    "by": "intro h",
+    "goal": "Leq a b",
+    "depth": 1
+   },
+   {
+    "unit": "cases",
+    "by": "match h with",
+    "depth": 1
+   },
+   {
+    "unit": "hypos",
+    "hypos": [
+     [
+      "hc",
+      "Proof (Membership__mem X (powerset X) s w')"
+     ]
+    ],
+    "by": "",
+    "depth": 2
+   },
+   {
+    "unit": "conclusion",
+    "prop": "Leq a b",
+    "by": "exact le_trans (ha hc) (hb hc)",
+    "depth": 2
+   }
+  ]
+ },
+ {
   "name": "lowerBounds_le_upperBounds_of_nonempty_inter",
   "lean": "lowerBounds_le_upperBounds_of_nonempty_inter",
   "steps": [

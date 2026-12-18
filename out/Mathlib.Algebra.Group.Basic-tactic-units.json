@@ -606,25 +606,33 @@
   "lean": "nsmul_add_nsmul_eq_zero",
   "steps": [
    {
-    "unit": "conclusion",
-    "prop": "Eqt M (plus (HSMul__hSMul Nat M M 0 a) (HSMul__hSMul Nat M M 0 b)) 0",
-    "by": "simp",
-    "method": "simplification",
-    "depth": 0
-   },
-   {
     "unit": "hypos",
     "hypos": [
-     [
-      "n",
-      "Elem Nat"
-     ],
      [
       "h",
       "Proof (Eqt M (plus a b) 0)"
      ]
     ],
-    "by": "",
+    "by": "intro n h",
+    "goal": "Eqt M (plus (HSMul__hSMul Nat M M n a) (HSMul__hSMul Nat M M n b)) 0",
+    "depth": 1
+   },
+   {
+    "unit": "cases",
+    "by": "match n, h with",
+    "depth": 1
+   },
+   {
+    "unit": "conclusion",
+    "prop": "Eqt M (plus (HSMul__hSMul Nat M M 0 a) (HSMul__hSMul Nat M M 0 b)) 0",
+    "by": "simp",
+    "method": "simplification",
+    "depth": 1
+   },
+   {
+    "unit": "conclusion",
+    "prop": "Eqt M (plus (HSMul__hSMul Nat M M (plus n 1) a) (HSMul__hSMul Nat M M (plus n 1) b)) 0",
+    "by": "calc",
     "depth": 1
    },
    {
@@ -655,13 +663,6 @@
   "lean": "pow_mul_pow_eq_one",
   "steps": [
    {
-    "unit": "conclusion",
-    "prop": "Eqt M (times (pow a 0) (pow b 0)) 1",
-    "by": "simp",
-    "method": "simplification",
-    "depth": 0
-   },
-   {
     "unit": "hypos",
     "hypos": [
      [
@@ -673,7 +674,25 @@
       "Proof (Eqt M (times a b) 1)"
      ]
     ],
-    "by": "",
+    "by": "intro n h",
+    "depth": 1
+   },
+   {
+    "unit": "cases",
+    "by": "match n, h with",
+    "depth": 1
+   },
+   {
+    "unit": "conclusion",
+    "prop": "Eqt M (times (pow a 0) (pow b 0)) 1",
+    "by": "simp",
+    "method": "simplification",
+    "depth": 1
+   },
+   {
+    "unit": "conclusion",
+    "prop": "Eqt M (times (pow a (plus n 1)) (pow b (plus n 1))) 1",
+    "by": "calc",
     "depth": 1
    },
    {
@@ -704,19 +723,6 @@
   "lean": "mul_left_iterate",
   "steps": [
    {
-    "unit": "enough",
-    "prop": "Eqt M (Nat__iterate M (x => times a x) 0 x') (times (pow a 0) x')",
-    "by": "ext",
-    "depth": 0
-   },
-   {
-    "unit": "conclusion",
-    "prop": "Eqt M (Nat__iterate M (x => times a x) 0 x') (times (pow a 0) x')",
-    "by": "simp",
-    "method": "simplification",
-    "depth": 0
-   },
-   {
     "unit": "hypos",
     "hypos": [
      [
@@ -724,7 +730,25 @@
       "Elem Nat"
      ]
     ],
-    "by": "",
+    "by": "intro n",
+    "depth": 1
+   },
+   {
+    "unit": "cases",
+    "by": "match n with",
+    "depth": 1
+   },
+   {
+    "unit": "enough",
+    "prop": "Eqt M (Nat__iterate M (x => times a x) 0 x') (times (pow a 0) x')",
+    "by": "ext",
+    "depth": 1
+   },
+   {
+    "unit": "conclusion",
+    "prop": "Eqt M (Nat__iterate M (x => times a x) 0 x') (times (pow a 0) x')",
+    "by": "simp",
+    "method": "simplification",
     "depth": 1
    },
    {
@@ -741,6 +765,11 @@
   "lean": "add_left_iterate",
   "steps": [
    {
+    "unit": "cases",
+    "by": "match n with",
+    "depth": 0
+   },
+   {
     "unit": "enough",
     "prop": "Eqt M (Nat__iterate M (x => plus a x) 0 x') (plus (HSMul__hSMul Nat M M 0 a) x')",
     "by": "ext",
@@ -754,22 +783,11 @@
     "depth": 0
    },
    {
-    "unit": "hypos",
-    "hypos": [
-     [
-      "n",
-      "Elem Nat"
-     ]
-    ],
-    "by": "",
-    "depth": 1
-   },
-   {
     "unit": "conclusion",
     "prop": "Eqt (Elem M -> Elem M) (Nat__iterate__part1 (x3 => plus a x3) (plus n 1)) (x4 => plus (HSMul__hSMul Nat M M (plus n 1) a) x4)",
     "by": "simp [pow_succ, mul_left_iterate]",
     "method": "simplification",
-    "depth": 1
+    "depth": 0
    }
   ]
  },
@@ -778,19 +796,6 @@
   "lean": "mul_right_iterate",
   "steps": [
    {
-    "unit": "enough",
-    "prop": "Eqt M (Nat__iterate M (x => times x a) 0 x') (times x' (pow a 0))",
-    "by": "ext",
-    "depth": 0
-   },
-   {
-    "unit": "conclusion",
-    "prop": "Eqt M (Nat__iterate M (x => times x a) 0 x') (times x' (pow a 0))",
-    "by": "simp",
-    "method": "simplification",
-    "depth": 0
-   },
-   {
     "unit": "hypos",
     "hypos": [
      [
@@ -798,7 +803,25 @@
       "Elem Nat"
      ]
     ],
-    "by": "",
+    "by": "intro n",
+    "depth": 1
+   },
+   {
+    "unit": "cases",
+    "by": "match n with",
+    "depth": 1
+   },
+   {
+    "unit": "enough",
+    "prop": "Eqt M (Nat__iterate M (x => times x a) 0 x') (times x' (pow a 0))",
+    "by": "ext",
+    "depth": 1
+   },
+   {
+    "unit": "conclusion",
+    "prop": "Eqt M (Nat__iterate M (x => times x a) 0 x') (times x' (pow a 0))",
+    "by": "simp",
+    "method": "simplification",
     "depth": 1
    },
    {
@@ -815,6 +838,11 @@
   "lean": "add_right_iterate",
   "steps": [
    {
+    "unit": "cases",
+    "by": "match n with",
+    "depth": 0
+   },
+   {
     "unit": "enough",
     "prop": "Eqt M (Nat__iterate M (x => plus x a) 0 x') (plus x' (HSMul__hSMul Nat M M 0 a))",
     "by": "ext",
@@ -828,22 +856,11 @@
     "depth": 0
    },
    {
-    "unit": "hypos",
-    "hypos": [
-     [
-      "n",
-      "Elem Nat"
-     ]
-    ],
-    "by": "",
-    "depth": 1
-   },
-   {
     "unit": "conclusion",
     "prop": "Eqt (Elem M -> Elem M) (Nat__iterate__part1 (x3 => plus x3 a) (plus n 1)) (x4 => plus x4 (HSMul__hSMul Nat M M (plus n 1) a))",
     "by": "simp [pow_succ', mul_right_iterate]",
     "method": "simplification",
-    "depth": 1
+    "depth": 0
    }
   ]
  },
@@ -1008,19 +1025,6 @@
   "lean": "pow_iterate",
   "steps": [
    {
-    "unit": "enough",
-    "prop": "Eqt M (Nat__iterate M (x => pow x k) 0 x') (pow x' (pow k 0))",
-    "by": "ext",
-    "depth": 0
-   },
-   {
-    "unit": "conclusion",
-    "prop": "Eqt M (Nat__iterate M (x => pow x k) 0 x') (pow x' (pow k 0))",
-    "by": "simp",
-    "method": "simplification",
-    "depth": 0
-   },
-   {
     "unit": "hypos",
     "hypos": [
      [
@@ -1028,18 +1032,36 @@
       "Elem Nat"
      ]
     ],
-    "by": "",
+    "by": "intro n",
+    "depth": 1
+   },
+   {
+    "unit": "cases",
+    "by": "match n with",
     "depth": 1
    },
    {
     "unit": "enough",
-    "prop": "Eqt M (Nat__iterate M (x => pow x k) (plus n 1) x') (pow x' (pow k (plus n 1)))",
+    "prop": "Eqt M (Nat__iterate M (x => pow x k) 0 x') (pow x' (pow k 0))",
     "by": "ext",
     "depth": 1
    },
    {
     "unit": "conclusion",
-    "prop": "Eqt M (Nat__iterate M (x => pow x k) (plus n 1) x') (pow x' (pow k (plus n 1)))",
+    "prop": "Eqt M (Nat__iterate M (x => pow x k) 0 x') (pow x' (pow k 0))",
+    "by": "simp",
+    "method": "simplification",
+    "depth": 1
+   },
+   {
+    "unit": "enough",
+    "prop": "Eqt M (Nat__iterate M (x => pow x k) (plus n 1) x'') (pow x'' (pow k (plus n 1)))",
+    "by": "ext",
+    "depth": 1
+   },
+   {
+    "unit": "conclusion",
+    "prop": "Eqt M (Nat__iterate M (x => pow x k) (plus n 1) x'') (pow x'' (pow k (plus n 1)))",
     "by": "simp [pow_iterate, Nat.pow_succ', pow_mul]",
     "method": "simplification",
     "depth": 1
@@ -1051,6 +1073,11 @@
   "lean": "nsmul_iterate",
   "steps": [
    {
+    "unit": "cases",
+    "by": "match n with",
+    "depth": 0
+   },
+   {
     "unit": "enough",
     "prop": "Eqt M (Nat__iterate M (x => HSMul__hSMul Nat M M k x) 0 x') (HSMul__hSMul Nat M M (pow k 0) x')",
     "by": "ext",
@@ -1064,28 +1091,17 @@
     "depth": 0
    },
    {
-    "unit": "hypos",
-    "hypos": [
-     [
-      "n",
-      "Elem Nat"
-     ]
-    ],
-    "by": "",
-    "depth": 1
-   },
-   {
     "unit": "enough",
-    "prop": "Eqt M (Nat__iterate M (x => HSMul__hSMul Nat M M k x) (plus n 1) x') (HSMul__hSMul Nat M M (pow k (plus n 1)) x')",
+    "prop": "Eqt M (Nat__iterate M (x => HSMul__hSMul Nat M M k x) (plus n 1) x'') (HSMul__hSMul Nat M M (pow k (plus n 1)) x'')",
     "by": "ext",
-    "depth": 1
+    "depth": 0
    },
    {
     "unit": "conclusion",
-    "prop": "Eqt M (Nat__iterate M (x => HSMul__hSMul Nat M M k x) (plus n 1) x') (HSMul__hSMul Nat M M (pow k (plus n 1)) x')",
+    "prop": "Eqt M (Nat__iterate M (x => HSMul__hSMul Nat M M k x) (plus n 1) x'') (HSMul__hSMul Nat M M (pow k (plus n 1)) x'')",
     "by": "simp [pow_iterate, Nat.pow_succ', pow_mul]",
     "method": "simplification",
-    "depth": 1
+    "depth": 0
    }
   ]
  },
@@ -1094,13 +1110,6 @@
   "lean": "mul_pow",
   "steps": [
    {
-    "unit": "conclusion",
-    "prop": "Eqt M (pow (times a b) 0) (times (pow a 0) (pow b 0))",
-    "by": "rw [pow_zero, pow_zero, pow_zero, one_mul]",
-    "method": "rewriting",
-    "depth": 0
-   },
-   {
     "unit": "hypos",
     "hypos": [
      [
@@ -1108,7 +1117,19 @@
       "Elem Nat"
      ]
     ],
-    "by": "",
+    "by": "intro n",
+    "depth": 1
+   },
+   {
+    "unit": "cases",
+    "by": "match n with",
+    "depth": 1
+   },
+   {
+    "unit": "conclusion",
+    "prop": "Eqt M (pow (times a b) 0) (times (pow a 0) (pow b 0))",
+    "by": "rw [pow_zero, pow_zero, pow_zero, one_mul]",
+    "method": "rewriting",
     "depth": 1
    },
    {
@@ -1125,6 +1146,11 @@
   "lean": "nsmul_add",
   "steps": [
    {
+    "unit": "cases",
+    "by": "match n with",
+    "depth": 0
+   },
+   {
     "unit": "conclusion",
     "prop": "Eqt M (HSMul__hSMul Nat M M 0 (plus a b)) (plus (HSMul__hSMul Nat M M 0 a) (HSMul__hSMul Nat M M 0 b))",
     "by": "rw [pow_zero, pow_zero, pow_zero, one_mul]",
@@ -1132,22 +1158,11 @@
     "depth": 0
    },
    {
-    "unit": "hypos",
-    "hypos": [
-     [
-      "n",
-      "Elem Nat"
-     ]
-    ],
-    "by": "",
-    "depth": 1
-   },
-   {
     "unit": "conclusion",
     "prop": "Eqt M (HSMul__hSMul Nat M M (plus n 1) (plus a b)) (plus (HSMul__hSMul Nat M M (plus n 1) a) (HSMul__hSMul Nat M M (plus n 1) b))",
     "by": "rw [pow_succ', pow_succ', pow_succ', mul_pow, mul_mul_mul_comm]",
     "method": "rewriting",
-    "depth": 1
+    "depth": 0
    }
   ]
  },
@@ -1546,13 +1561,6 @@
   "lean": "inv_pow",
   "steps": [
    {
-    "unit": "conclusion",
-    "prop": "Eqt X (pow (Inv__inv X a) 0) (Inv__inv X (pow a 0))",
-    "by": "rw [pow_zero, pow_zero, inv_one]",
-    "method": "rewriting",
-    "depth": 0
-   },
-   {
     "unit": "hypos",
     "hypos": [
      [
@@ -1560,7 +1568,19 @@
       "Elem Nat"
      ]
     ],
-    "by": "",
+    "by": "intro n",
+    "depth": 1
+   },
+   {
+    "unit": "cases",
+    "by": "match n with",
+    "depth": 1
+   },
+   {
+    "unit": "conclusion",
+    "prop": "Eqt X (pow (Inv__inv X a) 0) (Inv__inv X (pow a 0))",
+    "by": "rw [pow_zero, pow_zero, inv_one]",
+    "method": "rewriting",
     "depth": 1
    },
    {
@@ -1577,6 +1597,11 @@
   "lean": "neg_nsmul",
   "steps": [
    {
+    "unit": "cases",
+    "by": "match n with",
+    "depth": 0
+   },
+   {
     "unit": "conclusion",
     "prop": "Eqt X (HSMul__hSMul Nat X X 0 (Neg__neg X a)) (Neg__neg X (HSMul__hSMul Nat X X 0 a))",
     "by": "rw [pow_zero, pow_zero, inv_one]",
@@ -1584,22 +1609,11 @@
     "depth": 0
    },
    {
-    "unit": "hypos",
-    "hypos": [
-     [
-      "n",
-      "Elem Nat"
-     ]
-    ],
-    "by": "",
-    "depth": 1
-   },
-   {
     "unit": "conclusion",
     "prop": "Eqt X (HSMul__hSMul Nat X X (plus n 1) (Neg__neg X a)) (Neg__neg X (HSMul__hSMul Nat X X (plus n 1) a))",
     "by": "rw [pow_succ', pow_succ, inv_pow _ n, mul_inv_rev]",
     "method": "rewriting",
-    "depth": 1
+    "depth": 0
    }
   ]
  },
@@ -1608,18 +1622,45 @@
   "lean": "one_zpow",
   "steps": [
    {
+    "unit": "hypos",
+    "hypos": [
+     [
+      "n",
+      "Elem Int"
+     ]
+    ],
+    "by": "intro n",
+    "depth": 1
+   },
+   {
+    "unit": "cases",
+    "by": "match n with",
+    "depth": 1
+   },
+   {
+    "unit": "hypos",
+    "hypos": [
+     [
+      "n",
+      "Elem Nat"
+     ]
+    ],
+    "by": "",
+    "depth": 2
+   },
+   {
     "unit": "conclusion",
     "prop": "Eqt X (pow 1 (Nat__cast Int n)) 1",
     "by": "rw [zpow_natCast, one_pow]",
     "method": "rewriting",
-    "depth": 0
+    "depth": 2
    },
    {
     "unit": "conclusion",
     "prop": "Eqt X (pow 1 (Int__negSucc n)) 1",
     "by": "rw [zpow_negSucc, one_pow, inv_one]",
     "method": "rewriting",
-    "depth": 0
+    "depth": 2
    }
   ]
  },
@@ -1628,30 +1669,8 @@
   "lean": "zsmul_zero",
   "steps": [
    {
-    "unit": "conclusion",
-    "prop": "Eqt X (HSMul__hSMul Int X X (Nat__cast Int n) 0) 0",
-    "by": "rw [zpow_natCast, one_pow]",
-    "method": "rewriting",
-    "depth": 0
-   },
-   {
-    "unit": "conclusion",
-    "prop": "Eqt X (HSMul__hSMul Int X X (Int__negSucc n) 0) 0",
-    "by": "rw [zpow_negSucc, one_pow, inv_one]",
-    "method": "rewriting",
-    "depth": 0
-   }
-  ]
- },
- {
-  "name": "zpow_neg",
-  "lean": "zpow_neg",
-  "steps": [
-   {
-    "unit": "conclusion",
-    "prop": "Eqt X (pow a (Neg__neg Int 0)) (Inv__inv X (pow a 0))",
-    "by": "simp",
-    "method": "simplification",
+    "unit": "cases",
+    "by": "match n with",
     "depth": 0
    },
    {
@@ -1666,17 +1685,77 @@
     "depth": 1
    },
    {
+    "unit": "conclusion",
+    "prop": "Eqt X (HSMul__hSMul Int X X (Nat__cast Int n) 0) 0",
+    "by": "rw [zpow_natCast, one_pow]",
+    "method": "rewriting",
+    "depth": 1
+   },
+   {
+    "unit": "conclusion",
+    "prop": "Eqt X (HSMul__hSMul Int X X (Int__negSucc n) 0) 0",
+    "by": "rw [zpow_negSucc, one_pow, inv_one]",
+    "method": "rewriting",
+    "depth": 1
+   }
+  ]
+ },
+ {
+  "name": "zpow_neg",
+  "lean": "zpow_neg",
+  "steps": [
+   {
+    "unit": "hypos",
+    "hypos": [
+     [
+      "n",
+      "Elem Int"
+     ]
+    ],
+    "by": "intro n",
+    "depth": 1
+   },
+   {
+    "unit": "cases",
+    "by": "match n with",
+    "depth": 1
+   },
+   {
+    "unit": "conclusion",
+    "prop": "Eqt X (pow a (Neg__neg Int (Nat__cast Int (plus n' 1)))) (Inv__inv X (pow a (Nat__cast Int (plus n' 1))))",
+    "by": "exact DivInvMonoid.zpow_neg' _ _",
+    "depth": 1
+   },
+   {
+    "unit": "conclusion",
+    "prop": "Eqt X (pow a (Neg__neg Int 0)) (Inv__inv X (pow a 0))",
+    "by": "simp",
+    "method": "simplification",
+    "depth": 1
+   },
+   {
+    "unit": "hypos",
+    "hypos": [
+     [
+      "n",
+      "Elem Nat"
+     ]
+    ],
+    "by": "",
+    "depth": 2
+   },
+   {
     "unit": "enough",
     "prop": "Eqt X (pow a (Neg__neg Int (Int__negSucc n))) (pow a (Nat__cast Int (plus n 1)))",
     "by": "rw [zpow_negSucc, inv_inv, ← zpow_natCast]",
-    "depth": 1
+    "depth": 2
    },
    {
     "unit": "conclusion",
     "prop": "Eqt X (pow a (Neg__neg Int (Int__negSucc n))) (pow a (Nat__cast Int (plus n 1)))",
     "by": "rfl",
     "method": "definition",
-    "depth": 1
+    "depth": 2
    }
   ]
  },
@@ -1684,6 +1763,17 @@
   "name": "neg_zsmul",
   "lean": "neg_zsmul",
   "steps": [
+   {
+    "unit": "cases",
+    "by": "match n with",
+    "depth": 0
+   },
+   {
+    "unit": "conclusion",
+    "prop": "Eqt X (HSMul__hSMul Int X X (Neg__neg Int (Nat__cast Int (plus n' 1))) a) (Neg__neg X (HSMul__hSMul Int X X (Nat__cast Int (plus n' 1)) a))",
+    "by": "exact DivInvMonoid.zpow_neg' _ _",
+    "depth": 0
+   },
    {
     "unit": "conclusion",
     "prop": "Eqt X (HSMul__hSMul Int X X (Neg__neg Int 0) a) (Neg__neg X (HSMul__hSMul Int X X 0 a))",
@@ -1748,18 +1838,34 @@
   "lean": "zsmul_neg",
   "steps": [
    {
+    "unit": "cases",
+    "by": "match n with",
+    "depth": 0
+   },
+   {
+    "unit": "hypos",
+    "hypos": [
+     [
+      "n",
+      "Elem Nat"
+     ]
+    ],
+    "by": "",
+    "depth": 1
+   },
+   {
     "unit": "conclusion",
     "prop": "Eqt X (HSMul__hSMul Int X X (Nat__cast Int n) (Neg__neg X a)) (Neg__neg X (HSMul__hSMul Int X X (Nat__cast Int n) a))",
     "by": "rw [zpow_natCast, zpow_natCast, inv_pow]",
     "method": "rewriting",
-    "depth": 0
+    "depth": 1
    },
    {
     "unit": "conclusion",
     "prop": "Eqt X (HSMul__hSMul Int X X (Int__negSucc n) (Neg__neg X a)) (Neg__neg X (HSMul__hSMul Int X X (Int__negSucc n) a))",
     "by": "rw [zpow_negSucc, zpow_negSucc, inv_pow]",
     "method": "rewriting",
-    "depth": 0
+    "depth": 1
    }
   ]
  },
@@ -1768,18 +1874,45 @@
   "lean": "inv_zpow",
   "steps": [
    {
+    "unit": "hypos",
+    "hypos": [
+     [
+      "n",
+      "Elem Int"
+     ]
+    ],
+    "by": "intro n",
+    "depth": 1
+   },
+   {
+    "unit": "cases",
+    "by": "match n with",
+    "depth": 1
+   },
+   {
+    "unit": "hypos",
+    "hypos": [
+     [
+      "n",
+      "Elem Nat"
+     ]
+    ],
+    "by": "",
+    "depth": 2
+   },
+   {
     "unit": "conclusion",
     "prop": "Eqt X (pow (Inv__inv X a) (Nat__cast Int n)) (Inv__inv X (pow a (Nat__cast Int n)))",
     "by": "rw [zpow_natCast, zpow_natCast, inv_pow]",
     "method": "rewriting",
-    "depth": 0
+    "depth": 2
    },
    {
     "unit": "conclusion",
     "prop": "Eqt X (pow (Inv__inv X a) (Int__negSucc n)) (Inv__inv X (pow a (Int__negSucc n)))",
     "by": "rw [zpow_negSucc, zpow_negSucc, inv_pow]",
     "method": "rewriting",
-    "depth": 0
+    "depth": 2
    }
   ]
  },
@@ -1918,44 +2051,79 @@
   "lean": "zpow_mul",
   "steps": [
    {
+    "unit": "hypos",
+    "hypos": [
+     [
+      "m",
+      "Elem Int"
+     ],
+     [
+      "n",
+      "Elem Int"
+     ]
+    ],
+    "by": "intro m n",
+    "depth": 1
+   },
+   {
+    "unit": "cases",
+    "by": "match m, n with",
+    "depth": 1
+   },
+   {
+    "unit": "hypos",
+    "hypos": [
+     [
+      "m",
+      "Elem Nat"
+     ],
+     [
+      "n",
+      "Elem Nat"
+     ]
+    ],
+    "by": "",
+    "depth": 2
+   },
+   {
     "unit": "enough",
     "prop": "Eqt X (pow a (times (Nat__cast Int m) (Nat__cast Int n))) (pow a (Nat__cast Int (times m n)))",
     "by": "rw [zpow_natCast, zpow_natCast, ← pow_mul, ← zpow_natCast]",
-    "depth": 0
+    "depth": 2
    },
    {
     "unit": "conclusion",
     "prop": "Eqt X (pow a (times (Nat__cast Int m) (Nat__cast Int n))) (pow a (Nat__cast Int (times m n)))",
     "by": "rfl",
     "method": "definition",
-    "depth": 0
+    "depth": 2
    },
    {
     "unit": "conclusion",
     "prop": "Eqt X (pow a (times (Nat__cast Int m) (Int__negSucc n))) (pow (pow a (Nat__cast Int m)) (Int__negSucc n))",
     "by": "rw [zpow_natCast, zpow_negSucc, ← pow_mul, Int.ofNat_mul_negSucc, zpow_neg, inv_inj,",
     "method": "rewriting",
-    "depth": 0
+    "depth": 2
    },
    {
     "unit": "conclusion",
     "prop": "Eqt X (pow a (times (Int__negSucc m) (Nat__cast Int n))) (pow (pow a (Int__negSucc m)) (Nat__cast Int n))",
     "by": "rw [zpow_natCast, zpow_negSucc, ← inv_pow, ← pow_mul, Int.negSucc_mul_ofNat, zpow_neg, inv_pow,",
     "method": "rewriting",
-    "depth": 0
+    "depth": 2
    },
    {
     "unit": "enough",
     "prop": "Eqt X (pow a (times (Nat__cast Int (succ m)) (Nat__cast Int (succ n)))) (pow a (Nat__cast Int (times (plus m 1) (plus n 1))))",
     "by": "rw [zpow_negSucc, zpow_negSucc, Int.negSucc_mul_negSucc, inv_pow, inv_inv, ← pow_mul, ←",
-    "depth": 0
+    "depth": 2
    },
    {
     "unit": "conclusion",
     "prop": "Eqt X (pow a (times (Nat__cast Int (succ m)) (Nat__cast Int (succ n)))) (pow a (Nat__cast Int (times (plus m 1) (plus n 1))))",
     "by": "rfl",
     "method": "definition",
-    "depth": 0
+    "depth": 2
    }
   ]
  },
@@ -1964,44 +2132,64 @@
   "lean": "mul_zsmul'",
   "steps": [
    {
+    "unit": "cases",
+    "by": "match m, n with",
+    "depth": 0
+   },
+   {
+    "unit": "hypos",
+    "hypos": [
+     [
+      "m",
+      "Elem Nat"
+     ],
+     [
+      "n",
+      "Elem Nat"
+     ]
+    ],
+    "by": "",
+    "depth": 1
+   },
+   {
     "unit": "enough",
     "prop": "Eqt X (HSMul__hSMul Int X X (times (Nat__cast Int m) (Nat__cast Int n)) a) (HSMul__hSMul Int X X (Nat__cast Int (times m n)) a)",
     "by": "rw [zpow_natCast, zpow_natCast, ← pow_mul, ← zpow_natCast]",
-    "depth": 0
+    "depth": 1
    },
    {
     "unit": "conclusion",
     "prop": "Eqt X (HSMul__hSMul Int X X (times (Nat__cast Int m) (Nat__cast Int n)) a) (HSMul__hSMul Int X X (Nat__cast Int (times m n)) a)",
     "by": "rfl",
     "method": "definition",
-    "depth": 0
+    "depth": 1
    },
    {
     "unit": "conclusion",
     "prop": "Eqt X (HSMul__hSMul Int X X (times (Nat__cast Int m) (Int__negSucc n)) a) (HSMul__hSMul Int X X (Int__negSucc n) (HSMul__hSMul Int X X (Nat__cast Int m) a))",
     "by": "rw [zpow_natCast, zpow_negSucc, ← pow_mul, Int.ofNat_mul_negSucc, zpow_neg, inv_inj,",
     "method": "rewriting",
-    "depth": 0
+    "depth": 1
    },
    {
     "unit": "conclusion",
     "prop": "Eqt X (HSMul__hSMul Int X X (times (Int__negSucc m) (Nat__cast Int n)) a) (HSMul__hSMul Int X X (Nat__cast Int n) (HSMul__hSMul Int X X (Int__negSucc m) a))",
     "by": "rw [zpow_natCast, zpow_negSucc, ← inv_pow, ← pow_mul, Int.negSucc_mul_ofNat, zpow_neg, inv_pow,",
     "method": "rewriting",
-    "depth": 0
+    "depth": 1
    },
    {
     "unit": "enough",
     "prop": "Eqt X (HSMul__hSMul Int X X (times (Nat__cast Int (succ m)) (Nat__cast Int (succ n))) a) (HSMul__hSMul Int X X (Nat__cast Int (times (plus m 1) (plus n 1))) a)",
     "by": "rw [zpow_negSucc, zpow_negSucc, Int.negSucc_mul_negSucc, inv_pow, inv_inv, ← pow_mul, ←",
-    "depth": 0
+    "depth": 1
    },
    {
     "unit": "conclusion",
     "prop": "Eqt X (HSMul__hSMul Int X X (times (Nat__cast Int (succ m)) (Nat__cast Int (succ n))) a) (HSMul__hSMul Int X X (Nat__cast Int (times (plus m 1) (plus n 1))) a)",
     "by": "rfl",
     "method": "definition",
-    "depth": 0
+    "depth": 1
    }
   ]
  },
@@ -2764,18 +2952,34 @@
   "lean": "zsmul_add",
   "steps": [
    {
+    "unit": "cases",
+    "by": "match n with",
+    "depth": 0
+   },
+   {
+    "unit": "hypos",
+    "hypos": [
+     [
+      "n",
+      "Elem Nat"
+     ]
+    ],
+    "by": "",
+    "depth": 1
+   },
+   {
     "unit": "conclusion",
     "prop": "Eqt X (HSMul__hSMul Int X X (Nat__cast Int n) (plus a b)) (plus (HSMul__hSMul Int X X (Nat__cast Int n) a) (HSMul__hSMul Int X X (Nat__cast Int n) b))",
     "by": "simp_rw [zpow_natCast, mul_pow]",
     "method": "rewriting",
-    "depth": 0
+    "depth": 1
    },
    {
     "unit": "conclusion",
     "prop": "Eqt X (HSMul__hSMul Int X X (Int__negSucc n) (plus a b)) (plus (HSMul__hSMul Int X X (Int__negSucc n) a) (HSMul__hSMul Int X X (Int__negSucc n) b))",
     "by": "simp_rw [zpow_negSucc, ← inv_pow, mul_inv, mul_pow]",
     "method": "rewriting",
-    "depth": 0
+    "depth": 1
    }
   ]
  },
@@ -2784,18 +2988,45 @@
   "lean": "mul_zpow",
   "steps": [
    {
+    "unit": "hypos",
+    "hypos": [
+     [
+      "n",
+      "Elem Int"
+     ]
+    ],
+    "by": "intro n",
+    "depth": 1
+   },
+   {
+    "unit": "cases",
+    "by": "match n with",
+    "depth": 1
+   },
+   {
+    "unit": "hypos",
+    "hypos": [
+     [
+      "n",
+      "Elem Nat"
+     ]
+    ],
+    "by": "",
+    "depth": 2
+   },
+   {
     "unit": "conclusion",
     "prop": "Eqt X (pow (times a b) (Nat__cast Int n)) (times (pow a (Nat__cast Int n)) (pow b (Nat__cast Int n)))",
     "by": "simp_rw [zpow_natCast, mul_pow]",
     "method": "rewriting",
-    "depth": 0
+    "depth": 2
    },
    {
     "unit": "conclusion",
     "prop": "Eqt X (pow (times a b) (Int__negSucc n)) (times (pow a (Int__negSucc n)) (pow b (Int__negSucc n)))",
     "by": "simp_rw [zpow_negSucc, ← inv_pow, mul_inv, mul_pow]",
     "method": "rewriting",
-    "depth": 0
+    "depth": 2
    }
   ]
  },
@@ -3780,36 +4011,63 @@
   "lean": "zpow_add_one",
   "steps": [
    {
+    "unit": "hypos",
+    "hypos": [
+     [
+      "n",
+      "Elem Int"
+     ]
+    ],
+    "by": "intro n",
+    "depth": 1
+   },
+   {
+    "unit": "cases",
+    "by": "match n with",
+    "depth": 1
+   },
+   {
+    "unit": "hypos",
+    "hypos": [
+     [
+      "n",
+      "Elem Nat"
+     ]
+    ],
+    "by": "",
+    "depth": 2
+   },
+   {
     "unit": "conclusion",
     "prop": "Eqt G (pow a (plus (Nat__cast Int n) 1)) (times (pow a (Nat__cast Int n)) a)",
     "by": "simp only [← Int.natCast_succ, zpow_natCast, pow_succ]",
     "method": "simplification",
-    "depth": 0
+    "depth": 2
    },
    {
     "unit": "conclusion",
     "prop": "Eqt G (pow a (plus (Neg__neg Int 1) 1)) (times (pow a (Neg__neg Int 1)) a)",
     "by": "simp [Int.add_left_neg]",
     "method": "simplification",
-    "depth": 0
+    "depth": 1
    },
    {
     "unit": "enough",
     "prop": "Eqt G (pow a (plus (Int__negSucc (plus n 1)) 1)) (Inv__inv G (pow a (plus n 1)))",
     "by": "rw [zpow_negSucc, pow_succ', mul_inv_rev, inv_mul_cancel_right]",
-    "depth": 0
+    "depth": 2
    },
    {
     "unit": "enough",
     "prop": "Eqt G (pow a (Neg__neg Int (Nat__cast Int (plus n 1)))) (Inv__inv G (pow a (plus n 1)))",
     "by": "rw [Int.negSucc_eq, Int.neg_add, Int.neg_add_cancel_right]",
-    "depth": 0
+    "depth": 2
    },
    {
     "unit": "conclusion",
     "prop": "Eqt G (pow a (Neg__neg Int (Nat__cast Int (plus n 1)))) (Inv__inv G (pow a (plus n 1)))",
     "by": "exact zpow_negSucc _ _",
-    "depth": 0
+    "depth": 2
    }
   ]
  },
@@ -3818,11 +4076,27 @@
   "lean": "add_one_zsmul",
   "steps": [
    {
+    "unit": "cases",
+    "by": "match n with",
+    "depth": 0
+   },
+   {
+    "unit": "hypos",
+    "hypos": [
+     [
+      "n",
+      "Elem Nat"
+     ]
+    ],
+    "by": "",
+    "depth": 1
+   },
+   {
     "unit": "conclusion",
     "prop": "Eqt G (HSMul__hSMul Int G G (plus (Nat__cast Int n) 1) a) (plus (HSMul__hSMul Int G G (Nat__cast Int n) a) a)",
     "by": "simp only [← Int.natCast_succ, zpow_natCast, pow_succ]",
     "method": "simplification",
-    "depth": 0
+    "depth": 1
    },
    {
     "unit": "conclusion",
@@ -3835,19 +4109,19 @@
     "unit": "enough",
     "prop": "Eqt G (HSMul__hSMul Int G G (plus (Int__negSucc (plus n 1)) 1) a) (Neg__neg G (HSMul__hSMul Nat G G (plus n 1) a))",
     "by": "rw [zpow_negSucc, pow_succ', mul_inv_rev, inv_mul_cancel_right]",
-    "depth": 0
+    "depth": 1
    },
    {
     "unit": "enough",
     "prop": "Eqt G (HSMul__hSMul Int G G (Neg__neg Int (Nat__cast Int (plus n 1))) a) (Neg__neg G (HSMul__hSMul Nat G G (plus n 1) a))",
     "by": "rw [Int.negSucc_eq, Int.neg_add, Int.neg_add_cancel_right]",
-    "depth": 0
+    "depth": 1
    },
    {
     "unit": "conclusion",
     "prop": "Eqt G (HSMul__hSMul Int G G (Neg__neg Int (Nat__cast Int (plus n 1))) a) (Neg__neg G (HSMul__hSMul Nat G G (plus n 1) a))",
     "by": "exact zpow_negSucc _ _",
-    "depth": 0
+    "depth": 1
    }
   ]
  },
@@ -4154,18 +4428,45 @@
   "lean": "mul_zpow_mul",
   "steps": [
    {
+    "unit": "hypos",
+    "hypos": [
+     [
+      "n",
+      "Elem Int"
+     ]
+    ],
+    "by": "intro n",
+    "depth": 1
+   },
+   {
+    "unit": "cases",
+    "by": "match n with",
+    "depth": 1
+   },
+   {
+    "unit": "hypos",
+    "hypos": [
+     [
+      "n",
+      "Elem Nat"
+     ]
+    ],
+    "by": "",
+    "depth": 2
+   },
+   {
     "unit": "conclusion",
     "prop": "Eqt G (times (pow (times a b) (Nat__cast Int n)) a) (times a (pow (times b a) (Nat__cast Int n)))",
     "by": "simp [mul_pow_mul]",
     "method": "simplification",
-    "depth": 0
+    "depth": 2
    },
    {
     "unit": "conclusion",
     "prop": "Eqt G (times (pow (times a b) (Int__negSucc n)) a) (times a (pow (times b a) (Int__negSucc n)))",
     "by": "simp [inv_mul_eq_iff_eq_mul, eq_mul_inv_iff_mul_eq, mul_assoc, mul_pow_mul]",
     "method": "simplification",
-    "depth": 0
+    "depth": 2
    }
   ]
  },
@@ -4174,36 +4475,8 @@
   "lean": "add_zsmul_add",
   "steps": [
    {
-    "unit": "conclusion",
-    "prop": "Eqt G (plus (HSMul__hSMul Int G G (Nat__cast Int n) (plus a b)) a) (plus a (HSMul__hSMul Int G G (Nat__cast Int n) (plus b a)))",
-    "by": "simp [mul_pow_mul]",
-    "method": "simplification",
-    "depth": 0
-   },
-   {
-    "unit": "conclusion",
-    "prop": "Eqt G (plus (HSMul__hSMul Int G G (Int__negSucc n) (plus a b)) a) (plus a (HSMul__hSMul Int G G (Int__negSucc n) (plus b a)))",
-    "by": "simp [inv_mul_eq_iff_eq_mul, eq_mul_inv_iff_mul_eq, mul_assoc, mul_pow_mul]",
-    "method": "simplification",
-    "depth": 0
-   }
-  ]
- },
- {
-  "name": "zpow_iterate",
-  "lean": "zpow_iterate",
-  "steps": [
-   {
-    "unit": "enough",
-    "prop": "Eqt G (Nat__iterate G (x => pow x k) 0 x') (pow x' (pow k 0))",
-    "by": "ext",
-    "depth": 0
-   },
-   {
-    "unit": "conclusion",
-    "prop": "Eqt G (Nat__iterate G (x => pow x k) 0 x') (pow x' (pow k 0))",
-    "by": "simp [Int.pow_zero]",
-    "method": "simplification",
+    "unit": "cases",
+    "by": "match n with",
     "depth": 0
    },
    {
@@ -4218,14 +4491,63 @@
     "depth": 1
    },
    {
+    "unit": "conclusion",
+    "prop": "Eqt G (plus (HSMul__hSMul Int G G (Nat__cast Int n) (plus a b)) a) (plus a (HSMul__hSMul Int G G (Nat__cast Int n) (plus b a)))",
+    "by": "simp [mul_pow_mul]",
+    "method": "simplification",
+    "depth": 1
+   },
+   {
+    "unit": "conclusion",
+    "prop": "Eqt G (plus (HSMul__hSMul Int G G (Int__negSucc n) (plus a b)) a) (plus a (HSMul__hSMul Int G G (Int__negSucc n) (plus b a)))",
+    "by": "simp [inv_mul_eq_iff_eq_mul, eq_mul_inv_iff_mul_eq, mul_assoc, mul_pow_mul]",
+    "method": "simplification",
+    "depth": 1
+   }
+  ]
+ },
+ {
+  "name": "zpow_iterate",
+  "lean": "zpow_iterate",
+  "steps": [
+   {
+    "unit": "hypos",
+    "hypos": [
+     [
+      "n",
+      "Elem Nat"
+     ]
+    ],
+    "by": "intro n",
+    "depth": 1
+   },
+   {
+    "unit": "cases",
+    "by": "match n with",
+    "depth": 1
+   },
+   {
     "unit": "enough",
-    "prop": "Eqt G (Nat__iterate G (x => pow x k) (plus n 1) x') (pow x' (pow k (plus n 1)))",
+    "prop": "Eqt G (Nat__iterate G (x => pow x k) 0 x') (pow x' (pow k 0))",
     "by": "ext",
     "depth": 1
    },
    {
     "unit": "conclusion",
-    "prop": "Eqt G (Nat__iterate G (x => pow x k) (plus n 1) x') (pow x' (pow k (plus n 1)))",
+    "prop": "Eqt G (Nat__iterate G (x => pow x k) 0 x') (pow x' (pow k 0))",
+    "by": "simp [Int.pow_zero]",
+    "method": "simplification",
+    "depth": 1
+   },
+   {
+    "unit": "enough",
+    "prop": "Eqt G (Nat__iterate G (x => pow x k) (plus n 1) x'') (pow x'' (pow k (plus n 1)))",
+    "by": "ext",
+    "depth": 1
+   },
+   {
+    "unit": "conclusion",
+    "prop": "Eqt G (Nat__iterate G (x => pow x k) (plus n 1) x'') (pow x'' (pow k (plus n 1)))",
     "by": "simp [zpow_iterate, Int.pow_succ', zpow_mul]",
     "method": "simplification",
     "depth": 1
@@ -4237,6 +4559,11 @@
   "lean": "zsmul_iterate",
   "steps": [
    {
+    "unit": "cases",
+    "by": "match n with",
+    "depth": 0
+   },
+   {
     "unit": "enough",
     "prop": "Eqt G (Nat__iterate G (x => HSMul__hSMul Int G G k x) 0 x') (HSMul__hSMul Int G G (pow k 0) x')",
     "by": "ext",
@@ -4250,28 +4577,17 @@
     "depth": 0
    },
    {
-    "unit": "hypos",
-    "hypos": [
-     [
-      "n",
-      "Elem Nat"
-     ]
-    ],
-    "by": "",
-    "depth": 1
-   },
-   {
     "unit": "enough",
-    "prop": "Eqt G (Nat__iterate G (x => HSMul__hSMul Int G G k x) (plus n 1) x') (HSMul__hSMul Int G G (pow k (plus n 1)) x')",
+    "prop": "Eqt G (Nat__iterate G (x => HSMul__hSMul Int G G k x) (plus n 1) x'') (HSMul__hSMul Int G G (pow k (plus n 1)) x'')",
     "by": "ext",
-    "depth": 1
+    "depth": 0
    },
    {
     "unit": "conclusion",
-    "prop": "Eqt G (Nat__iterate G (x => HSMul__hSMul Int G G k x) (plus n 1) x') (HSMul__hSMul Int G G (pow k (plus n 1)) x')",
+    "prop": "Eqt G (Nat__iterate G (x => HSMul__hSMul Int G G k x) (plus n 1) x'') (HSMul__hSMul Int G G (pow k (plus n 1)) x'')",
     "by": "simp [zpow_iterate, Int.pow_succ', zpow_mul]",
     "method": "simplification",
-    "depth": 1
+    "depth": 0
    }
   ]
  },
@@ -5465,7 +5781,7 @@
   "steps": [
    {
     "unit": "conclusion",
-    "prop": "(Std__Symm X (x7 => x8 => and (p x7) (p x8)))",
+    "prop": "(Std__Symm X (x5 => x6 => and (p x5) (p x6)))",
     "by": "have : Std.Symm (p · ∧ p ·) := { symm _ _ := And.symm }",
     "depth": 0
    },
@@ -5507,7 +5823,7 @@
   "steps": [
    {
     "unit": "conclusion",
-    "prop": "(Std__Symm X (x7 => x8 => and (p x7) (p x8)))",
+    "prop": "(Std__Symm X (x5 => x6 => and (p x5) (p x6)))",
     "by": "have : Std.Symm (p · ∧ p ·) := { symm _ _ := And.symm }",
     "depth": 0
    },
@@ -5542,19 +5858,6 @@
   "lean": "hom_coe_pow",
   "steps": [
    {
-    "unit": "enough",
-    "prop": "Eqt (Elem M -> Elem M) (id M) (Nat__iterate__part1 (c f) 0)",
-    "by": "rw [pow_zero, h1]",
-    "depth": 0
-   },
-   {
-    "unit": "conclusion",
-    "prop": "Eqt (Elem M -> Elem M) (id M) (Nat__iterate__part1 (c f) 0)",
-    "by": "rfl",
-    "method": "definition",
-    "depth": 0
-   },
-   {
     "unit": "hypos",
     "hypos": [
      [
@@ -5562,7 +5865,25 @@
       "Elem Nat"
      ]
     ],
-    "by": "",
+    "by": "intro n",
+    "depth": 1
+   },
+   {
+    "unit": "cases",
+    "by": "match n with",
+    "depth": 1
+   },
+   {
+    "unit": "enough",
+    "prop": "Eqt (Elem M -> Elem M) (id M) (Nat__iterate__part1 (c f) 0)",
+    "by": "rw [pow_zero, h1]",
+    "depth": 1
+   },
+   {
+    "unit": "conclusion",
+    "prop": "Eqt (Elem M -> Elem M) (id M) (Nat__iterate__part1 (c f) 0)",
+    "by": "rfl",
+    "method": "definition",
     "depth": 1
    },
    {
@@ -5579,6 +5900,11 @@
   "lean": "hom_coe_nsmul",
   "steps": [
    {
+    "unit": "cases",
+    "by": "match n with",
+    "depth": 0
+   },
+   {
     "unit": "enough",
     "prop": "Eqt (Elem M -> Elem M) (id M) (Nat__iterate__part1 (c f) 0)",
     "by": "rw [pow_zero, h1]",
@@ -5592,22 +5918,11 @@
     "depth": 0
    },
    {
-    "unit": "hypos",
-    "hypos": [
-     [
-      "n",
-      "Elem Nat"
-     ]
-    ],
-    "by": "",
-    "depth": 1
-   },
-   {
     "unit": "conclusion",
     "prop": "Eqt (Elem M -> Elem M) (c (HSMul__hSMul Nat F F (plus n 1) f)) (Nat__iterate__part1 (c f) (plus n 1))",
     "by": "rw [pow_succ, iterate_succ, hmul, hom_coe_pow c h1 hmul f n]",
     "method": "rewriting",
-    "depth": 1
+    "depth": 0
    }
   ]
  }

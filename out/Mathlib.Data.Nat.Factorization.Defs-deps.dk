@@ -95,7 +95,7 @@ Multiset__ofList : (X : Set) -> (x : Elem (List X)) -> Elem (Multiset X).
 Nat__Coprime : (m : Elem Nat) -> (n : Elem Nat) -> Prop.
 
 (; //LEAN:Nat.factorizationEquiv.match_1 ;)
-Nat__factorizationEquiv__match_1 : (motive : (Elem PNat -> Set)) -> (x : Elem PNat) -> (h_1 : ((n : Elem Nat) -> ((h1 : Proof (Lt 0 n)) -> Elem (motive (Subtype__mk Nat (n4 => Lt 0 n4) n h1))))) -> Elem (motive x).
+Nat__factorizationEquiv__match_1 : (motive : (Elem PNat -> Set)) -> (x : Elem PNat) -> (h_1 : ((n : Elem Nat) -> ((h : Proof (Lt 0 n)) -> Elem (motive (Subtype__mk Nat (n1 => Lt 0 n1) n h))))) -> Elem (motive x).
 
 (; doc: The least common multiple of `m` and `n` is the smallest natural number that's evenly divisible by both `m` and `n`. Returns `0` if either `m` or `n` is `0`.  Examples:  * `Nat.lcm 9 6 = 18`  * `Nat.lcm 9 3 = 9`  * `Nat.lcm 0 3 = 0`  * `Nat.lcm 3 0 = 0` ;)
 (; //LEAN:Nat.lcm ;)

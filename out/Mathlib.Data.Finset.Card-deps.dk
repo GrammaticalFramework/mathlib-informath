@@ -76,10 +76,6 @@ Finset : (X : Set) -> Set.
 (; //LEAN:Finset.Nonempty ;)
 Finset__Nonempty : (X : Set) -> (s : Elem (Finset X)) -> Prop.
 
-(; doc: Suppose that, given objects defined on all nonempty strict subsets of any nontrivial finset `s`, one knows how to define an object on `s`. Then one can inductively define an object on all finsets, starting from singletons and iterating.  TODO: Currently this can only be used to prove properties. Replace `Finset.Nonempty.exists_eq_singleton_or_nontrivial` with computational content in order to let `p` be `Sort`-valued. ;)
-(; //LEAN:Finset.Nonempty.strong_induction._unary ;)
-Finset__Nonempty__strong_induction___unary : (X : Set) -> (p : ((s2 : Elem (Finset X)) -> (Proof (Finset__Nonempty X s2) -> Prop))) -> (h0 : Proof (forall X (a => p (Singleton__singleton X (Finset X) a) (Finset__singleton_nonempty X a)))) -> (h1 : Proof (forall (Finset X) (s1 => forall (Proof (Finset__Nontrivial X s1)) (hs => if (forall (Finset X) (t => forall (Proof (Finset__Nonempty X t)) (ht => if (HasSSubset__SSubset (Finset X) t s1) (p t ht)))) (p s1 (Finset__Nontrivial__nonempty X s1 hs)))))) -> (_x : Elem (PSigma (Finset X) (s => Finset__Nonempty X s))) -> Proof (p (PSigma__proj0 _x) (PSigma__proj1 _x)).
-
 (; doc: A finset is nontrivial if it has at least two elements. ;)
 (; //LEAN:Finset.Nontrivial ;)
 Finset__Nontrivial : (X : Set) -> (s : Elem (Finset X)) -> Prop.
@@ -376,10 +372,6 @@ Nat__pos_iff_ne_zero : (n : Elem Nat) -> Proof (iff (Lt 0 n) (Neq n 0)).
 (; //LEAN:Nat.succ_le_succ ;)
 Nat__succ_le_succ : (n : Elem Nat) -> (m : Elem Nat) -> (h : Proof (Leq n m)) -> Proof (Leq (succ n) (succ m)).
 
-(; doc: Constructs a fully universe-polymorphic dependent pair. ;)
-(; //LEAN:PSigma.mk ;)
-PSigma__mk : (X : Set) -> (beta : (Elem X -> Set)) -> (fst : Elem X) -> (snd : Elem (beta fst)) -> Elem (PSigma X beta).
-
 (; doc: Places an element of a type into the quotient that equates terms according to an equivalence relation.  The setoid instance is provided explicitly. `Quotient.mk'` uses instance synthesis instead.  Given `v : α`, `Quotient.mk s v : Quotient s` is like `v`, except all observations of `v`'s value must respect `s.r`. `Quotient.lift` allows values in a quotient to be mapped to other types, so long as the mapping respects `s.r`. ;)
 (; //LEAN:Quotient.mk ;)
 Quotient__mk : (X : Set) -> (s : Proof (Setoid X)) -> (a : Elem X) -> Elem (Quotient X s).
@@ -492,7 +484,7 @@ WellFounded : (X : Set) -> (r : (Elem X -> (Elem X -> Prop))) -> Prop.
 
 (; doc: A well-founded fixpoint operator specialized for `Nat`-valued measures. Given a measure `h`, it expects its higher order function argument `F` to invoke its argument only on values `y` that are smaller than `x` with regard to `h`.  In contrast to `WellFounded.fix`, this fixpoint operator reduces on closed terms. (More precisely: when `h x` evaluates to a ground value) ;)
 (; //LEAN:WellFounded.Nat.fix ;)
-WellFounded__Nat__fix : (X : Set) -> (motive : (Elem X -> Set)) -> (h : (Elem X -> Elem Nat)) -> (F : ((x1 : Elem X) -> (((y1 : Elem X) -> (Proof (InvImage X Nat (x10 => x11 => Lt x10 x11) h y1 x1) -> Elem (motive y1))) -> Elem (motive x1)))) -> (x : Elem X) -> Elem (motive x).
+WellFounded__Nat__fix : (X : Set) -> (motive : (Elem X -> Set)) -> (h : (Elem X -> Elem Nat)) -> (F : ((x1 : Elem X) -> (((y : Elem X) -> (Proof (InvImage X Nat (x3 => x4 => Lt x3 x4) h y x1) -> Elem (motive y))) -> Elem (motive x1)))) -> (x : Elem X) -> Elem (motive x).
 
 (; doc: A proof that `rel` is, in fact, well-founded. ;)
 (; //LEAN:WellFoundedRelation.wf ;)
@@ -517,7 +509,7 @@ eq_comm : (X : Set) -> (a : Elem X) -> (b : Elem X) -> Proof (iff (Eqt X a b) (E
 eq_true : (p : Prop) -> (h : Proof p) -> Proof (Eqt Prop p True).
 
 (; //LEAN:exists_prop._simp_1 ;)
-exists_prop___simp_1 : (b : Prop) -> (a : Prop) -> Proof (Eqt Prop (exists a (_h => b)) (and a b)).
+exists_prop___simp_1 : (b : Prop) -> (a : Prop) -> Proof (Eqt Prop (exists a (h => b)) (and a b)).
 
 (; //LEAN:forall_congr ;)
 forall_congr : (X : Set) -> (p : (Elem X -> Prop)) -> (q : (Elem X -> Prop)) -> (h : Proof (forall X (a2 => Eqt Prop (p a2) (q a2)))) -> Proof (Eqt Prop (forall X (a => p a)) (forall X (a1 => q a1))).

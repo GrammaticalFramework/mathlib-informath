@@ -78,6 +78,40 @@
   ]
  },
  {
+  "name": "Set__MapsTo__iterate",
+  "lean": "Set.MapsTo.iterate",
+  "steps": [
+   {
+    "unit": "hypos",
+    "hypos": [
+     [
+      "n",
+      "Elem Nat"
+     ]
+    ],
+    "by": "intro n",
+    "depth": 1
+   },
+   {
+    "unit": "cases",
+    "by": "match n with",
+    "depth": 1
+   },
+   {
+    "unit": "conclusion",
+    "prop": "Set__MapsTo X X (Nat__iterate__part1 f 0) s s",
+    "by": "exact fun _ => id",
+    "depth": 1
+   },
+   {
+    "unit": "conclusion",
+    "prop": "Set__MapsTo X X (Nat__iterate__part1 f (plus n 1)) s s",
+    "by": "exact (MapsTo.iterate h n).comp h",
+    "depth": 1
+   }
+  ]
+ },
+ {
   "name": "Set__MapsTo__iterate_restrict",
   "lean": "Set.MapsTo.iterate_restrict",
   "steps": [
@@ -272,6 +306,40 @@
     "by": "simp [InjOn, Injective]",
     "method": "simplification",
     "depth": 0
+   }
+  ]
+ },
+ {
+  "name": "Set__InjOn__iterate",
+  "lean": "Set.InjOn.iterate",
+  "steps": [
+   {
+    "unit": "hypos",
+    "hypos": [
+     [
+      "n",
+      "Elem Nat"
+     ]
+    ],
+    "by": "intro n",
+    "depth": 1
+   },
+   {
+    "unit": "cases",
+    "by": "match n with",
+    "depth": 1
+   },
+   {
+    "unit": "conclusion",
+    "prop": "Set__InjOn X X (Nat__iterate__part1 f 0) s",
+    "by": "exact injOn_id _",
+    "depth": 1
+   },
+   {
+    "unit": "conclusion",
+    "prop": "Set__InjOn X X (Nat__iterate__part1 f (plus n 1)) s",
+    "by": "exact (h.iterate hf n).comp h hf",
+    "depth": 1
    }
   ]
  },
@@ -843,6 +911,40 @@
   ]
  },
  {
+  "name": "Set__SurjOn__iterate",
+  "lean": "Set.SurjOn.iterate",
+  "steps": [
+   {
+    "unit": "hypos",
+    "hypos": [
+     [
+      "n",
+      "Elem Nat"
+     ]
+    ],
+    "by": "intro n",
+    "depth": 1
+   },
+   {
+    "unit": "cases",
+    "by": "match n with",
+    "depth": 1
+   },
+   {
+    "unit": "conclusion",
+    "prop": "Set__SurjOn X X (Nat__iterate__part1 f 0) s s",
+    "by": "exact surjOn_id _",
+    "depth": 1
+   },
+   {
+    "unit": "conclusion",
+    "prop": "Set__SurjOn X X (Nat__iterate__part1 f (plus n 1)) s s",
+    "by": "exact (h.iterate n).comp h",
+    "depth": 1
+   }
+  ]
+ },
+ {
   "name": "Set__SurjOn__comp_left",
   "lean": "Set.SurjOn.comp_left",
   "steps": [
@@ -1195,6 +1297,40 @@
     "prop": "Membership__mem W (powerset W) (Set__image Z W g (Set__image X Z p1 s)) (p2 (f a))",
     "by": "grind",
     "method": "routine",
+    "depth": 1
+   }
+  ]
+ },
+ {
+  "name": "Set__BijOn__iterate",
+  "lean": "Set.BijOn.iterate",
+  "steps": [
+   {
+    "unit": "hypos",
+    "hypos": [
+     [
+      "n",
+      "Elem Nat"
+     ]
+    ],
+    "by": "intro n",
+    "depth": 1
+   },
+   {
+    "unit": "cases",
+    "by": "match n with",
+    "depth": 1
+   },
+   {
+    "unit": "conclusion",
+    "prop": "Set__BijOn X X (Nat__iterate__part1 f 0) s s",
+    "by": "exact s.bijOn_id",
+    "depth": 1
+   },
+   {
+    "unit": "conclusion",
+    "prop": "Set__BijOn X X (Nat__iterate__part1 f (plus n 1)) s s",
+    "by": "exact (h.iterate n).comp h",
     "depth": 1
    }
   ]
@@ -2347,11 +2483,11 @@
      ],
      [
       "hmem",
-      "Proof (forall Y (a1 => forall (Proof (Membership__mem Y (powerset Y) t a1)) (h2 => Membership__mem X (powerset X) s (x a1 h2))))"
+      "Proof (forall Y (a1 => forall (Proof (Membership__mem Y (powerset Y) t a1)) (h1 => Membership__mem X (powerset X) s (x a1 h1))))"
      ],
      [
       "heq",
-      "Proof (forall Y (a2 => forall (Proof (Membership__mem Y (powerset Y) t a2)) (h3 => Eqt Y (f (x a2 h3)) a2)))"
+      "Proof (forall Y (a2 => forall (Proof (Membership__mem Y (powerset Y) t a2)) (h2 => Eqt Y (f (x a2 h2)) a2)))"
      ]
     ],
     "by": "choose x hmem heq using hfs",

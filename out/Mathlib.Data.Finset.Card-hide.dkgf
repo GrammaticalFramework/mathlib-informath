@@ -12,7 +12,6 @@
 #HIDE Finset__Nonempty__card_ne_zero 1 2
 #HIDE Finset__Nonempty__card_pos 1 2
 #HIDE Finset__Nonempty__strong_induction 1 2 5
-#HIDE Finset__Nonempty__strong_induction___unary 1 2
 #HIDE Finset__Nontrivial 1
 #HIDE Finset__Nontrivial__nonempty 1 2
 #HIDE Finset__Nontrivial__one_lt_card 1 2
@@ -244,7 +243,6 @@
 #HIDE Multiset__toFinset_card_of_nodup 1 2
 #HIDE Nat__pos_iff_ne_zero 1
 #HIDE Nat__succ_le_succ 1 2
-#HIDE PSigma__mk 1 2
 #HIDE Quotient__mk 1
 #HIDE SDiff__sdiff 1
 #HIDE Set__BijOn 1 2

@@ -1,5 +1,43 @@
 [
  {
+  "name": "TopologicalSpace__ext",
+  "lean": "TopologicalSpace.ext",
+  "steps": [
+   {
+    "unit": "hypos",
+    "hypos": [
+     [
+      "f",
+      "Proof (TopologicalSpace X)"
+     ],
+     [
+      "g",
+      "Proof (TopologicalSpace X)"
+     ],
+     [
+      "h",
+      "Proof (Eqt (Elem (powerset X) -> Prop) (IsOpen X) (IsOpen X))"
+     ]
+    ],
+    "by": "intro f g h",
+    "goal": "Eqt (TopologicalSpace__on X) f g",
+    "depth": 1
+   },
+   {
+    "unit": "cases",
+    "by": "match f, g, h with",
+    "depth": 1
+   },
+   {
+    "unit": "conclusion",
+    "prop": "Eqt (TopologicalSpace__on X) (TopologicalSpace__mk X IsOpen' isOpen_univ' isOpen_inter' isOpen_sUnion') (TopologicalSpace__mk X IsOpen' isOpen_univ'' isOpen_inter'' isOpen_sUnion'')",
+    "by": "exact rfl",
+    "method": "definition",
+    "depth": 1
+   }
+  ]
+ },
+ {
   "name": "TopologicalSpace__ext_iff",
   "lean": "TopologicalSpace.ext_iff",
   "steps": [
@@ -175,7 +213,7 @@
   "steps": [
    {
     "unit": "conclusion",
-    "prop": "IsOpen X (Set__ofPred X (_x => p))",
+    "prop": "IsOpen X (Set__ofPred X (x => p))",
     "by": "by_cases p <;> simp [*]",
     "depth": 0
    }

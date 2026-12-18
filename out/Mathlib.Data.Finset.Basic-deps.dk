@@ -7,7 +7,7 @@ Equiv__Finset__disjUnionEquiv__app : (a1 : Elem (Finset X)) -> (a2 : Elem (Finse
 Equiv__Finset__union__app : (a1 : Elem (Finset I)) -> (a2 : Elem (Finset I)) -> (a3 : Proof (Disjoint (Finset I) s t)) -> (a4 : Elem (Sum (Subtype I (x2 => Membership__mem I (Finset I) s x2)) (Subtype I (x3 => Membership__mem I (Finset I) t x3)))) -> Elem (Subtype I (x4 => Membership__mem I (Finset I) (Union__union (Finset I) s t) x4)).
 
 (; a constant applied as a function: DFunLike.coe ;)
-Equiv__piFinsetUnion__app : (a1 : (Elem I -> Set)) -> (a2 : Proof (Disjoint (Finset I) s t)) -> (a3 : Elem (Prod ((i1 : Elem (Subtype I (x6 => Membership__mem I (Finset I) s x6))) -> Elem (alpha (Subtype__val I (x5 => Membership__mem I (Finset I) s x5) i1))) ((i2 : Elem (Subtype I (x9 => Membership__mem I (Finset I) t x9))) -> Elem (alpha (Subtype__val I (x8 => Membership__mem I (Finset I) t x8) i2))))) -> (a4 : Elem (Subtype I (x10 => Membership__mem I (Finset I) (Union__union (Finset I) s t) x10))) -> Elem (alpha (Subtype__val I (x11 => Membership__mem I (Finset I) (Union__union (Finset I) s t) x11) (Subtype__mk I (x12 => Membership__mem I (Finset I) (Union__union (Finset I) s t) x12) i hi'))).
+Equiv__piFinsetUnion__app : (a1 : (Elem I -> Set)) -> (a2 : Proof (Disjoint (Finset I) s t)) -> (a3 : Elem (Prod ((i1 : Elem (Subtype I (x5 => Membership__mem I (Finset I) s x5))) -> Elem (alpha (Subtype__val I (x4 => Membership__mem I (Finset I) s x4) i1))) ((i2 : Elem (Subtype I (x7 => Membership__mem I (Finset I) t x7))) -> Elem (alpha (Subtype__val I (x6 => Membership__mem I (Finset I) t x6) i2))))) -> (a4 : Elem (Subtype I (x8 => Membership__mem I (Finset I) (Union__union (Finset I) s t) x8))) -> Elem (alpha (Subtype__val I (x9 => Membership__mem I (Finset I) (Union__union (Finset I) s t) x9) (Subtype__mk I (x10 => Membership__mem I (Finset I) (Union__union (Finset I) s t) x10) i hi'))).
 
 (; a constant applied as a function: DFunLike.coe ;)
 Equiv__symm__app : (a1 : Elem (Equiv (Sum (Subtype X (x3 => Membership__mem X (Finset X) s x3)) (Subtype X (x4 => Membership__mem X (Finset X) t x4))) (Subtype X (x5 => Membership__mem X (Finset X) (Finset__disjUnion X s t h) x5)))) -> (a2 : Elem (Subtype X (x6 => Membership__mem X (Finset X) (Finset__disjUnion X s t h) x6))) -> Elem (Sum (Subtype X (x7 => Membership__mem X (Finset X) s x7)) (Subtype X (x8 => Membership__mem X (Finset X) t x8))).
@@ -334,7 +334,7 @@ Multiset : (X : Set) -> Set.
 
 (; doc: Given a proof `hp` that there exists a unique `a ∈ l` such that `p a`, `chooseX p l hp` returns that `a` together with proofs of `a ∈ l` and `p a`. ;)
 (; //LEAN:Multiset.chooseX ;)
-Multiset__chooseX : (X : Set) -> (p : (Elem X -> Prop)) -> (l : Elem (Multiset X)) -> (_hp : Proof (ExistsUnique X (a1 => and (Membership__mem X (Multiset X) l a1) (p a1)))) -> Elem (Subtype X (a => and (Membership__mem X (Multiset X) l a) (p a))).
+Multiset__chooseX : (X : Set) -> (p : (Elem X -> Prop)) -> (l : Elem (Multiset X)) -> (hp : Proof (ExistsUnique X (a1 => and (Membership__mem X (Multiset X) l a1) (p a1)))) -> Elem (Subtype X (a => and (Membership__mem X (Multiset X) l a) (p a))).
 
 (; //LEAN:Multiset.choose_eq_iff ;)
 Multiset__choose_eq_iff : (X : Set) -> (p : (Elem X -> Prop)) -> (l : Elem (Multiset X)) -> (hp : Proof (ExistsUnique X (a1 => and (Membership__mem X (Multiset X) l a1) (p a1)))) -> (a : Elem X) -> Proof (iff (Eqt X (Multiset__choose X p l hp) a) (and (Membership__mem X (Multiset X) l a) (p a))).

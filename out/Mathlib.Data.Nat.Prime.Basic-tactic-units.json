@@ -800,20 +800,6 @@
   "lean": "Nat.ne_one_iff_exists_prime_dvd",
   "steps": [
    {
-    "unit": "conclusion",
-    "prop": "iff (Neq 0 1) (exists Nat (p => and (prime p) (divide p 0)))",
-    "by": "simpa using Exists.intro 2 Nat.prime_two",
-    "method": "simplification",
-    "depth": 0
-   },
-   {
-    "unit": "conclusion",
-    "prop": "iff (Neq 1 1) (exists Nat (p => and (prime p) (divide p 1)))",
-    "by": "simp [Nat.not_prime_one]",
-    "method": "simplification",
-    "depth": 0
-   },
-   {
     "unit": "hypos",
     "hypos": [
      [
@@ -821,7 +807,26 @@
       "Elem Nat"
      ]
     ],
-    "by": "",
+    "by": "intro n",
+    "depth": 1
+   },
+   {
+    "unit": "cases",
+    "by": "match n with",
+    "depth": 1
+   },
+   {
+    "unit": "conclusion",
+    "prop": "iff (Neq 0 1) (exists Nat (p => and (prime p) (divide p 0)))",
+    "by": "simpa using Exists.intro 2 Nat.prime_two",
+    "method": "simplification",
+    "depth": 1
+   },
+   {
+    "unit": "conclusion",
+    "prop": "iff (Neq 1 1) (exists Nat (p => and (prime p) (divide p 1)))",
+    "by": "simp [Nat.not_prime_one]",
+    "method": "simplification",
     "depth": 1
    },
    {

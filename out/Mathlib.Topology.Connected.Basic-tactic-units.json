@@ -86,8 +86,7 @@
     "depth": 1
    },
    {
-    "unit": "conclusion",
-    "prop": "Set__Nonempty X (Inter__inter (powerset X) s (Inter__inter (powerset X) u v))",
+    "unit": "cases",
     "by": "cases hs xs with",
     "depth": 1
    },
@@ -481,8 +480,7 @@
     "depth": 1
    },
    {
-    "unit": "conclusion",
-    "prop": "(forall I (i4 => if (Membership__mem I (powerset I) t i4) (forall I (j4 => if (Membership__mem I (powerset I) t j4) (if (Relation__ReflTransGen I R i4 j4) (exists (powerset I) (p => and (Set__Subset I p t) (and (Membership__mem I (powerset I) p i4) (and (Membership__mem I (powerset I) p j4) (IsPreconnected X (Set__iUnion X I (j5 => Set__iUnion X (Membership__mem I (powerset I) p j5) (h6 => s j5)))))))))))))",
+    "unit": "cases",
     "by": "have P : ∀ i, i ∈ t → ∀ j, j ∈ t → ReflTransGen R i j →",
     "depth": 1
    },
@@ -531,7 +529,7 @@
    },
    {
     "unit": "enough",
-    "prop": "IsPreconnected X (Set__iUnion X I (j4 => Set__iUnion X (Membership__mem I (powerset I) (Singleton__singleton I (powerset I) i) j4) (h3 => s j4)))",
+    "prop": "IsPreconnected X (Set__iUnion X I (j3 => Set__iUnion X (Membership__mem I (powerset I) (Singleton__singleton I (powerset I) i) j3) (h3 => s j3)))",
     "by": "refine ⟨{i}, singleton_subset_iff.mpr hi, mem_singleton i, mem_singleton i, ?_⟩",
     "depth": 2
    },
@@ -560,7 +558,7 @@
      ],
      [
       "ih",
-      "Proof (if (Membership__mem I (powerset I) t j) (exists (powerset I) (p => and (Set__Subset I p t) (and (Membership__mem I (powerset I) p i) (and (Membership__mem I (powerset I) p j) (IsPreconnected X (Set__iUnion X I (j4 => Set__iUnion X (Membership__mem I (powerset I) p j4) (h3 => s j4)))))))))"
+      "Proof (if (Membership__mem I (powerset I) t j) (exists (powerset I) (p => and (Set__Subset I p t) (and (Membership__mem I (powerset I) p i) (and (Membership__mem I (powerset I) p j) (IsPreconnected X (Set__iUnion X I (j3 => Set__iUnion X (Membership__mem I (powerset I) p j3) (h3 => s j3)))))))))"
      ],
      [
       "hj",
@@ -591,7 +589,7 @@
      ],
      [
       "hp",
-      "Proof (IsPreconnected X (Set__iUnion X I (j5 => Set__iUnion X (Membership__mem I (powerset I) p j5) (h4 => s j5))))"
+      "Proof (IsPreconnected X (Set__iUnion X I (j4 => Set__iUnion X (Membership__mem I (powerset I) p j4) (h4 => s j4))))"
      ]
     ],
     "by": "obtain ⟨p, hpt, hip, hjp, hp⟩ := ih hjk.2",
@@ -599,7 +597,7 @@
    },
    {
     "unit": "enough",
-    "prop": "IsPreconnected X (Set__iUnion X I (j6 => Set__iUnion X (Membership__mem I (powerset I) (Insert__insert I (powerset I) k p) j6) (h5 => s j6)))",
+    "prop": "IsPreconnected X (Set__iUnion X I (j5 => Set__iUnion X (Membership__mem I (powerset I) (Insert__insert I (powerset I) k p) j5) (h5 => s j5)))",
     "by": "refine ⟨insert k p, insert_subset_iff.mpr ⟨hj, hpt⟩, mem_insert_of_mem k hip,",
     "depth": 2
    },
@@ -715,7 +713,7 @@
      ],
      [
       "hp",
-      "Proof (IsPreconnected X (Set__iUnion X I (j6 => Set__iUnion X (Membership__mem I (powerset I) p j6) (h9 => s j6))))"
+      "Proof (IsPreconnected X (Set__iUnion X I (j5 => Set__iUnion X (Membership__mem I (powerset I) p j5) (h9 => s j5))))"
      ]
     ],
     "by": "obtain ⟨p, hpt, hip, hjp, hp⟩ := P i hi j hj (K i hi j hj)",
@@ -964,7 +962,7 @@
   "steps": [
    {
     "unit": "conclusion",
-    "prop": "forall Y (i => if (Membership__mem Y (powerset Y) (Set__Ico Y x' x') i) (Set__Nonempty X (Inter__inter (powerset X) (s (Order__succ Y i)) (s i))))",
+    "prop": "forall Y (i => if (Membership__mem Y (powerset Y) (Set__Ico Y x' x'') i) (Set__Nonempty X (Inter__inter (powerset X) (s (Order__succ Y i)) (s i))))",
     "by": "grind",
     "method": "routine",
     "depth": 0
@@ -977,7 +975,7 @@
   "steps": [
    {
     "unit": "conclusion",
-    "prop": "forall Y (i => if (Membership__mem Y (powerset Y) (Set__Ico Y x' x') i) (Set__Nonempty X (Inter__inter (powerset X) (s (Order__succ Y i)) (s i))))",
+    "prop": "forall Y (i => if (Membership__mem Y (powerset Y) (Set__Ico Y x' x'') i) (Set__Nonempty X (Inter__inter (powerset X) (s (Order__succ Y i)) (s i))))",
     "by": "grind",
     "method": "routine",
     "depth": 0
@@ -2130,8 +2128,7 @@
     "depth": 1
    },
    {
-    "unit": "conclusion",
-    "prop": "Set__Nonempty ((i19 : Elem I) -> Elem (X i19)) (Inter__inter (powerset ((i20 : Elem I) -> Elem (X i20))) (Set__pi I X (Set__univ I) s) (Inter__inter (powerset ((i21 : Elem I) -> Elem (X i21))) u v))",
+    "unit": "cases",
     "by": "classical",
     "depth": 1
    },

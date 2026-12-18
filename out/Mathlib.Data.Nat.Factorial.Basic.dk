@@ -87,8 +87,7 @@ Nat__add_factorial_le_factorial_add : (i : Elem Nat) -> (n : Elem Nat) -> (n1 : 
 Nat__factorial_mul_pow_sub_le_factorial : (n : Elem Nat) -> (m : Elem Nat) -> (hnm : Proof (Leq n m)) -> Proof (Leq (times (factorial n) (pow n (minus m n))) (factorial m)).
 
 (; //LEAN:Nat.factorial_le_pow ;)
-def Nat__factorial_le_pow : (n : Elem Nat) -> Proof (Leq (factorial n) (pow n n)) :=
-  n => Nat__brecOn (x => Leq (factorial x) (pow x x)) n Nat__factorial_le_pow___f.
+Nat__factorial_le_pow : (n : Elem Nat) -> Proof (Leq (factorial n) (pow n n)).
 
 (; //LEAN:Nat.ascFactorial ;)
 Nat__ascFactorial : (n : Elem Nat) -> (x : Elem Nat) -> Elem Nat.

@@ -16,7 +16,7 @@ Function__invFun__app1 : (a1 : (Elem X -> Elem Y)) -> (a2 : Elem Y) -> Elem X.
 Function__update__app1 : (a1 : ((a1 : Elem X) -> Elem (beta a1))) -> (a2 : Elem X) -> (a3 : Elem (beta a')) -> (a4 : Elem X) -> Elem (beta a).
 
 (; a constant with an instance argument that the statement gives ;)
-Function__update__part1 : (a1 : ((a1 : Elem X) -> Elem (beta a1))) -> (a2 : Elem X) -> (Elem (beta a') -> ((a3 : Elem X) -> Elem (beta a3))).
+Function__update__part1 : (a1 : ((a1 : Elem X) -> Elem (beta a1))) -> (a2 : Elem X) -> (Elem (beta a') -> ((a2 : Elem X) -> Elem (beta a2))).
 
 (; a constant with an instance argument that the statement gives ;)
 Prod__swap__part1 : (Elem (Prod Y X) -> Elem (Prod X Y)).
@@ -212,7 +212,7 @@ Function__rightInverse_of_injective_of_leftInverse : (X : Set) -> (Y : Set) -> (
 
 (; doc: For a two-argument function `f`, `swap f` is the same function but taking the arguments in the reverse order. `swap f y x = f x y`.  ;)
 (; //LEAN:Function.swap ;)
-Function__swap : (X : Set) -> (Y : Set) -> (phi : (Elem X -> (Elem Y -> Set))) -> (f : ((x1 : Elem X) -> ((y2 : Elem Y) -> Elem (phi x1 y2)))) -> (y : Elem Y) -> (x : Elem X) -> Elem (phi x y).
+Function__swap : (X : Set) -> (Y : Set) -> (phi : (Elem X -> (Elem Y -> Set))) -> (f : ((x1 : Elem X) -> ((y1 : Elem Y) -> Elem (phi x1 y1)))) -> (y : Elem Y) -> (x : Elem X) -> Elem (phi x y).
 
 (; doc: Transforms a two-parameter function into an equivalent function from pairs.  Examples: * `Function.uncurry List.drop (1, ["a", "b", "c"]) = ["b", "c"]` * `[("orange", 2), ("android", 3) ].map (Function.uncurry String.take) = ["or", "and"]` ;)
 (; //LEAN:Function.uncurry ;)

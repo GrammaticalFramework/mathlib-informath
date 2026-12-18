@@ -4,16 +4,68 @@
   "lean": "Nat.Prime.dvd_factorial",
   "steps": [
    {
+    "unit": "hypos",
+    "hypos": [
+     [
+      "n",
+      "Elem Nat"
+     ],
+     [
+      "p",
+      "Elem Nat"
+     ],
+     [
+      "h",
+      "Proof (prime p)"
+     ]
+    ],
+    "by": "intro n p h",
+    "depth": 1
+   },
+   {
+    "unit": "cases",
+    "by": "match n, p, h with",
+    "depth": 1
+   },
+   {
+    "unit": "hypos",
+    "hypos": [
+     [
+      "hp",
+      "Proof (prime x')"
+     ]
+    ],
+    "by": "",
+    "depth": 2
+   },
+   {
+    "unit": "conclusion",
+    "prop": "iff (divide x' (factorial 0)) (Leq x' 0)",
+    "by": "exact iff_of_false hp.not_dvd_one (not_le_of_gt hp.pos)",
+    "depth": 2
+   },
+   {
+    "unit": "hypos",
+    "hypos": [
+     [
+      "hp",
+      "Proof (prime p)"
+     ]
+    ],
+    "by": "",
+    "depth": 2
+   },
+   {
     "unit": "enough",
     "prop": "iff (or (divide p (plus n 1)) (Leq p n)) (Leq p (plus n 1))",
     "by": "rw [factorial_succ, hp.dvd_mul, Prime.dvd_factorial hp]",
-    "depth": 0
+    "depth": 2
    },
    {
     "unit": "conclusion",
     "prop": "iff (or (divide p (plus n 1)) (Leq p n)) (Leq p (plus n 1))",
     "by": "exact",
-    "depth": 0
+    "depth": 2
    },
    {
     "unit": "hypos",
@@ -28,14 +80,14 @@
      ]
     ],
     "by": "",
-    "depth": 1
+    "depth": 3
    },
    {
     "unit": "conclusion",
     "prop": "divide p (plus n 1)",
     "by": "rw [h]",
     "method": "rewriting",
-    "depth": 1
+    "depth": 3
    }
   ]
  },

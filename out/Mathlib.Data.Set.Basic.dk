@@ -295,7 +295,7 @@ def Set__Nonempty__of_subtype : (X : Set) -> (s : Elem (powerset X)) -> (_ : Pro
   X => s => h => iffEl (Nonempty (Subtype X (x => Membership__mem X (powerset X) s x))) (exists X (a => Membership__mem X (powerset X) s a)) (nonempty_subtype X (Membership__mem__part1 s)) h.
 
 (; //LEAN:Set.empty_def ;)
-def Set__empty_def : (X : Set) -> Proof (Eqt (powerset X) (EmptyCollection__emptyCollection (powerset X)) (Set__ofPred X (_x => false))) :=
+def Set__empty_def : (X : Set) -> Proof (Eqt (powerset X) (EmptyCollection__emptyCollection (powerset X)) (Set__ofPred X (x => false))) :=
   X => rfl (powerset X) (EmptyCollection__emptyCollection (powerset X)).
 
 (; //LEAN:Set.mem_empty_iff_false ;)
@@ -303,12 +303,12 @@ def Set__mem_empty_iff_false : (X : Set) -> (x : Elem X) -> Proof (iff (Membersh
   X => x => Iff__rfl (Membership__mem X (powerset X) (EmptyCollection__emptyCollection (powerset X)) x).
 
 (; //LEAN:Set.ofPred_false ;)
-def Set__ofPred_false : (X : Set) -> Proof (Eqt (powerset X) (Set__ofPred X (_a => false)) (EmptyCollection__emptyCollection (powerset X))) :=
-  X => rfl (powerset X) (Set__ofPred X (_a => false)).
+def Set__ofPred_false : (X : Set) -> Proof (Eqt (powerset X) (Set__ofPred X (a => false)) (EmptyCollection__emptyCollection (powerset X))) :=
+  X => rfl (powerset X) (Set__ofPred X (a => false)).
 
 (; //LEAN:Set.ofPred_bot ;)
-def Set__ofPred_bot : (X : Set) -> Proof (Eqt (powerset X) (Set__ofPred X (_x => Bot__bot Prop)) (EmptyCollection__emptyCollection (powerset X))) :=
-  X => rfl (powerset X) (Set__ofPred X (_x => Bot__bot Prop)).
+def Set__ofPred_bot : (X : Set) -> Proof (Eqt (powerset X) (Set__ofPred X (x => Bot__bot Prop)) (EmptyCollection__emptyCollection (powerset X))) :=
+  X => rfl (powerset X) (Set__ofPred X (x => Bot__bot Prop)).
 
 (; //LEAN:Set.empty_subset ;)
 Set__empty_subset : (X : Set) -> (s : Elem (powerset X)) -> Proof (Set__Subset X (EmptyCollection__emptyCollection (powerset X)) s).
@@ -428,12 +428,12 @@ def Set__Nonempty__empty_ssubset : (X : Set) -> (s : Elem (powerset X)) -> (h : 
   X => s => iffEr (HasSSubset__SSubset (powerset X) (EmptyCollection__emptyCollection (powerset X)) s) (Set__Nonempty X s) (Set__empty_ssubset X s).
 
 (; //LEAN:Set.ofPred_true ;)
-def Set__ofPred_true : (X : Set) -> Proof (Eqt (powerset X) (Set__ofPred X (_x => True)) (Set__univ X)) :=
-  X => rfl (powerset X) (Set__ofPred X (_x => True)).
+def Set__ofPred_true : (X : Set) -> Proof (Eqt (powerset X) (Set__ofPred X (x => True)) (Set__univ X)) :=
+  X => rfl (powerset X) (Set__ofPred X (x => True)).
 
 (; //LEAN:Set.ofPred_top ;)
-def Set__ofPred_top : (X : Set) -> Proof (Eqt (powerset X) (Set__ofPred X (_x => Top__top Prop)) (Set__univ X)) :=
-  X => rfl (powerset X) (Set__ofPred X (_x => Top__top Prop)).
+def Set__ofPred_top : (X : Set) -> Proof (Eqt (powerset X) (Set__ofPred X (x => Top__top Prop)) (Set__univ X)) :=
+  X => rfl (powerset X) (Set__ofPred X (x => Top__top Prop)).
 
 (; //LEAN:Set.univ_eq_empty_iff ;)
 def Set__univ_eq_empty_iff : (X : Set) -> Proof (iff (Eqt (powerset X) (Set__univ X) (EmptyCollection__emptyCollection (powerset X))) (IsEmpty X)) :=

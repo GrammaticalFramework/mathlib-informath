@@ -173,16 +173,36 @@
   "lean": "Even.pow_of_ne_zero",
   "steps": [
    {
+    "unit": "hypos",
+    "hypos": [
+     [
+      "n",
+      "Elem Nat"
+     ],
+     [
+      "h",
+      "Proof (Neq n 0)"
+     ]
+    ],
+    "by": "intro n h",
+    "depth": 1
+   },
+   {
+    "unit": "cases",
+    "by": "match n, h with",
+    "depth": 1
+   },
+   {
     "unit": "enough",
     "prop": "even (times (pow a n) a)",
     "by": "rw [pow_succ]",
-    "depth": 0
+    "depth": 1
    },
    {
     "unit": "conclusion",
     "prop": "even (times (pow a n) a)",
     "by": "exact ha.mul_left _",
-    "depth": 0
+    "depth": 1
    }
   ]
  },
@@ -1498,8 +1518,7 @@
   "lean": "neg_one_pow_eq_ite",
   "steps": [
    {
-    "unit": "conclusion",
-    "prop": "Eqt R (pow (Neg__neg R 1) n) (ite R (even n) 1 (Neg__neg R 1))",
+    "unit": "cases",
     "by": "cases even_or_odd n with",
     "depth": 0
    },

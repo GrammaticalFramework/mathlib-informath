@@ -114,6 +114,89 @@
   ]
  },
  {
+  "name": "Nat__choose_eq_zero_of_lt",
+  "lean": "Nat.choose_eq_zero_of_lt",
+  "steps": [
+   {
+    "unit": "hypos",
+    "hypos": [
+     [
+      "n",
+      "Elem Nat"
+     ],
+     [
+      "k",
+      "Elem Nat"
+     ],
+     [
+      "h",
+      "Proof (Lt n k)"
+     ]
+    ],
+    "by": "intro n k h",
+    "depth": 1
+   },
+   {
+    "unit": "cases",
+    "by": "match n, k, h with",
+    "depth": 1
+   },
+   {
+    "unit": "hypos",
+    "hypos": [
+     [
+      "hk",
+      "Proof (Lt x' 0)"
+     ]
+    ],
+    "by": "",
+    "depth": 2
+   },
+   {
+    "unit": "conclusion",
+    "prop": "Eq (Nat__choose x' 0) 0",
+    "by": "exact absurd hk (Nat.not_lt_zero _)",
+    "depth": 2
+   },
+   {
+    "unit": "conclusion",
+    "prop": "Eq (Nat__choose 0 (plus n' 1)) 0",
+    "by": "exact choose_zero_succ _",
+    "depth": 1
+   },
+   {
+    "unit": "hypos",
+    "hypos": [
+     [
+      "hk",
+      "Proof (Lt (plus n 1) (plus k 1))"
+     ]
+    ],
+    "by": "",
+    "depth": 2
+   },
+   {
+    "unit": "conclusion",
+    "prop": "(Lt n k)",
+    "by": "have hnk : n < k := lt_of_succ_lt_succ hk",
+    "depth": 2
+   },
+   {
+    "unit": "conclusion",
+    "prop": "(Lt n (plus k 1))",
+    "by": "have hnk1 : n < k + 1 := lt_of_succ_lt hk",
+    "depth": 2
+   },
+   {
+    "unit": "conclusion",
+    "prop": "Eq (Nat__choose (plus n 1) (plus k 1)) 0",
+    "by": "rw [choose_succ_succ, choose_eq_zero_of_lt hnk, choose_eq_zero_of_lt hnk1]",
+    "method": "rewriting",
+    "depth": 2
+   }
+  ]
+ },
+ {
   "name": "Nat__choose_self",
   "lean": "Nat.choose_self",
   "steps": [
@@ -206,28 +289,52 @@
   "lean": "Nat.choose_pos",
   "steps": [
    {
+    "unit": "hypos",
+    "hypos": [
+     [
+      "n",
+      "Elem Nat"
+     ],
+     [
+      "k",
+      "Elem Nat"
+     ],
+     [
+      "h",
+      "Proof (Leq k n)"
+     ]
+    ],
+    "by": "intro n k h",
+    "depth": 1
+   },
+   {
+    "unit": "cases",
+    "by": "match n, k, h with",
+    "depth": 1
+   },
+   {
+    "unit": "hypos",
+    "hypos": [
+     [
+      "hk",
+      "Proof (Leq x' 0)"
+     ]
+    ],
+    "by": "",
+    "depth": 2
+   },
+   {
     "unit": "enough",
     "prop": "Lt 0 (Nat__choose 0 0)",
     "by": "rw [Nat.eq_zero_of_le_zero hk]",
-    "depth": 0
+    "depth": 2
    },
    {
     "unit": "conclusion",
     "prop": "Lt 0 (Nat__choose 0 0)",
     "by": "decide",
     "method": "computation",
-    "depth": 0
-   },
-   {
-    "unit": "hypos",
-    "hypos": [
-     [
-      "n",
-      "Elem Nat"
-     ]
-    ],
-    "by": "",
-    "depth": 1
+    "depth": 2
    },
    {
     "unit": "conclusion",
@@ -235,6 +342,23 @@
     "by": "simp",
     "method": "simplification",
     "depth": 1
+   },
+   {
+    "unit": "hypos",
+    "hypos": [
+     [
+      "hk",
+      "Proof (Leq (plus n' 1) (plus n'' 1))"
+     ]
+    ],
+    "by": "",
+    "depth": 2
+   },
+   {
+    "unit": "conclusion",
+    "prop": "Lt 0 (Nat__choose (plus n'' 1) (plus n' 1))",
+    "by": "exact Nat.add_pos_left (choose_pos (le_of_succ_le_succ hk)) _",
+    "depth": 2
    }
   ]
  },
@@ -256,21 +380,30 @@
   "lean": "Nat.add_one_mul_choose_eq",
   "steps": [
    {
-    "unit": "conclusion",
-    "prop": "Eq (times (plus 0 1) (Nat__choose 0 0)) (times (Nat__choose (plus 0 1) (plus 0 1)) (plus 0 1))",
-    "by": "decide",
-    "method": "computation",
-    "depth": 0
-   },
-   {
     "unit": "hypos",
     "hypos": [
+     [
+      "n",
+      "Elem Nat"
+     ],
      [
       "k",
       "Elem Nat"
      ]
     ],
-    "by": "",
+    "by": "intro n k",
+    "depth": 1
+   },
+   {
+    "unit": "cases",
+    "by": "match n, k with",
+    "depth": 1
+   },
+   {
+    "unit": "conclusion",
+    "prop": "Eq (times (plus 0 1) (Nat__choose 0 0)) (times (Nat__choose (plus 0 1) (plus 0 1)) (plus 0 1))",
+    "by": "decide",
+    "method": "computation",
     "depth": 1
    },
    {
@@ -278,17 +411,6 @@
     "prop": "Eq (times (plus 0 1) (Nat__choose 0 (plus k 1))) (times (Nat__choose (plus 0 1) (plus (plus k 1) 1)) (plus (plus k 1) 1))",
     "by": "simp [choose]",
     "method": "simplification",
-    "depth": 1
-   },
-   {
-    "unit": "hypos",
-    "hypos": [
-     [
-      "n",
-      "Elem Nat"
-     ]
-    ],
-    "by": "",
     "depth": 1
    },
    {
@@ -303,7 +425,7 @@
     "prop": "Eq (times (plus (plus n 1) 1) (Nat__choose (plus n 1) (plus k 1))) (times (Nat__choose (plus (plus n 1) 1) (plus (plus k 1) 1)) (plus (plus k 1) 1))",
     "by": "rw [choose_succ_succ' (n + 1) (k + 1), Nat.add_mul _ _ (k + 1 + 1), ← add_one_mul_choose_eq n,",
     "method": "rewriting",
-    "depth": 2
+    "depth": 1
    }
   ]
  },
@@ -312,22 +434,46 @@
   "lean": "Nat.choose_mul_factorial_mul_factorial",
   "steps": [
    {
-    "unit": "conclusion",
-    "prop": "Eq (times (times (Nat__choose 0 x') (factorial x')) (factorial (minus 0 x'))) (factorial 0)",
-    "by": "simp [Nat.eq_zero_of_le_zero hk]",
-    "method": "simplification",
-    "depth": 0
-   },
-   {
     "unit": "hypos",
     "hypos": [
      [
       "n",
       "Elem Nat"
+     ],
+     [
+      "k",
+      "Elem Nat"
+     ],
+     [
+      "h",
+      "Proof (Leq k n)"
+     ]
+    ],
+    "by": "intro n k h",
+    "depth": 1
+   },
+   {
+    "unit": "cases",
+    "by": "match n, k, h with",
+    "depth": 1
+   },
+   {
+    "unit": "hypos",
+    "hypos": [
+     [
+      "hk",
+      "Proof (Leq x' 0)"
      ]
     ],
     "by": "",
-    "depth": 1
+    "depth": 2
+   },
+   {
+    "unit": "conclusion",
+    "prop": "Eq (times (times (Nat__choose 0 x') (factorial x')) (factorial (minus 0 x'))) (factorial 0)",
+    "by": "simp [Nat.eq_zero_of_le_zero hk]",
+    "method": "simplification",
+    "depth": 2
    },
    {
     "unit": "conclusion",
@@ -339,10 +485,6 @@
    {
     "unit": "hypos",
     "hypos": [
-     [
-      "k",
-      "Elem Nat"
-     ],
      [
       "hk",
       "Proof (Leq (succ k) (plus n 1))"
@@ -739,11 +881,34 @@
   "lean": "Nat.choose_succ_self_right",
   "steps": [
    {
+    "unit": "hypos",
+    "hypos": [
+     [
+      "n",
+      "Elem Nat"
+     ]
+    ],
+    "by": "intro n",
+    "depth": 1
+   },
+   {
+    "unit": "cases",
+    "by": "match n with",
+    "depth": 1
+   },
+   {
+    "unit": "conclusion",
+    "prop": "Eq (Nat__choose (plus 0 1) 0) (plus 0 1)",
+    "by": "exact rfl",
+    "method": "definition",
+    "depth": 1
+   },
+   {
     "unit": "conclusion",
     "prop": "Eq (Nat__choose (plus (plus n 1) 1) (plus n 1)) (plus (plus n 1) 1)",
     "by": "rw [choose_succ_succ, choose_succ_self_right n, choose_self]",
     "method": "rewriting",
-    "depth": 0
+    "depth": 1
    }
   ]
  },
@@ -752,8 +917,7 @@
   "lean": "Nat.choose_mul_succ_eq",
   "steps": [
    {
-    "unit": "conclusion",
-    "prop": "Eq (times (Nat__choose n k) (plus n 1)) (times (Nat__choose (plus n 1) k) (minus (plus n 1) k))",
+    "unit": "cases",
     "by": "cases k with",
     "depth": 0
    },
@@ -1042,13 +1206,13 @@
    },
    {
     "unit": "enough",
-    "prop": "Eq (times (factorial k) (Nat__choose (plus n' k) k)) (times (factorial k) (Nat__choose (minus (plus (plus n' 1) k) 1) k))",
+    "prop": "Eq (times (factorial k) (Nat__choose (plus n'' k) k)) (times (factorial k) (Nat__choose (minus (plus (plus n'' 1) k) 1) k))",
     "by": "rw [ascFactorial_eq_factorial_mul_choose]",
     "depth": 0
    },
    {
     "unit": "conclusion",
-    "prop": "Eq (times (factorial k) (Nat__choose (plus n' k) k)) (times (factorial k) (Nat__choose (minus (plus (plus n' 1) k) 1) k))",
+    "prop": "Eq (times (factorial k) (Nat__choose (plus n'' k) k)) (times (factorial k) (Nat__choose (minus (plus (plus n'' 1) k) 1) k))",
     "by": "simp only [succ_add_sub_one]",
     "method": "simplification",
     "depth": 0
@@ -1522,6 +1686,71 @@
     "unit": "conclusion",
     "prop": "Eq (Nat__multichoose (plus n 1) 1) (plus n 1)",
     "by": "simp [multichoose_succ_succ n 0, IH]",
+    "method": "simplification",
+    "depth": 1
+   }
+  ]
+ },
+ {
+  "name": "Nat__multichoose_eq",
+  "lean": "Nat.multichoose_eq",
+  "steps": [
+   {
+    "unit": "hypos",
+    "hypos": [
+     [
+      "n",
+      "Elem Nat"
+     ],
+     [
+      "k",
+      "Elem Nat"
+     ]
+    ],
+    "by": "intro n k",
+    "depth": 1
+   },
+   {
+    "unit": "cases",
+    "by": "match n, k with",
+    "depth": 1
+   },
+   {
+    "unit": "conclusion",
+    "prop": "Eq (Nat__multichoose x' 0) (Nat__choose (minus (plus x' 0) 1) 0)",
+    "by": "simp",
+    "method": "simplification",
+    "depth": 1
+   },
+   {
+    "unit": "conclusion",
+    "prop": "Eq (Nat__multichoose 0 (plus k 1)) (Nat__choose (minus (plus 0 (plus k 1)) 1) (plus k 1))",
+    "by": "simp",
+    "method": "simplification",
+    "depth": 1
+   },
+   {
+    "unit": "conclusion",
+    "prop": "(Lt (plus n (plus k 1)) (plus (plus n 1) (plus k 1)))",
+    "by": "have : n + (k + 1) < (n + 1) + (k + 1) := Nat.add_lt_add_right (Nat.lt_succ_self _) _",
+    "depth": 1
+   },
+   {
+    "unit": "conclusion",
+    "prop": "(Lt (plus (plus n 1) k) (plus (plus n 1) (plus k 1)))",
+    "by": "have : (n + 1) + k < (n + 1) + (k + 1) := Nat.add_lt_add_left (Nat.lt_succ_self _) _",
+    "depth": 1
+   },
+   {
+    "unit": "enough",
+    "prop": "Eq (plus (Nat__multichoose (plus n 1) k) (Nat__multichoose n (plus k 1))) (plus (Nat__choose (plus n k) k) (Nat__choose (plus n k) (succ k)))",
+    "by": "rw [multichoose_succ_succ, Nat.add_comm, Nat.succ_add_sub_one, ← Nat.add_assoc,",
+    "depth": 1
+   },
+   {
+    "unit": "conclusion",
+    "prop": "Eq (plus (Nat__multichoose (plus n 1) k) (Nat__multichoose n (plus k 1))) (plus (Nat__choose (plus n k) k) (Nat__choose (plus n k) (succ k)))",
+    "by": "simp [multichoose_eq n (k + 1), multichoose_eq (n + 1) k]",
     "method": "simplification",
     "depth": 1
    }

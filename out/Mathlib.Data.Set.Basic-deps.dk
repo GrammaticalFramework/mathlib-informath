@@ -300,7 +300,7 @@ eq_top_mono : (X : Set) -> (_ : Proof (PartialOrder X)) -> (_ : Proof (OrderTop 
 exists_or : (X : Set) -> (p : (Elem X -> Prop)) -> (q : (Elem X -> Prop)) -> Proof (iff (exists X (x => or (p x) (q x))) (or (exists X (x1 => p x1)) (exists X (x2 => q x2)))).
 
 (; //LEAN:exists_prop._simp_1 ;)
-exists_prop___simp_1 : (b : Prop) -> (a : Prop) -> Proof (Eqt Prop (exists a (_h => b)) (and a b)).
+exists_prop___simp_1 : (b : Prop) -> (a : Prop) -> Proof (Eqt Prop (exists a (h => b)) (and a b)).
 
 (; //LEAN:false_or ;)
 false_or : (p : Prop) -> Proof (Eqt Prop (or false p) p).

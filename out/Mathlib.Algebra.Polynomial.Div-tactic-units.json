@@ -428,6 +428,102 @@
   ]
  },
  {
+  "name": "Polynomial__degree_modByMonic_lt",
+  "lean": "Polynomial.degree_modByMonic_lt",
+  "steps": [
+   {
+    "unit": "conclusion",
+    "prop": "(Lt (Polynomial__degree R (minus p (times q (times (Polynomial__C__app (Polynomial__leadingCoeff R p)) (pow (Polynomial__X R) (minus (Polynomial__natDegree R p) (Polynomial__natDegree R q))))))) (Polynomial__degree R p))",
+    "by": "have _wf := div_wf_lemma ⟨h.1, h.2⟩ hq",
+    "depth": 0
+   },
+   {
+    "unit": "conclusion",
+    "prop": "(Lt (Polynomial__degree R (Polynomial__modByMonic R (minus p (times q (times (Polynomial__C__app (Polynomial__leadingCoeff R p)) (pow (Polynomial__X R) (minus (Polynomial__natDegree R p) (Polynomial__natDegree R q)))))) q)) (Polynomial__degree R q))",
+    "by": "have :=",
+    "depth": 0
+   },
+   {
+    "unit": "conclusion",
+    "prop": "Lt (Polynomial__degree R (Polynomial__modByMonic R p q)) (Polynomial__degree R q)",
+    "by": "grind [divModByMonicAux, modByMonic]",
+    "method": "routine",
+    "depth": 0
+   },
+   {
+    "unit": "hypos",
+    "hypos": [
+     [
+      "h",
+      "Proof (not (and (Leq (Polynomial__degree R q) (Polynomial__degree R p)) (Neq p 0)))"
+     ]
+    ],
+    "by": "",
+    "depth": 1
+   },
+   {
+    "unit": "enough",
+    "prop": "if (not (Leq (Polynomial__degree R q) (Polynomial__degree R p))) (Lt (Polynomial__degree R (dite (Polynomial R) (Polynomial__Monic R q) (h1 => Prod__snd (Polynomial R) (Polynomial R) (dite (Prod (Polynomial R) (Polynomial R)) (and (Leq (Polynomial__degree R q) (Polynomial__degree R p)) (Neq p 0)) (h2 => Prod__mk (Polynomial R) (Polynomial R) (plus (times (Polynomial__C__app (Polynomial__leadingCoeff R p)) (pow (Polynomial__X R) (minus (Polynomial__natDegree R p) (Polynomial__natDegree R q)))) (Prod__fst (Polynomial R) (Polynomial R) (Polynomial__divModByMonicAux R (minus p (times q (times (Polynomial__C__app (Polynomial__leadingCoeff R p)) (pow (Polynomial__X R) (minus (Polynomial__natDegree R p) (Polynomial__natDegree R q)))))) q (Eq__mpr_prop (Polynomial__Monic R q) (Polynomial__Monic R q) (Eq__refl Prop (Polynomial__Monic R q)) h1)))) (Prod__snd (Polynomial R) (Polynomial R) (Polynomial__divModByMonicAux R (minus p (times q (times (Polynomial__C__app (Polynomial__leadingCoeff R p)) (pow (Polynomial__X R) (minus (Polynomial__natDegree R p) (Polynomial__natDegree R q)))))) q (Eq__mpr_prop (Polynomial__Monic R q) (Polynomial__Monic R q) (Eq__refl Prop (Polynomial__Monic R q)) h1)))) (h3 => Prod__mk (Polynomial R) (Polynomial R) 0 p))) (h4 => p))) (Polynomial__degree R q))",
+    "by": "unfold modByMonic divModByMonicAux",
+    "depth": 1
+   },
+   {
+    "unit": "enough",
+    "prop": "if (not (Leq (Polynomial__degree R q) (Polynomial__degree R p))) (Lt (Polynomial__degree R (dite (Polynomial R) (Polynomial__Monic R q) (h1 => Prod__snd (Polynomial R) (Polynomial R) (ite (Prod (Polynomial R) (Polynomial R)) (and (Leq (Polynomial__degree R q) (Polynomial__degree R p)) (not (Eqt (Polynomial R) p 0))) (Prod__mk (Polynomial R) (Polynomial R) (plus (times (Polynomial__C__app (Polynomial__leadingCoeff R p)) (pow (Polynomial__X R) (minus (Polynomial__natDegree R p) (Polynomial__natDegree R q)))) (Prod__fst (Polynomial R) (Polynomial R) (Polynomial__divModByMonicAux R (minus p (times q (times (Polynomial__C__app (Polynomial__leadingCoeff R p)) (pow (Polynomial__X R) (minus (Polynomial__natDegree R p) (Polynomial__natDegree R q)))))) q (Eq__mpr_prop (Polynomial__Monic R q) (Polynomial__Monic R q) (Eq__refl Prop (Polynomial__Monic R q)) h1)))) (Prod__snd (Polynomial R) (Polynomial R) (Polynomial__divModByMonicAux R (minus p (times q (times (Polynomial__C__app (Polynomial__leadingCoeff R p)) (pow (Polynomial__X R) (minus (Polynomial__natDegree R p) (Polynomial__natDegree R q)))))) q (Eq__mpr_prop (Polynomial__Monic R q) (Polynomial__Monic R q) (Eq__refl Prop (Polynomial__Monic R q)) h1)))) (Prod__mk (Polynomial R) (Polynomial R) 0 p))) (h2 => p))) (Polynomial__degree R q))",
+    "by": "dsimp",
+    "depth": 1
+   },
+   {
+    "unit": "enough",
+    "prop": "if (not (Leq (Polynomial__degree R q) (Polynomial__degree R p))) (Lt (Polynomial__degree R (Prod__snd (Polynomial R) (Polynomial R) (Prod__mk (Polynomial R) (Polynomial R) 0 p))) (Polynomial__degree R q))",
+    "by": "rw [dite_eq_left hq, ite_eq_right h]",
+    "depth": 1
+   },
+   {
+    "unit": "conclusion",
+    "prop": "if (not (Leq (Polynomial__degree R q) (Polynomial__degree R p))) (Lt (Polynomial__degree R (Prod__snd (Polynomial R) (Polynomial R) (Prod__mk (Polynomial R) (Polynomial R) 0 p))) (Polynomial__degree R q))",
+    "by": "exact lt_of_not_ge",
+    "depth": 1
+   },
+   {
+    "unit": "hypos",
+    "hypos": [
+     [
+      "hp",
+      "Proof (not (Neq p 0))"
+     ]
+    ],
+    "by": "intro hp",
+    "goal": "Lt (Polynomial__degree R (Polynomial__modByMonic R p q)) (Polynomial__degree R q)",
+    "depth": 2
+   },
+   {
+    "unit": "enough",
+    "prop": "Lt (Polynomial__degree R (dite (Polynomial R) (Polynomial__Monic R q) (h => Prod__snd (Polynomial R) (Polynomial R) (dite (Prod (Polynomial R) (Polynomial R)) (and (Leq (Polynomial__degree R q) (Polynomial__degree R p)) (Neq p 0)) (h1 => Prod__mk (Polynomial R) (Polynomial R) (plus (times (Polynomial__C__app (Polynomial__leadingCoeff R p)) (pow (Polynomial__X R) (minus (Polynomial__natDegree R p) (Polynomial__natDegree R q)))) (Prod__fst (Polynomial R) (Polynomial R) (Polynomial__divModByMonicAux R (minus p (times q (times (Polynomial__C__app (Polynomial__leadingCoeff R p)) (pow (Polynomial__X R) (minus (Polynomial__natDegree R p) (Polynomial__natDegree R q)))))) q (Eq__mpr_prop (Polynomial__Monic R q) (Polynomial__Monic R q) (Eq__refl Prop (Polynomial__Monic R q)) h)))) (Prod__snd (Polynomial R) (Polynomial R) (Polynomial__divModByMonicAux R (minus p (times q (times (Polynomial__C__app (Polynomial__leadingCoeff R p)) (pow (Polynomial__X R) (minus (Polynomial__natDegree R p) (Polynomial__natDegree R q)))))) q (Eq__mpr_prop (Polynomial__Monic R q) (Polynomial__Monic R q) (Eq__refl Prop (Polynomial__Monic R q)) h)))) (h2 => Prod__mk (Polynomial R) (Polynomial R) 0 p))) (h3 => p))) (Polynomial__degree R q)",
+    "by": "unfold modByMonic divModByMonicAux",
+    "depth": 2
+   },
+   {
+    "unit": "enough",
+    "prop": "Lt (Polynomial__degree R (dite (Polynomial R) (Polynomial__Monic R q) (h => Prod__snd (Polynomial R) (Polynomial R) (ite (Prod (Polynomial R) (Polynomial R)) (and (Leq (Polynomial__degree R q) (Polynomial__degree R p)) (not (Eqt (Polynomial R) p 0))) (Prod__mk (Polynomial R) (Polynomial R) (plus (times (Polynomial__C__app (Polynomial__leadingCoeff R p)) (pow (Polynomial__X R) (minus (Polynomial__natDegree R p) (Polynomial__natDegree R q)))) (Prod__fst (Polynomial R) (Polynomial R) (Polynomial__divModByMonicAux R (minus p (times q (times (Polynomial__C__app (Polynomial__leadingCoeff R p)) (pow (Polynomial__X R) (minus (Polynomial__natDegree R p) (Polynomial__natDegree R q)))))) q (Eq__mpr_prop (Polynomial__Monic R q) (Polynomial__Monic R q) (Eq__refl Prop (Polynomial__Monic R q)) h)))) (Prod__snd (Polynomial R) (Polynomial R) (Polynomial__divModByMonicAux R (minus p (times q (times (Polynomial__C__app (Polynomial__leadingCoeff R p)) (pow (Polynomial__X R) (minus (Polynomial__natDegree R p) (Polynomial__natDegree R q)))))) q (Eq__mpr_prop (Polynomial__Monic R q) (Polynomial__Monic R q) (Eq__refl Prop (Polynomial__Monic R q)) h)))) (Prod__mk (Polynomial R) (Polynomial R) 0 p))) (h1 => p))) (Polynomial__degree R q)",
+    "by": "dsimp",
+    "depth": 2
+   },
+   {
+    "unit": "enough",
+    "prop": "Lt (Polynomial__degree R (Prod__snd (Polynomial R) (Polynomial R) (Prod__mk (Polynomial R) (Polynomial R) 0 0))) (Polynomial__degree R q)",
+    "by": "rw [dite_eq_left hq, ite_eq_right h, Classical.not_not.1 hp]",
+    "depth": 2
+   },
+   {
+    "unit": "conclusion",
+    "prop": "Lt (Polynomial__degree R (Prod__snd (Polynomial R) (Polynomial R) (Prod__mk (Polynomial R) (Polynomial R) 0 0))) (Polynomial__degree R q)",
+    "by": "exact lt_of_le_of_ne bot_le (Ne.symm (mt degree_eq_bot.1 hq.ne_zero))",
+    "depth": 2
+   }
+  ]
+ },
+ {
   "name": "Polynomial__natDegree_modByMonic_lt",
   "lean": "Polynomial.natDegree_modByMonic_lt",
   "steps": [
@@ -713,6 +809,104 @@
     "by": "simp [X_dvd_iff, coeff_C]",
     "method": "simplification",
     "depth": 0
+   }
+  ]
+ },
+ {
+  "name": "Polynomial__modByMonic_eq_sub_mul_div",
+  "lean": "Polynomial.modByMonic_eq_sub_mul_div",
+  "steps": [
+   {
+    "unit": "conclusion",
+    "prop": "(Lt (Polynomial__degree R (minus p (times q (times (Polynomial__C__app (Polynomial__leadingCoeff R p)) (pow (Polynomial__X R) (minus (Polynomial__natDegree R p) (Polynomial__natDegree R q))))))) (Polynomial__degree R p))",
+    "by": "have _wf := div_wf_lemma h hq",
+    "depth": 0
+   },
+   {
+    "unit": "conclusion",
+    "prop": "(Eqt (Polynomial R) (Polynomial__modByMonic R (minus p (times q (times (Polynomial__C__app (Polynomial__leadingCoeff R p)) (pow (Polynomial__X R) (minus (Polynomial__natDegree R p) (Polynomial__natDegree R q)))))) q) (minus (minus p (times q (times (Polynomial__C__app (Polynomial__leadingCoeff R p)) (pow (Polynomial__X R) (minus (Polynomial__natDegree R p) (Polynomial__natDegree R q)))))) (times q (Polynomial__divByMonic R (minus p (times q (times (Polynomial__C__app (Polynomial__leadingCoeff R p)) (pow (Polynomial__X R) (minus (Polynomial__natDegree R p) (Polynomial__natDegree R q)))))) q))))",
+    "by": "have ih := modByMonic_eq_sub_mul_div",
+    "depth": 0
+   },
+   {
+    "unit": "enough",
+    "prop": "Eqt (Polynomial R) (dite (Polynomial R) (Polynomial__Monic R q) (h => Prod__snd (Polynomial R) (Polynomial R) (dite (Prod (Polynomial R) (Polynomial R)) (and (Leq (Polynomial__degree R q) (Polynomial__degree R p)) (Neq p 0)) (h1 => Prod__mk (Polynomial R) (Polynomial R) (plus (times (Polynomial__C__app (Polynomial__leadingCoeff R p)) (pow (Polynomial__X R) (minus (Polynomial__natDegree R p) (Polynomial__natDegree R q)))) (Prod__fst (Polynomial R) (Polynomial R) (Polynomial__divModByMonicAux R (minus p (times q (times (Polynomial__C__app (Polynomial__leadingCoeff R p)) (pow (Polynomial__X R) (minus (Polynomial__natDegree R p) (Polynomial__natDegree R q)))))) q (Eq__mpr_prop (Polynomial__Monic R q) (Polynomial__Monic R q) (Eq__refl Prop (Polynomial__Monic R q)) h)))) (Prod__snd (Polynomial R) (Polynomial R) (Polynomial__divModByMonicAux R (minus p (times q (times (Polynomial__C__app (Polynomial__leadingCoeff R p)) (pow (Polynomial__X R) (minus (Polynomial__natDegree R p) (Polynomial__natDegree R q)))))) q (Eq__mpr_prop (Polynomial__Monic R q) (Polynomial__Monic R q) (Eq__refl Prop (Polynomial__Monic R q)) h)))) (h2 => Prod__mk (Polynomial R) (Polynomial R) 0 p))) (h3 => p)) (minus p (times q (dite (Polynomial R) (Polynomial__Monic R q) (h4 => Prod__fst (Polynomial R) (Polynomial R) (dite (Prod (Polynomial R) (Polynomial R)) (and (Leq (Polynomial__degree R q) (Polynomial__degree R p)) (Neq p 0)) (h5 => Prod__mk (Polynomial R) (Polynomial R) (plus (times (Polynomial__C__app (Polynomial__leadingCoeff R p)) (pow (Polynomial__X R) (minus (Polynomial__natDegree R p) (Polynomial__natDegree R q)))) (Prod__fst (Polynomial R) (Polynomial R) (Polynomial__divModByMonicAux R (minus p (times q (times (Polynomial__C__app (Polynomial__leadingCoeff R p)) (pow (Polynomial__X R) (minus (Polynomial__natDegree R p) (Polynomial__natDegree R q)))))) q (Eq__mpr_prop (Polynomial__Monic R q) (Polynomial__Monic R q) (Eq__refl Prop (Polynomial__Monic R q)) h4)))) (Prod__snd (Polynomial R) (Polynomial R) (Polynomial__divModByMonicAux R (minus p (times q (times (Polynomial__C__app (Polynomial__leadingCoeff R p)) (pow (Polynomial__X R) (minus (Polynomial__natDegree R p) (Polynomial__natDegree R q)))))) q (Eq__mpr_prop (Polynomial__Monic R q) (Polynomial__Monic R q) (Eq__refl Prop (Polynomial__Monic R q)) h4)))) (h6 => Prod__mk (Polynomial R) (Polynomial R) 0 p))) (h7 => 0))))",
+    "by": "unfold modByMonic divByMonic divModByMonicAux",
+    "depth": 0
+   },
+   {
+    "unit": "enough",
+    "prop": "Eqt (Polynomial R) (Prod__snd (Polynomial R) (Polynomial R) (Prod__mk (Polynomial R) (Polynomial R) (plus (times (Polynomial__C__app (Polynomial__leadingCoeff R p)) (pow (Polynomial__X R) (minus (Polynomial__natDegree R p) (Polynomial__natDegree R q)))) (Prod__fst (Polynomial R) (Polynomial R) (Polynomial__divModByMonicAux R (minus p (times q (times (Polynomial__C__app (Polynomial__leadingCoeff R p)) (pow (Polynomial__X R) (minus (Polynomial__natDegree R p) (Polynomial__natDegree R q)))))) q (Eq__mpr_prop (Polynomial__Monic R q) (Polynomial__Monic R q) (Eq__refl Prop (Polynomial__Monic R q)) hq)))) (Prod__snd (Polynomial R) (Polynomial R) (Polynomial__divModByMonicAux R (minus p (times q (times (Polynomial__C__app (Polynomial__leadingCoeff R p)) (pow (Polynomial__X R) (minus (Polynomial__natDegree R p) (Polynomial__natDegree R q)))))) q (Eq__mpr_prop (Polynomial__Monic R q) (Polynomial__Monic R q) (Eq__refl Prop (Polynomial__Monic R q)) hq))))) (minus p (times q (dite (Polynomial R) (Polynomial__Monic R q) (h => Prod__fst (Polynomial R) (Polynomial R) (dite (Prod (Polynomial R) (Polynomial R)) (and (Leq (Polynomial__degree R q) (Polynomial__degree R p)) (Neq p 0)) (h1 => Prod__mk (Polynomial R) (Polynomial R) (plus (times (Polynomial__C__app (Polynomial__leadingCoeff R p)) (pow (Polynomial__X R) (minus (Polynomial__natDegree R p) (Polynomial__natDegree R q)))) (Prod__fst (Polynomial R) (Polynomial R) (Polynomial__divModByMonicAux R (minus p (times q (times (Polynomial__C__app (Polynomial__leadingCoeff R p)) (pow (Polynomial__X R) (minus (Polynomial__natDegree R p) (Polynomial__natDegree R q)))))) q (Eq__mpr_prop (Polynomial__Monic R q) (Polynomial__Monic R q) (Eq__refl Prop (Polynomial__Monic R q)) h)))) (Prod__snd (Polynomial R) (Polynomial R) (Polynomial__divModByMonicAux R (minus p (times q (times (Polynomial__C__app (Polynomial__leadingCoeff R p)) (pow (Polynomial__X R) (minus (Polynomial__natDegree R p) (Polynomial__natDegree R q)))))) q (Eq__mpr_prop (Polynomial__Monic R q) (Polynomial__Monic R q) (Eq__refl Prop (Polynomial__Monic R q)) h)))) (h2 => Prod__mk (Polynomial R) (Polynomial R) 0 p))) (h3 => 0))))",
+    "by": "rw [dite_eq_left hq, dite_eq_left h]",
+    "depth": 0
+   },
+   {
+    "unit": "conclusion",
+    "prop": "(Eqt (Polynomial R) (Prod__snd (Polynomial R) (Polynomial R) (Polynomial__divModByMonicAux R (minus p (times q (times (Polynomial__C__app (Polynomial__leadingCoeff R p)) (pow (Polynomial__X R) (minus (Polynomial__natDegree R p) (Polynomial__natDegree R q)))))) q hq)) (minus (minus p (times q (times (Polynomial__C__app (Polynomial__leadingCoeff R p)) (pow (Polynomial__X R) (minus (Polynomial__natDegree R p) (Polynomial__natDegree R q)))))) (times q (Polynomial__divByMonic R (minus p (times q (times (Polynomial__C__app (Polynomial__leadingCoeff R p)) (pow (Polynomial__X R) (minus (Polynomial__natDegree R p) (Polynomial__natDegree R q)))))) q))))",
+    "by": "rw [modByMonic, dite_eq_left hq] at ih",
+    "method": "rewriting",
+    "depth": 0
+   },
+   {
+    "unit": "enough",
+    "prop": "Eqt (Polynomial R) (minus (minus p (times q (times (Polynomial__C__app (Polynomial__leadingCoeff R p)) (pow (Polynomial__X R) (minus (Polynomial__natDegree R p) (Polynomial__natDegree R q)))))) (times q (Polynomial__divByMonic R (minus p (times q (times (Polynomial__C__app (Polynomial__leadingCoeff R p)) (pow (Polynomial__X R) (minus (Polynomial__natDegree R p) (Polynomial__natDegree R q)))))) q))) (minus p (times q (dite (Polynomial R) (Polynomial__Monic R q) (h => Prod__fst (Polynomial R) (Polynomial R) (dite (Prod (Polynomial R) (Polynomial R)) (and (Leq (Polynomial__degree R q) (Polynomial__degree R p)) (Neq p 0)) (h1 => Prod__mk (Polynomial R) (Polynomial R) (plus (times (Polynomial__C__app (Polynomial__leadingCoeff R p)) (pow (Polynomial__X R) (minus (Polynomial__natDegree R p) (Polynomial__natDegree R q)))) (Prod__fst (Polynomial R) (Polynomial R) (Polynomial__divModByMonicAux R (minus p (times q (times (Polynomial__C__app (Polynomial__leadingCoeff R p)) (pow (Polynomial__X R) (minus (Polynomial__natDegree R p) (Polynomial__natDegree R q)))))) q (Eq__mpr_prop (Polynomial__Monic R q) (Polynomial__Monic R q) (Eq__refl Prop (Polynomial__Monic R q)) h)))) (Prod__snd (Polynomial R) (Polynomial R) (Polynomial__divModByMonicAux R (minus p (times q (times (Polynomial__C__app (Polynomial__leadingCoeff R p)) (pow (Polynomial__X R) (minus (Polynomial__natDegree R p) (Polynomial__natDegree R q)))))) q (Eq__mpr_prop (Polynomial__Monic R q) (Polynomial__Monic R q) (Eq__refl Prop (Polynomial__Monic R q)) h)))) (h2 => Prod__mk (Polynomial R) (Polynomial R) 0 p))) (h3 => 0))))",
+    "by": "refine ih.trans ?_",
+    "depth": 0
+   },
+   {
+    "unit": "conclusion",
+    "prop": "Eqt (Polynomial R) (minus (minus p (times q (times (Polynomial__C__app (Polynomial__leadingCoeff R p)) (pow (Polynomial__X R) (minus (Polynomial__natDegree R p) (Polynomial__natDegree R q)))))) (times q (Polynomial__divByMonic R (minus p (times q (times (Polynomial__C__app (Polynomial__leadingCoeff R p)) (pow (Polynomial__X R) (minus (Polynomial__natDegree R p) (Polynomial__natDegree R q)))))) q))) (minus p (times q (dite (Polynomial R) (Polynomial__Monic R q) (h => Prod__fst (Polynomial R) (Polynomial R) (dite (Prod (Polynomial R) (Polynomial R)) (and (Leq (Polynomial__degree R q) (Polynomial__degree R p)) (Neq p 0)) (h1 => Prod__mk (Polynomial R) (Polynomial R) (plus (times (Polynomial__C__app (Polynomial__leadingCoeff R p)) (pow (Polynomial__X R) (minus (Polynomial__natDegree R p) (Polynomial__natDegree R q)))) (Prod__fst (Polynomial R) (Polynomial R) (Polynomial__divModByMonicAux R (minus p (times q (times (Polynomial__C__app (Polynomial__leadingCoeff R p)) (pow (Polynomial__X R) (minus (Polynomial__natDegree R p) (Polynomial__natDegree R q)))))) q (Eq__mpr_prop (Polynomial__Monic R q) (Polynomial__Monic R q) (Eq__refl Prop (Polynomial__Monic R q)) h)))) (Prod__snd (Polynomial R) (Polynomial R) (Polynomial__divModByMonicAux R (minus p (times q (times (Polynomial__C__app (Polynomial__leadingCoeff R p)) (pow (Polynomial__X R) (minus (Polynomial__natDegree R p) (Polynomial__natDegree R q)))))) q (Eq__mpr_prop (Polynomial__Monic R q) (Polynomial__Monic R q) (Eq__refl Prop (Polynomial__Monic R q)) h)))) (h2 => Prod__mk (Polynomial R) (Polynomial R) 0 p))) (h3 => 0))))",
+    "by": "rw [divByMonic, dite_eq_left hq, dite_eq_left hq, dite_eq_left h, mul_add,",
+    "method": "rewriting",
+    "depth": 0
+   },
+   {
+    "unit": "hypos",
+    "hypos": [
+     [
+      "h",
+      "Proof (not (and (Leq (Polynomial__degree R q) (Polynomial__degree R p)) (Neq p 0)))"
+     ]
+    ],
+    "by": "",
+    "depth": 1
+   },
+   {
+    "unit": "enough",
+    "prop": "Eqt (Polynomial R) (dite (Polynomial R) (Polynomial__Monic R q) (h => Prod__snd (Polynomial R) (Polynomial R) (dite (Prod (Polynomial R) (Polynomial R)) (and (Leq (Polynomial__degree R q) (Polynomial__degree R p)) (Neq p 0)) (h1 => Prod__mk (Polynomial R) (Polynomial R) (plus (times (Polynomial__C__app (Polynomial__leadingCoeff R p)) (pow (Polynomial__X R) (minus (Polynomial__natDegree R p) (Polynomial__natDegree R q)))) (Prod__fst (Polynomial R) (Polynomial R) (Polynomial__divModByMonicAux R (minus p (times q (times (Polynomial__C__app (Polynomial__leadingCoeff R p)) (pow (Polynomial__X R) (minus (Polynomial__natDegree R p) (Polynomial__natDegree R q)))))) q (Eq__mpr_prop (Polynomial__Monic R q) (Polynomial__Monic R q) (Eq__refl Prop (Polynomial__Monic R q)) h)))) (Prod__snd (Polynomial R) (Polynomial R) (Polynomial__divModByMonicAux R (minus p (times q (times (Polynomial__C__app (Polynomial__leadingCoeff R p)) (pow (Polynomial__X R) (minus (Polynomial__natDegree R p) (Polynomial__natDegree R q)))))) q (Eq__mpr_prop (Polynomial__Monic R q) (Polynomial__Monic R q) (Eq__refl Prop (Polynomial__Monic R q)) h)))) (h2 => Prod__mk (Polynomial R) (Polynomial R) 0 p))) (h3 => p)) (minus p (times q (dite (Polynomial R) (Polynomial__Monic R q) (h4 => Prod__fst (Polynomial R) (Polynomial R) (dite (Prod (Polynomial R) (Polynomial R)) (and (Leq (Polynomial__degree R q) (Polynomial__degree R p)) (Neq p 0)) (h5 => Prod__mk (Polynomial R) (Polynomial R) (plus (times (Polynomial__C__app (Polynomial__leadingCoeff R p)) (pow (Polynomial__X R) (minus (Polynomial__natDegree R p) (Polynomial__natDegree R q)))) (Prod__fst (Polynomial R) (Polynomial R) (Polynomial__divModByMonicAux R (minus p (times q (times (Polynomial__C__app (Polynomial__leadingCoeff R p)) (pow (Polynomial__X R) (minus (Polynomial__natDegree R p) (Polynomial__natDegree R q)))))) q (Eq__mpr_prop (Polynomial__Monic R q) (Polynomial__Monic R q) (Eq__refl Prop (Polynomial__Monic R q)) h4)))) (Prod__snd (Polynomial R) (Polynomial R) (Polynomial__divModByMonicAux R (minus p (times q (times (Polynomial__C__app (Polynomial__leadingCoeff R p)) (pow (Polynomial__X R) (minus (Polynomial__natDegree R p) (Polynomial__natDegree R q)))))) q (Eq__mpr_prop (Polynomial__Monic R q) (Polynomial__Monic R q) (Eq__refl Prop (Polynomial__Monic R q)) h4)))) (h6 => Prod__mk (Polynomial R) (Polynomial R) 0 p))) (h7 => 0))))",
+    "by": "unfold modByMonic divByMonic divModByMonicAux",
+    "depth": 1
+   },
+   {
+    "unit": "enough",
+    "prop": "Eqt (Polynomial R) (dite (Polynomial R) (Polynomial__Monic R q) (h => Prod__snd (Polynomial R) (Polynomial R) (ite (Prod (Polynomial R) (Polynomial R)) (and (Leq (Polynomial__degree R q) (Polynomial__degree R p)) (not (Eqt (Polynomial R) p 0))) (Prod__mk (Polynomial R) (Polynomial R) (plus (times (Polynomial__C__app (Polynomial__leadingCoeff R p)) (pow (Polynomial__X R) (minus (Polynomial__natDegree R p) (Polynomial__natDegree R q)))) (Prod__fst (Polynomial R) (Polynomial R) (Polynomial__divModByMonicAux R (minus p (times q (times (Polynomial__C__app (Polynomial__leadingCoeff R p)) (pow (Polynomial__X R) (minus (Polynomial__natDegree R p) (Polynomial__natDegree R q)))))) q (Eq__mpr_prop (Polynomial__Monic R q) (Polynomial__Monic R q) (Eq__refl Prop (Polynomial__Monic R q)) h)))) (Prod__snd (Polynomial R) (Polynomial R) (Polynomial__divModByMonicAux R (minus p (times q (times (Polynomial__C__app (Polynomial__leadingCoeff R p)) (pow (Polynomial__X R) (minus (Polynomial__natDegree R p) (Polynomial__natDegree R q)))))) q (Eq__mpr_prop (Polynomial__Monic R q) (Polynomial__Monic R q) (Eq__refl Prop (Polynomial__Monic R q)) h)))) (Prod__mk (Polynomial R) (Polynomial R) 0 p))) (h1 => p)) (minus p (times q (dite (Polynomial R) (Polynomial__Monic R q) (h2 => Prod__fst (Polynomial R) (Polynomial R) (ite (Prod (Polynomial R) (Polynomial R)) (and (Leq (Polynomial__degree R q) (Polynomial__degree R p)) (not (Eqt (Polynomial R) p 0))) (Prod__mk (Polynomial R) (Polynomial R) (plus (times (Polynomial__C__app (Polynomial__leadingCoeff R p)) (pow (Polynomial__X R) (minus (Polynomial__natDegree R p) (Polynomial__natDegree R q)))) (Prod__fst (Polynomial R) (Polynomial R) (Polynomial__divModByMonicAux R (minus p (times q (times (Polynomial__C__app (Polynomial__leadingCoeff R p)) (pow (Polynomial__X R) (minus (Polynomial__natDegree R p) (Polynomial__natDegree R q)))))) q (Eq__mpr_prop (Polynomial__Monic R q) (Polynomial__Monic R q) (Eq__refl Prop (Polynomial__Monic R q)) h2)))) (Prod__snd (Polynomial R) (Polynomial R) (Polynomial__divModByMonicAux R (minus p (times q (times (Polynomial__C__app (Polynomial__leadingCoeff R p)) (pow (Polynomial__X R) (minus (Polynomial__natDegree R p) (Polynomial__natDegree R q)))))) q (Eq__mpr_prop (Polynomial__Monic R q) (Polynomial__Monic R q) (Eq__refl Prop (Polynomial__Monic R q)) h2)))) (Prod__mk (Polynomial R) (Polynomial R) 0 p))) (h3 => 0))))",
+    "by": "dsimp",
+    "depth": 1
+   },
+   {
+    "unit": "conclusion",
+    "prop": "Eqt (Polynomial R) (dite (Polynomial R) (Polynomial__Monic R q) (h => Prod__snd (Polynomial R) (Polynomial R) (ite (Prod (Polynomial R) (Polynomial R)) (and (Leq (Polynomial__degree R q) (Polynomial__degree R p)) (not (Eqt (Polynomial R) p 0))) (Prod__mk (Polynomial R) (Polynomial R) (plus (times (Polynomial__C__app (Polynomial__leadingCoeff R p)) (pow (Polynomial__X R) (minus (Polynomial__natDegree R p) (Polynomial__natDegree R q)))) (Prod__fst (Polynomial R) (Polynomial R) (Polynomial__divModByMonicAux R (minus p (times q (times (Polynomial__C__app (Polynomial__leadingCoeff R p)) (pow (Polynomial__X R) (minus (Polynomial__natDegree R p) (Polynomial__natDegree R q)))))) q (Eq__mpr_prop (Polynomial__Monic R q) (Polynomial__Monic R q) (Eq__refl Prop (Polynomial__Monic R q)) h)))) (Prod__snd (Polynomial R) (Polynomial R) (Polynomial__divModByMonicAux R (minus p (times q (times (Polynomial__C__app (Polynomial__leadingCoeff R p)) (pow (Polynomial__X R) (minus (Polynomial__natDegree R p) (Polynomial__natDegree R q)))))) q (Eq__mpr_prop (Polynomial__Monic R q) (Polynomial__Monic R q) (Eq__refl Prop (Polynomial__Monic R q)) h)))) (Prod__mk (Polynomial R) (Polynomial R) 0 p))) (h1 => p)) (minus p (times q (dite (Polynomial R) (Polynomial__Monic R q) (h2 => Prod__fst (Polynomial R) (Polynomial R) (ite (Prod (Polynomial R) (Polynomial R)) (and (Leq (Polynomial__degree R q) (Polynomial__degree R p)) (not (Eqt (Polynomial R) p 0))) (Prod__mk (Polynomial R) (Polynomial R) (plus (times (Polynomial__C__app (Polynomial__leadingCoeff R p)) (pow (Polynomial__X R) (minus (Polynomial__natDegree R p) (Polynomial__natDegree R q)))) (Prod__fst (Polynomial R) (Polynomial R) (Polynomial__divModByMonicAux R (minus p (times q (times (Polynomial__C__app (Polynomial__leadingCoeff R p)) (pow (Polynomial__X R) (minus (Polynomial__natDegree R p) (Polynomial__natDegree R q)))))) q (Eq__mpr_prop (Polynomial__Monic R q) (Polynomial__Monic R q) (Eq__refl Prop (Polynomial__Monic R q)) h2)))) (Prod__snd (Polynomial R) (Polynomial R) (Polynomial__divModByMonicAux R (minus p (times q (times (Polynomial__C__app (Polynomial__leadingCoeff R p)) (pow (Polynomial__X R) (minus (Polynomial__natDegree R p) (Polynomial__natDegree R q)))))) q (Eq__mpr_prop (Polynomial__Monic R q) (Polynomial__Monic R q) (Eq__refl Prop (Polynomial__Monic R q)) h2)))) (Prod__mk (Polynomial R) (Polynomial R) 0 p))) (h3 => 0))))",
+    "by": "rw [dite_eq_left hq, ite_eq_right h, dite_eq_left hq, ite_eq_right h, mul_zero, sub_zero]",
+    "method": "rewriting",
+    "depth": 1
+   },
+   {
+    "unit": "hypos",
+    "hypos": [
+     [
+      "hq",
+      "Proof (not (Polynomial__Monic R q))"
+     ]
+    ],
+    "by": "",
+    "depth": 1
+   },
+   {
+    "unit": "conclusion",
+    "prop": "Eqt (Polynomial R) (Polynomial__modByMonic R p q) (minus p (times q (Polynomial__divByMonic R p q)))",
+    "by": "rw [modByMonic_eq_of_not_monic _ hq, divByMonic_eq_of_not_monic _ hq, mul_zero, sub_zero]",
+    "method": "rewriting",
+    "depth": 1
    }
   ]
  },

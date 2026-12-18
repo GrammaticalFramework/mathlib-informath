@@ -5,6 +5,6 @@ def Pi__le_def : (I : Set) -> ({|pi|} : (Elem I -> Set)) -> (_ : Proof ((i3 : El
   I => {|pi|} => x => x1 => y => Iff__rfl (Leq x1 y).
 
 (; //LEAN:le_Prop_eq ;)
-def le_Prop_eq : Proof (Eqt (Prop -> (Prop -> Prop)) (x3 => x4 => Leq x3 x4) (x5 => x6 => if x5 x6)) :=
-  rfl (Prop -> (Prop -> Prop)) (x3 => x4 => Leq x3 x4).
+def le_Prop_eq : Proof (Eqt (Prop -> (Prop -> Prop)) (x2 => x3 => Leq x2 x3) (x4 => x5 => if x4 x5)) :=
+  rfl (Prop -> (Prop -> Prop)) (x2 => x3 => Leq x2 x3).
 

@@ -346,16 +346,13 @@
 #HIDE IsUnit__prod_iff 1 2 3 4
 #HIDE IsUnit__prod_univ_iff 1 2 3
 #HIDE List__Nodup 1
-#HIDE List__brecOn 1 2
 #HIDE List__count 1
 #HIDE List__length 1
 #HIDE List__map 1 2
 #HIDE List__prod 1
 #HIDE List__prod_toFinset 1 2 4
-#HIDE List__prod_toFinset___f 1 2
 #HIDE List__sum 1
 #HIDE List__sum_toFinset 1 2 4
-#HIDE List__sum_toFinset___f 1 2
 #HIDE List__sum_toFinset_count_eq_length 1
 #HIDE List__toFinset 1
 #HIDE Membership__mem 1 2

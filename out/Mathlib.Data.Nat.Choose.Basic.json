@@ -7,7 +7,7 @@
 {"lean": "Nat.choose_succ_left", "dk": "Nat__choose_succ_left", "kind": "theorem", "doc": "", "statement": "∀ (n k : ℕ), 0 < k → (n + 1).choose k = n.choose (k - 1) + n.choose k", "line": 70, "nameLine": 70, "endLine": 73, "definiens": false},
 {"lean": "Nat.choose_succ_right", "dk": "Nat__choose_succ_right", "kind": "theorem", "doc": "", "statement": "∀ (n k : ℕ), 0 < n → n.choose (k + 1) = (n - 1).choose k + (n - 1).choose (k + 1)", "line": 75, "nameLine": 75, "endLine": 78, "definiens": false},
 {"lean": "Nat.choose_eq_choose_pred_add", "dk": "Nat__choose_eq_choose_pred_add", "kind": "theorem", "doc": "", "statement": "∀ {n k : ℕ}, 0 < n → 0 < k → n.choose k = (n - 1).choose (k - 1) + (n - 1).choose k", "line": 80, "nameLine": 80, "endLine": 83, "definiens": false},
-{"lean": "Nat.choose_eq_zero_of_lt", "dk": "Nat__choose_eq_zero_of_lt", "kind": "theorem", "doc": "", "statement": "∀ {n k : ℕ}, n < k → n.choose k = 0", "line": 85, "nameLine": 86, "endLine": 92, "definiens": true},
+{"lean": "Nat.choose_eq_zero_of_lt", "dk": "Nat__choose_eq_zero_of_lt", "kind": "theorem", "doc": "", "statement": "∀ {n k : ℕ}, n < k → n.choose k = 0", "line": 85, "nameLine": 86, "endLine": 92, "definiens": false},
 {"lean": "Nat.choose_self", "dk": "Nat__choose_self", "kind": "theorem", "doc": "", "statement": "∀ (n : ℕ), n.choose n = 1", "line": 94, "nameLine": 95, "endLine": 96, "definiens": false},
 {"lean": "Nat.choose_succ_self", "dk": "Nat__choose_succ_self", "kind": "theorem", "doc": "", "statement": "∀ (n : ℕ), n.choose n.succ = 0", "line": 98, "nameLine": 99, "endLine": 100, "definiens": true},
 {"lean": "Nat.choose_one_right", "dk": "Nat__choose_one_right", "kind": "theorem", "doc": "", "statement": "∀ (n : ℕ), n.choose 1 = n", "line": 102, "nameLine": 103, "endLine": 103, "definiens": false},
@@ -58,5 +58,5 @@
 {"lean": "Nat.multichoose_one", "dk": "Nat__multichoose_one", "kind": "theorem", "doc": "", "statement": "∀ (k : ℕ), Nat.multichoose 1 k = 1", "line": 397, "nameLine": 398, "endLine": 401, "definiens": false},
 {"lean": "Nat.multichoose_two", "dk": "Nat__multichoose_two", "kind": "theorem", "doc": "", "statement": "∀ (k : ℕ), Nat.multichoose 2 k = k + 1", "line": 403, "nameLine": 404, "endLine": 407, "definiens": false},
 {"lean": "Nat.multichoose_one_right", "dk": "Nat__multichoose_one_right", "kind": "theorem", "doc": "", "statement": "∀ (n : ℕ), n.multichoose 1 = n", "line": 409, "nameLine": 410, "endLine": 413, "definiens": false},
-{"lean": "Nat.multichoose_eq", "dk": "Nat__multichoose_eq", "kind": "theorem", "doc": "", "statement": "∀ (n k : ℕ), n.multichoose k = (n + k - 1).choose k", "line": 415, "nameLine": 415, "endLine": 423, "definiens": true}
+{"lean": "Nat.multichoose_eq", "dk": "Nat__multichoose_eq", "kind": "theorem", "doc": "", "statement": "∀ (n k : ℕ), n.multichoose k = (n + k - 1).choose k", "line": 415, "nameLine": 415, "endLine": 423, "definiens": false}
 ]

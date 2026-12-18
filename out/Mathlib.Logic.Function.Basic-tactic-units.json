@@ -377,6 +377,46 @@
   ]
  },
  {
+  "name": "Function__cantor_injective",
+  "lean": "Function.cantor_injective",
+  "steps": [
+   {
+    "unit": "hypos",
+    "hypos": [
+     [
+      "h",
+      "Proof (Function__Injective (powerset X) X f)"
+     ]
+    ],
+    "by": "intro h",
+    "goal": "false",
+    "depth": 1
+   },
+   {
+    "unit": "cases",
+    "by": "match h with",
+    "depth": 1
+   },
+   {
+    "unit": "hypos",
+    "hypos": [
+     [
+      "i",
+      "Proof (Function__Injective (powerset X) X f)"
+     ]
+    ],
+    "by": "",
+    "depth": 2
+   },
+   {
+    "unit": "conclusion",
+    "prop": "false",
+    "by": "exact cantor_surjective (fun a ↦ {b | ∀ U, a = f U → b ∈ U}) <|",
+    "depth": 2
+   }
+  ]
+ },
+ {
   "name": "Function__not_surjective_Type",
   "lean": "Function.not_surjective_Type",
   "steps": [
@@ -404,8 +444,7 @@
     "depth": 2
    },
    {
-    "unit": "conclusion",
-    "prop": "false",
+    "unit": "cases",
     "by": "cases hf (Set T) with | intro U hU =>",
     "depth": 2
    },
@@ -537,23 +576,83 @@
   "lean": "Function.Injective.isPartialInv",
   "steps": [
    {
+    "unit": "hypos",
+    "hypos": [
+     [
+      "x",
+      "Elem X"
+     ],
+     [
+      "y",
+      "Elem Y"
+     ]
+    ],
+    "by": "intro x y",
+    "depth": 1
+   },
+   {
+    "unit": "cases",
+    "by": "match x, y with",
+    "depth": 1
+   },
+   {
+    "unit": "hypos",
+    "hypos": [
+     [
+      "a",
+      "Elem X"
+     ],
+     [
+      "b",
+      "Elem Y"
+     ]
+    ],
+    "by": "",
+    "depth": 2
+   },
+   {
+    "unit": "conclusion",
+    "prop": "iff (Eqt (Option X) (Function__partialInv X Y f b) (Option__some X a)) (Eqt Y (f a) b)",
+    "by": "exact ⟨fun h =>",
+    "depth": 2
+   },
+   {
+    "unit": "hypos",
+    "hypos": [
+     [
+      "h",
+      "Proof (Eqt (Option X) (Function__partialInv X Y f b) (Option__some X a))"
+     ],
+     [
+      "hpi",
+      "Proof (Eqt (Option X) (Function__partialInv X Y f b) (dite (Option X) (exists X (a => Eqt Y (f a) b)) (h => Option__some X (Classical__choose X (x1 => Eqt Y (f x1) b) h)) (h1 => Option__none X)))"
+     ],
+     [
+      "h'",
+      "Proof (exists X (a1 => Eqt Y (f a1) b))"
+     ]
+    ],
+    "by": "",
+    "depth": 3
+   },
+   {
     "unit": "conclusion",
     "prop": "(Eqt (Option X) (Option__some X (Classical__choose X (x2 => Eqt Y (f x2) b) h')) (Option__some X a))",
     "by": "rw [hpi, dite_eq_left h'] at h",
     "method": "rewriting",
-    "depth": 0
+    "depth": 2
    },
    {
     "unit": "enough",
     "prop": "Eqt Y (f (Classical__choose X (x2 => Eqt Y (f x2) b) h')) b",
     "by": "subst h",
-    "depth": 0
+    "depth": 2
    },
    {
     "unit": "conclusion",
     "prop": "Eqt Y (f (Classical__choose X (x2 => Eqt Y (f x2) b) h')) b",
     "by": "apply Classical.choose_spec h'",
-    "depth": 0
+    "depth": 1
    },
    {
     "unit": "hypos",
@@ -564,21 +663,21 @@
      ]
     ],
     "by": "",
-    "depth": 1
+    "depth": 3
    },
    {
     "unit": "conclusion",
     "prop": "(Eqt (Option X) (Option__none X) (Option__some X a))",
     "by": "rw [hpi, dite_eq_right h'] at h",
     "method": "rewriting",
-    "depth": 1
+    "depth": 3
    },
    {
     "unit": "conclusion",
     "prop": "Eqt Y (f a) b",
     "by": "contradiction",
     "method": "routine",
-    "depth": 1
+    "depth": 3
    }
   ]
  },
@@ -702,13 +801,13 @@
   "steps": [
    {
     "unit": "enough",
-    "prop": "iff (and (p a b) (forall X (b => if (Neq b a) (p b (Function__update__app1 f a b b))))) (and (p a b) (forall X (x3 => if (Neq x3 a) (p x3 (f x3)))))",
+    "prop": "iff (and (p a b) (forall X (b => if (Neq b a) (p b (Function__update__app1 f a b b))))) (and (p a b) (forall X (x2 => if (Neq x2 a) (p x2 (f x2)))))",
     "by": "rw [← and_forall_ne a, update_self]",
     "depth": 0
    },
    {
     "unit": "conclusion",
-    "prop": "iff (and (p a b) (forall X (b => if (Neq b a) (p b (Function__update__app1 f a b b))))) (and (p a b) (forall X (x3 => if (Neq x3 a) (p x3 (f x3)))))",
+    "prop": "iff (and (p a b) (forall X (b => if (Neq b a) (p b (Function__update__app1 f a b b))))) (and (p a b) (forall X (x2 => if (Neq x2 a) (p x2 (f x2)))))",
     "by": "simp +contextual",
     "method": "simplification",
     "depth": 0
@@ -721,13 +820,13 @@
   "steps": [
    {
     "unit": "enough",
-    "prop": "iff (not (and (not (p a b)) (forall X (x3 => if (Neq x3 a) (not (p x3 (f x3))))))) (or (p a b) (exists X (x4 => and (Neq x4 a) (p x4 (f x4)))))",
+    "prop": "iff (not (and (not (p a b)) (forall X (x2 => if (Neq x2 a) (not (p x2 (f x2))))))) (or (p a b) (exists X (x3 => and (Neq x3 a) (p x3 (f x3)))))",
     "by": "rw [← not_forall_not, forall_update_iff f fun a b ↦ ¬p a b]",
     "depth": 0
    },
    {
     "unit": "conclusion",
-    "prop": "iff (not (and (not (p a b)) (forall X (x3 => if (Neq x3 a) (not (p x3 (f x3))))))) (or (p a b) (exists X (x4 => and (Neq x4 a) (p x4 (f x4)))))",
+    "prop": "iff (not (and (not (p a b)) (forall X (x2 => if (Neq x2 a) (not (p x2 (f x2))))))) (or (p a b) (exists X (x3 => and (Neq x3 a) (p x3 (f x3)))))",
     "by": "simp [-not_and, not_and_or]",
     "method": "simplification",
     "depth": 0
@@ -766,7 +865,7 @@
   "steps": [
    {
     "unit": "conclusion",
-    "prop": "Eqt ((i9 : Elem J) -> Elem (alpha i9)) (recursor (Function__update I (i10 => alpha (ctor i10)) f i x)) (Function__update J alpha (recursor f) (ctor i) x)",
+    "prop": "Eqt ((i8 : Elem J) -> Elem (alpha i8)) (recursor (Function__update I (i9 => alpha (ctor i9)) f i x)) (Function__update J alpha (recursor f) (ctor i) x)",
     "by": "grind",
     "method": "routine",
     "depth": 0
@@ -864,7 +963,7 @@
   "steps": [
    {
     "unit": "conclusion",
-    "prop": "Eqt X x' x'",
+    "prop": "Eqt X x' x''",
     "by": "grind [update_eq_update_iff]",
     "method": "routine",
     "depth": 0
@@ -1193,7 +1292,7 @@
      ],
      [
       "hf",
-      "Proof (Eqt Y (f x') (f x'))"
+      "Proof (Eqt Y (f x') (f x''))"
      ]
     ],
     "by": "",
@@ -1201,7 +1300,7 @@
    },
    {
     "unit": "conclusion",
-    "prop": "Eqt Z (g x') (g x')",
+    "prop": "Eqt Z (g x') (g x'')",
     "by": "rw [Classical.choose_spec h, comp_apply, comp_apply, hf]",
     "method": "rewriting",
     "depth": 1
@@ -1483,7 +1582,7 @@
    },
    {
     "unit": "enough",
-    "prop": "Eqt Y (Function__curry X X' Y (Function__update (Prod X X') (x1 => Y) f aa' b) a a') (Function__update__app2 (Function__curry X X' Y f) (Prod__fst X X' aa') (Function__update X' (x5 => Y) (Function__curry X X' Y f (Prod__fst X X' aa')) (Prod__snd X X' aa') b) a a')",
+    "prop": "Eqt Y (Function__curry X X' Y (Function__update (Prod X X') (x1 => Y) f aa' b) a a') (Function__update__app2 (Function__curry X X' Y f) (Prod__fst X X' aa') (Function__update X' (x4 => Y) (Function__curry X X' Y f (Prod__fst X X' aa')) (Prod__snd X X' aa') b) a a')",
     "by": "ext a a'",
     "depth": 0
    },
@@ -1504,7 +1603,7 @@
    },
    {
     "unit": "enough",
-    "prop": "Eqt Y (Function__curry X X' Y (Function__update (Prod X X') (x1 => Y) f (Prod__mk X X' a2 a2') b) a a') (Function__update__app2 (Function__curry X X' Y f) (Prod__fst X X' (Prod__mk X X' a2 a2')) (Function__update X' (x5 => Y) (Function__curry X X' Y f (Prod__fst X X' (Prod__mk X X' a2 a2'))) (Prod__snd X X' (Prod__mk X X' a2 a2')) b) a a')",
+    "prop": "Eqt Y (Function__curry X X' Y (Function__update (Prod X X') (x1 => Y) f (Prod__mk X X' a2 a2') b) a a') (Function__update__app2 (Function__curry X X' Y f) (Prod__fst X X' (Prod__mk X X' a2 a2')) (Function__update X' (x4 => Y) (Function__curry X X' Y f (Prod__fst X X' (Prod__mk X X' a2 a2'))) (Prod__snd X X' (Prod__mk X X' a2 a2')) b) a a')",
     "by": "let ⟨a₂, a₂'⟩ := aa'",
     "depth": 1
    }
@@ -1516,13 +1615,13 @@
   "steps": [
    {
     "unit": "enough",
-    "prop": "Eqt (Elem X -> (Elem X' -> Elem Y)) (Function__curry X X' Y (Function__uncurry X X' Y (Function__update X (x6 => Elem X' -> Elem Y) f a (Function__update X' (x8 => Y) (f a) a' b)))) (Function__curry X X' Y (Function__update (Prod X X') (x9 => Y) (Function__uncurry X X' Y f) (Prod__mk X X' a a') b))",
+    "prop": "Eqt (Elem X -> (Elem X' -> Elem Y)) (Function__curry X X' Y (Function__uncurry X X' Y (Function__update X (x4 => Elem X' -> Elem Y) f a (Function__update X' (x6 => Y) (f a) a' b)))) (Function__curry X X' Y (Function__update (Prod X X') (x7 => Y) (Function__uncurry X X' Y f) (Prod__mk X X' a a') b))",
     "by": "apply curry_injective",
     "depth": 0
    },
    {
     "unit": "conclusion",
-    "prop": "Eqt (Elem X -> (Elem X' -> Elem Y)) (Function__curry X X' Y (Function__uncurry X X' Y (Function__update X (x6 => Elem X' -> Elem Y) f a (Function__update X' (x8 => Y) (f a) a' b)))) (Function__curry X X' Y (Function__update (Prod X X') (x9 => Y) (Function__uncurry X X' Y f) (Prod__mk X X' a a') b))",
+    "prop": "Eqt (Elem X -> (Elem X' -> Elem Y)) (Function__curry X X' Y (Function__uncurry X X' Y (Function__update X (x4 => Elem X' -> Elem Y) f a (Function__update X' (x6 => Y) (f a) a' b)))) (Function__curry X X' Y (Function__update (Prod X X') (x7 => Y) (Function__uncurry X X' Y f) (Prod__mk X X' a a') b))",
     "by": "simp [curry_update]",
     "method": "simplification",
     "depth": 0
@@ -1626,7 +1725,7 @@
    },
    {
     "unit": "enough",
-    "prop": "and (Eqt Y (Exists__choose Y (x3 => and (r a' x3) (forall Y (y => if (r a' y) (Eqt Y y x3)))) (forallE X (a1 => ExistsUnique Y (b1 => r a1 b1)) h a')) b') (r a' (Exists__choose Y (x4 => and (r a' x4) (forall Y (y1 => if (r a' y1) (Eqt Y y1 x4)))) (forallE X (a2 => ExistsUnique Y (b2 => r a2 b2)) h a')))",
+    "prop": "and (Eqt Y (Exists__choose Y (x2 => and (r a' x2) (forall Y (y => if (r a' y) (Eqt Y y x2)))) (forallE X (a1 => ExistsUnique Y (b1 => r a1 b1)) h a')) b') (r a' (Exists__choose Y (x3 => and (r a' x3) (forall Y (y1 => if (r a' y1) (Eqt Y y1 x3)))) (forallE X (a2 => ExistsUnique Y (b2 => r a2 b2)) h a')))",
     "by": "refine ⟨fun a ↦ (h a).choose, fun hr ↦ ?_, fun h' ↦ h' ▸ ?_⟩",
     "depth": 2
    },
@@ -1643,7 +1742,7 @@
    },
    {
     "unit": "conclusion",
-    "prop": "Eqt Y (Exists__choose Y (x3 => and (r a' x3) (forall Y (y => if (r a' y) (Eqt Y y x3)))) (forallE X (a1 => ExistsUnique Y (b1 => r a1 b1)) h a')) b'",
+    "prop": "Eqt Y (Exists__choose Y (x2 => and (r a' x2) (forall Y (y => if (r a' y) (Eqt Y y x2)))) (forallE X (a1 => ExistsUnique Y (b1 => r a1 b1)) h a')) b'",
     "by": "exacts [((h _).choose_spec.2 _ hr).symm, (h _).choose_spec.1]",
     "depth": 4
    },
@@ -1677,7 +1776,7 @@
   "steps": [
    {
     "unit": "conclusion",
-    "prop": "iff (forall X (a => ExistsUnique Y (b => r a b))) (exists (Elem X -> Elem Y) (f => Eqt (Elem X -> (Elem Y -> Prop)) r (x6 => x7 => Eqt Y (f x6) x7)))",
+    "prop": "iff (forall X (a => ExistsUnique Y (b => r a b))) (exists (Elem X -> Elem Y) (f => Eqt (Elem X -> (Elem Y -> Prop)) r (x4 => x5 => Eqt Y (f x4) x5)))",
     "by": "simp [forall_existsUnique_iff, funext_iff]",
     "method": "simplification",
     "depth": 0
@@ -1701,7 +1800,7 @@
    },
    {
     "unit": "enough",
-    "prop": "exists (Elem X -> Elem X) (f => and (Function__Involutive X f) (Eqt (Elem X -> (Elem X -> Prop)) r (x6 => x7 => Eqt X (f x6) x7)))",
+    "prop": "exists (Elem X -> Elem X) (f => and (Function__Involutive X f) (Eqt (Elem X -> (Elem X -> Prop)) r (x4 => x5 => Eqt X (f x4) x5)))",
     "by": "refine ⟨fun h ↦ ?_, fun ⟨f, _, hf⟩ ↦ forall_existsUnique_iff'.2 ⟨f, hf⟩⟩",
     "depth": 0
    },
@@ -1722,13 +1821,13 @@
    },
    {
     "unit": "enough",
-    "prop": "exists (Elem X -> Elem X) (f => and (Function__Involutive X f) (Eqt (Elem X -> (Elem X -> Prop)) (x6 => x7 => Eqt X (f x6) x7) (x8 => x9 => Eqt X (f x8) x9)))",
+    "prop": "exists (Elem X -> Elem X) (f => and (Function__Involutive X f) (Eqt (Elem X -> (Elem X -> Prop)) (x5 => x6 => Eqt X (f x5) x6) (x7 => x8 => Eqt X (f x7) x8)))",
     "by": "rcases forall_existsUnique_iff'.1 h with ⟨f, rfl : r = _⟩",
     "depth": 1
    },
    {
     "unit": "conclusion",
-    "prop": "exists (Elem X -> Elem X) (f => and (Function__Involutive X f) (Eqt (Elem X -> (Elem X -> Prop)) (x6 => x7 => Eqt X (f x6) x7) (x8 => x9 => Eqt X (f x8) x9)))",
+    "prop": "exists (Elem X -> Elem X) (f => and (Function__Involutive X f) (Eqt (Elem X -> (Elem X -> Prop)) (x5 => x6 => Eqt X (f x5) x6) (x7 => x8 => Eqt X (f x7) x8)))",
     "by": "exact ⟨f, symm_apply_eq_iff.1 ‹_›, rfl⟩",
     "depth": 0
    }
@@ -1744,6 +1843,42 @@
     "by": "simp [Std.Symm.forall_existsUnique_iff', funext_iff]",
     "method": "simplification",
     "depth": 0
+   }
+  ]
+ },
+ {
+  "name": "eq_rec_on_bijective",
+  "lean": "eq_rec_on_bijective",
+  "steps": [
+   {
+    "unit": "hypos",
+    "hypos": [
+     [
+      "a",
+      "Elem X"
+     ],
+     [
+      "a'",
+      "Elem X"
+     ],
+     [
+      "h",
+      "Proof (Eqt X a a')"
+     ]
+    ],
+    "by": "intro a a' h",
+    "depth": 1
+   },
+   {
+    "unit": "cases",
+    "by": "match a, a', h with",
+    "depth": 1
+   },
+   {
+    "unit": "conclusion",
+    "prop": "Function__Bijective (C a') (C a') (x1 => Eq__ndrec X a' C x1 a' (rfl X a'))",
+    "by": "exact ⟨fun _ _ ↦ id, fun x ↦ ⟨x, rfl⟩⟩",
+    "depth": 1
    }
   ]
  },

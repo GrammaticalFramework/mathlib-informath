@@ -12,7 +12,7 @@ def IsSquare__zero : (X : Set) -> (_ : Proof (MulZeroClass X)) -> Proof (IsSquar
 
 (; //LEAN:even_two ;)
 def even_two : (X : Set) -> (_ : Proof (AddMonoidWithOne X)) -> Proof (even 2) :=
-  X => x => existsI X (r => Eqt X 2 (plus r r)) 1 (Eq__mpr (Eqt X 2 (plus 1 1)) (Eqt X 2 2) (id (Eqt Prop (Eqt X 2 (plus 1 1)) (Eqt X 2 2)) (congrArg X Prop (plus 1 1) 2 (_a => Eqt X 2 _a) (one_add_one_eq_two X))) (Eq__refl X 2)).
+  X => x => existsI X (r => Eqt X 2 (plus r r)) 1 (Eq__mpr (Eqt X 2 (plus 1 1)) (Eqt X 2 2) (id (Eqt Prop (Eqt X 2 (plus 1 1)) (Eqt X 2 2)) (congrArg X Prop (plus 1 1) 2 (a => Eqt X 2 a) (one_add_one_eq_two X))) (Eq__refl X 2)).
 
 (; //LEAN:Even.mul_left ;)
 Even__mul_left : (X : Set) -> (a : Elem X) -> (_ : Proof (LeftDistribClass X)) -> (ha : Proof (even a)) -> (b : Elem X) -> Proof (even (times b a)).
@@ -54,7 +54,7 @@ def Odd : (X : Set) -> (a : Elem X) -> Prop :=
 
 (; //LEAN:odd_iff_exists_bit1 ;)
 def odd_iff_exists_bit1 : (X : Set) -> (_ : Proof (Semiring X)) -> (a : Elem X) -> Proof (iff (odd a) (exists X (b => Eqt X a (plus (times 2 b) 1)))) :=
-  X => x => a => exists_congr X (k => Eqt X a (plus (times 2 k) 1)) (b => Eqt X a (plus (times 2 b) 1)) (forallI X (b1 => iff (Eqt X a (plus (times 2 b1) 1)) (Eqt X a (plus (times 2 b1) 1))) (b1 => Eq__mpr (iff (Eqt X a (plus (times 2 b1) 1)) (Eqt X a (plus (times 2 b1) 1))) (iff (Eqt X a (plus (plus b1 b1) 1)) (Eqt X a (plus (plus b1 b1) 1))) (id (Eqt Prop (iff (Eqt X a (plus (times 2 b1) 1)) (Eqt X a (plus (times 2 b1) 1))) (iff (Eqt X a (plus (plus b1 b1) 1)) (Eqt X a (plus (plus b1 b1) 1)))) (congrArg X Prop (times 2 b1) (plus b1 b1) (_a => iff (Eqt X a (plus _a 1)) (Eqt X a (plus _a 1))) (two_mul X b1))) (Iff__rfl (Eqt X a (plus (plus b1 b1) 1))))).
+  X => x => a => exists_congr X (k => Eqt X a (plus (times 2 k) 1)) (b => Eqt X a (plus (times 2 b) 1)) (forallI X (b1 => iff (Eqt X a (plus (times 2 b1) 1)) (Eqt X a (plus (times 2 b1) 1))) (b1 => Eq__mpr (iff (Eqt X a (plus (times 2 b1) 1)) (Eqt X a (plus (times 2 b1) 1))) (iff (Eqt X a (plus (plus b1 b1) 1)) (Eqt X a (plus (plus b1 b1) 1))) (id (Eqt Prop (iff (Eqt X a (plus (times 2 b1) 1)) (Eqt X a (plus (times 2 b1) 1))) (iff (Eqt X a (plus (plus b1 b1) 1)) (Eqt X a (plus (plus b1 b1) 1)))) (congrArg X Prop (times 2 b1) (plus b1 b1) (a1 => iff (Eqt X a (plus a1 1)) (Eqt X a (plus a1 1))) (two_mul X b1))) (Iff__rfl (Eqt X a (plus (plus b1 b1) 1))))).
 
 (; //LEAN:Odd.exists_bit1 ;)
 def Odd__exists_bit1 : (X : Set) -> (_ : Proof (Semiring X)) -> (a : Elem X) -> (h : Proof (odd a)) -> Proof (exists X (b => Eqt X a (plus (times 2 b) 1))) :=
@@ -323,11 +323,11 @@ Function__Involutive__iterate_odd : (X : Set) -> (f : (Elem X -> Elem X)) -> (n 
 
 (; //LEAN:Function.Involutive.iterate_eq_self ;)
 def Function__Involutive__iterate_eq_self : (X : Set) -> (f : (Elem X -> Elem X)) -> (n : Elem Nat) -> (hf : Proof (Function__Involutive X f)) -> (hne : Proof (Neq f (id X))) -> Proof (iff (Eqt (Elem X -> Elem X) (Nat__iterate__part1 f n) f) (odd n)) :=
-  X => f => n => hf => hne => iffI (Eqt (Elem X -> Elem X) (Nat__iterate__part1 f n) f) (odd n) (H => iffEl (not (even n)) (odd n) (Nat__not_even_iff_odd n) (hn => ifE (Eqt (Elem X -> Elem X) f (id X)) false hne (Eq__mp (Eqt (Elem X -> Elem X) (id X) f) (Eqt (Elem X -> Elem X) f (id X)) (congrArg Prop Prop (Eqt (Elem X -> Elem X) (id X) f) (Eqt (Elem X -> Elem X) f (id X)) (_a => _a) (propext (Eqt (Elem X -> Elem X) (id X) f) (Eqt (Elem X -> Elem X) f (id X)) (eq_comm (Elem X -> Elem X) (id X) f))) (Eq__mp (Eqt (Elem X -> Elem X) (Nat__iterate__part1 f n) f) (Eqt (Elem X -> Elem X) (id X) f) (congrArg (Elem X -> Elem X) Prop (Nat__iterate__part1 f n) (id X) (_a1 => Eqt (Elem X -> Elem X) _a1 f) (Function__Involutive__iterate_even X f n hf hn)) H)))) (Function__Involutive__iterate_odd X f n hf).
+  X => f => n => hf => hne => iffI (Eqt (Elem X -> Elem X) (Nat__iterate__part1 f n) f) (odd n) (H => iffEl (not (even n)) (odd n) (Nat__not_even_iff_odd n) (hn => ifE (Eqt (Elem X -> Elem X) f (id X)) false hne (Eq__mp (Eqt (Elem X -> Elem X) (id X) f) (Eqt (Elem X -> Elem X) f (id X)) (congrArg Prop Prop (Eqt (Elem X -> Elem X) (id X) f) (Eqt (Elem X -> Elem X) f (id X)) (a => a) (propext (Eqt (Elem X -> Elem X) (id X) f) (Eqt (Elem X -> Elem X) f (id X)) (eq_comm (Elem X -> Elem X) (id X) f))) (Eq__mp (Eqt (Elem X -> Elem X) (Nat__iterate__part1 f n) f) (Eqt (Elem X -> Elem X) (id X) f) (congrArg (Elem X -> Elem X) Prop (Nat__iterate__part1 f n) (id X) (a1 => Eqt (Elem X -> Elem X) a1 f) (Function__Involutive__iterate_even X f n hf hn)) H)))) (Function__Involutive__iterate_odd X f n hf).
 
 (; //LEAN:Function.Involutive.iterate_eq_id ;)
 def Function__Involutive__iterate_eq_id : (X : Set) -> (f : (Elem X -> Elem X)) -> (n : Elem Nat) -> (hf : Proof (Function__Involutive X f)) -> (hne : Proof (Neq f (id X))) -> Proof (iff (Eqt (Elem X -> Elem X) (Nat__iterate__part1 f n) (id X)) (even n)) :=
-  X => f => n => hf => hne => iffI (Eqt (Elem X -> Elem X) (Nat__iterate__part1 f n) (id X)) (even n) (H => iffEl (not (odd n)) (even n) (Nat__not_odd_iff_even n) (hn => ifE (Eqt (Elem X -> Elem X) f (id X)) false hne (Eq__mp (Eqt (Elem X -> Elem X) (Nat__iterate__part1 f n) (id X)) (Eqt (Elem X -> Elem X) f (id X)) (congrArg (Elem X -> Elem X) Prop (Nat__iterate__part1 f n) f (_a => Eqt (Elem X -> Elem X) _a (id X)) (Function__Involutive__iterate_odd X f n hf hn)) H))) (Function__Involutive__iterate_even X f n hf).
+  X => f => n => hf => hne => iffI (Eqt (Elem X -> Elem X) (Nat__iterate__part1 f n) (id X)) (even n) (H => iffEl (not (odd n)) (even n) (Nat__not_odd_iff_even n) (hn => ifE (Eqt (Elem X -> Elem X) f (id X)) false hne (Eq__mp (Eqt (Elem X -> Elem X) (Nat__iterate__part1 f n) (id X)) (Eqt (Elem X -> Elem X) f (id X)) (congrArg (Elem X -> Elem X) Prop (Nat__iterate__part1 f n) f (a => Eqt (Elem X -> Elem X) a (id X)) (Function__Involutive__iterate_odd X f n hf hn)) H))) (Function__Involutive__iterate_even X f n hf).
 
 (; //LEAN:neg_one_pow_eq_ite ;)
 neg_one_pow_eq_ite : (R : Set) -> (_ : Proof (Monoid R)) -> (_ : Proof (HasDistribNeg R)) -> (n : Elem Nat) -> Proof (Eqt R (pow (Neg__neg R 1) n) (ite R (even n) 1 (Neg__neg R 1))).

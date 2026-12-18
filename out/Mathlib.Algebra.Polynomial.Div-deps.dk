@@ -155,12 +155,9 @@ Polynomial__comp : (R : Set) -> (p : Elem (Polynomial R)) -> (q : Elem (Polynomi
 (; //LEAN:Polynomial.degree ;)
 Polynomial__degree : (R : Set) -> (p : Elem (Polynomial R)) -> Elem (WithBot Nat).
 
-(; //LEAN:Polynomial.degree_modByMonic_lt._unary ;)
-Polynomial__degree_modByMonic_lt___unary : (R : Set) -> (_ : Proof (Ring R)) -> (_x : Elem (PSigma (Polynomial R) (p => PSigma (Polynomial R) (q => Polynomial__Monic R q)))) -> Proof (Lt (Polynomial__degree R (Polynomial__modByMonic R (PSigma__proj0 _x) (PSigma__proj0 (PSigma__proj1 _x)))) (Polynomial__degree R (PSigma__proj0 (PSigma__proj1 _x)))).
-
 (; doc: See `divByMonic`.  ;)
 (; //LEAN:Polynomial.divModByMonicAux._unary ;)
-Polynomial__divModByMonicAux___unary : (R : Set) -> (_x : Elem (PSigma (Polynomial R) (_p => PSigma (Polynomial R) (q => Polynomial__Monic R q)))) -> Elem (Prod (Polynomial R) (Polynomial R)).
+Polynomial__divModByMonicAux___unary : (R : Set) -> (x1 : Elem (PSigma (Polynomial R) (p => PSigma (Polynomial R) (q => Polynomial__Monic R q)))) -> Elem (Prod (Polynomial R) (Polynomial R)).
 
 (; doc: `eval x p` is the evaluation of the polynomial `p` at `x` ;)
 (; //LEAN:Polynomial.eval ;)
@@ -180,9 +177,6 @@ Polynomial__leadingCoeff_ne_zero : (R : Set) -> (_ : Proof (Semiring R)) -> (p :
 (; doc: `map f p` maps a polynomial `p` across a ring hom `f` ;)
 (; //LEAN:Polynomial.map ;)
 Polynomial__map : (R : Set) -> (S : Set) -> (f : Elem (RingHom R S)) -> (x2 : Elem (Polynomial R)) -> Elem (Polynomial S).
-
-(; //LEAN:Polynomial.modByMonic_eq_sub_mul_div._unary ;)
-Polynomial__modByMonic_eq_sub_mul_div___unary : (R : Set) -> (_ : Proof (Ring R)) -> (_x : Elem (PSigma (Polynomial R) (p => Polynomial R))) -> Proof (Eqt (Polynomial R) (Polynomial__modByMonic R (PSigma__proj0 _x) (PSigma__proj1 _x)) (minus (PSigma__proj0 _x) (times (PSigma__proj1 _x) (Polynomial__divByMonic R (PSigma__proj0 _x) (PSigma__proj1 _x))))).
 
 (; //LEAN:Polynomial.monic_X_sub_C ;)
 Polynomial__monic_X_sub_C : (R : Set) -> (_ : Proof (Ring R)) -> (x1 : Elem R) -> Proof (Polynomial__Monic R (minus (Polynomial__X R) (Polynomial__C__app x1))).

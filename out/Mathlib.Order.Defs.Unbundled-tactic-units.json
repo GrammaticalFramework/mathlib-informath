@@ -36,6 +36,144 @@
   ]
  },
  {
+  "name": "of_eq",
+  "lean": "of_eq",
+  "steps": [
+   {
+    "unit": "hypos",
+    "hypos": [
+     [
+      "a",
+      "Elem X"
+     ],
+     [
+      "b",
+      "Elem X"
+     ],
+     [
+      "h",
+      "Proof (Eqt X a b)"
+     ]
+    ],
+    "by": "intro a b h",
+    "depth": 1
+   },
+   {
+    "unit": "cases",
+    "by": "match a, b, h with",
+    "depth": 1
+   },
+   {
+    "unit": "conclusion",
+    "prop": "r x' x'",
+    "by": "exact refl _",
+    "depth": 1
+   }
+  ]
+ },
+ {
+  "name": "ne_of_irrefl",
+  "lean": "ne_of_irrefl",
+  "steps": [
+   {
+    "unit": "hypos",
+    "hypos": [
+     [
+      "x",
+      "Elem X"
+     ],
+     [
+      "y",
+      "Elem X"
+     ],
+     [
+      "h",
+      "Proof (r x y)"
+     ],
+     [
+      "h'",
+      "Proof (Eqt X x y)"
+     ]
+    ],
+    "by": "intro x y h h'",
+    "depth": 1
+   },
+   {
+    "unit": "cases",
+    "by": "match x, y, h, h' with",
+    "depth": 1
+   },
+   {
+    "unit": "hypos",
+    "hypos": [
+     [
+      "h",
+      "Proof (r a' a')"
+     ]
+    ],
+    "by": "",
+    "depth": 2
+   },
+   {
+    "unit": "conclusion",
+    "prop": "false",
+    "by": "exact irrefl _ h",
+    "depth": 2
+   }
+  ]
+ },
+ {
+  "name": "ne_of_irrefl'",
+  "lean": "ne_of_irrefl'",
+  "steps": [
+   {
+    "unit": "hypos",
+    "hypos": [
+     [
+      "x",
+      "Elem X"
+     ],
+     [
+      "y",
+      "Elem X"
+     ],
+     [
+      "h",
+      "Proof (r x y)"
+     ],
+     [
+      "h'",
+      "Proof (Eqt X y x)"
+     ]
+    ],
+    "by": "intro x y h h'",
+    "depth": 1
+   },
+   {
+    "unit": "cases",
+    "by": "match x, y, h, h' with",
+    "depth": 1
+   },
+   {
+    "unit": "hypos",
+    "hypos": [
+     [
+      "h",
+      "Proof (r a' a')"
+     ]
+    ],
+    "by": "",
+    "depth": 2
+   },
+   {
+    "unit": "conclusion",
+    "prop": "false",
+    "by": "exact irrefl _ h",
+    "depth": 2
+   }
+  ]
+ },
+ {
   "name": "rel_congr",
   "lean": "rel_congr",
   "steps": [

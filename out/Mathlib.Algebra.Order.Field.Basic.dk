@@ -124,11 +124,11 @@ mul_le_mul_of_mul_div_le : (X : Set) -> (_ : Proof (Semifield X)) -> (_ : Proof 
 
 (; //LEAN:monotone_div_right_of_nonneg ;)
 def monotone_div_right_of_nonneg : (X : Set) -> (_ : Proof (Semifield X)) -> (_ : Proof (PartialOrder X)) -> (a : Elem X) -> (ha : Proof (Leq 0 a)) -> Proof (Monotone X X (x2 => div x2 a)) :=
-  X => x => x1 => a => ha => forallI X (_b => forall X (_c1 => if (Leq _b _c1) (Leq (div _b a) (div _c1 a)))) (_b => forallI X (_c => if (Leq _b _c) (Leq (div _b a) (div _c a))) (_c => ifI (Leq _b _c) (Leq (div _b a) (div _c a)) (hbc => div_le_div_of_nonneg_right X _b _c a hbc ha))).
+  X => x => x1 => a => ha => forallI X (b => forall X (c1 => if (Leq b c1) (Leq (div b a) (div c1 a)))) (b => forallI X (c => if (Leq b c) (Leq (div b a) (div c a))) (c => ifI (Leq b c) (Leq (div b a) (div c a)) (hbc => div_le_div_of_nonneg_right X b c a hbc ha))).
 
 (; //LEAN:strictMono_div_right_of_pos ;)
 def strictMono_div_right_of_pos : (X : Set) -> (_ : Proof (Semifield X)) -> (_ : Proof (PartialOrder X)) -> (a : Elem X) -> (ha : Proof (Lt 0 a)) -> Proof (StrictMono X X (x2 => div x2 a)) :=
-  X => x => x1 => a => ha => forallI X (_b => forall X (_c1 => if (Lt _b _c1) (Lt (div _b a) (div _c1 a)))) (_b => forallI X (_c => if (Lt _b _c) (Lt (div _b a) (div _c a))) (_c => ifI (Lt _b _c) (Lt (div _b a) (div _c a)) (hbc => div_lt_div_of_pos_right X _b _c a hbc ha))).
+  X => x => x1 => a => ha => forallI X (b => forall X (c1 => if (Lt b c1) (Lt (div b a) (div c1 a)))) (b => forallI X (c => if (Lt b c) (Lt (div b a) (div c a))) (c => ifI (Lt b c) (Lt (div b a) (div c a)) (hbc => div_lt_div_of_pos_right X b c a hbc ha))).
 
 (; //LEAN:Monotone.div_const ;)
 def Monotone__div_const : (X : Set) -> (_ : Proof (Semifield X)) -> (_ : Proof (PartialOrder X)) -> (Y : Set) -> (_ : Proof (Preorder Y)) -> (f : (Elem Y -> Elem X)) -> (hf : Proof (Monotone Y X f)) -> (c : Elem X) -> (hc : Proof (Leq 0 c)) -> Proof (Monotone Y X (x3 => div (f x3) c)) :=
@@ -201,7 +201,7 @@ exists_pos_mul_lt : (X : Set) -> (_ : Proof (Semifield X)) -> (_ : Proof (Linear
 
 (; //LEAN:exists_pos_lt_mul ;)
 def exists_pos_lt_mul : (X : Set) -> (_ : Proof (Semifield X)) -> (_ : Proof (LinearOrder X)) -> (_ : Proof (IsStrictOrderedRing X)) -> (a : Elem X) -> (h1 : Proof (Lt 0 a)) -> (b : Elem X) -> Proof (exists X (c => and (Lt 0 c) (Lt b (times c a)))) :=
-  X => x => x1 => h => a => h1 => b => existsE X (c => and (Lt 0 c) (Lt (times b c) a)) (exists X (c1 => and (Lt 0 c1) (Lt b (times c1 a)))) (exists_pos_mul_lt X a h1 b) (c2 => hc0 => ifI (Lt (times b c2) a) (exists X (c4 => and (Lt 0 c4) (Lt b (times c4 a)))) (hc => existsI X (c3 => and (Lt 0 c3) (Lt b (times c3 a))) (Inv__inv X c2) (andI (Lt 0 (Inv__inv X c2)) (Lt b (times (Inv__inv X c2) a)) (iffEr (Lt 0 (Inv__inv X c2)) (Lt 0 c2) (inv_pos X c2) hc0) (Eq__mpr (Lt b (times (Inv__inv X c2) a)) (Lt b (div a c2)) (id (Eqt Prop (Lt b (times (Inv__inv X c2) a)) (Lt b (div a c2))) (congrArg X Prop (times (Inv__inv X c2) a) (div a c2) (_a => Lt b _a) (Eq__symm X (div a c2) (times (Inv__inv X c2) a) (div_eq_inv_mul X a c2)))) (Eq__mpr (Lt b (div a c2)) (Lt (times b c2) a) (id (Eqt Prop (Lt b (div a c2)) (Lt (times b c2) a)) (congrArg Prop Prop (Lt b (div a c2)) (Lt (times b c2) a) (_a1 => _a1) (propext (Lt b (div a c2)) (Lt (times b c2) a) (lt_div_iff_u2080_ X b a c2 hc0)))) hc))))).
+  X => x => x1 => h => a => h1 => b => existsE X (c => and (Lt 0 c) (Lt (times b c) a)) (exists X (c1 => and (Lt 0 c1) (Lt b (times c1 a)))) (exists_pos_mul_lt X a h1 b) (c2 => hc0 => ifI (Lt (times b c2) a) (exists X (c4 => and (Lt 0 c4) (Lt b (times c4 a)))) (hc => existsI X (c3 => and (Lt 0 c3) (Lt b (times c3 a))) (Inv__inv X c2) (andI (Lt 0 (Inv__inv X c2)) (Lt b (times (Inv__inv X c2) a)) (iffEr (Lt 0 (Inv__inv X c2)) (Lt 0 c2) (inv_pos X c2) hc0) (Eq__mpr (Lt b (times (Inv__inv X c2) a)) (Lt b (div a c2)) (id (Eqt Prop (Lt b (times (Inv__inv X c2) a)) (Lt b (div a c2))) (congrArg X Prop (times (Inv__inv X c2) a) (div a c2) (a1 => Lt b a1) (Eq__symm X (div a c2) (times (Inv__inv X c2) a) (div_eq_inv_mul X a c2)))) (Eq__mpr (Lt b (div a c2)) (Lt (times b c2) a) (id (Eqt Prop (Lt b (div a c2)) (Lt (times b c2) a)) (congrArg Prop Prop (Lt b (div a c2)) (Lt (times b c2) a) (a2 => a2) (propext (Lt b (div a c2)) (Lt (times b c2) a) (lt_div_iff_u2080_ X b a c2 hc0)))) hc))))).
 
 (; //LEAN:min_div_div_right ;)
 def min_div_div_right : (X : Set) -> (_ : Proof (Semifield X)) -> (_ : Proof (LinearOrder X)) -> (_ : Proof (IsStrictOrderedRing X)) -> (c : Elem X) -> (hc : Proof (Leq 0 c)) -> (a : Elem X) -> (b : Elem X) -> Proof (Eqt X (Min__min X (div a c) (div b c)) (div (Min__min X a b) c)) :=
@@ -356,11 +356,11 @@ one_div_lt_one_div_of_neg : (X : Set) -> (_ : Proof (Field X)) -> (_ : Proof (Pa
 
 (; //LEAN:one_div_lt_neg_one ;)
 def one_div_lt_neg_one : (X : Set) -> (_ : Proof (Field X)) -> (_ : Proof (PartialOrder X)) -> (_ : Proof (IsStrictOrderedRing X)) -> (a : Elem X) -> (h11 : Proof (Lt a 0)) -> (h2 : Proof (Lt (Neg__neg X 1) a)) -> Proof (Lt (div 1 a) (Neg__neg X 1)) :=
-  X => x => x1 => h1 => a => h11 => h2 => Eq__mp (Lt (div 1 a) (div 1 (Neg__neg X 1))) (Lt (div 1 a) (Neg__neg X 1)) (congrArg X Prop (div 1 (Neg__neg X 1)) (Neg__neg X 1) (_a => Lt (div 1 a) _a) (one_div_neg_one_eq_neg_one X)) (one_div_lt_one_div_of_neg_of_lt X (Neg__neg X 1) a h11 h2).
+  X => x => x1 => h1 => a => h11 => h2 => Eq__mp (Lt (div 1 a) (div 1 (Neg__neg X 1))) (Lt (div 1 a) (Neg__neg X 1)) (congrArg X Prop (div 1 (Neg__neg X 1)) (Neg__neg X 1) (a1 => Lt (div 1 a) a1) (one_div_neg_one_eq_neg_one X)) (one_div_lt_one_div_of_neg_of_lt X (Neg__neg X 1) a h11 h2).
 
 (; //LEAN:one_div_le_neg_one ;)
 def one_div_le_neg_one : (X : Set) -> (_ : Proof (Field X)) -> (_ : Proof (PartialOrder X)) -> (_ : Proof (IsStrictOrderedRing X)) -> (a : Elem X) -> (h11 : Proof (Lt a 0)) -> (h2 : Proof (Leq (Neg__neg X 1) a)) -> Proof (Leq (div 1 a) (Neg__neg X 1)) :=
-  X => x => x1 => h1 => a => h11 => h2 => Eq__mp (Leq (div 1 a) (div 1 (Neg__neg X 1))) (Leq (div 1 a) (Neg__neg X 1)) (congrArg X Prop (div 1 (Neg__neg X 1)) (Neg__neg X 1) (_a => Leq (div 1 a) _a) (one_div_neg_one_eq_neg_one X)) (one_div_le_one_div_of_neg_of_le X (Neg__neg X 1) a h11 h2).
+  X => x => x1 => h1 => a => h11 => h2 => Eq__mp (Leq (div 1 a) (div 1 (Neg__neg X 1))) (Leq (div 1 a) (Neg__neg X 1)) (congrArg X Prop (div 1 (Neg__neg X 1)) (Neg__neg X 1) (a1 => Leq (div 1 a) a1) (one_div_neg_one_eq_neg_one X)) (one_div_le_one_div_of_neg_of_le X (Neg__neg X 1) a h11 h2).
 
 (; //LEAN:sub_self_div_two ;)
 sub_self_div_two : (X : Set) -> (_ : Proof (Field X)) -> (_ : Proof (PartialOrder X)) -> (_ : Proof (IsStrictOrderedRing X)) -> (a : Elem X) -> Proof (Eqt X (minus a (div a 2)) (div a 2)).

@@ -12,7 +12,7 @@ Lean__TrailingParserDescr : Set.
 
 (; doc: `ascFactorial` implemented using binary splitting.  While this still performs the same number of multiplications, the big-integer operands to each are much smaller. ;)
 (; //LEAN:Nat.ascFactorialBinary._unary ;)
-Nat__ascFactorialBinary___unary : (_x : Elem (PSigma Nat (n => Nat))) -> Elem Nat.
+Nat__ascFactorialBinary___unary : (x : Elem (PSigma Nat (n => Nat))) -> Elem Nat.
 
 (; //LEAN:Nat.ascFactorial_le_factorial_mul_pow._f ;)
 Nat__ascFactorial_le_factorial_mul_pow___f : (n : Elem Nat) -> (k : Elem Nat) -> (f : Elem (Nat__below (k1 => Leq (Nat__ascFactorial n k1) (times (factorial k1) (pow n k1))) k)) -> Proof (Leq (Nat__ascFactorial n k) (times (factorial k) (pow n k))).
@@ -22,9 +22,6 @@ Nat__brecOn : (motive : (Elem Nat -> Set)) -> (t : Elem Nat) -> (F_1 : ((t1 : El
 
 (; //LEAN:Nat.eq_div_of_mul_eq_right ;)
 Nat__eq_div_of_mul_eq_right : (c : Elem Nat) -> (a : Elem Nat) -> (b : Elem Nat) -> (hc : Proof (Neq c 0)) -> (h : Proof (Eq (times c a) b)) -> Proof (Eq a (div b c)).
-
-(; //LEAN:Nat.factorial_le_pow._f ;)
-Nat__factorial_le_pow___f : (x : Elem Nat) -> (f : Elem (Nat__below (x1 => Leq (factorial x1) (pow x1 x1)) x)) -> Proof (Leq (factorial x) (pow x x)).
 
 (; //LEAN:Nat.le_of_dvd ;)
 Nat__le_of_dvd : (m : Elem Nat) -> (n : Elem Nat) -> (h : Proof (Lt 0 n)) -> (h1 : Proof (divide m n)) -> Proof (Leq m n).

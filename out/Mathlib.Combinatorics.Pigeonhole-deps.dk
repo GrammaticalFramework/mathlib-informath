@@ -46,7 +46,7 @@ Finset__mem_univ : (X : Set) -> (_ : Proof (Fintype X)) -> (x1 : Elem X) -> Proo
 Finset__sum : (I : Set) -> (M : Set) -> (s : Elem (Finset I)) -> (f : (Elem I -> Elem M)) -> Elem M.
 
 (; //LEAN:Finset.sum_const ;)
-Finset__sum_const : (I : Set) -> (M : Set) -> (s : Elem (Finset I)) -> (_ : Proof (AddCommMonoid M)) -> (b : Elem M) -> Proof (Eqt M (Finset__sum I M s (_x => b)) (HSMul__hSMul Nat M M (Finset__card I s) b)).
+Finset__sum_const : (I : Set) -> (M : Set) -> (s : Elem (Finset I)) -> (_ : Proof (AddCommMonoid M)) -> (b : Elem M) -> Proof (Eqt M (Finset__sum I M s (x1 => b)) (HSMul__hSMul Nat M M (Finset__card I s) b)).
 
 (; //LEAN:Finset.sum_fiberwise_of_maps_to ;)
 Finset__sum_fiberwise_of_maps_to : (I : Set) -> (J : Set) -> (M : Set) -> (_ : Proof (AddCommMonoid M)) -> (s : Elem (Finset I)) -> (t : Elem (Finset J)) -> (g : (Elem I -> Elem J)) -> (h : Proof (forall I (i3 => if (Membership__mem I (Finset I) s i3) (Membership__mem J (Finset J) t (g i3))))) -> (f : (Elem I -> Elem M)) -> Proof (Eqt M (Finset__sum J M t (j => Finset__sum I M (Finset__filter I (i => Eqt J (g i) j) s) (i1 => f i1))) (Finset__sum I M s (i2 => f i2))).

@@ -11,13 +11,13 @@
    },
    {
     "unit": "enough",
-    "prop": "Eqt (Module__Basis I R M) (Module__Basis__ofRepr I R M repr') (Module__Basis__ofRepr I R M repr')",
+    "prop": "Eqt (Module__Basis I R M) (Module__Basis__ofRepr I R M repr') (Module__Basis__ofRepr I R M repr'')",
     "by": "cases g",
     "depth": 0
    },
    {
     "unit": "conclusion",
-    "prop": "Eqt (Module__Basis I R M) (Module__Basis__ofRepr I R M repr') (Module__Basis__ofRepr I R M repr')",
+    "prop": "Eqt (Module__Basis I R M) (Module__Basis__ofRepr I R M repr') (Module__Basis__ofRepr I R M repr'')",
     "by": "congr",
     "depth": 0
    }
@@ -314,14 +314,14 @@
    },
    {
     "unit": "conclusion",
-    "prop": "Eqt R (f (plus x' x') i) (plus (f x' i) (f x' i))",
+    "prop": "Eqt R (f (plus x' x'') i) (plus (f x' i) (f x'' i))",
     "by": "rw [hadd, Pi.add_apply]",
     "method": "rewriting",
     "depth": 0
    },
    {
     "unit": "conclusion",
-    "prop": "Eqt R (f (HSMul__hSMul R M M x' x') i) (HSMul__hSMul R R R (RingHom__id__app R x') (f x' i))",
+    "prop": "Eqt R (f (HSMul__hSMul R M M x''' x'''') i) (HSMul__hSMul R R R (RingHom__id__app R x''') (f x'''' i))",
     "by": "simp [hsmul, Pi.smul_apply]",
     "method": "simplification",
     "depth": 0

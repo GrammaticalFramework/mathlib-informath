@@ -1,5 +1,50 @@
 [
  {
+  "name": "set_coe_cast",
+  "lean": "set_coe_cast",
+  "steps": [
+   {
+    "unit": "hypos",
+    "hypos": [
+     [
+      "s",
+      "Elem (powerset X)"
+     ],
+     [
+      "t",
+      "Elem (powerset X)"
+     ],
+     [
+      "H'",
+      "Proof (Eqt (powerset X) s t)"
+     ],
+     [
+      "H",
+      "Proof (Eqt Set (Set__Elem X s) (Set__Elem X t))"
+     ],
+     [
+      "x",
+      "Elem (Set__Elem X s)"
+     ]
+    ],
+    "by": "intro s t H' H x",
+    "depth": 1
+   },
+   {
+    "unit": "cases",
+    "by": "match s, t, H', H, x with",
+    "depth": 1
+   },
+   {
+    "unit": "conclusion",
+    "prop": "Eqt (Set__Elem X a') (cast (Set__Elem X a') (Set__Elem X a') x' x'') (Subtype__mk X (x => Membership__mem X (powerset X) a' x) (Subtype__val X (x1 => Membership__mem X (powerset X) a' x1) x'') (Eq__rec (powerset X) a' (x2 => h => Membership__mem X (powerset X) x2 (Subtype__val X (x3 => Membership__mem X (powerset X) a' x3) x'')) (Subtype__property X (x4 => Membership__mem X (powerset X) a' x4) x'') a' (rfl (powerset X) a')))",
+    "by": "exact rfl",
+    "method": "definition",
+    "depth": 1
+   }
+  ]
+ },
+ {
   "name": "Set__subset_iff_notMem",
   "lean": "Set.subset_iff_notMem",
   "steps": [
@@ -39,6 +84,54 @@
   ]
  },
  {
+  "name": "Set__Nonempty__not_subset_empty",
+  "lean": "Set.Nonempty.not_subset_empty",
+  "steps": [
+   {
+    "unit": "hypos",
+    "hypos": [
+     [
+      "h",
+      "Proof (Set__Nonempty X s)"
+     ],
+     [
+      "h'",
+      "Proof (Set__Subset X s (EmptyCollection__emptyCollection (powerset X)))"
+     ]
+    ],
+    "by": "intro h h'",
+    "goal": "false",
+    "depth": 1
+   },
+   {
+    "unit": "cases",
+    "by": "match h, h' with",
+    "depth": 1
+   },
+   {
+    "unit": "hypos",
+    "hypos": [
+     [
+      "hx",
+      "Proof (Membership__mem X (powerset X) s w')"
+     ],
+     [
+      "hs",
+      "Proof (Set__Subset X s (EmptyCollection__emptyCollection (powerset X)))"
+     ]
+    ],
+    "by": "",
+    "depth": 2
+   },
+   {
+    "unit": "conclusion",
+    "prop": "false",
+    "by": "exact hs hx",
+    "depth": 2
+   }
+  ]
+ },
+ {
   "name": "Set__inter_nonempty_iff_exists_left",
   "lean": "Set.inter_nonempty_iff_exists_left",
   "steps": [
@@ -61,6 +154,46 @@
     "by": "simp_rw [inter_nonempty, and_comm]",
     "method": "rewriting",
     "depth": 0
+   }
+  ]
+ },
+ {
+  "name": "Set__univ_nonempty",
+  "lean": "Set.univ_nonempty",
+  "steps": [
+   {
+    "unit": "hypos",
+    "hypos": [
+     [
+      "h",
+      "Proof (Nonempty X)"
+     ]
+    ],
+    "by": "intro h",
+    "goal": "Set__Nonempty X (Set__univ X)",
+    "depth": 1
+   },
+   {
+    "unit": "cases",
+    "by": "match h with",
+    "depth": 1
+   },
+   {
+    "unit": "hypos",
+    "hypos": [
+     [
+      "x",
+      "Elem X"
+     ]
+    ],
+    "by": "",
+    "depth": 2
+   },
+   {
+    "unit": "conclusion",
+    "prop": "Set__Nonempty X (Set__univ X)",
+    "by": "exact ⟨x, trivial⟩",
+    "depth": 2
    }
   ]
  },
@@ -144,6 +277,46 @@
     "prop": "Membership__mem X (powerset X) s y",
     "by": "rwa [Subsingleton.elim y x]",
     "method": "rewriting",
+    "depth": 2
+   }
+  ]
+ },
+ {
+  "name": "Set__exists_mem_univ_of_nonempty",
+  "lean": "Set.exists_mem_univ_of_nonempty",
+  "steps": [
+   {
+    "unit": "hypos",
+    "hypos": [
+     [
+      "h",
+      "Proof (Nonempty X)"
+     ]
+    ],
+    "by": "intro h",
+    "goal": "exists X (x => Membership__mem X (powerset X) (Set__univ X) x)",
+    "depth": 1
+   },
+   {
+    "unit": "cases",
+    "by": "match h with",
+    "depth": 1
+   },
+   {
+    "unit": "hypos",
+    "hypos": [
+     [
+      "x",
+      "Elem X"
+     ]
+    ],
+    "by": "",
+    "depth": 2
+   },
+   {
+    "unit": "conclusion",
+    "prop": "exists X (x => Membership__mem X (powerset X) (Set__univ X) x)",
+    "by": "exact ⟨x, trivial⟩",
     "depth": 2
    }
   ]

@@ -25,12 +25,6 @@ Monotone : (X : Set) -> (Y : Set) -> (f : (Elem X -> Elem Y)) -> Prop.
 (; //LEAN:Nat.ascFactorial ;)
 Nat__ascFactorial : (n : Elem Nat) -> (x : Elem Nat) -> Elem Nat.
 
-(; //LEAN:Nat.brecOn ;)
-Nat__brecOn : (motive : (Elem Nat -> Set)) -> (t : Elem Nat) -> (F_1 : ((t1 : Elem Nat) -> (Elem (Nat__below motive t1) -> Elem (motive t1)))) -> Elem (motive t).
-
-(; //LEAN:Nat.choose_eq_zero_of_lt._f ;)
-Nat__choose_eq_zero_of_lt___f : (x : Elem Nat) -> (f : Elem (Nat__below (x2 => forall Nat (x3 => if (Lt x2 x3) (Eq (Nat__choose x2 x3) 0))) x)) -> (x1 : Elem Nat) -> (h : Proof (Lt x x1)) -> Proof (Eq (Nat__choose x x1) 0).
-
 (; doc: `n.descFactorial k = n! / (n - k)!` (as seen in `Nat.descFactorial_eq_div`), but implemented recursively to allow for "quick" computation when using `norm_num`. This is closely related to `descPochhammer`, but much less general. ;)
 (; //LEAN:Nat.descFactorial ;)
 Nat__descFactorial : (n : Elem Nat) -> (x : Elem Nat) -> Elem Nat.
@@ -43,13 +37,6 @@ Nat__factorial_ne_zero : (n : Elem Nat) -> Proof (Neq (factorial n) 0).
 
 (; //LEAN:Nat.lt_succ_self ;)
 Nat__lt_succ_self : (n : Elem Nat) -> Proof (Lt n (succ n)).
-
-(; //LEAN:Nat.multichoose_eq._unary ;)
-Nat__multichoose_eq___unary : (_x : Elem (PSigma Nat (n => Nat))) -> Proof (Eq (Nat__multichoose (PSigma__proj0 _x) (PSigma__proj1 _x)) (Nat__choose (minus (plus (PSigma__proj0 _x) (PSigma__proj1 _x)) 1) (PSigma__proj1 _x))).
-
-(; doc: Constructs a fully universe-polymorphic dependent pair. ;)
-(; //LEAN:PSigma.mk ;)
-PSigma__mk : (X : Set) -> (beta : (Elem X -> Set)) -> (fst : Elem X) -> (snd : Elem (beta fst)) -> Elem (PSigma X beta).
 
 (; doc: **Function extensionality.** If two functions return equal results for all possible arguments, then they are equal.  It is called “extensionality” because it provides a way to prove two objects equal based on the properties of the underlying mathematical functions, rather than based on the syntax used to denote them. Function extensionality is a theorem that can be [proved using quotient types](https://lean-lang.org/doc/reference/4.36.0-rc2/find/?domain=Verso.Genre.Manual.section&name=quotient-funext). ;)
 (; //LEAN:funext ;)

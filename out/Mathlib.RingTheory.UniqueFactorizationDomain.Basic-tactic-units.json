@@ -24,13 +24,13 @@
    },
    {
     "unit": "enough",
-    "prop": "iff (DvdNotUnit (Associates X) x' x') (Lt x' x')",
+    "prop": "iff (DvdNotUnit (Associates X) x' x'') (Lt x' x'')",
     "by": "ext",
     "depth": 0
    },
    {
     "unit": "conclusion",
-    "prop": "iff (DvdNotUnit (Associates X) x' x') (Lt x' x')",
+    "prop": "iff (DvdNotUnit (Associates X) x' x'') (Lt x' x'')",
     "by": "exact Associates.dvdNotUnit_iff_lt",
     "depth": 0
    }
@@ -845,8 +845,7 @@
   "lean": "UniqueFactorizationMonoid.factors_pow",
   "steps": [
    {
-    "unit": "conclusion",
-    "prop": "Multiset__Rel X X Associated__part2 (UniqueFactorizationMonoid__factors X (pow x n)) (HSMul__hSMul Nat (Multiset X) (Multiset X) n (UniqueFactorizationMonoid__factors X x))",
+    "unit": "cases",
     "by": "match n with",
     "depth": 0
    },

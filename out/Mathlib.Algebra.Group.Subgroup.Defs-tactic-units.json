@@ -116,28 +116,55 @@
   "lean": "zpow_mem",
   "steps": [
    {
+    "unit": "hypos",
+    "hypos": [
+     [
+      "n",
+      "Elem Int"
+     ]
+    ],
+    "by": "intro n",
+    "depth": 1
+   },
+   {
+    "unit": "cases",
+    "by": "match n with",
+    "depth": 1
+   },
+   {
+    "unit": "hypos",
+    "hypos": [
+     [
+      "n",
+      "Elem Nat"
+     ]
+    ],
+    "by": "",
+    "depth": 2
+   },
+   {
     "unit": "enough",
     "prop": "Membership__mem M S K (pow x n)",
     "by": "rw [zpow_natCast]",
-    "depth": 0
+    "depth": 2
    },
    {
     "unit": "conclusion",
     "prop": "Membership__mem M S K (pow x n)",
     "by": "exact pow_mem hx n",
-    "depth": 0
+    "depth": 2
    },
    {
     "unit": "enough",
     "prop": "Membership__mem M S K (Inv__inv M (pow x (plus n 1)))",
     "by": "rw [zpow_negSucc]",
-    "depth": 0
+    "depth": 2
    },
    {
     "unit": "conclusion",
     "prop": "Membership__mem M S K (Inv__inv M (pow x (plus n 1)))",
     "by": "exact inv_mem (pow_mem hx n.succ)",
-    "depth": 0
+    "depth": 2
    }
   ]
  },
@@ -146,28 +173,44 @@
   "lean": "zsmul_mem",
   "steps": [
    {
+    "unit": "cases",
+    "by": "match n with",
+    "depth": 0
+   },
+   {
+    "unit": "hypos",
+    "hypos": [
+     [
+      "n",
+      "Elem Nat"
+     ]
+    ],
+    "by": "",
+    "depth": 1
+   },
+   {
     "unit": "enough",
     "prop": "Membership__mem M S K (HSMul__hSMul Nat M M n x)",
     "by": "rw [zpow_natCast]",
-    "depth": 0
+    "depth": 1
    },
    {
     "unit": "conclusion",
     "prop": "Membership__mem M S K (HSMul__hSMul Nat M M n x)",
     "by": "exact pow_mem hx n",
-    "depth": 0
+    "depth": 1
    },
    {
     "unit": "enough",
     "prop": "Membership__mem M S K (Neg__neg M (HSMul__hSMul Nat M M (plus n 1) x))",
     "by": "rw [zpow_negSucc]",
-    "depth": 0
+    "depth": 1
    },
    {
     "unit": "conclusion",
     "prop": "Membership__mem M S K (Neg__neg M (HSMul__hSMul Nat M M (plus n 1) x))",
     "by": "exact inv_mem (pow_mem hx n.succ)",
-    "depth": 0
+    "depth": 1
    }
   ]
  },

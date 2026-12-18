@@ -55,7 +55,7 @@ ClusterPt : (X : Set) -> (x1 : Elem X) -> (F : Elem (Filter X)) -> Prop.
 ClusterPt__mono : (X : Set) -> (_ : Proof (TopologicalSpace X)) -> (x1 : Elem X) -> (f : Elem (Filter X)) -> (g : Elem (Filter X)) -> (H : Proof (ClusterPt X x1 f)) -> (h : Proof (Leq f g)) -> Proof (ClusterPt X x1 g).
 
 (; //LEAN:ClusterPt.of_le_nhds' ;)
-ClusterPt__of_le_nhds' : (X : Set) -> (_ : Proof (TopologicalSpace X)) -> (x1 : Elem X) -> (f : Elem (Filter X)) -> (H : Proof (Leq f (nhds X x1))) -> (_hf : Proof (Filter__NeBot X f)) -> Proof (ClusterPt X x1 f).
+ClusterPt__of_le_nhds' : (X : Set) -> (_ : Proof (TopologicalSpace X)) -> (x1 : Elem X) -> (f : Elem (Filter X)) -> (H : Proof (Leq f (nhds X x1))) -> (hf : Proof (Filter__NeBot X f)) -> Proof (ClusterPt X x1 f).
 
 (; doc: Type class for compact spaces. Separation is sometimes included in the definition, especially in the French literature, but we do not include it here. ;)
 (; //LEAN:CompactSpace ;)

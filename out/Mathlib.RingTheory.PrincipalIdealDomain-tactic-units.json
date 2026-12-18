@@ -157,8 +157,7 @@
   "lean": "Finset.gcd_eq_sum_mul",
   "steps": [
    {
-    "unit": "conclusion",
-    "prop": "exists (Elem X -> Elem R) (g => Eqt R (Finset__gcd R X s f) (Finset__sum X R s (a => times (f a) (g a))))",
+    "unit": "cases",
     "by": "classical",
     "depth": 0
    },
@@ -344,8 +343,7 @@
     "depth": 1
    },
    {
-    "unit": "conclusion",
-    "prop": "Membership__mem R (Ideal R) T 1",
+    "unit": "cases",
     "by": "cases hpi.mem_or_mem (show generator T * z ∈ S from hz ▸ generator_mem S) with",
     "depth": 1
    },

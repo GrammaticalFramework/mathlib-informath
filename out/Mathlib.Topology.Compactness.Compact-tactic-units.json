@@ -516,7 +516,7 @@
      ],
      [
       "hst",
-      "Proof (Set__Subset X s (Set__iUnion X (Set__Elem X s) (i => Set__iUnion X (Membership__mem (Set__Elem X s) (Finset (Set__Elem X s)) t i) (h2 => interior X (U (Subtype__val X (x2 => Membership__mem X (powerset X) s x2) i) (Subtype__property X (x3 => Membership__mem X (powerset X) s x3) i))))))"
+      "Proof (Set__Subset X s (Set__iUnion X (Set__Elem X s) (i => Set__iUnion X (Membership__mem (Set__Elem X s) (Finset (Set__Elem X s)) t i) (h1 => interior X (U (Subtype__val X (x2 => Membership__mem X (powerset X) s x2) i) (Subtype__property X (x3 => Membership__mem X (powerset X) s x3) i))))))"
      ]
     ],
     "by": "rcases hs.elim_finite_subcover (fun x : s ↦ interior (U x x.2)) (fun _ ↦ isOpen_interior)",
@@ -539,7 +539,7 @@
    },
    {
     "unit": "enough",
-    "prop": "Membership__mem (powerset X) (Filter X) (nhds X x) (Set__iUnion X (Set__Elem X s) (x4 => Set__iUnion X (Membership__mem (Set__Elem X s) (Finset (Set__Elem X s)) t x4) (h3 => U (Subtype__val X (x5 => Membership__mem X (powerset X) s x5) x4) (Subtype__property X (x6 => Membership__mem X (powerset X) s x6) x4))))",
+    "prop": "Membership__mem (powerset X) (Filter X) (nhds X x) (Set__iUnion X (Set__Elem X s) (x4 => Set__iUnion X (Membership__mem (Set__Elem X s) (Finset (Set__Elem X s)) t x4) (h2 => U (Subtype__val X (x5 => Membership__mem X (powerset X) s x5) x4) (Subtype__property X (x6 => Membership__mem X (powerset X) s x6) x4))))",
     "by": "refine ⟨t, mem_nhdsSet_iff_forall.2 fun x hx ↦ ?_⟩",
     "depth": 0
    },
@@ -629,11 +629,11 @@
      ],
      [
       "V_nhds",
-      "Proof (forall X (x3 => forall (Proof (Membership__mem X (powerset X) s x3)) (hx3 => Membership__mem (powerset X) (Filter X) (nhds X x3) (V x3 hx3))))"
+      "Proof (forall X (x3 => forall (Proof (Membership__mem X (powerset X) s x3)) (hx2 => Membership__mem (powerset X) (Filter X) (nhds X x3) (V x3 hx2))))"
      ],
      [
       "hV",
-      "Proof (forall X (x4 => forall (Proof (Membership__mem X (powerset X) s x4)) (hx4 => Set__Subset X (Inter__inter (powerset X) (V x4 hx4) s) (U x4 hx4))))"
+      "Proof (forall X (x4 => forall (Proof (Membership__mem X (powerset X) s x4)) (hx3 => Set__Subset X (Inter__inter (powerset X) (V x4 hx3) s) (U x4 hx3))))"
      ]
     ],
     "by": "choose V V_nhds hV using fun x hx => mem_nhdsWithin_iff_exists_mem_nhds_inter.1 (hU x hx)",
@@ -648,7 +648,7 @@
      ],
      [
       "ht",
-      "Proof (Set__Subset X s (Set__iUnion X (Set__Elem X s) (x5 => Set__iUnion X (Membership__mem (Set__Elem X s) (Finset (Set__Elem X s)) t x5) (h2 => V (Subtype__val X (x6 => Membership__mem X (powerset X) s x6) x5) (Subtype__property X (x7 => Membership__mem X (powerset X) s x7) x5)))))"
+      "Proof (Set__Subset X s (Set__iUnion X (Set__Elem X s) (x5 => Set__iUnion X (Membership__mem (Set__Elem X s) (Finset (Set__Elem X s)) t x5) (h1 => V (Subtype__val X (x6 => Membership__mem X (powerset X) s x6) x5) (Subtype__property X (x7 => Membership__mem X (powerset X) s x7) x5)))))"
      ]
     ],
     "by": "refine (hs.elim_nhds_subcover' V V_nhds).imp fun t ht =>",
@@ -1509,7 +1509,7 @@
    },
    {
     "unit": "conclusion",
-    "prop": "Filter__Eventually X (x3 => forall Y (y => if (Membership__mem Y (powerset Y) K y) (P x3 y))) (nhds X x0)",
+    "prop": "Filter__Eventually X (x2 => forall Y (y => if (Membership__mem Y (powerset Y) K y) (P x2 y))) (nhds X x0)",
     "by": "exact hP.curry.mono fun _ h ↦ h.self_of_nhdsSet",
     "depth": 0
    }
