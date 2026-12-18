@@ -47,11 +47,11 @@ Inv__inv : (X : Set) -> (x : Elem X) -> Elem X.
 
 (; doc: `a` is a greatest lower bound of a set `s`; for a partial order, it is unique if exists. ;)
 (; //LEAN:IsGLB ;)
-IsGLB : (X : Set) -> (s : Elem (powerset X)) -> (x1 : Elem X) -> Prop.
+IsGLB : (X : Set) -> (s : Elem (powerset X)) -> (x : Elem X) -> Prop.
 
 (; doc: `a` is a least upper bound of a set `s`; for a partial order, it is unique if exists. ;)
 (; //LEAN:IsLUB ;)
-IsLUB : (X : Set) -> (s : Elem (powerset X)) -> (x1 : Elem X) -> Prop.
+IsLUB : (X : Set) -> (s : Elem (powerset X)) -> (x : Elem X) -> Prop.
 
 (; doc: A strict ordered semiring is a nontrivial semiring with a partial order such that addition is strictly monotone and multiplication by a positive number is strictly monotone. ;)
 (; //LEAN:IsStrictOrderedRing ;)
@@ -108,7 +108,7 @@ Monotone__map_min : (X : Set) -> (Y : Set) -> (_ : Proof (LinearOrder X)) -> (_ 
 
 (; doc: The canonical homomorphism `Nat → R`. In most use cases, the target type will have a (semi)ring structure, and this homomorphism should be a (semi)ring homomorphism.  `NatCast` and `IntCast` exist to allow different libraries with their own types that can be notated as natural numbers to have consistent `simp` normal forms without needing to create coercion simplification sets that are aware of all combinations. Libraries should make it easy to work with `NatCast` where possible. For instance, in Mathlib there will be such a homomorphism (and thus a `NatCast R` instance) whenever `R` is an additive monoid with a `1`.  The prototypical example is `Int.ofNat`. ;)
 (; //LEAN:Nat.cast ;)
-Nat__cast : (R : Set) -> (x1 : Elem Nat) -> Elem R.
+Nat__cast : (R : Set) -> (x : Elem Nat) -> Elem R.
 
 (; //LEAN:Nat.cast_zero ;)
 Nat__cast_zero : (R : Set) -> (_ : Proof (AddMonoidWithOne R)) -> Proof (Eqt R (Nat__cast R 0) 0).
@@ -156,7 +156,7 @@ Set__Ioi : (X : Set) -> (b : Elem X) -> Elem (powerset X).
 Set__image : (X : Set) -> (Y : Set) -> (f : (Elem X -> Elem Y)) -> (s : Elem (powerset X)) -> Elem (powerset Y).
 
 (; //LEAN:Set.mem_Ioi ;)
-Set__mem_Ioi : (X : Set) -> (_ : Proof (Preorder X)) -> (b : Elem X) -> (x1 : Elem X) -> Proof (iff (Membership__mem X (powerset X) (Set__Ioi X b) x1) (Lt b x1)).
+Set__mem_Ioi : (X : Set) -> (_ : Proof (Preorder X)) -> (b : Elem X) -> (x : Elem X) -> Proof (iff (Membership__mem X (powerset X) (Set__Ioi X b) x) (Lt b x)).
 
 (; doc: A function `f` is strictly antitone if `a < b` implies `f b < f a`. ;)
 (; //LEAN:StrictAnti ;)

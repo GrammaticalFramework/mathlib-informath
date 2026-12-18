@@ -76,7 +76,7 @@ Lean__ParserDescr : Set.
 
 (; doc: Counts the number of times an element occurs in a list.  Examples: * `[1, 1, 2, 3, 5].count 1 = 2` * `[1, 1, 2, 3, 5].count 5 = 1` * `[1, 1, 2, 3, 5].count 4 = 0` ;)
 (; //LEAN:List.count ;)
-List__count : (X : Set) -> (a : Elem X) -> (x1 : Elem (List X)) -> Elem Nat.
+List__count : (X : Set) -> (a : Elem X) -> (x : Elem (List X)) -> Elem Nat.
 
 (; doc: The membership relation `a ∈ s : Prop` where `a : α`, `s : γ`.  Conventions for notations in identifiers:   * The recommended spelling of `∈` in identifiers is `mem`. ;)
 (; //LEAN:Membership.mem ;)

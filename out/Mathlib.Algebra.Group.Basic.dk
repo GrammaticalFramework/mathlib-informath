@@ -43,16 +43,16 @@ def smul_ite : (X : Set) -> (Y : Set) -> (p : Prop) -> (a : Elem X) -> (b : Elem
   X => Y => p => a => b => c => smul_dite X Y p (h => a) (h1 => b) c.
 
 (; //LEAN:comp_mul_left ;)
-comp_mul_left : (X : Set) -> (_ : Proof (Semigroup X)) -> (x1 : Elem X) -> (y : Elem X) -> Proof (Eqt (Elem X -> Elem X) (Function__comp X X X (x3 => times x1 x3) (x4 => times y x4)) (x5 => times (times x1 y) x5)).
+comp_mul_left : (X : Set) -> (_ : Proof (Semigroup X)) -> (x : Elem X) -> (y : Elem X) -> Proof (Eqt (Elem X -> Elem X) (Function__comp X X X (x2 => times x x2) (x3 => times y x3)) (x4 => times (times x y) x4)).
 
 (; //LEAN:comp_add_left ;)
-comp_add_left : (X : Set) -> (_ : Proof (AddSemigroup X)) -> (x1 : Elem X) -> (y : Elem X) -> Proof (Eqt (Elem X -> Elem X) (Function__comp X X X (x3 => plus x1 x3) (x4 => plus y x4)) (x5 => plus (plus x1 y) x5)).
+comp_add_left : (X : Set) -> (_ : Proof (AddSemigroup X)) -> (x : Elem X) -> (y : Elem X) -> Proof (Eqt (Elem X -> Elem X) (Function__comp X X X (x2 => plus x x2) (x3 => plus y x3)) (x4 => plus (plus x y) x4)).
 
 (; //LEAN:comp_mul_right ;)
-comp_mul_right : (X : Set) -> (_ : Proof (Semigroup X)) -> (x1 : Elem X) -> (y : Elem X) -> Proof (Eqt (Elem X -> Elem X) (Function__comp X X X (x3 => times x3 x1) (x4 => times x4 y)) (x5 => times x5 (times y x1))).
+comp_mul_right : (X : Set) -> (_ : Proof (Semigroup X)) -> (x : Elem X) -> (y : Elem X) -> Proof (Eqt (Elem X -> Elem X) (Function__comp X X X (x2 => times x2 x) (x3 => times x3 y)) (x4 => times x4 (times y x))).
 
 (; //LEAN:comp_add_right ;)
-comp_add_right : (X : Set) -> (_ : Proof (AddSemigroup X)) -> (x1 : Elem X) -> (y : Elem X) -> Proof (Eqt (Elem X -> Elem X) (Function__comp X X X (x3 => plus x3 x1) (x4 => plus x4 y)) (x5 => plus x5 (plus y x1))).
+comp_add_right : (X : Set) -> (_ : Proof (AddSemigroup X)) -> (x : Elem X) -> (y : Elem X) -> Proof (Eqt (Elem X -> Elem X) (Function__comp X X X (x2 => plus x2 x) (x3 => plus x3 y)) (x4 => plus x4 (plus y x))).
 
 (; //LEAN:ite_add_zero ;)
 ite_add_zero : (M : Set) -> (_ : Proof (AddZeroClass M)) -> (P : Prop) -> (a : Elem M) -> (b : Elem M) -> Proof (Eqt M (ite M P (plus a b) 0) (plus (ite M P a 0) (ite M P b 0))).
@@ -73,20 +73,20 @@ eq_one_iff_eq_one_of_mul_eq_one : (M : Set) -> (_ : Proof (MulOneClass M)) -> (a
 eq_zero_iff_eq_zero_of_add_eq_zero : (M : Set) -> (_ : Proof (AddZeroClass M)) -> (a : Elem M) -> (b : Elem M) -> (h : Proof (Eqt M (plus a b) 0)) -> Proof (iff (Eqt M a 0) (Eqt M b 0)).
 
 (; //LEAN:zero_add_eq_id ;)
-def zero_add_eq_id : (M : Set) -> (_ : Proof (AddZeroClass M)) -> Proof (Eqt (Elem M -> Elem M) (x2 => plus 0 x2) (id M)) :=
-  M => x => funext M (x1 => M) (x2 => plus 0 x2) (id M) (zero_add M).
+def zero_add_eq_id : (M : Set) -> (_ : Proof (AddZeroClass M)) -> Proof (Eqt (Elem M -> Elem M) (x1 => plus 0 x1) (id M)) :=
+  M => D => funext M (x => M) (x1 => plus 0 x1) (id M) (zero_add M).
 
 (; //LEAN:one_mul_eq_id ;)
-def one_mul_eq_id : (M : Set) -> (_ : Proof (MulOneClass M)) -> Proof (Eqt (Elem M -> Elem M) (x2 => times 1 x2) (id M)) :=
-  M => x => funext M (x1 => M) (x2 => times 1 x2) (id M) (one_mul M).
+def one_mul_eq_id : (M : Set) -> (_ : Proof (MulOneClass M)) -> Proof (Eqt (Elem M -> Elem M) (x1 => times 1 x1) (id M)) :=
+  M => D => funext M (x => M) (x1 => times 1 x1) (id M) (one_mul M).
 
 (; //LEAN:add_zero_eq_id ;)
-def add_zero_eq_id : (M : Set) -> (_ : Proof (AddZeroClass M)) -> Proof (Eqt (Elem M -> Elem M) (x2 => plus x2 0) (id M)) :=
-  M => x => funext M (x1 => M) (x2 => plus x2 0) (id M) (add_zero M).
+def add_zero_eq_id : (M : Set) -> (_ : Proof (AddZeroClass M)) -> Proof (Eqt (Elem M -> Elem M) (x1 => plus x1 0) (id M)) :=
+  M => D => funext M (x => M) (x1 => plus x1 0) (id M) (add_zero M).
 
 (; //LEAN:mul_one_eq_id ;)
-def mul_one_eq_id : (M : Set) -> (_ : Proof (MulOneClass M)) -> Proof (Eqt (Elem M -> Elem M) (x2 => times x2 1) (id M)) :=
-  M => x => funext M (x1 => M) (x2 => times x2 1) (id M) (mul_one M).
+def mul_one_eq_id : (M : Set) -> (_ : Proof (MulOneClass M)) -> Proof (Eqt (Elem M -> Elem M) (x1 => times x1 1) (id M)) :=
+  M => D => funext M (x => M) (x1 => times x1 1) (id M) (mul_one M).
 
 (; //LEAN:mul_left_comm ;)
 mul_left_comm : (G : Set) -> (_ : Proof (CommSemigroup G)) -> (a : Elem G) -> (b : Elem G) -> (c : Elem G) -> Proof (Eqt G (times a (times b c)) (times b (times a c))).
@@ -167,66 +167,66 @@ nsmul_add_nsmul_eq_zero : (M : Set) -> (_ : Proof (AddMonoid M)) -> (a : Elem M)
 pow_mul_pow_eq_one : (M : Set) -> (_ : Proof (Monoid M)) -> (a : Elem M) -> (b : Elem M) -> (n : Elem Nat) -> (h : Proof (Eqt M (times a b) 1)) -> Proof (Eqt M (times (pow a n) (pow b n)) 1).
 
 (; //LEAN:mul_left_iterate ;)
-mul_left_iterate : (M : Set) -> (_ : Proof (Monoid M)) -> (a : Elem M) -> (n : Elem Nat) -> Proof (Eqt (Elem M -> Elem M) (Nat__iterate__part1 (x4 => times a x4) n) (x5 => times (pow a n) x5)).
+mul_left_iterate : (M : Set) -> (_ : Proof (Monoid M)) -> (a : Elem M) -> (n : Elem Nat) -> Proof (Eqt (Elem M -> Elem M) (Nat__iterate__part1 (x3 => times a x3) n) (x4 => times (pow a n) x4)).
 
 (; //LEAN:add_left_iterate ;)
-add_left_iterate : (M : Set) -> (_ : Proof (AddMonoid M)) -> (a : Elem M) -> (n : Elem Nat) -> Proof (Eqt (Elem M -> Elem M) (Nat__iterate__part1 (x4 => plus a x4) n) (x5 => plus (HSMul__hSMul Nat M M n a) x5)).
+add_left_iterate : (M : Set) -> (_ : Proof (AddMonoid M)) -> (a : Elem M) -> (n : Elem Nat) -> Proof (Eqt (Elem M -> Elem M) (Nat__iterate__part1 (x3 => plus a x3) n) (x4 => plus (HSMul__hSMul Nat M M n a) x4)).
 
 (; //LEAN:mul_right_iterate ;)
-mul_right_iterate : (M : Set) -> (_ : Proof (Monoid M)) -> (a : Elem M) -> (n : Elem Nat) -> Proof (Eqt (Elem M -> Elem M) (Nat__iterate__part1 (x4 => times x4 a) n) (x5 => times x5 (pow a n))).
+mul_right_iterate : (M : Set) -> (_ : Proof (Monoid M)) -> (a : Elem M) -> (n : Elem Nat) -> Proof (Eqt (Elem M -> Elem M) (Nat__iterate__part1 (x3 => times x3 a) n) (x4 => times x4 (pow a n))).
 
 (; //LEAN:add_right_iterate ;)
-add_right_iterate : (M : Set) -> (_ : Proof (AddMonoid M)) -> (a : Elem M) -> (n : Elem Nat) -> Proof (Eqt (Elem M -> Elem M) (Nat__iterate__part1 (x4 => plus x4 a) n) (x5 => plus x5 (HSMul__hSMul Nat M M n a))).
+add_right_iterate : (M : Set) -> (_ : Proof (AddMonoid M)) -> (a : Elem M) -> (n : Elem Nat) -> Proof (Eqt (Elem M -> Elem M) (Nat__iterate__part1 (x3 => plus x3 a) n) (x4 => plus x4 (HSMul__hSMul Nat M M n a))).
 
 (; //LEAN:mul_left_iterate_apply ;)
-mul_left_iterate_apply : (M : Set) -> (_ : Proof (Monoid M)) -> (n : Elem Nat) -> (a : Elem M) -> (b : Elem M) -> Proof (Eqt M (Nat__iterate M (x1 => times a x1) n b) (times (pow a n) b)).
+mul_left_iterate_apply : (M : Set) -> (_ : Proof (Monoid M)) -> (n : Elem Nat) -> (a : Elem M) -> (b : Elem M) -> Proof (Eqt M (Nat__iterate M (x => times a x) n b) (times (pow a n) b)).
 
 (; //LEAN:add_left_iterate_apply ;)
-add_left_iterate_apply : (M : Set) -> (_ : Proof (AddMonoid M)) -> (n : Elem Nat) -> (a : Elem M) -> (b : Elem M) -> Proof (Eqt M (Nat__iterate M (x1 => plus a x1) n b) (plus (HSMul__hSMul Nat M M n a) b)).
+add_left_iterate_apply : (M : Set) -> (_ : Proof (AddMonoid M)) -> (n : Elem Nat) -> (a : Elem M) -> (b : Elem M) -> Proof (Eqt M (Nat__iterate M (x => plus a x) n b) (plus (HSMul__hSMul Nat M M n a) b)).
 
 (; //LEAN:mul_right_iterate_apply ;)
-mul_right_iterate_apply : (M : Set) -> (_ : Proof (Monoid M)) -> (n : Elem Nat) -> (a : Elem M) -> (b : Elem M) -> Proof (Eqt M (Nat__iterate M (x1 => times x1 a) n b) (times b (pow a n))).
+mul_right_iterate_apply : (M : Set) -> (_ : Proof (Monoid M)) -> (n : Elem Nat) -> (a : Elem M) -> (b : Elem M) -> Proof (Eqt M (Nat__iterate M (x => times x a) n b) (times b (pow a n))).
 
 (; //LEAN:add_right_iterate_apply ;)
-add_right_iterate_apply : (M : Set) -> (_ : Proof (AddMonoid M)) -> (n : Elem Nat) -> (a : Elem M) -> (b : Elem M) -> Proof (Eqt M (Nat__iterate M (x1 => plus x1 a) n b) (plus b (HSMul__hSMul Nat M M n a))).
+add_right_iterate_apply : (M : Set) -> (_ : Proof (AddMonoid M)) -> (n : Elem Nat) -> (a : Elem M) -> (b : Elem M) -> Proof (Eqt M (Nat__iterate M (x => plus x a) n b) (plus b (HSMul__hSMul Nat M M n a))).
 
 (; //LEAN:add_left_iterate_apply_self ;)
-add_left_iterate_apply_self : (M : Set) -> (_ : Proof (AddMonoid M)) -> (a : Elem M) -> (n : Elem Nat) -> Proof (Eqt M (Nat__iterate M (x1 => plus a x1) n a) (HSMul__hSMul Nat M M (plus n 1) a)).
+add_left_iterate_apply_self : (M : Set) -> (_ : Proof (AddMonoid M)) -> (a : Elem M) -> (n : Elem Nat) -> Proof (Eqt M (Nat__iterate M (x => plus a x) n a) (HSMul__hSMul Nat M M (plus n 1) a)).
 
 (; //LEAN:mul_left_iterate_apply_self ;)
-mul_left_iterate_apply_self : (M : Set) -> (_ : Proof (Monoid M)) -> (a : Elem M) -> (n : Elem Nat) -> Proof (Eqt M (Nat__iterate M (x1 => times a x1) n a) (pow a (plus n 1))).
+mul_left_iterate_apply_self : (M : Set) -> (_ : Proof (Monoid M)) -> (a : Elem M) -> (n : Elem Nat) -> Proof (Eqt M (Nat__iterate M (x => times a x) n a) (pow a (plus n 1))).
 
 (; //LEAN:add_right_iterate_apply_self ;)
-add_right_iterate_apply_self : (M : Set) -> (_ : Proof (AddMonoid M)) -> (a : Elem M) -> (n : Elem Nat) -> Proof (Eqt M (Nat__iterate M (x1 => plus x1 a) n a) (HSMul__hSMul Nat M M (plus n 1) a)).
+add_right_iterate_apply_self : (M : Set) -> (_ : Proof (AddMonoid M)) -> (a : Elem M) -> (n : Elem Nat) -> Proof (Eqt M (Nat__iterate M (x => plus x a) n a) (HSMul__hSMul Nat M M (plus n 1) a)).
 
 (; //LEAN:mul_right_iterate_apply_self ;)
-mul_right_iterate_apply_self : (M : Set) -> (_ : Proof (Monoid M)) -> (a : Elem M) -> (n : Elem Nat) -> Proof (Eqt M (Nat__iterate M (x1 => times x1 a) n a) (pow a (plus n 1))).
+mul_right_iterate_apply_self : (M : Set) -> (_ : Proof (Monoid M)) -> (a : Elem M) -> (n : Elem Nat) -> Proof (Eqt M (Nat__iterate M (x => times x a) n a) (pow a (plus n 1))).
 
 (; //LEAN:add_left_iterate_apply_zero ;)
-add_left_iterate_apply_zero : (M : Set) -> (_ : Proof (AddMonoid M)) -> (n : Elem Nat) -> (a : Elem M) -> Proof (Eqt M (Nat__iterate M (x1 => plus a x1) n 0) (HSMul__hSMul Nat M M n a)).
+add_left_iterate_apply_zero : (M : Set) -> (_ : Proof (AddMonoid M)) -> (n : Elem Nat) -> (a : Elem M) -> Proof (Eqt M (Nat__iterate M (x => plus a x) n 0) (HSMul__hSMul Nat M M n a)).
 
 (; //LEAN:mul_left_iterate_apply_one ;)
-mul_left_iterate_apply_one : (M : Set) -> (_ : Proof (Monoid M)) -> (n : Elem Nat) -> (a : Elem M) -> Proof (Eqt M (Nat__iterate M (x1 => times a x1) n 1) (pow a n)).
+mul_left_iterate_apply_one : (M : Set) -> (_ : Proof (Monoid M)) -> (n : Elem Nat) -> (a : Elem M) -> Proof (Eqt M (Nat__iterate M (x => times a x) n 1) (pow a n)).
 
 (; //LEAN:add_right_iterate_apply_zero ;)
-add_right_iterate_apply_zero : (M : Set) -> (_ : Proof (AddMonoid M)) -> (n : Elem Nat) -> (a : Elem M) -> Proof (Eqt M (Nat__iterate M (x1 => plus x1 a) n 0) (HSMul__hSMul Nat M M n a)).
+add_right_iterate_apply_zero : (M : Set) -> (_ : Proof (AddMonoid M)) -> (n : Elem Nat) -> (a : Elem M) -> Proof (Eqt M (Nat__iterate M (x => plus x a) n 0) (HSMul__hSMul Nat M M n a)).
 
 (; //LEAN:mul_right_iterate_apply_one ;)
-mul_right_iterate_apply_one : (M : Set) -> (_ : Proof (Monoid M)) -> (n : Elem Nat) -> (a : Elem M) -> Proof (Eqt M (Nat__iterate M (x1 => times x1 a) n 1) (pow a n)).
+mul_right_iterate_apply_one : (M : Set) -> (_ : Proof (Monoid M)) -> (n : Elem Nat) -> (a : Elem M) -> Proof (Eqt M (Nat__iterate M (x => times x a) n 1) (pow a n)).
 
 (; //LEAN:pow_iterate ;)
-pow_iterate : (M : Set) -> (_ : Proof (Monoid M)) -> (k : Elem Nat) -> (n : Elem Nat) -> Proof (Eqt (Elem M -> Elem M) (Nat__iterate__part1 (x4 => pow x4 k) n) (x5 => pow x5 (pow k n))).
+pow_iterate : (M : Set) -> (_ : Proof (Monoid M)) -> (k : Elem Nat) -> (n : Elem Nat) -> Proof (Eqt (Elem M -> Elem M) (Nat__iterate__part1 (x3 => pow x3 k) n) (x4 => pow x4 (pow k n))).
 
 (; //LEAN:nsmul_iterate ;)
-nsmul_iterate : (M : Set) -> (_ : Proof (AddMonoid M)) -> (k : Elem Nat) -> (n : Elem Nat) -> Proof (Eqt (Elem M -> Elem M) (Nat__iterate__part1 (x4 => HSMul__hSMul Nat M M k x4) n) (x5 => HSMul__hSMul Nat M M (pow k n) x5)).
+nsmul_iterate : (M : Set) -> (_ : Proof (AddMonoid M)) -> (k : Elem Nat) -> (n : Elem Nat) -> Proof (Eqt (Elem M -> Elem M) (Nat__iterate__part1 (x3 => HSMul__hSMul Nat M M k x3) n) (x4 => HSMul__hSMul Nat M M (pow k n) x4)).
 
 (; //LEAN:inv_unique ;)
-def inv_unique : (M : Set) -> (_ : Proof (CommMonoid M)) -> (x1 : Elem M) -> (y : Elem M) -> (z : Elem M) -> (hy : Proof (Eqt M (times x1 y) 1)) -> (hz : Proof (Eqt M (times x1 z) 1)) -> Proof (Eqt M y z) :=
-  M => x => x1 => y => z => hy => hz => left_inv_eq_right_inv M x1 y z (Trans__trans M M M (x2 => x3 => Eqt M x2 x3) (x4 => x5 => Eqt M x4 x5) (x6 => x7 => Eqt M x6 x7) (times y x1) (times x1 y) 1 (mul_comm M y x1) hy) hz.
+def inv_unique : (M : Set) -> (_ : Proof (CommMonoid M)) -> (x : Elem M) -> (y : Elem M) -> (z : Elem M) -> (hy : Proof (Eqt M (times x y) 1)) -> (hz : Proof (Eqt M (times x z) 1)) -> Proof (Eqt M y z) :=
+  M => D => x => y => z => hy => hz => left_inv_eq_right_inv M x y z (Trans__trans M M M (x1 => x2 => Eqt M x1 x2) (x3 => x4 => Eqt M x3 x4) (x5 => x6 => Eqt M x5 x6) (times y x) (times x y) 1 (mul_comm M y x) hy) hz.
 
 (; //LEAN:neg_unique ;)
-def neg_unique : (M : Set) -> (_ : Proof (AddCommMonoid M)) -> (x1 : Elem M) -> (y : Elem M) -> (z : Elem M) -> (hy : Proof (Eqt M (plus x1 y) 0)) -> (hz : Proof (Eqt M (plus x1 z) 0)) -> Proof (Eqt M y z) :=
-  M => x => x1 => y => z => hy => hz => left_neg_eq_right_neg M x1 y z (Trans__trans M M M (x2 => x3 => Eqt M x2 x3) (x4 => x5 => Eqt M x4 x5) (x6 => x7 => Eqt M x6 x7) (plus y x1) (plus x1 y) 0 (add_comm M y x1) hy) hz.
+def neg_unique : (M : Set) -> (_ : Proof (AddCommMonoid M)) -> (x : Elem M) -> (y : Elem M) -> (z : Elem M) -> (hy : Proof (Eqt M (plus x y) 0)) -> (hz : Proof (Eqt M (plus x z) 0)) -> Proof (Eqt M y z) :=
+  M => D => x => y => z => hy => hz => left_neg_eq_right_neg M x y z (Trans__trans M M M (x1 => x2 => Eqt M x1 x2) (x3 => x4 => Eqt M x3 x4) (x5 => x6 => Eqt M x5 x6) (plus y x) (plus x y) 0 (add_comm M y x) hy) hz.
 
 (; //LEAN:mul_pow ;)
 mul_pow : (M : Set) -> (_ : Proof (CommMonoid M)) -> (a : Elem M) -> (b : Elem M) -> (n : Elem Nat) -> Proof (Eqt M (pow (times a b) n) (times (pow a n) (pow b n))).
@@ -236,67 +236,67 @@ nsmul_add : (M : Set) -> (_ : Proof (AddCommMonoid M)) -> (a : Elem M) -> (b : E
 
 (; //LEAN:mul_eq_left ;)
 def mul_eq_left : (M : Set) -> (_ : Proof (Monoid M)) -> (_ : Proof (IsLeftCancelMul M)) -> (a : Elem M) -> (b : Elem M) -> Proof (iff (Eqt M (times a b) a) (Eqt M b 1)) :=
-  M => x => h => a => b => Trans__trans Prop Prop Prop iff iff iff (Eqt M (times a b) a) (Eqt M (times a b) (times a 1)) (Eqt M b 1) (Eq__mpr (iff (Eqt M (times a b) a) (Eqt M (times a b) (times a 1))) (iff (Eqt M (times a b) a) (Eqt M (times a b) a)) (id (Eqt Prop (iff (Eqt M (times a b) a) (Eqt M (times a b) (times a 1))) (iff (Eqt M (times a b) a) (Eqt M (times a b) a))) (congrArg M Prop (times a 1) a (a1 => iff (Eqt M (times a b) a) (Eqt M (times a b) a1)) (mul_one M a))) (Iff__rfl (Eqt M (times a b) a))) (mul_left_cancel_iff M a b 1).
+  M => D => h => a => b => Trans__trans Prop Prop Prop iff iff iff (Eqt M (times a b) a) (Eqt M (times a b) (times a 1)) (Eqt M b 1) (Eq__mpr (iff (Eqt M (times a b) a) (Eqt M (times a b) (times a 1))) (iff (Eqt M (times a b) a) (Eqt M (times a b) a)) (id (Eqt Prop (iff (Eqt M (times a b) a) (Eqt M (times a b) (times a 1))) (iff (Eqt M (times a b) a) (Eqt M (times a b) a))) (congrArg M Prop (times a 1) a (a1 => iff (Eqt M (times a b) a) (Eqt M (times a b) a1)) (mul_one M a))) (Iff__rfl (Eqt M (times a b) a))) (mul_left_cancel_iff M a b 1).
 
 (; //LEAN:add_eq_left ;)
 def add_eq_left : (M : Set) -> (_ : Proof (AddMonoid M)) -> (_ : Proof (IsLeftCancelAdd M)) -> (a : Elem M) -> (b : Elem M) -> Proof (iff (Eqt M (plus a b) a) (Eqt M b 0)) :=
-  M => x => h => a => b => Trans__trans Prop Prop Prop iff iff iff (Eqt M (plus a b) a) (Eqt M (plus a b) (plus a 0)) (Eqt M b 0) (Eq__mpr (iff (Eqt M (plus a b) a) (Eqt M (plus a b) (plus a 0))) (iff (Eqt M (plus a b) a) (Eqt M (plus a b) a)) (id (Eqt Prop (iff (Eqt M (plus a b) a) (Eqt M (plus a b) (plus a 0))) (iff (Eqt M (plus a b) a) (Eqt M (plus a b) a))) (congrArg M Prop (plus a 0) a (a1 => iff (Eqt M (plus a b) a) (Eqt M (plus a b) a1)) (add_zero M a))) (Iff__rfl (Eqt M (plus a b) a))) (add_left_cancel_iff M a b 0).
+  M => D => h => a => b => Trans__trans Prop Prop Prop iff iff iff (Eqt M (plus a b) a) (Eqt M (plus a b) (plus a 0)) (Eqt M b 0) (Eq__mpr (iff (Eqt M (plus a b) a) (Eqt M (plus a b) (plus a 0))) (iff (Eqt M (plus a b) a) (Eqt M (plus a b) a)) (id (Eqt Prop (iff (Eqt M (plus a b) a) (Eqt M (plus a b) (plus a 0))) (iff (Eqt M (plus a b) a) (Eqt M (plus a b) a))) (congrArg M Prop (plus a 0) a (a1 => iff (Eqt M (plus a b) a) (Eqt M (plus a b) a1)) (add_zero M a))) (Iff__rfl (Eqt M (plus a b) a))) (add_left_cancel_iff M a b 0).
 
 (; //LEAN:left_eq_add ;)
 def left_eq_add : (M : Set) -> (_ : Proof (AddMonoid M)) -> (_ : Proof (IsLeftCancelAdd M)) -> (a : Elem M) -> (b : Elem M) -> Proof (iff (Eqt M a (plus a b)) (Eqt M b 0)) :=
-  M => x => h => a => b => Iff__trans (Eqt M a (plus a b)) (Eqt M (plus a b) a) (Eqt M b 0) (eq_comm M a (plus a b)) (add_eq_left M a b).
+  M => D => h => a => b => Iff__trans (Eqt M a (plus a b)) (Eqt M (plus a b) a) (Eqt M b 0) (eq_comm M a (plus a b)) (add_eq_left M a b).
 
 (; //LEAN:left_eq_mul ;)
 def left_eq_mul : (M : Set) -> (_ : Proof (Monoid M)) -> (_ : Proof (IsLeftCancelMul M)) -> (a : Elem M) -> (b : Elem M) -> Proof (iff (Eqt M a (times a b)) (Eqt M b 1)) :=
-  M => x => h => a => b => Iff__trans (Eqt M a (times a b)) (Eqt M (times a b) a) (Eqt M b 1) (eq_comm M a (times a b)) (mul_eq_left M a b).
+  M => D => h => a => b => Iff__trans (Eqt M a (times a b)) (Eqt M (times a b) a) (Eqt M b 1) (eq_comm M a (times a b)) (mul_eq_left M a b).
 
 (; //LEAN:add_ne_left ;)
 def add_ne_left : (M : Set) -> (_ : Proof (AddMonoid M)) -> (_ : Proof (IsLeftCancelAdd M)) -> (a : Elem M) -> (b : Elem M) -> Proof (iff (Neq (plus a b) a) (Neq b 0)) :=
-  M => x => h => a => b => Iff__not (Eqt M (plus a b) a) (Eqt M b 0) (add_eq_left M a b).
+  M => D => h => a => b => Iff__not (Eqt M (plus a b) a) (Eqt M b 0) (add_eq_left M a b).
 
 (; //LEAN:mul_ne_left ;)
 def mul_ne_left : (M : Set) -> (_ : Proof (Monoid M)) -> (_ : Proof (IsLeftCancelMul M)) -> (a : Elem M) -> (b : Elem M) -> Proof (iff (Neq (times a b) a) (Neq b 1)) :=
-  M => x => h => a => b => Iff__not (Eqt M (times a b) a) (Eqt M b 1) (mul_eq_left M a b).
+  M => D => h => a => b => Iff__not (Eqt M (times a b) a) (Eqt M b 1) (mul_eq_left M a b).
 
 (; //LEAN:left_ne_mul ;)
 def left_ne_mul : (M : Set) -> (_ : Proof (Monoid M)) -> (_ : Proof (IsLeftCancelMul M)) -> (a : Elem M) -> (b : Elem M) -> Proof (iff (Neq a (times a b)) (Neq b 1)) :=
-  M => x => h => a => b => Iff__not (Eqt M a (times a b)) (Eqt M b 1) (left_eq_mul M a b).
+  M => D => h => a => b => Iff__not (Eqt M a (times a b)) (Eqt M b 1) (left_eq_mul M a b).
 
 (; //LEAN:left_ne_add ;)
 def left_ne_add : (M : Set) -> (_ : Proof (AddMonoid M)) -> (_ : Proof (IsLeftCancelAdd M)) -> (a : Elem M) -> (b : Elem M) -> Proof (iff (Neq a (plus a b)) (Neq b 0)) :=
-  M => x => h => a => b => Iff__not (Eqt M a (plus a b)) (Eqt M b 0) (left_eq_add M a b).
+  M => D => h => a => b => Iff__not (Eqt M a (plus a b)) (Eqt M b 0) (left_eq_add M a b).
 
 (; //LEAN:mul_eq_right ;)
 def mul_eq_right : (M : Set) -> (_ : Proof (Monoid M)) -> (_ : Proof (IsRightCancelMul M)) -> (a : Elem M) -> (b : Elem M) -> Proof (iff (Eqt M (times a b) b) (Eqt M a 1)) :=
-  M => x => h => a => b => Trans__trans Prop Prop Prop iff iff iff (Eqt M (times a b) b) (Eqt M (times a b) (times 1 b)) (Eqt M a 1) (Eq__mpr (iff (Eqt M (times a b) b) (Eqt M (times a b) (times 1 b))) (iff (Eqt M (times a b) b) (Eqt M (times a b) b)) (id (Eqt Prop (iff (Eqt M (times a b) b) (Eqt M (times a b) (times 1 b))) (iff (Eqt M (times a b) b) (Eqt M (times a b) b))) (congrArg M Prop (times 1 b) b (a1 => iff (Eqt M (times a b) b) (Eqt M (times a b) a1)) (one_mul M b))) (Iff__rfl (Eqt M (times a b) b))) (mul_right_cancel_iff M b a 1).
+  M => D => h => a => b => Trans__trans Prop Prop Prop iff iff iff (Eqt M (times a b) b) (Eqt M (times a b) (times 1 b)) (Eqt M a 1) (Eq__mpr (iff (Eqt M (times a b) b) (Eqt M (times a b) (times 1 b))) (iff (Eqt M (times a b) b) (Eqt M (times a b) b)) (id (Eqt Prop (iff (Eqt M (times a b) b) (Eqt M (times a b) (times 1 b))) (iff (Eqt M (times a b) b) (Eqt M (times a b) b))) (congrArg M Prop (times 1 b) b (a1 => iff (Eqt M (times a b) b) (Eqt M (times a b) a1)) (one_mul M b))) (Iff__rfl (Eqt M (times a b) b))) (mul_right_cancel_iff M b a 1).
 
 (; //LEAN:add_eq_right ;)
 def add_eq_right : (M : Set) -> (_ : Proof (AddMonoid M)) -> (_ : Proof (IsRightCancelAdd M)) -> (a : Elem M) -> (b : Elem M) -> Proof (iff (Eqt M (plus a b) b) (Eqt M a 0)) :=
-  M => x => h => a => b => Trans__trans Prop Prop Prop iff iff iff (Eqt M (plus a b) b) (Eqt M (plus a b) (plus 0 b)) (Eqt M a 0) (Eq__mpr (iff (Eqt M (plus a b) b) (Eqt M (plus a b) (plus 0 b))) (iff (Eqt M (plus a b) b) (Eqt M (plus a b) b)) (id (Eqt Prop (iff (Eqt M (plus a b) b) (Eqt M (plus a b) (plus 0 b))) (iff (Eqt M (plus a b) b) (Eqt M (plus a b) b))) (congrArg M Prop (plus 0 b) b (a1 => iff (Eqt M (plus a b) b) (Eqt M (plus a b) a1)) (zero_add M b))) (Iff__rfl (Eqt M (plus a b) b))) (add_right_cancel_iff M b a 0).
+  M => D => h => a => b => Trans__trans Prop Prop Prop iff iff iff (Eqt M (plus a b) b) (Eqt M (plus a b) (plus 0 b)) (Eqt M a 0) (Eq__mpr (iff (Eqt M (plus a b) b) (Eqt M (plus a b) (plus 0 b))) (iff (Eqt M (plus a b) b) (Eqt M (plus a b) b)) (id (Eqt Prop (iff (Eqt M (plus a b) b) (Eqt M (plus a b) (plus 0 b))) (iff (Eqt M (plus a b) b) (Eqt M (plus a b) b))) (congrArg M Prop (plus 0 b) b (a1 => iff (Eqt M (plus a b) b) (Eqt M (plus a b) a1)) (zero_add M b))) (Iff__rfl (Eqt M (plus a b) b))) (add_right_cancel_iff M b a 0).
 
 (; //LEAN:right_eq_mul ;)
 def right_eq_mul : (M : Set) -> (_ : Proof (Monoid M)) -> (_ : Proof (IsRightCancelMul M)) -> (a : Elem M) -> (b : Elem M) -> Proof (iff (Eqt M b (times a b)) (Eqt M a 1)) :=
-  M => x => h => a => b => Iff__trans (Eqt M b (times a b)) (Eqt M (times a b) b) (Eqt M a 1) (eq_comm M b (times a b)) (mul_eq_right M a b).
+  M => D => h => a => b => Iff__trans (Eqt M b (times a b)) (Eqt M (times a b) b) (Eqt M a 1) (eq_comm M b (times a b)) (mul_eq_right M a b).
 
 (; //LEAN:right_eq_add ;)
 def right_eq_add : (M : Set) -> (_ : Proof (AddMonoid M)) -> (_ : Proof (IsRightCancelAdd M)) -> (a : Elem M) -> (b : Elem M) -> Proof (iff (Eqt M b (plus a b)) (Eqt M a 0)) :=
-  M => x => h => a => b => Iff__trans (Eqt M b (plus a b)) (Eqt M (plus a b) b) (Eqt M a 0) (eq_comm M b (plus a b)) (add_eq_right M a b).
+  M => D => h => a => b => Iff__trans (Eqt M b (plus a b)) (Eqt M (plus a b) b) (Eqt M a 0) (eq_comm M b (plus a b)) (add_eq_right M a b).
 
 (; //LEAN:mul_ne_right ;)
 def mul_ne_right : (M : Set) -> (_ : Proof (Monoid M)) -> (_ : Proof (IsRightCancelMul M)) -> (a : Elem M) -> (b : Elem M) -> Proof (iff (Neq (times a b) b) (Neq a 1)) :=
-  M => x => h => a => b => Iff__not (Eqt M (times a b) b) (Eqt M a 1) (mul_eq_right M a b).
+  M => D => h => a => b => Iff__not (Eqt M (times a b) b) (Eqt M a 1) (mul_eq_right M a b).
 
 (; //LEAN:add_ne_right ;)
 def add_ne_right : (M : Set) -> (_ : Proof (AddMonoid M)) -> (_ : Proof (IsRightCancelAdd M)) -> (a : Elem M) -> (b : Elem M) -> Proof (iff (Neq (plus a b) b) (Neq a 0)) :=
-  M => x => h => a => b => Iff__not (Eqt M (plus a b) b) (Eqt M a 0) (add_eq_right M a b).
+  M => D => h => a => b => Iff__not (Eqt M (plus a b) b) (Eqt M a 0) (add_eq_right M a b).
 
 (; //LEAN:right_ne_add ;)
 def right_ne_add : (M : Set) -> (_ : Proof (AddMonoid M)) -> (_ : Proof (IsRightCancelAdd M)) -> (a : Elem M) -> (b : Elem M) -> Proof (iff (Neq b (plus a b)) (Neq a 0)) :=
-  M => x => h => a => b => Iff__not (Eqt M b (plus a b)) (Eqt M a 0) (right_eq_add M a b).
+  M => D => h => a => b => Iff__not (Eqt M b (plus a b)) (Eqt M a 0) (right_eq_add M a b).
 
 (; //LEAN:right_ne_mul ;)
 def right_ne_mul : (M : Set) -> (_ : Proof (Monoid M)) -> (_ : Proof (IsRightCancelMul M)) -> (a : Elem M) -> (b : Elem M) -> Proof (iff (Neq b (times a b)) (Neq a 1)) :=
-  M => x => h => a => b => Iff__not (Eqt M b (times a b)) (Eqt M a 1) (right_eq_mul M a b).
+  M => D => h => a => b => Iff__not (Eqt M b (times a b)) (Eqt M a 1) (right_eq_mul M a b).
 
 (; //LEAN:eq_iff_eq_of_mul_eq_mul ;)
 eq_iff_eq_of_mul_eq_mul : (X : Set) -> (_ : Proof (CancelCommMonoid X)) -> (a : Elem X) -> (b : Elem X) -> (c : Elem X) -> (d : Elem X) -> (h : Proof (Eqt X (times a b) (times c d))) -> Proof (iff (Eqt X a c) (Eqt X b d)).
@@ -312,89 +312,89 @@ ne_iff_ne_of_mul_eq_mul : (X : Set) -> (_ : Proof (CancelCommMonoid X)) -> (a : 
 
 (; //LEAN:neg_involutive ;)
 def neg_involutive : (G : Set) -> (_ : Proof (InvolutiveNeg G)) -> Proof (Function__Involutive G Neg__neg__part1) :=
-  G => x => neg_neg G.
+  G => D => neg_neg G.
 
 (; //LEAN:inv_involutive ;)
 def inv_involutive : (G : Set) -> (_ : Proof (InvolutiveInv G)) -> Proof (Function__Involutive G Inv__inv__part1) :=
-  G => x => inv_inv G.
+  G => D => inv_inv G.
 
 (; //LEAN:neg_bijective ;)
 def neg_bijective : (G : Set) -> (_ : Proof (InvolutiveNeg G)) -> Proof (Function__Bijective G G Neg__neg__part1) :=
-  G => x => Function__Involutive__bijective G Neg__neg__part1 (neg_involutive G).
+  G => D => Function__Involutive__bijective G Neg__neg__part1 (neg_involutive G).
 
 (; //LEAN:inv_bijective ;)
 def inv_bijective : (G : Set) -> (_ : Proof (InvolutiveInv G)) -> Proof (Function__Bijective G G Inv__inv__part1) :=
-  G => x => Function__Involutive__bijective G Inv__inv__part1 (inv_involutive G).
+  G => D => Function__Involutive__bijective G Inv__inv__part1 (inv_involutive G).
 
 (; //LEAN:inv_surjective ;)
 def inv_surjective : (G : Set) -> (_ : Proof (InvolutiveInv G)) -> Proof (Function__Surjective G G Inv__inv__part1) :=
-  G => x => Function__Involutive__surjective G Inv__inv__part1 (inv_involutive G).
+  G => D => Function__Involutive__surjective G Inv__inv__part1 (inv_involutive G).
 
 (; //LEAN:neg_surjective ;)
 def neg_surjective : (G : Set) -> (_ : Proof (InvolutiveNeg G)) -> Proof (Function__Surjective G G Neg__neg__part1) :=
-  G => x => Function__Involutive__surjective G Neg__neg__part1 (neg_involutive G).
+  G => D => Function__Involutive__surjective G Neg__neg__part1 (neg_involutive G).
 
 (; //LEAN:inv_injective ;)
 def inv_injective : (G : Set) -> (_ : Proof (InvolutiveInv G)) -> Proof (Function__Injective G G Inv__inv__part1) :=
-  G => x => Function__Involutive__injective G Inv__inv__part1 (inv_involutive G).
+  G => D => Function__Involutive__injective G Inv__inv__part1 (inv_involutive G).
 
 (; //LEAN:neg_injective ;)
 def neg_injective : (G : Set) -> (_ : Proof (InvolutiveNeg G)) -> Proof (Function__Injective G G Neg__neg__part1) :=
-  G => x => Function__Involutive__injective G Neg__neg__part1 (neg_involutive G).
+  G => D => Function__Involutive__injective G Neg__neg__part1 (neg_involutive G).
 
 (; //LEAN:neg_inj ;)
 def neg_inj : (G : Set) -> (_ : Proof (InvolutiveNeg G)) -> (a : Elem G) -> (b : Elem G) -> Proof (iff (Eqt G (Neg__neg G a) (Neg__neg G b)) (Eqt G a b)) :=
-  G => x => a => b => Function__Injective__eq_iff G G Neg__neg__part1 (neg_injective G) a b.
+  G => D => a => b => Function__Injective__eq_iff G G Neg__neg__part1 (neg_injective G) a b.
 
 (; //LEAN:inv_inj ;)
 def inv_inj : (G : Set) -> (_ : Proof (InvolutiveInv G)) -> (a : Elem G) -> (b : Elem G) -> Proof (iff (Eqt G (Inv__inv G a) (Inv__inv G b)) (Eqt G a b)) :=
-  G => x => a => b => Function__Injective__eq_iff G G Inv__inv__part1 (inv_injective G) a b.
+  G => D => a => b => Function__Injective__eq_iff G G Inv__inv__part1 (inv_injective G) a b.
 
 (; //LEAN:neg_eq_iff_eq_neg ;)
 def neg_eq_iff_eq_neg : (G : Set) -> (_ : Proof (InvolutiveNeg G)) -> (a : Elem G) -> (b : Elem G) -> Proof (iff (Eqt G (Neg__neg G a) b) (Eqt G a (Neg__neg G b))) :=
-  G => x => a => b => Function__Involutive__eq_iff G Neg__neg__part1 (neg_involutive G) a b.
+  G => D => a => b => Function__Involutive__eq_iff G Neg__neg__part1 (neg_involutive G) a b.
 
 (; //LEAN:inv_eq_iff_eq_inv ;)
 def inv_eq_iff_eq_inv : (G : Set) -> (_ : Proof (InvolutiveInv G)) -> (a : Elem G) -> (b : Elem G) -> Proof (iff (Eqt G (Inv__inv G a) b) (Eqt G a (Inv__inv G b))) :=
-  G => x => a => b => Function__Involutive__eq_iff G Inv__inv__part1 (inv_involutive G) a b.
+  G => D => a => b => Function__Involutive__eq_iff G Inv__inv__part1 (inv_involutive G) a b.
 
 (; //LEAN:inv_comp_inv ;)
 def inv_comp_inv : (G : Set) -> (_ : Proof (InvolutiveInv G)) -> Proof (Eqt (Elem G -> Elem G) (Function__comp G G G Inv__inv__part1 Inv__inv__part1) (id G)) :=
-  G => x => Function__Involutive__comp_self G Inv__inv__part1 (inv_involutive G).
+  G => D => Function__Involutive__comp_self G Inv__inv__part1 (inv_involutive G).
 
 (; //LEAN:neg_comp_neg ;)
 def neg_comp_neg : (G : Set) -> (_ : Proof (InvolutiveNeg G)) -> Proof (Eqt (Elem G -> Elem G) (Function__comp G G G Neg__neg__part1 Neg__neg__part1) (id G)) :=
-  G => x => Function__Involutive__comp_self G Neg__neg__part1 (neg_involutive G).
+  G => D => Function__Involutive__comp_self G Neg__neg__part1 (neg_involutive G).
 
 (; //LEAN:leftInverse_inv ;)
 def leftInverse_inv : (G : Set) -> (_ : Proof (InvolutiveInv G)) -> Proof (Function__LeftInverse G G (a => Inv__inv G a) (a1 => Inv__inv G a1)) :=
-  G => x => inv_inv G.
+  G => D => inv_inv G.
 
 (; //LEAN:leftInverse_neg ;)
 def leftInverse_neg : (G : Set) -> (_ : Proof (InvolutiveNeg G)) -> Proof (Function__LeftInverse G G (a => Neg__neg G a) (a1 => Neg__neg G a1)) :=
-  G => x => neg_neg G.
+  G => D => neg_neg G.
 
 (; //LEAN:rightInverse_inv ;)
 def rightInverse_inv : (G : Set) -> (_ : Proof (InvolutiveInv G)) -> Proof (Function__RightInverse G G (a => Inv__inv G a) (a1 => Inv__inv G a1)) :=
-  G => x => inv_inv G.
+  G => D => inv_inv G.
 
 (; //LEAN:rightInverse_neg ;)
 def rightInverse_neg : (G : Set) -> (_ : Proof (InvolutiveNeg G)) -> Proof (Function__RightInverse G G (a => Neg__neg G a) (a1 => Neg__neg G a1)) :=
-  G => x => neg_neg G.
+  G => D => neg_neg G.
 
 (; //LEAN:add_zero_sub ;)
-add_zero_sub : (G : Set) -> (_ : Proof (SubNegMonoid G)) -> (x1 : Elem G) -> (y : Elem G) -> Proof (Eqt G (plus x1 (minus 0 y)) (minus x1 y)).
+add_zero_sub : (G : Set) -> (_ : Proof (SubNegMonoid G)) -> (x : Elem G) -> (y : Elem G) -> Proof (Eqt G (plus x (minus 0 y)) (minus x y)).
 
 (; //LEAN:mul_one_div ;)
-mul_one_div : (G : Set) -> (_ : Proof (DivInvMonoid G)) -> (x1 : Elem G) -> (y : Elem G) -> Proof (Eqt G (times x1 (div 1 y)) (div x1 y)).
+mul_one_div : (G : Set) -> (_ : Proof (DivInvMonoid G)) -> (x : Elem G) -> (y : Elem G) -> Proof (Eqt G (times x (div 1 y)) (div x y)).
 
 (; //LEAN:mul_div_assoc' ;)
 def mul_div_assoc' : (G : Set) -> (_ : Proof (DivInvMonoid G)) -> (a : Elem G) -> (b : Elem G) -> (c : Elem G) -> Proof (Eqt G (times a (div b c)) (div (times a b) c)) :=
-  G => x => a => b => c => Eq__symm G (div (times a b) c) (times a (div b c)) (mul_div_assoc G a b c).
+  G => D => a => b => c => Eq__symm G (div (times a b) c) (times a (div b c)) (mul_div_assoc G a b c).
 
 (; //LEAN:add_sub_assoc' ;)
 def add_sub_assoc' : (G : Set) -> (_ : Proof (SubNegMonoid G)) -> (a : Elem G) -> (b : Elem G) -> (c : Elem G) -> Proof (Eqt G (plus a (minus b c)) (minus (plus a b) c)) :=
-  G => x => a => b => c => Eq__symm G (minus (plus a b) c) (plus a (minus b c)) (add_sub_assoc G a b c).
+  G => D => a => b => c => Eq__symm G (minus (plus a b) c) (plus a (minus b c)) (add_sub_assoc G a b c).
 
 (; //LEAN:mul_div ;)
 mul_div : (G : Set) -> (_ : Proof (DivInvMonoid G)) -> (a : Elem G) -> (b : Elem G) -> (c : Elem G) -> Proof (Eqt G (times a (div b c)) (div (times a b) c)).
@@ -416,19 +416,19 @@ div_one : (G : Set) -> (_ : Proof (DivInvOneMonoid G)) -> (a : Elem G) -> Proof 
 
 (; //LEAN:zero_sub_zero ;)
 def zero_sub_zero : (G : Set) -> (_ : Proof (SubNegZeroMonoid G)) -> Proof (Eqt G (minus 0 0) 0) :=
-  G => x => sub_zero G 0.
+  G => D => sub_zero G 0.
 
 (; //LEAN:one_div_one ;)
 def one_div_one : (G : Set) -> (_ : Proof (DivInvOneMonoid G)) -> Proof (Eqt G (div 1 1) 1) :=
-  G => x => div_one G 1.
+  G => D => div_one G 1.
 
 (; //LEAN:eq_inv_of_mul_eq_one_right ;)
 def eq_inv_of_mul_eq_one_right : (X : Set) -> (_ : Proof (DivisionMonoid X)) -> (a : Elem X) -> (b : Elem X) -> (h : Proof (Eqt X (times a b) 1)) -> Proof (Eqt X b (Inv__inv X a)) :=
-  X => x => a => b => h => Eq__symm X (Inv__inv X a) b (inv_eq_of_mul_eq_one_right X a b h).
+  X => D => a => b => h => Eq__symm X (Inv__inv X a) b (inv_eq_of_mul_eq_one_right X a b h).
 
 (; //LEAN:eq_neg_of_add_eq_zero_right ;)
 def eq_neg_of_add_eq_zero_right : (X : Set) -> (_ : Proof (SubtractionMonoid X)) -> (a : Elem X) -> (b : Elem X) -> (h : Proof (Eqt X (plus a b) 0)) -> Proof (Eqt X b (Neg__neg X a)) :=
-  X => x => a => b => h => Eq__symm X (Neg__neg X a) b (neg_eq_of_add_eq_zero_right X a b h).
+  X => D => a => b => h => Eq__symm X (Neg__neg X a) b (neg_eq_of_add_eq_zero_right X a b h).
 
 (; //LEAN:eq_one_div_of_mul_eq_one_left ;)
 eq_one_div_of_mul_eq_one_left : (X : Set) -> (_ : Proof (DivisionMonoid X)) -> (a : Elem X) -> (b : Elem X) -> (h : Proof (Eqt X (times b a) 1)) -> Proof (Eqt X b (div 1 a)).
@@ -444,11 +444,11 @@ eq_zero_sub_of_add_eq_zero_right : (X : Set) -> (_ : Proof (SubtractionMonoid X)
 
 (; //LEAN:eq_of_sub_eq_zero ;)
 def eq_of_sub_eq_zero : (X : Set) -> (_ : Proof (SubtractionMonoid X)) -> (a : Elem X) -> (b : Elem X) -> (h : Proof (Eqt X (minus a b) 0)) -> Proof (Eqt X a b) :=
-  X => x => a => b => h => neg_injective X a b (neg_eq_of_add_eq_zero_right X a (Neg__neg X b) (Eq__mpr (Eqt X (plus a (Neg__neg X b)) 0) (Eqt X (minus a b) 0) (id (Eqt Prop (Eqt X (plus a (Neg__neg X b)) 0) (Eqt X (minus a b) 0)) (congrArg X Prop (plus a (Neg__neg X b)) (minus a b) (a1 => Eqt X a1 0) (Eq__symm X (minus a b) (plus a (Neg__neg X b)) (sub_eq_add_neg X a b)))) h)).
+  X => D => a => b => h => neg_injective X a b (neg_eq_of_add_eq_zero_right X a (Neg__neg X b) (Eq__mpr (Eqt X (plus a (Neg__neg X b)) 0) (Eqt X (minus a b) 0) (id (Eqt Prop (Eqt X (plus a (Neg__neg X b)) 0) (Eqt X (minus a b) 0)) (congrArg X Prop (plus a (Neg__neg X b)) (minus a b) (a1 => Eqt X a1 0) (Eq__symm X (minus a b) (plus a (Neg__neg X b)) (sub_eq_add_neg X a b)))) h)).
 
 (; //LEAN:eq_of_div_eq_one ;)
 def eq_of_div_eq_one : (X : Set) -> (_ : Proof (DivisionMonoid X)) -> (a : Elem X) -> (b : Elem X) -> (h : Proof (Eqt X (div a b) 1)) -> Proof (Eqt X a b) :=
-  X => x => a => b => h => inv_injective X a b (inv_eq_of_mul_eq_one_right X a (Inv__inv X b) (Eq__mpr (Eqt X (times a (Inv__inv X b)) 1) (Eqt X (div a b) 1) (id (Eqt Prop (Eqt X (times a (Inv__inv X b)) 1) (Eqt X (div a b) 1)) (congrArg X Prop (times a (Inv__inv X b)) (div a b) (a1 => Eqt X a1 1) (Eq__symm X (div a b) (times a (Inv__inv X b)) (div_eq_mul_inv X a b)))) h)).
+  X => D => a => b => h => inv_injective X a b (inv_eq_of_mul_eq_one_right X a (Inv__inv X b) (Eq__mpr (Eqt X (times a (Inv__inv X b)) 1) (Eqt X (div a b) 1) (id (Eqt Prop (Eqt X (times a (Inv__inv X b)) 1) (Eqt X (div a b) 1)) (congrArg X Prop (times a (Inv__inv X b)) (div a b) (a1 => Eqt X a1 1) (Eq__symm X (div a b) (times a (Inv__inv X b)) (div_eq_mul_inv X a b)))) h)).
 
 (; //LEAN:eq_of_inv_mul_eq_one ;)
 eq_of_inv_mul_eq_one : (X : Set) -> (_ : Proof (DivisionMonoid X)) -> (a : Elem X) -> (b : Elem X) -> (h : Proof (Eqt X (times (Inv__inv X a) b) 1)) -> Proof (Eqt X a b).
@@ -464,11 +464,11 @@ eq_of_mul_inv_eq_one : (X : Set) -> (_ : Proof (DivisionMonoid X)) -> (a : Elem 
 
 (; //LEAN:div_ne_one_of_ne ;)
 def div_ne_one_of_ne : (X : Set) -> (_ : Proof (DivisionMonoid X)) -> (a : Elem X) -> (b : Elem X) -> (h : Proof (Neq a b)) -> Proof (Neq (div a b) 1) :=
-  X => x => a => b => mt (Eqt X (div a b) 1) (Eqt X a b) (eq_of_div_eq_one X a b).
+  X => D => a => b => mt (Eqt X (div a b) 1) (Eqt X a b) (eq_of_div_eq_one X a b).
 
 (; //LEAN:sub_ne_zero_of_ne ;)
 def sub_ne_zero_of_ne : (X : Set) -> (_ : Proof (SubtractionMonoid X)) -> (a : Elem X) -> (b : Elem X) -> (h : Proof (Neq a b)) -> Proof (Neq (minus a b) 0) :=
-  X => x => a => b => mt (Eqt X (minus a b) 0) (Eqt X a b) (eq_of_sub_eq_zero X a b).
+  X => D => a => b => mt (Eqt X (minus a b) 0) (Eqt X a b) (eq_of_sub_eq_zero X a b).
 
 (; //LEAN:zero_sub_add_zero_sub_rev ;)
 zero_sub_add_zero_sub_rev : (X : Set) -> (_ : Proof (SubtractionMonoid X)) -> (a : Elem X) -> (b : Elem X) -> Proof (Eqt X (plus (minus 0 a) (minus 0 b)) (minus 0 (plus b a))).
@@ -502,11 +502,11 @@ zero_sub_zero_sub : (X : Set) -> (_ : Proof (SubtractionMonoid X)) -> (a : Elem 
 
 (; //LEAN:div_eq_div_iff_comm ;)
 def div_eq_div_iff_comm : (X : Set) -> (_ : Proof (DivisionMonoid X)) -> (a : Elem X) -> (b : Elem X) -> (c : Elem X) -> (d : Elem X) -> Proof (iff (Eqt X (div a b) (div c d)) (Eqt X (div b a) (div d c))) :=
-  X => x => a => b => c => d => Iff__trans (Eqt X (div a b) (div c d)) (Eqt X (Inv__inv X (div a b)) (Inv__inv X (div c d))) (Eqt X (div b a) (div d c)) (Iff__symm (Eqt X (Inv__inv X (div a b)) (Inv__inv X (div c d))) (Eqt X (div a b) (div c d)) (inv_inj X (div a b) (div c d))) (of_eq_true (iff (Eqt X (Inv__inv X (div a b)) (Inv__inv X (div c d))) (Eqt X (div b a) (div d c))) (Eq__trans Prop (iff (Eqt X (Inv__inv X (div a b)) (Inv__inv X (div c d))) (Eqt X (div b a) (div d c))) (iff (Eqt X (div b a) (div d c)) (Eqt X (div b a) (div d c))) True (congrFun' Prop Prop (b1 => iff (Eqt X (Inv__inv X (div a b)) (Inv__inv X (div c d))) b1) (b2 => iff (Eqt X (div b a) (div d c)) b2) (congrArg Prop (Prop -> Prop) (Eqt X (Inv__inv X (div a b)) (Inv__inv X (div c d))) (Eqt X (div b a) (div d c)) iff (congr X Prop (x1 => Eqt X (Inv__inv X (div a b)) x1) (x2 => Eqt X (div b a) x2) (Inv__inv X (div c d)) (div d c) (congrArg X (Elem X -> Prop) (Inv__inv X (div a b)) (div b a) (x4 => x5 => Eqt X x4 x5) (inv_div X a b)) (inv_div X c d))) (Eqt X (div b a) (div d c))) (iff_self (Eqt X (div b a) (div d c))))).
+  X => D => a => b => c => d => Iff__trans (Eqt X (div a b) (div c d)) (Eqt X (Inv__inv X (div a b)) (Inv__inv X (div c d))) (Eqt X (div b a) (div d c)) (Iff__symm (Eqt X (Inv__inv X (div a b)) (Inv__inv X (div c d))) (Eqt X (div a b) (div c d)) (inv_inj X (div a b) (div c d))) (of_eq_true (iff (Eqt X (Inv__inv X (div a b)) (Inv__inv X (div c d))) (Eqt X (div b a) (div d c))) (Eq__trans Prop (iff (Eqt X (Inv__inv X (div a b)) (Inv__inv X (div c d))) (Eqt X (div b a) (div d c))) (iff (Eqt X (div b a) (div d c)) (Eqt X (div b a) (div d c))) True (congrFun' Prop Prop (b1 => iff (Eqt X (Inv__inv X (div a b)) (Inv__inv X (div c d))) b1) (b2 => iff (Eqt X (div b a) (div d c)) b2) (congrArg Prop (Prop -> Prop) (Eqt X (Inv__inv X (div a b)) (Inv__inv X (div c d))) (Eqt X (div b a) (div d c)) iff (congr X Prop (x => Eqt X (Inv__inv X (div a b)) x) (x1 => Eqt X (div b a) x1) (Inv__inv X (div c d)) (div d c) (congrArg X (Elem X -> Prop) (Inv__inv X (div a b)) (div b a) (x3 => x4 => Eqt X x3 x4) (inv_div X a b)) (inv_div X c d))) (Eqt X (div b a) (div d c))) (iff_self (Eqt X (div b a) (div d c))))).
 
 (; //LEAN:sub_eq_sub_iff_comm ;)
 def sub_eq_sub_iff_comm : (X : Set) -> (_ : Proof (SubtractionMonoid X)) -> (a : Elem X) -> (b : Elem X) -> (c : Elem X) -> (d : Elem X) -> Proof (iff (Eqt X (minus a b) (minus c d)) (Eqt X (minus b a) (minus d c))) :=
-  X => x => a => b => c => d => Iff__trans (Eqt X (minus a b) (minus c d)) (Eqt X (Neg__neg X (minus a b)) (Neg__neg X (minus c d))) (Eqt X (minus b a) (minus d c)) (Iff__symm (Eqt X (Neg__neg X (minus a b)) (Neg__neg X (minus c d))) (Eqt X (minus a b) (minus c d)) (neg_inj X (minus a b) (minus c d))) (of_eq_true (iff (Eqt X (Neg__neg X (minus a b)) (Neg__neg X (minus c d))) (Eqt X (minus b a) (minus d c))) (Eq__trans Prop (iff (Eqt X (Neg__neg X (minus a b)) (Neg__neg X (minus c d))) (Eqt X (minus b a) (minus d c))) (iff (Eqt X (minus b a) (minus d c)) (Eqt X (minus b a) (minus d c))) True (congrFun' Prop Prop (b1 => iff (Eqt X (Neg__neg X (minus a b)) (Neg__neg X (minus c d))) b1) (b2 => iff (Eqt X (minus b a) (minus d c)) b2) (congrArg Prop (Prop -> Prop) (Eqt X (Neg__neg X (minus a b)) (Neg__neg X (minus c d))) (Eqt X (minus b a) (minus d c)) iff (congr X Prop (x1 => Eqt X (Neg__neg X (minus a b)) x1) (x2 => Eqt X (minus b a) x2) (Neg__neg X (minus c d)) (minus d c) (congrArg X (Elem X -> Prop) (Neg__neg X (minus a b)) (minus b a) (x4 => x5 => Eqt X x4 x5) (neg_sub X a b)) (neg_sub X c d))) (Eqt X (minus b a) (minus d c))) (iff_self (Eqt X (minus b a) (minus d c))))).
+  X => D => a => b => c => d => Iff__trans (Eqt X (minus a b) (minus c d)) (Eqt X (Neg__neg X (minus a b)) (Neg__neg X (minus c d))) (Eqt X (minus b a) (minus d c)) (Iff__symm (Eqt X (Neg__neg X (minus a b)) (Neg__neg X (minus c d))) (Eqt X (minus a b) (minus c d)) (neg_inj X (minus a b) (minus c d))) (of_eq_true (iff (Eqt X (Neg__neg X (minus a b)) (Neg__neg X (minus c d))) (Eqt X (minus b a) (minus d c))) (Eq__trans Prop (iff (Eqt X (Neg__neg X (minus a b)) (Neg__neg X (minus c d))) (Eqt X (minus b a) (minus d c))) (iff (Eqt X (minus b a) (minus d c)) (Eqt X (minus b a) (minus d c))) True (congrFun' Prop Prop (b1 => iff (Eqt X (Neg__neg X (minus a b)) (Neg__neg X (minus c d))) b1) (b2 => iff (Eqt X (minus b a) (minus d c)) b2) (congrArg Prop (Prop -> Prop) (Eqt X (Neg__neg X (minus a b)) (Neg__neg X (minus c d))) (Eqt X (minus b a) (minus d c)) iff (congr X Prop (x => Eqt X (Neg__neg X (minus a b)) x) (x1 => Eqt X (minus b a) x1) (Neg__neg X (minus c d)) (minus d c) (congrArg X (Elem X -> Prop) (Neg__neg X (minus a b)) (minus b a) (x3 => x4 => Eqt X x3 x4) (neg_sub X a b)) (neg_sub X c d))) (Eqt X (minus b a) (minus d c))) (iff_self (Eqt X (minus b a) (minus d c))))).
 
 (; //LEAN:inv_pow ;)
 inv_pow : (X : Set) -> (_ : Proof (DivisionMonoid X)) -> (a : Elem X) -> (n : Elem Nat) -> Proof (Eqt X (pow (Inv__inv X a) n) (Inv__inv X (pow a n))).
@@ -564,27 +564,27 @@ zpow_eq_inv_pow_natAbs : (X : Set) -> (_ : Proof (DivisionMonoid X)) -> (a : Ele
 
 (; //LEAN:neg_eq_zero ;)
 def neg_eq_zero : (X : Set) -> (_ : Proof (SubtractionMonoid X)) -> (a : Elem X) -> Proof (iff (Eqt X (Neg__neg X a) 0) (Eqt X a 0)) :=
-  X => x => a => Function__Injective__eq_iff' X X Neg__neg__part1 (neg_injective X) a 0 0 (neg_zero X).
+  X => D => a => Function__Injective__eq_iff' X X Neg__neg__part1 (neg_injective X) a 0 0 (neg_zero X).
 
 (; //LEAN:inv_eq_one ;)
 def inv_eq_one : (X : Set) -> (_ : Proof (DivisionMonoid X)) -> (a : Elem X) -> Proof (iff (Eqt X (Inv__inv X a) 1) (Eqt X a 1)) :=
-  X => x => a => Function__Injective__eq_iff' X X Inv__inv__part1 (inv_injective X) a 1 1 (inv_one X).
+  X => D => a => Function__Injective__eq_iff' X X Inv__inv__part1 (inv_injective X) a 1 1 (inv_one X).
 
 (; //LEAN:zero_eq_neg ;)
 def zero_eq_neg : (X : Set) -> (_ : Proof (SubtractionMonoid X)) -> (a : Elem X) -> Proof (iff (Eqt X 0 (Neg__neg X a)) (Eqt X a 0)) :=
-  X => x => a => Iff__trans (Eqt X 0 (Neg__neg X a)) (Eqt X (Neg__neg X a) 0) (Eqt X a 0) (eq_comm X 0 (Neg__neg X a)) (neg_eq_zero X a).
+  X => D => a => Iff__trans (Eqt X 0 (Neg__neg X a)) (Eqt X (Neg__neg X a) 0) (Eqt X a 0) (eq_comm X 0 (Neg__neg X a)) (neg_eq_zero X a).
 
 (; //LEAN:one_eq_inv ;)
 def one_eq_inv : (X : Set) -> (_ : Proof (DivisionMonoid X)) -> (a : Elem X) -> Proof (iff (Eqt X 1 (Inv__inv X a)) (Eqt X a 1)) :=
-  X => x => a => Iff__trans (Eqt X 1 (Inv__inv X a)) (Eqt X (Inv__inv X a) 1) (Eqt X a 1) (eq_comm X 1 (Inv__inv X a)) (inv_eq_one X a).
+  X => D => a => Iff__trans (Eqt X 1 (Inv__inv X a)) (Eqt X (Inv__inv X a) 1) (Eqt X a 1) (eq_comm X 1 (Inv__inv X a)) (inv_eq_one X a).
 
 (; //LEAN:neg_ne_zero ;)
 def neg_ne_zero : (X : Set) -> (_ : Proof (SubtractionMonoid X)) -> (a : Elem X) -> Proof (iff (Neq (Neg__neg X a) 0) (Neq a 0)) :=
-  X => x => a => Iff__not (Eqt X (Neg__neg X a) 0) (Eqt X a 0) (neg_eq_zero X a).
+  X => D => a => Iff__not (Eqt X (Neg__neg X a) 0) (Eqt X a 0) (neg_eq_zero X a).
 
 (; //LEAN:inv_ne_one ;)
 def inv_ne_one : (X : Set) -> (_ : Proof (DivisionMonoid X)) -> (a : Elem X) -> Proof (iff (Neq (Inv__inv X a) 1) (Neq a 1)) :=
-  X => x => a => Iff__not (Eqt X (Inv__inv X a) 1) (Eqt X a 1) (inv_eq_one X a).
+  X => D => a => Iff__not (Eqt X (Inv__inv X a) 1) (Eqt X a 1) (inv_eq_one X a).
 
 (; //LEAN:eq_of_zero_sub_eq_zero_sub ;)
 eq_of_zero_sub_eq_zero_sub : (X : Set) -> (_ : Proof (SubtractionMonoid X)) -> (a : Elem X) -> (b : Elem X) -> (h : Proof (Eqt X (minus 0 a) (minus 0 b))) -> Proof (Eqt X a b).
@@ -797,20 +797,20 @@ div_eq_inv_self : (G : Set) -> (_ : Proof (Group G)) -> (a : Elem G) -> (b : Ele
 sub_eq_neg_self : (G : Set) -> (_ : Proof (AddGroup G)) -> (a : Elem G) -> (b : Elem G) -> Proof (iff (Eqt G (minus a b) (Neg__neg G b)) (Eqt G a 0)).
 
 (; //LEAN:add_left_surjective ;)
-def add_left_surjective : (G : Set) -> (_ : Proof (AddGroup G)) -> (a : Elem G) -> Proof (Function__Surjective G G (x1 => plus a x1)) :=
-  G => x => a => forallI G (x1 => exists G (a2 => Eqt G ((x3 => plus a x3) a2) x1)) (x1 => existsI G (a1 => Eqt G ((x2 => plus a x2) a1) x1) (plus (Neg__neg G a) x1) (add_neg_cancel_left G a x1)).
+def add_left_surjective : (G : Set) -> (_ : Proof (AddGroup G)) -> (a : Elem G) -> Proof (Function__Surjective G G (x => plus a x)) :=
+  G => D => a => forallI G (x => exists G (a2 => Eqt G ((x2 => plus a x2) a2) x)) (x => existsI G (a1 => Eqt G ((x1 => plus a x1) a1) x) (plus (Neg__neg G a) x) (add_neg_cancel_left G a x)).
 
 (; //LEAN:mul_left_surjective ;)
-def mul_left_surjective : (G : Set) -> (_ : Proof (Group G)) -> (a : Elem G) -> Proof (Function__Surjective G G (x1 => times a x1)) :=
-  G => x => a => forallI G (x1 => exists G (a2 => Eqt G ((x3 => times a x3) a2) x1)) (x1 => existsI G (a1 => Eqt G ((x2 => times a x2) a1) x1) (times (Inv__inv G a) x1) (mul_inv_cancel_left G a x1)).
+def mul_left_surjective : (G : Set) -> (_ : Proof (Group G)) -> (a : Elem G) -> Proof (Function__Surjective G G (x => times a x)) :=
+  G => D => a => forallI G (x => exists G (a2 => Eqt G ((x2 => times a x2) a2) x)) (x => existsI G (a1 => Eqt G ((x1 => times a x1) a1) x) (times (Inv__inv G a) x) (mul_inv_cancel_left G a x)).
 
 (; //LEAN:mul_right_surjective ;)
-def mul_right_surjective : (G : Set) -> (_ : Proof (Group G)) -> (a : Elem G) -> Proof (Function__Surjective G G (x1 => times x1 a)) :=
-  G => x => a => forallI G (x1 => exists G (a2 => Eqt G ((x3 => times x3 a) a2) x1)) (x1 => existsI G (a1 => Eqt G ((x2 => times x2 a) a1) x1) (times x1 (Inv__inv G a)) (inv_mul_cancel_right G x1 a)).
+def mul_right_surjective : (G : Set) -> (_ : Proof (Group G)) -> (a : Elem G) -> Proof (Function__Surjective G G (x => times x a)) :=
+  G => D => a => forallI G (x => exists G (a2 => Eqt G ((x2 => times x2 a) a2) x)) (x => existsI G (a1 => Eqt G ((x1 => times x1 a) a1) x) (times x (Inv__inv G a)) (inv_mul_cancel_right G x a)).
 
 (; //LEAN:add_right_surjective ;)
-def add_right_surjective : (G : Set) -> (_ : Proof (AddGroup G)) -> (a : Elem G) -> Proof (Function__Surjective G G (x1 => plus x1 a)) :=
-  G => x => a => forallI G (x1 => exists G (a2 => Eqt G ((x3 => plus x3 a) a2) x1)) (x1 => existsI G (a1 => Eqt G ((x2 => plus x2 a) a1) x1) (plus x1 (Neg__neg G a)) (neg_add_cancel_right G x1 a)).
+def add_right_surjective : (G : Set) -> (_ : Proof (AddGroup G)) -> (a : Elem G) -> Proof (Function__Surjective G G (x => plus x a)) :=
+  G => D => a => forallI G (x => exists G (a2 => Eqt G ((x2 => plus x2 a) a2) x)) (x => existsI G (a1 => Eqt G ((x1 => plus x1 a) a1) x) (plus x (Neg__neg G a)) (neg_add_cancel_right G x a)).
 
 (; //LEAN:eq_mul_inv_of_mul_eq ;)
 eq_mul_inv_of_mul_eq : (G : Set) -> (_ : Proof (Group G)) -> (a : Elem G) -> (b : Elem G) -> (c : Elem G) -> (h : Proof (Eqt G (times a c) b)) -> Proof (Eqt G a (times b (Inv__inv G c))).
@@ -862,11 +862,11 @@ mul_eq_of_eq_mul_inv : (G : Set) -> (_ : Proof (Group G)) -> (a : Elem G) -> (b 
 
 (; //LEAN:add_eq_zero_iff_eq_neg ;)
 def add_eq_zero_iff_eq_neg : (G : Set) -> (_ : Proof (AddGroup G)) -> (a : Elem G) -> (b : Elem G) -> Proof (iff (Eqt G (plus a b) 0) (Eqt G a (Neg__neg G b))) :=
-  G => x => a => b => iffI (Eqt G (plus a b) 0) (Eqt G a (Neg__neg G b)) (eq_neg_of_add_eq_zero_left G a b) (h => Eq__mpr (Eqt G (plus a b) 0) (Eqt G (plus (Neg__neg G b) b) 0) (id (Eqt Prop (Eqt G (plus a b) 0) (Eqt G (plus (Neg__neg G b) b) 0)) (congrArg G Prop a (Neg__neg G b) (a1 => Eqt G (plus a1 b) 0) h)) (Eq__mpr (Eqt G (plus (Neg__neg G b) b) 0) (Eqt G 0 0) (id (Eqt Prop (Eqt G (plus (Neg__neg G b) b) 0) (Eqt G 0 0)) (congrArg G Prop (plus (Neg__neg G b) b) 0 (a2 => Eqt G a2 0) (neg_add_cancel G b))) (Eq__refl G 0))).
+  G => D => a => b => iffI (Eqt G (plus a b) 0) (Eqt G a (Neg__neg G b)) (eq_neg_of_add_eq_zero_left G a b) (h => Eq__mpr (Eqt G (plus a b) 0) (Eqt G (plus (Neg__neg G b) b) 0) (id (Eqt Prop (Eqt G (plus a b) 0) (Eqt G (plus (Neg__neg G b) b) 0)) (congrArg G Prop a (Neg__neg G b) (a1 => Eqt G (plus a1 b) 0) h)) (Eq__mpr (Eqt G (plus (Neg__neg G b) b) 0) (Eqt G 0 0) (id (Eqt Prop (Eqt G (plus (Neg__neg G b) b) 0) (Eqt G 0 0)) (congrArg G Prop (plus (Neg__neg G b) b) 0 (a2 => Eqt G a2 0) (neg_add_cancel G b))) (Eq__refl G 0))).
 
 (; //LEAN:mul_eq_one_iff_eq_inv ;)
 def mul_eq_one_iff_eq_inv : (G : Set) -> (_ : Proof (Group G)) -> (a : Elem G) -> (b : Elem G) -> Proof (iff (Eqt G (times a b) 1) (Eqt G a (Inv__inv G b))) :=
-  G => x => a => b => iffI (Eqt G (times a b) 1) (Eqt G a (Inv__inv G b)) (eq_inv_of_mul_eq_one_left G a b) (h => Eq__mpr (Eqt G (times a b) 1) (Eqt G (times (Inv__inv G b) b) 1) (id (Eqt Prop (Eqt G (times a b) 1) (Eqt G (times (Inv__inv G b) b) 1)) (congrArg G Prop a (Inv__inv G b) (a1 => Eqt G (times a1 b) 1) h)) (Eq__mpr (Eqt G (times (Inv__inv G b) b) 1) (Eqt G 1 1) (id (Eqt Prop (Eqt G (times (Inv__inv G b) b) 1) (Eqt G 1 1)) (congrArg G Prop (times (Inv__inv G b) b) 1 (a2 => Eqt G a2 1) (inv_mul_cancel G b))) (Eq__refl G 1))).
+  G => D => a => b => iffI (Eqt G (times a b) 1) (Eqt G a (Inv__inv G b)) (eq_inv_of_mul_eq_one_left G a b) (h => Eq__mpr (Eqt G (times a b) 1) (Eqt G (times (Inv__inv G b) b) 1) (id (Eqt Prop (Eqt G (times a b) 1) (Eqt G (times (Inv__inv G b) b) 1)) (congrArg G Prop a (Inv__inv G b) (a1 => Eqt G (times a1 b) 1) h)) (Eq__mpr (Eqt G (times (Inv__inv G b) b) 1) (Eqt G 1 1) (id (Eqt Prop (Eqt G (times (Inv__inv G b) b) 1) (Eqt G 1 1)) (congrArg G Prop (times (Inv__inv G b) b) 1 (a2 => Eqt G a2 1) (inv_mul_cancel G b))) (Eq__refl G 1))).
 
 (; //LEAN:mul_eq_one_iff_inv_eq ;)
 mul_eq_one_iff_inv_eq : (G : Set) -> (_ : Proof (Group G)) -> (a : Elem G) -> (b : Elem G) -> Proof (iff (Eqt G (times a b) 1) (Eqt G (Inv__inv G a) b)).
@@ -888,51 +888,51 @@ add_eq_zero_iff_neg_eq' : (G : Set) -> (_ : Proof (AddGroup G)) -> (a : Elem G) 
 
 (; //LEAN:eq_neg_iff_add_eq_zero ;)
 def eq_neg_iff_add_eq_zero : (G : Set) -> (_ : Proof (AddGroup G)) -> (a : Elem G) -> (b : Elem G) -> Proof (iff (Eqt G a (Neg__neg G b)) (Eqt G (plus a b) 0)) :=
-  G => x => a => b => Iff__symm (Eqt G (plus a b) 0) (Eqt G a (Neg__neg G b)) (add_eq_zero_iff_eq_neg G a b).
+  G => D => a => b => Iff__symm (Eqt G (plus a b) 0) (Eqt G a (Neg__neg G b)) (add_eq_zero_iff_eq_neg G a b).
 
 (; //LEAN:eq_inv_iff_mul_eq_one ;)
 def eq_inv_iff_mul_eq_one : (G : Set) -> (_ : Proof (Group G)) -> (a : Elem G) -> (b : Elem G) -> Proof (iff (Eqt G a (Inv__inv G b)) (Eqt G (times a b) 1)) :=
-  G => x => a => b => Iff__symm (Eqt G (times a b) 1) (Eqt G a (Inv__inv G b)) (mul_eq_one_iff_eq_inv G a b).
+  G => D => a => b => Iff__symm (Eqt G (times a b) 1) (Eqt G a (Inv__inv G b)) (mul_eq_one_iff_eq_inv G a b).
 
 (; //LEAN:neg_eq_iff_add_eq_zero ;)
 def neg_eq_iff_add_eq_zero : (G : Set) -> (_ : Proof (AddGroup G)) -> (a : Elem G) -> (b : Elem G) -> Proof (iff (Eqt G (Neg__neg G a) b) (Eqt G (plus a b) 0)) :=
-  G => x => a => b => Iff__symm (Eqt G (plus a b) 0) (Eqt G (Neg__neg G a) b) (add_eq_zero_iff_neg_eq G a b).
+  G => D => a => b => Iff__symm (Eqt G (plus a b) 0) (Eqt G (Neg__neg G a) b) (add_eq_zero_iff_neg_eq G a b).
 
 (; //LEAN:inv_eq_iff_mul_eq_one ;)
 def inv_eq_iff_mul_eq_one : (G : Set) -> (_ : Proof (Group G)) -> (a : Elem G) -> (b : Elem G) -> Proof (iff (Eqt G (Inv__inv G a) b) (Eqt G (times a b) 1)) :=
-  G => x => a => b => Iff__symm (Eqt G (times a b) 1) (Eqt G (Inv__inv G a) b) (mul_eq_one_iff_inv_eq G a b).
+  G => D => a => b => Iff__symm (Eqt G (times a b) 1) (Eqt G (Inv__inv G a) b) (mul_eq_one_iff_inv_eq G a b).
 
 (; //LEAN:eq_add_neg_iff_add_eq ;)
 def eq_add_neg_iff_add_eq : (G : Set) -> (_ : Proof (AddGroup G)) -> (a : Elem G) -> (b : Elem G) -> (c : Elem G) -> Proof (iff (Eqt G a (plus b (Neg__neg G c))) (Eqt G (plus a c) b)) :=
-  G => x => a => b => c => iffI (Eqt G a (plus b (Neg__neg G c))) (Eqt G (plus a c) b) (h => Eq__mpr (Eqt G (plus a c) b) (Eqt G (plus (plus b (Neg__neg G c)) c) b) (id (Eqt Prop (Eqt G (plus a c) b) (Eqt G (plus (plus b (Neg__neg G c)) c) b)) (congrArg G Prop a (plus b (Neg__neg G c)) (a1 => Eqt G (plus a1 c) b) h)) (Eq__mpr (Eqt G (plus (plus b (Neg__neg G c)) c) b) (Eqt G b b) (id (Eqt Prop (Eqt G (plus (plus b (Neg__neg G c)) c) b) (Eqt G b b)) (congrArg G Prop (plus (plus b (Neg__neg G c)) c) b (a2 => Eqt G a2 b) (neg_add_cancel_right G b c))) (Eq__refl G b))) (h1 => Eq__mpr (Eqt G a (plus b (Neg__neg G c))) (Eqt G a (plus (plus a c) (Neg__neg G c))) (id (Eqt Prop (Eqt G a (plus b (Neg__neg G c))) (Eqt G a (plus (plus a c) (Neg__neg G c)))) (congrArg G Prop b (plus a c) (a3 => Eqt G a (plus a3 (Neg__neg G c))) (Eq__symm G (plus a c) b h1))) (Eq__mpr (Eqt G a (plus (plus a c) (Neg__neg G c))) (Eqt G a a) (id (Eqt Prop (Eqt G a (plus (plus a c) (Neg__neg G c))) (Eqt G a a)) (congrArg G Prop (plus (plus a c) (Neg__neg G c)) a (a4 => Eqt G a a4) (add_neg_cancel_right G a c))) (Eq__refl G a))).
+  G => D => a => b => c => iffI (Eqt G a (plus b (Neg__neg G c))) (Eqt G (plus a c) b) (h => Eq__mpr (Eqt G (plus a c) b) (Eqt G (plus (plus b (Neg__neg G c)) c) b) (id (Eqt Prop (Eqt G (plus a c) b) (Eqt G (plus (plus b (Neg__neg G c)) c) b)) (congrArg G Prop a (plus b (Neg__neg G c)) (a1 => Eqt G (plus a1 c) b) h)) (Eq__mpr (Eqt G (plus (plus b (Neg__neg G c)) c) b) (Eqt G b b) (id (Eqt Prop (Eqt G (plus (plus b (Neg__neg G c)) c) b) (Eqt G b b)) (congrArg G Prop (plus (plus b (Neg__neg G c)) c) b (a2 => Eqt G a2 b) (neg_add_cancel_right G b c))) (Eq__refl G b))) (h1 => Eq__mpr (Eqt G a (plus b (Neg__neg G c))) (Eqt G a (plus (plus a c) (Neg__neg G c))) (id (Eqt Prop (Eqt G a (plus b (Neg__neg G c))) (Eqt G a (plus (plus a c) (Neg__neg G c)))) (congrArg G Prop b (plus a c) (a3 => Eqt G a (plus a3 (Neg__neg G c))) (Eq__symm G (plus a c) b h1))) (Eq__mpr (Eqt G a (plus (plus a c) (Neg__neg G c))) (Eqt G a a) (id (Eqt Prop (Eqt G a (plus (plus a c) (Neg__neg G c))) (Eqt G a a)) (congrArg G Prop (plus (plus a c) (Neg__neg G c)) a (a4 => Eqt G a a4) (add_neg_cancel_right G a c))) (Eq__refl G a))).
 
 (; //LEAN:eq_mul_inv_iff_mul_eq ;)
 def eq_mul_inv_iff_mul_eq : (G : Set) -> (_ : Proof (Group G)) -> (a : Elem G) -> (b : Elem G) -> (c : Elem G) -> Proof (iff (Eqt G a (times b (Inv__inv G c))) (Eqt G (times a c) b)) :=
-  G => x => a => b => c => iffI (Eqt G a (times b (Inv__inv G c))) (Eqt G (times a c) b) (h => Eq__mpr (Eqt G (times a c) b) (Eqt G (times (times b (Inv__inv G c)) c) b) (id (Eqt Prop (Eqt G (times a c) b) (Eqt G (times (times b (Inv__inv G c)) c) b)) (congrArg G Prop a (times b (Inv__inv G c)) (a1 => Eqt G (times a1 c) b) h)) (Eq__mpr (Eqt G (times (times b (Inv__inv G c)) c) b) (Eqt G b b) (id (Eqt Prop (Eqt G (times (times b (Inv__inv G c)) c) b) (Eqt G b b)) (congrArg G Prop (times (times b (Inv__inv G c)) c) b (a2 => Eqt G a2 b) (inv_mul_cancel_right G b c))) (Eq__refl G b))) (h1 => Eq__mpr (Eqt G a (times b (Inv__inv G c))) (Eqt G a (times (times a c) (Inv__inv G c))) (id (Eqt Prop (Eqt G a (times b (Inv__inv G c))) (Eqt G a (times (times a c) (Inv__inv G c)))) (congrArg G Prop b (times a c) (a3 => Eqt G a (times a3 (Inv__inv G c))) (Eq__symm G (times a c) b h1))) (Eq__mpr (Eqt G a (times (times a c) (Inv__inv G c))) (Eqt G a a) (id (Eqt Prop (Eqt G a (times (times a c) (Inv__inv G c))) (Eqt G a a)) (congrArg G Prop (times (times a c) (Inv__inv G c)) a (a4 => Eqt G a a4) (mul_inv_cancel_right G a c))) (Eq__refl G a))).
+  G => D => a => b => c => iffI (Eqt G a (times b (Inv__inv G c))) (Eqt G (times a c) b) (h => Eq__mpr (Eqt G (times a c) b) (Eqt G (times (times b (Inv__inv G c)) c) b) (id (Eqt Prop (Eqt G (times a c) b) (Eqt G (times (times b (Inv__inv G c)) c) b)) (congrArg G Prop a (times b (Inv__inv G c)) (a1 => Eqt G (times a1 c) b) h)) (Eq__mpr (Eqt G (times (times b (Inv__inv G c)) c) b) (Eqt G b b) (id (Eqt Prop (Eqt G (times (times b (Inv__inv G c)) c) b) (Eqt G b b)) (congrArg G Prop (times (times b (Inv__inv G c)) c) b (a2 => Eqt G a2 b) (inv_mul_cancel_right G b c))) (Eq__refl G b))) (h1 => Eq__mpr (Eqt G a (times b (Inv__inv G c))) (Eqt G a (times (times a c) (Inv__inv G c))) (id (Eqt Prop (Eqt G a (times b (Inv__inv G c))) (Eqt G a (times (times a c) (Inv__inv G c)))) (congrArg G Prop b (times a c) (a3 => Eqt G a (times a3 (Inv__inv G c))) (Eq__symm G (times a c) b h1))) (Eq__mpr (Eqt G a (times (times a c) (Inv__inv G c))) (Eqt G a a) (id (Eqt Prop (Eqt G a (times (times a c) (Inv__inv G c))) (Eqt G a a)) (congrArg G Prop (times (times a c) (Inv__inv G c)) a (a4 => Eqt G a a4) (mul_inv_cancel_right G a c))) (Eq__refl G a))).
 
 (; //LEAN:eq_inv_mul_iff_mul_eq ;)
 def eq_inv_mul_iff_mul_eq : (G : Set) -> (_ : Proof (Group G)) -> (a : Elem G) -> (b : Elem G) -> (c : Elem G) -> Proof (iff (Eqt G a (times (Inv__inv G b) c)) (Eqt G (times b a) c)) :=
-  G => x => a => b => c => iffI (Eqt G a (times (Inv__inv G b) c)) (Eqt G (times b a) c) (h => Eq__mpr (Eqt G (times b a) c) (Eqt G (times b (times (Inv__inv G b) c)) c) (id (Eqt Prop (Eqt G (times b a) c) (Eqt G (times b (times (Inv__inv G b) c)) c)) (congrArg G Prop a (times (Inv__inv G b) c) (a1 => Eqt G (times b a1) c) h)) (Eq__mpr (Eqt G (times b (times (Inv__inv G b) c)) c) (Eqt G c c) (id (Eqt Prop (Eqt G (times b (times (Inv__inv G b) c)) c) (Eqt G c c)) (congrArg G Prop (times b (times (Inv__inv G b) c)) c (a2 => Eqt G a2 c) (mul_inv_cancel_left G b c))) (Eq__refl G c))) (h1 => Eq__mpr (Eqt G a (times (Inv__inv G b) c)) (Eqt G a (times (Inv__inv G b) (times b a))) (id (Eqt Prop (Eqt G a (times (Inv__inv G b) c)) (Eqt G a (times (Inv__inv G b) (times b a)))) (congrArg G Prop c (times b a) (a3 => Eqt G a (times (Inv__inv G b) a3)) (Eq__symm G (times b a) c h1))) (Eq__mpr (Eqt G a (times (Inv__inv G b) (times b a))) (Eqt G a a) (id (Eqt Prop (Eqt G a (times (Inv__inv G b) (times b a))) (Eqt G a a)) (congrArg G Prop (times (Inv__inv G b) (times b a)) a (a4 => Eqt G a a4) (inv_mul_cancel_left G b a))) (Eq__refl G a))).
+  G => D => a => b => c => iffI (Eqt G a (times (Inv__inv G b) c)) (Eqt G (times b a) c) (h => Eq__mpr (Eqt G (times b a) c) (Eqt G (times b (times (Inv__inv G b) c)) c) (id (Eqt Prop (Eqt G (times b a) c) (Eqt G (times b (times (Inv__inv G b) c)) c)) (congrArg G Prop a (times (Inv__inv G b) c) (a1 => Eqt G (times b a1) c) h)) (Eq__mpr (Eqt G (times b (times (Inv__inv G b) c)) c) (Eqt G c c) (id (Eqt Prop (Eqt G (times b (times (Inv__inv G b) c)) c) (Eqt G c c)) (congrArg G Prop (times b (times (Inv__inv G b) c)) c (a2 => Eqt G a2 c) (mul_inv_cancel_left G b c))) (Eq__refl G c))) (h1 => Eq__mpr (Eqt G a (times (Inv__inv G b) c)) (Eqt G a (times (Inv__inv G b) (times b a))) (id (Eqt Prop (Eqt G a (times (Inv__inv G b) c)) (Eqt G a (times (Inv__inv G b) (times b a)))) (congrArg G Prop c (times b a) (a3 => Eqt G a (times (Inv__inv G b) a3)) (Eq__symm G (times b a) c h1))) (Eq__mpr (Eqt G a (times (Inv__inv G b) (times b a))) (Eqt G a a) (id (Eqt Prop (Eqt G a (times (Inv__inv G b) (times b a))) (Eqt G a a)) (congrArg G Prop (times (Inv__inv G b) (times b a)) a (a4 => Eqt G a a4) (inv_mul_cancel_left G b a))) (Eq__refl G a))).
 
 (; //LEAN:eq_neg_add_iff_add_eq ;)
 def eq_neg_add_iff_add_eq : (G : Set) -> (_ : Proof (AddGroup G)) -> (a : Elem G) -> (b : Elem G) -> (c : Elem G) -> Proof (iff (Eqt G a (plus (Neg__neg G b) c)) (Eqt G (plus b a) c)) :=
-  G => x => a => b => c => iffI (Eqt G a (plus (Neg__neg G b) c)) (Eqt G (plus b a) c) (h => Eq__mpr (Eqt G (plus b a) c) (Eqt G (plus b (plus (Neg__neg G b) c)) c) (id (Eqt Prop (Eqt G (plus b a) c) (Eqt G (plus b (plus (Neg__neg G b) c)) c)) (congrArg G Prop a (plus (Neg__neg G b) c) (a1 => Eqt G (plus b a1) c) h)) (Eq__mpr (Eqt G (plus b (plus (Neg__neg G b) c)) c) (Eqt G c c) (id (Eqt Prop (Eqt G (plus b (plus (Neg__neg G b) c)) c) (Eqt G c c)) (congrArg G Prop (plus b (plus (Neg__neg G b) c)) c (a2 => Eqt G a2 c) (add_neg_cancel_left G b c))) (Eq__refl G c))) (h1 => Eq__mpr (Eqt G a (plus (Neg__neg G b) c)) (Eqt G a (plus (Neg__neg G b) (plus b a))) (id (Eqt Prop (Eqt G a (plus (Neg__neg G b) c)) (Eqt G a (plus (Neg__neg G b) (plus b a)))) (congrArg G Prop c (plus b a) (a3 => Eqt G a (plus (Neg__neg G b) a3)) (Eq__symm G (plus b a) c h1))) (Eq__mpr (Eqt G a (plus (Neg__neg G b) (plus b a))) (Eqt G a a) (id (Eqt Prop (Eqt G a (plus (Neg__neg G b) (plus b a))) (Eqt G a a)) (congrArg G Prop (plus (Neg__neg G b) (plus b a)) a (a4 => Eqt G a a4) (neg_add_cancel_left G b a))) (Eq__refl G a))).
+  G => D => a => b => c => iffI (Eqt G a (plus (Neg__neg G b) c)) (Eqt G (plus b a) c) (h => Eq__mpr (Eqt G (plus b a) c) (Eqt G (plus b (plus (Neg__neg G b) c)) c) (id (Eqt Prop (Eqt G (plus b a) c) (Eqt G (plus b (plus (Neg__neg G b) c)) c)) (congrArg G Prop a (plus (Neg__neg G b) c) (a1 => Eqt G (plus b a1) c) h)) (Eq__mpr (Eqt G (plus b (plus (Neg__neg G b) c)) c) (Eqt G c c) (id (Eqt Prop (Eqt G (plus b (plus (Neg__neg G b) c)) c) (Eqt G c c)) (congrArg G Prop (plus b (plus (Neg__neg G b) c)) c (a2 => Eqt G a2 c) (add_neg_cancel_left G b c))) (Eq__refl G c))) (h1 => Eq__mpr (Eqt G a (plus (Neg__neg G b) c)) (Eqt G a (plus (Neg__neg G b) (plus b a))) (id (Eqt Prop (Eqt G a (plus (Neg__neg G b) c)) (Eqt G a (plus (Neg__neg G b) (plus b a)))) (congrArg G Prop c (plus b a) (a3 => Eqt G a (plus (Neg__neg G b) a3)) (Eq__symm G (plus b a) c h1))) (Eq__mpr (Eqt G a (plus (Neg__neg G b) (plus b a))) (Eqt G a a) (id (Eqt Prop (Eqt G a (plus (Neg__neg G b) (plus b a))) (Eqt G a a)) (congrArg G Prop (plus (Neg__neg G b) (plus b a)) a (a4 => Eqt G a a4) (neg_add_cancel_left G b a))) (Eq__refl G a))).
 
 (; //LEAN:neg_add_eq_iff_eq_add ;)
 def neg_add_eq_iff_eq_add : (G : Set) -> (_ : Proof (AddGroup G)) -> (a : Elem G) -> (b : Elem G) -> (c : Elem G) -> Proof (iff (Eqt G (plus (Neg__neg G a) b) c) (Eqt G b (plus a c))) :=
-  G => x => a => b => c => iffI (Eqt G (plus (Neg__neg G a) b) c) (Eqt G b (plus a c)) (h => Eq__mpr (Eqt G b (plus a c)) (Eqt G b (plus a (plus (Neg__neg G a) b))) (id (Eqt Prop (Eqt G b (plus a c)) (Eqt G b (plus a (plus (Neg__neg G a) b)))) (congrArg G Prop c (plus (Neg__neg G a) b) (a1 => Eqt G b (plus a a1)) (Eq__symm G (plus (Neg__neg G a) b) c h))) (Eq__mpr (Eqt G b (plus a (plus (Neg__neg G a) b))) (Eqt G b b) (id (Eqt Prop (Eqt G b (plus a (plus (Neg__neg G a) b))) (Eqt G b b)) (congrArg G Prop (plus a (plus (Neg__neg G a) b)) b (a2 => Eqt G b a2) (add_neg_cancel_left G a b))) (Eq__refl G b))) (h1 => Eq__mpr (Eqt G (plus (Neg__neg G a) b) c) (Eqt G (plus (Neg__neg G a) (plus a c)) c) (id (Eqt Prop (Eqt G (plus (Neg__neg G a) b) c) (Eqt G (plus (Neg__neg G a) (plus a c)) c)) (congrArg G Prop b (plus a c) (a3 => Eqt G (plus (Neg__neg G a) a3) c) h1)) (Eq__mpr (Eqt G (plus (Neg__neg G a) (plus a c)) c) (Eqt G c c) (id (Eqt Prop (Eqt G (plus (Neg__neg G a) (plus a c)) c) (Eqt G c c)) (congrArg G Prop (plus (Neg__neg G a) (plus a c)) c (a4 => Eqt G a4 c) (neg_add_cancel_left G a c))) (Eq__refl G c))).
+  G => D => a => b => c => iffI (Eqt G (plus (Neg__neg G a) b) c) (Eqt G b (plus a c)) (h => Eq__mpr (Eqt G b (plus a c)) (Eqt G b (plus a (plus (Neg__neg G a) b))) (id (Eqt Prop (Eqt G b (plus a c)) (Eqt G b (plus a (plus (Neg__neg G a) b)))) (congrArg G Prop c (plus (Neg__neg G a) b) (a1 => Eqt G b (plus a a1)) (Eq__symm G (plus (Neg__neg G a) b) c h))) (Eq__mpr (Eqt G b (plus a (plus (Neg__neg G a) b))) (Eqt G b b) (id (Eqt Prop (Eqt G b (plus a (plus (Neg__neg G a) b))) (Eqt G b b)) (congrArg G Prop (plus a (plus (Neg__neg G a) b)) b (a2 => Eqt G b a2) (add_neg_cancel_left G a b))) (Eq__refl G b))) (h1 => Eq__mpr (Eqt G (plus (Neg__neg G a) b) c) (Eqt G (plus (Neg__neg G a) (plus a c)) c) (id (Eqt Prop (Eqt G (plus (Neg__neg G a) b) c) (Eqt G (plus (Neg__neg G a) (plus a c)) c)) (congrArg G Prop b (plus a c) (a3 => Eqt G (plus (Neg__neg G a) a3) c) h1)) (Eq__mpr (Eqt G (plus (Neg__neg G a) (plus a c)) c) (Eqt G c c) (id (Eqt Prop (Eqt G (plus (Neg__neg G a) (plus a c)) c) (Eqt G c c)) (congrArg G Prop (plus (Neg__neg G a) (plus a c)) c (a4 => Eqt G a4 c) (neg_add_cancel_left G a c))) (Eq__refl G c))).
 
 (; //LEAN:inv_mul_eq_iff_eq_mul ;)
 def inv_mul_eq_iff_eq_mul : (G : Set) -> (_ : Proof (Group G)) -> (a : Elem G) -> (b : Elem G) -> (c : Elem G) -> Proof (iff (Eqt G (times (Inv__inv G a) b) c) (Eqt G b (times a c))) :=
-  G => x => a => b => c => iffI (Eqt G (times (Inv__inv G a) b) c) (Eqt G b (times a c)) (h => Eq__mpr (Eqt G b (times a c)) (Eqt G b (times a (times (Inv__inv G a) b))) (id (Eqt Prop (Eqt G b (times a c)) (Eqt G b (times a (times (Inv__inv G a) b)))) (congrArg G Prop c (times (Inv__inv G a) b) (a1 => Eqt G b (times a a1)) (Eq__symm G (times (Inv__inv G a) b) c h))) (Eq__mpr (Eqt G b (times a (times (Inv__inv G a) b))) (Eqt G b b) (id (Eqt Prop (Eqt G b (times a (times (Inv__inv G a) b))) (Eqt G b b)) (congrArg G Prop (times a (times (Inv__inv G a) b)) b (a2 => Eqt G b a2) (mul_inv_cancel_left G a b))) (Eq__refl G b))) (h1 => Eq__mpr (Eqt G (times (Inv__inv G a) b) c) (Eqt G (times (Inv__inv G a) (times a c)) c) (id (Eqt Prop (Eqt G (times (Inv__inv G a) b) c) (Eqt G (times (Inv__inv G a) (times a c)) c)) (congrArg G Prop b (times a c) (a3 => Eqt G (times (Inv__inv G a) a3) c) h1)) (Eq__mpr (Eqt G (times (Inv__inv G a) (times a c)) c) (Eqt G c c) (id (Eqt Prop (Eqt G (times (Inv__inv G a) (times a c)) c) (Eqt G c c)) (congrArg G Prop (times (Inv__inv G a) (times a c)) c (a4 => Eqt G a4 c) (inv_mul_cancel_left G a c))) (Eq__refl G c))).
+  G => D => a => b => c => iffI (Eqt G (times (Inv__inv G a) b) c) (Eqt G b (times a c)) (h => Eq__mpr (Eqt G b (times a c)) (Eqt G b (times a (times (Inv__inv G a) b))) (id (Eqt Prop (Eqt G b (times a c)) (Eqt G b (times a (times (Inv__inv G a) b)))) (congrArg G Prop c (times (Inv__inv G a) b) (a1 => Eqt G b (times a a1)) (Eq__symm G (times (Inv__inv G a) b) c h))) (Eq__mpr (Eqt G b (times a (times (Inv__inv G a) b))) (Eqt G b b) (id (Eqt Prop (Eqt G b (times a (times (Inv__inv G a) b))) (Eqt G b b)) (congrArg G Prop (times a (times (Inv__inv G a) b)) b (a2 => Eqt G b a2) (mul_inv_cancel_left G a b))) (Eq__refl G b))) (h1 => Eq__mpr (Eqt G (times (Inv__inv G a) b) c) (Eqt G (times (Inv__inv G a) (times a c)) c) (id (Eqt Prop (Eqt G (times (Inv__inv G a) b) c) (Eqt G (times (Inv__inv G a) (times a c)) c)) (congrArg G Prop b (times a c) (a3 => Eqt G (times (Inv__inv G a) a3) c) h1)) (Eq__mpr (Eqt G (times (Inv__inv G a) (times a c)) c) (Eqt G c c) (id (Eqt Prop (Eqt G (times (Inv__inv G a) (times a c)) c) (Eqt G c c)) (congrArg G Prop (times (Inv__inv G a) (times a c)) c (a4 => Eqt G a4 c) (inv_mul_cancel_left G a c))) (Eq__refl G c))).
 
 (; //LEAN:add_neg_eq_iff_eq_add ;)
 def add_neg_eq_iff_eq_add : (G : Set) -> (_ : Proof (AddGroup G)) -> (a : Elem G) -> (b : Elem G) -> (c : Elem G) -> Proof (iff (Eqt G (plus a (Neg__neg G b)) c) (Eqt G a (plus c b))) :=
-  G => x => a => b => c => iffI (Eqt G (plus a (Neg__neg G b)) c) (Eqt G a (plus c b)) (h => Eq__mpr (Eqt G a (plus c b)) (Eqt G a (plus (plus a (Neg__neg G b)) b)) (id (Eqt Prop (Eqt G a (plus c b)) (Eqt G a (plus (plus a (Neg__neg G b)) b))) (congrArg G Prop c (plus a (Neg__neg G b)) (a1 => Eqt G a (plus a1 b)) (Eq__symm G (plus a (Neg__neg G b)) c h))) (Eq__mpr (Eqt G a (plus (plus a (Neg__neg G b)) b)) (Eqt G a a) (id (Eqt Prop (Eqt G a (plus (plus a (Neg__neg G b)) b)) (Eqt G a a)) (congrArg G Prop (plus (plus a (Neg__neg G b)) b) a (a2 => Eqt G a a2) (neg_add_cancel_right G a b))) (Eq__refl G a))) (h1 => Eq__mpr (Eqt G (plus a (Neg__neg G b)) c) (Eqt G (plus (plus c b) (Neg__neg G b)) c) (id (Eqt Prop (Eqt G (plus a (Neg__neg G b)) c) (Eqt G (plus (plus c b) (Neg__neg G b)) c)) (congrArg G Prop a (plus c b) (a3 => Eqt G (plus a3 (Neg__neg G b)) c) h1)) (Eq__mpr (Eqt G (plus (plus c b) (Neg__neg G b)) c) (Eqt G c c) (id (Eqt Prop (Eqt G (plus (plus c b) (Neg__neg G b)) c) (Eqt G c c)) (congrArg G Prop (plus (plus c b) (Neg__neg G b)) c (a4 => Eqt G a4 c) (add_neg_cancel_right G c b))) (Eq__refl G c))).
+  G => D => a => b => c => iffI (Eqt G (plus a (Neg__neg G b)) c) (Eqt G a (plus c b)) (h => Eq__mpr (Eqt G a (plus c b)) (Eqt G a (plus (plus a (Neg__neg G b)) b)) (id (Eqt Prop (Eqt G a (plus c b)) (Eqt G a (plus (plus a (Neg__neg G b)) b))) (congrArg G Prop c (plus a (Neg__neg G b)) (a1 => Eqt G a (plus a1 b)) (Eq__symm G (plus a (Neg__neg G b)) c h))) (Eq__mpr (Eqt G a (plus (plus a (Neg__neg G b)) b)) (Eqt G a a) (id (Eqt Prop (Eqt G a (plus (plus a (Neg__neg G b)) b)) (Eqt G a a)) (congrArg G Prop (plus (plus a (Neg__neg G b)) b) a (a2 => Eqt G a a2) (neg_add_cancel_right G a b))) (Eq__refl G a))) (h1 => Eq__mpr (Eqt G (plus a (Neg__neg G b)) c) (Eqt G (plus (plus c b) (Neg__neg G b)) c) (id (Eqt Prop (Eqt G (plus a (Neg__neg G b)) c) (Eqt G (plus (plus c b) (Neg__neg G b)) c)) (congrArg G Prop a (plus c b) (a3 => Eqt G (plus a3 (Neg__neg G b)) c) h1)) (Eq__mpr (Eqt G (plus (plus c b) (Neg__neg G b)) c) (Eqt G c c) (id (Eqt Prop (Eqt G (plus (plus c b) (Neg__neg G b)) c) (Eqt G c c)) (congrArg G Prop (plus (plus c b) (Neg__neg G b)) c (a4 => Eqt G a4 c) (add_neg_cancel_right G c b))) (Eq__refl G c))).
 
 (; //LEAN:mul_inv_eq_iff_eq_mul ;)
 def mul_inv_eq_iff_eq_mul : (G : Set) -> (_ : Proof (Group G)) -> (a : Elem G) -> (b : Elem G) -> (c : Elem G) -> Proof (iff (Eqt G (times a (Inv__inv G b)) c) (Eqt G a (times c b))) :=
-  G => x => a => b => c => iffI (Eqt G (times a (Inv__inv G b)) c) (Eqt G a (times c b)) (h => Eq__mpr (Eqt G a (times c b)) (Eqt G a (times (times a (Inv__inv G b)) b)) (id (Eqt Prop (Eqt G a (times c b)) (Eqt G a (times (times a (Inv__inv G b)) b))) (congrArg G Prop c (times a (Inv__inv G b)) (a1 => Eqt G a (times a1 b)) (Eq__symm G (times a (Inv__inv G b)) c h))) (Eq__mpr (Eqt G a (times (times a (Inv__inv G b)) b)) (Eqt G a a) (id (Eqt Prop (Eqt G a (times (times a (Inv__inv G b)) b)) (Eqt G a a)) (congrArg G Prop (times (times a (Inv__inv G b)) b) a (a2 => Eqt G a a2) (inv_mul_cancel_right G a b))) (Eq__refl G a))) (h1 => Eq__mpr (Eqt G (times a (Inv__inv G b)) c) (Eqt G (times (times c b) (Inv__inv G b)) c) (id (Eqt Prop (Eqt G (times a (Inv__inv G b)) c) (Eqt G (times (times c b) (Inv__inv G b)) c)) (congrArg G Prop a (times c b) (a3 => Eqt G (times a3 (Inv__inv G b)) c) h1)) (Eq__mpr (Eqt G (times (times c b) (Inv__inv G b)) c) (Eqt G c c) (id (Eqt Prop (Eqt G (times (times c b) (Inv__inv G b)) c) (Eqt G c c)) (congrArg G Prop (times (times c b) (Inv__inv G b)) c (a4 => Eqt G a4 c) (mul_inv_cancel_right G c b))) (Eq__refl G c))).
+  G => D => a => b => c => iffI (Eqt G (times a (Inv__inv G b)) c) (Eqt G a (times c b)) (h => Eq__mpr (Eqt G a (times c b)) (Eqt G a (times (times a (Inv__inv G b)) b)) (id (Eqt Prop (Eqt G a (times c b)) (Eqt G a (times (times a (Inv__inv G b)) b))) (congrArg G Prop c (times a (Inv__inv G b)) (a1 => Eqt G a (times a1 b)) (Eq__symm G (times a (Inv__inv G b)) c h))) (Eq__mpr (Eqt G a (times (times a (Inv__inv G b)) b)) (Eqt G a a) (id (Eqt Prop (Eqt G a (times (times a (Inv__inv G b)) b)) (Eqt G a a)) (congrArg G Prop (times (times a (Inv__inv G b)) b) a (a2 => Eqt G a a2) (inv_mul_cancel_right G a b))) (Eq__refl G a))) (h1 => Eq__mpr (Eqt G (times a (Inv__inv G b)) c) (Eqt G (times (times c b) (Inv__inv G b)) c) (id (Eqt Prop (Eqt G (times a (Inv__inv G b)) c) (Eqt G (times (times c b) (Inv__inv G b)) c)) (congrArg G Prop a (times c b) (a3 => Eqt G (times a3 (Inv__inv G b)) c) h1)) (Eq__mpr (Eqt G (times (times c b) (Inv__inv G b)) c) (Eqt G c c) (id (Eqt Prop (Eqt G (times (times c b) (Inv__inv G b)) c) (Eqt G c c)) (congrArg G Prop (times (times c b) (Inv__inv G b)) c (a4 => Eqt G a4 c) (mul_inv_cancel_right G c b))) (Eq__refl G c))).
 
 (; //LEAN:mul_inv_eq_one ;)
 mul_inv_eq_one : (G : Set) -> (_ : Proof (Group G)) -> (a : Elem G) -> (b : Elem G) -> Proof (iff (Eqt G (times a (Inv__inv G b)) 1) (Eqt G a b)).
@@ -1002,11 +1002,11 @@ mul_eq_of_eq_div : (G : Set) -> (_ : Proof (Group G)) -> (a : Elem G) -> (b : El
 
 (; //LEAN:sub_right_inj ;)
 def sub_right_inj : (G : Set) -> (_ : Proof (AddGroup G)) -> (a : Elem G) -> (b : Elem G) -> (c : Elem G) -> Proof (iff (Eqt G (minus a b) (minus a c)) (Eqt G b c)) :=
-  G => x => a => b => c => Function__Injective__eq_iff G G (a1 => minus a a1) (sub_right_injective G a) b c.
+  G => D => a => b => c => Function__Injective__eq_iff G G (a1 => minus a a1) (sub_right_injective G a) b c.
 
 (; //LEAN:div_right_inj ;)
 def div_right_inj : (G : Set) -> (_ : Proof (Group G)) -> (a : Elem G) -> (b : Elem G) -> (c : Elem G) -> Proof (iff (Eqt G (div a b) (div a c)) (Eqt G b c)) :=
-  G => x => a => b => c => Function__Injective__eq_iff G G (a1 => div a a1) (div_right_injective G a) b c.
+  G => D => a => b => c => Function__Injective__eq_iff G G (a1 => div a a1) (div_right_injective G a) b c.
 
 (; //LEAN:div_left_inj ;)
 div_left_inj : (G : Set) -> (_ : Proof (Group G)) -> (a : Elem G) -> (b : Elem G) -> (c : Elem G) -> Proof (iff (Eqt G (div b a) (div c a)) (Eqt G b c)).
@@ -1040,27 +1040,27 @@ sub_sub_sub_cancel_right : (G : Set) -> (_ : Proof (AddGroup G)) -> (a : Elem G)
 
 (; //LEAN:div_eq_one ;)
 def div_eq_one : (G : Set) -> (_ : Proof (Group G)) -> (a : Elem G) -> (b : Elem G) -> Proof (iff (Eqt G (div a b) 1) (Eqt G a b)) :=
-  G => x => a => b => iffI (Eqt G (div a b) 1) (Eqt G a b) (eq_of_div_eq_one G a b) (h => Eq__mpr (Eqt G (div a b) 1) (Eqt G (div b b) 1) (id (Eqt Prop (Eqt G (div a b) 1) (Eqt G (div b b) 1)) (congrArg G Prop a b (a1 => Eqt G (div a1 b) 1) h)) (Eq__mpr (Eqt G (div b b) 1) (Eqt G 1 1) (id (Eqt Prop (Eqt G (div b b) 1) (Eqt G 1 1)) (congrArg G Prop (div b b) 1 (a2 => Eqt G a2 1) (div_self' G b))) (Eq__refl G 1))).
+  G => D => a => b => iffI (Eqt G (div a b) 1) (Eqt G a b) (eq_of_div_eq_one G a b) (h => Eq__mpr (Eqt G (div a b) 1) (Eqt G (div b b) 1) (id (Eqt Prop (Eqt G (div a b) 1) (Eqt G (div b b) 1)) (congrArg G Prop a b (a1 => Eqt G (div a1 b) 1) h)) (Eq__mpr (Eqt G (div b b) 1) (Eqt G 1 1) (id (Eqt Prop (Eqt G (div b b) 1) (Eqt G 1 1)) (congrArg G Prop (div b b) 1 (a2 => Eqt G a2 1) (div_self' G b))) (Eq__refl G 1))).
 
 (; //LEAN:sub_eq_zero ;)
 def sub_eq_zero : (G : Set) -> (_ : Proof (AddGroup G)) -> (a : Elem G) -> (b : Elem G) -> Proof (iff (Eqt G (minus a b) 0) (Eqt G a b)) :=
-  G => x => a => b => iffI (Eqt G (minus a b) 0) (Eqt G a b) (eq_of_sub_eq_zero G a b) (h => Eq__mpr (Eqt G (minus a b) 0) (Eqt G (minus b b) 0) (id (Eqt Prop (Eqt G (minus a b) 0) (Eqt G (minus b b) 0)) (congrArg G Prop a b (a1 => Eqt G (minus a1 b) 0) h)) (Eq__mpr (Eqt G (minus b b) 0) (Eqt G 0 0) (id (Eqt Prop (Eqt G (minus b b) 0) (Eqt G 0 0)) (congrArg G Prop (minus b b) 0 (a2 => Eqt G a2 0) (sub_self G b))) (Eq__refl G 0))).
+  G => D => a => b => iffI (Eqt G (minus a b) 0) (Eqt G a b) (eq_of_sub_eq_zero G a b) (h => Eq__mpr (Eqt G (minus a b) 0) (Eqt G (minus b b) 0) (id (Eqt Prop (Eqt G (minus a b) 0) (Eqt G (minus b b) 0)) (congrArg G Prop a b (a1 => Eqt G (minus a1 b) 0) h)) (Eq__mpr (Eqt G (minus b b) 0) (Eqt G 0 0) (id (Eqt Prop (Eqt G (minus b b) 0) (Eqt G 0 0)) (congrArg G Prop (minus b b) 0 (a2 => Eqt G a2 0) (sub_self G b))) (Eq__refl G 0))).
 
 (; //LEAN:div_eq_one_of_eq ;)
 def div_eq_one_of_eq : (G : Set) -> (_ : Proof (Group G)) -> (a : Elem G) -> (b : Elem G) -> (h : Proof (Eqt G a b)) -> Proof (Eqt G (div a b) 1) :=
-  G => x => a => b => iffEr (Eqt G (div a b) 1) (Eqt G a b) (div_eq_one G a b).
+  G => D => a => b => iffEr (Eqt G (div a b) 1) (Eqt G a b) (div_eq_one G a b).
 
 (; //LEAN:sub_eq_zero_of_eq ;)
 def sub_eq_zero_of_eq : (G : Set) -> (_ : Proof (AddGroup G)) -> (a : Elem G) -> (b : Elem G) -> (h : Proof (Eqt G a b)) -> Proof (Eqt G (minus a b) 0) :=
-  G => x => a => b => iffEr (Eqt G (minus a b) 0) (Eqt G a b) (sub_eq_zero G a b).
+  G => D => a => b => iffEr (Eqt G (minus a b) 0) (Eqt G a b) (sub_eq_zero G a b).
 
 (; //LEAN:sub_ne_zero ;)
 def sub_ne_zero : (G : Set) -> (_ : Proof (AddGroup G)) -> (a : Elem G) -> (b : Elem G) -> Proof (iff (Neq (minus a b) 0) (Neq a b)) :=
-  G => x => a => b => not_congr (Eqt G (minus a b) 0) (Eqt G a b) (sub_eq_zero G a b).
+  G => D => a => b => not_congr (Eqt G (minus a b) 0) (Eqt G a b) (sub_eq_zero G a b).
 
 (; //LEAN:div_ne_one ;)
 def div_ne_one : (G : Set) -> (_ : Proof (Group G)) -> (a : Elem G) -> (b : Elem G) -> Proof (iff (Neq (div a b) 1) (Neq a b)) :=
-  G => x => a => b => not_congr (Eqt G (div a b) 1) (Eqt G a b) (div_eq_one G a b).
+  G => D => a => b => not_congr (Eqt G (div a b) 1) (Eqt G a b) (div_eq_one G a b).
 
 (; //LEAN:div_eq_self ;)
 div_eq_self : (G : Set) -> (_ : Proof (Group G)) -> (a : Elem G) -> (b : Elem G) -> Proof (iff (Eqt G (div a b) a) (Eqt G b 1)).
@@ -1087,36 +1087,36 @@ eq_iff_eq_of_sub_eq_sub : (G : Set) -> (_ : Proof (AddGroup G)) -> (a : Elem G) 
 eq_iff_eq_of_div_eq_div : (G : Set) -> (_ : Proof (Group G)) -> (a : Elem G) -> (b : Elem G) -> (c : Elem G) -> (d : Elem G) -> (H : Proof (Eqt G (div a b) (div c d))) -> Proof (iff (Eqt G a b) (Eqt G c d)).
 
 (; //LEAN:leftInverse_sub_add_left ;)
-def leftInverse_sub_add_left : (G : Set) -> (_ : Proof (AddGroup G)) -> (c : Elem G) -> Proof (Function__LeftInverse G G (x1 => minus x1 c) (x2 => plus x2 c)) :=
-  G => x => c => forallI G (x1 => Eqt G (minus (plus x1 c) c) x1) (x1 => add_sub_cancel_right G x1 c).
+def leftInverse_sub_add_left : (G : Set) -> (_ : Proof (AddGroup G)) -> (c : Elem G) -> Proof (Function__LeftInverse G G (x => minus x c) (x1 => plus x1 c)) :=
+  G => D => c => forallI G (x => Eqt G (minus (plus x c) c) x) (x => add_sub_cancel_right G x c).
 
 (; //LEAN:leftInverse_div_mul_left ;)
-def leftInverse_div_mul_left : (G : Set) -> (_ : Proof (Group G)) -> (c : Elem G) -> Proof (Function__LeftInverse G G (x1 => div x1 c) (x2 => times x2 c)) :=
-  G => x => c => forallI G (x1 => Eqt G (div (times x1 c) c) x1) (x1 => mul_div_cancel_right G x1 c).
+def leftInverse_div_mul_left : (G : Set) -> (_ : Proof (Group G)) -> (c : Elem G) -> Proof (Function__LeftInverse G G (x => div x c) (x1 => times x1 c)) :=
+  G => D => c => forallI G (x => Eqt G (div (times x c) c) x) (x => mul_div_cancel_right G x c).
 
 (; //LEAN:leftInverse_mul_left_div ;)
-def leftInverse_mul_left_div : (G : Set) -> (_ : Proof (Group G)) -> (c : Elem G) -> Proof (Function__LeftInverse G G (x1 => times x1 c) (x2 => div x2 c)) :=
-  G => x => c => forallI G (x1 => Eqt G (times (div x1 c) c) x1) (x1 => div_mul_cancel G x1 c).
+def leftInverse_mul_left_div : (G : Set) -> (_ : Proof (Group G)) -> (c : Elem G) -> Proof (Function__LeftInverse G G (x => times x c) (x1 => div x1 c)) :=
+  G => D => c => forallI G (x => Eqt G (times (div x c) c) x) (x => div_mul_cancel G x c).
 
 (; //LEAN:leftInverse_add_left_sub ;)
-def leftInverse_add_left_sub : (G : Set) -> (_ : Proof (AddGroup G)) -> (c : Elem G) -> Proof (Function__LeftInverse G G (x1 => plus x1 c) (x2 => minus x2 c)) :=
-  G => x => c => forallI G (x1 => Eqt G (plus (minus x1 c) c) x1) (x1 => sub_add_cancel G x1 c).
+def leftInverse_add_left_sub : (G : Set) -> (_ : Proof (AddGroup G)) -> (c : Elem G) -> Proof (Function__LeftInverse G G (x => plus x c) (x1 => minus x1 c)) :=
+  G => D => c => forallI G (x => Eqt G (plus (minus x c) c) x) (x => sub_add_cancel G x c).
 
 (; //LEAN:leftInverse_add_right_neg_add ;)
-def leftInverse_add_right_neg_add : (G : Set) -> (_ : Proof (AddGroup G)) -> (c : Elem G) -> Proof (Function__LeftInverse G G (x1 => plus c x1) (x2 => plus (Neg__neg G c) x2)) :=
-  G => x => c => forallI G (x1 => Eqt G (plus c (plus (Neg__neg G c) x1)) x1) (x1 => add_neg_cancel_left G c x1).
+def leftInverse_add_right_neg_add : (G : Set) -> (_ : Proof (AddGroup G)) -> (c : Elem G) -> Proof (Function__LeftInverse G G (x => plus c x) (x1 => plus (Neg__neg G c) x1)) :=
+  G => D => c => forallI G (x => Eqt G (plus c (plus (Neg__neg G c) x)) x) (x => add_neg_cancel_left G c x).
 
 (; //LEAN:leftInverse_mul_right_inv_mul ;)
-def leftInverse_mul_right_inv_mul : (G : Set) -> (_ : Proof (Group G)) -> (c : Elem G) -> Proof (Function__LeftInverse G G (x1 => times c x1) (x2 => times (Inv__inv G c) x2)) :=
-  G => x => c => forallI G (x1 => Eqt G (times c (times (Inv__inv G c) x1)) x1) (x1 => mul_inv_cancel_left G c x1).
+def leftInverse_mul_right_inv_mul : (G : Set) -> (_ : Proof (Group G)) -> (c : Elem G) -> Proof (Function__LeftInverse G G (x => times c x) (x1 => times (Inv__inv G c) x1)) :=
+  G => D => c => forallI G (x => Eqt G (times c (times (Inv__inv G c) x)) x) (x => mul_inv_cancel_left G c x).
 
 (; //LEAN:leftInverse_neg_add_add_right ;)
-def leftInverse_neg_add_add_right : (G : Set) -> (_ : Proof (AddGroup G)) -> (c : Elem G) -> Proof (Function__LeftInverse G G (x1 => plus (Neg__neg G c) x1) (x2 => plus c x2)) :=
-  G => x => c => forallI G (x1 => Eqt G (plus (Neg__neg G c) (plus c x1)) x1) (x1 => neg_add_cancel_left G c x1).
+def leftInverse_neg_add_add_right : (G : Set) -> (_ : Proof (AddGroup G)) -> (c : Elem G) -> Proof (Function__LeftInverse G G (x => plus (Neg__neg G c) x) (x1 => plus c x1)) :=
+  G => D => c => forallI G (x => Eqt G (plus (Neg__neg G c) (plus c x)) x) (x => neg_add_cancel_left G c x).
 
 (; //LEAN:leftInverse_inv_mul_mul_right ;)
-def leftInverse_inv_mul_mul_right : (G : Set) -> (_ : Proof (Group G)) -> (c : Elem G) -> Proof (Function__LeftInverse G G (x1 => times (Inv__inv G c) x1) (x2 => times c x2)) :=
-  G => x => c => forallI G (x1 => Eqt G (times (Inv__inv G c) (times c x1)) x1) (x1 => inv_mul_cancel_left G c x1).
+def leftInverse_inv_mul_mul_right : (G : Set) -> (_ : Proof (Group G)) -> (c : Elem G) -> Proof (Function__LeftInverse G G (x => times (Inv__inv G c) x) (x1 => times c x1)) :=
+  G => D => c => forallI G (x => Eqt G (times (Inv__inv G c) (times c x)) x) (x => inv_mul_cancel_left G c x).
 
 (; //LEAN:natAbs_nsmul_eq_zero ;)
 natAbs_nsmul_eq_zero : (G : Set) -> (_ : Proof (AddGroup G)) -> (a : Elem G) -> (n : Elem Int) -> Proof (iff (Eqt G (HSMul__hSMul Nat G G (Int__natAbs n) a) 0) (Eqt G (HSMul__hSMul Int G G n a) 0)).
@@ -1126,11 +1126,11 @@ pow_natAbs_eq_one : (G : Set) -> (_ : Proof (Group G)) -> (a : Elem G) -> (n : E
 
 (; //LEAN:pow_sub ;)
 def pow_sub : (G : Set) -> (_ : Proof (Group G)) -> (a : Elem G) -> (m : Elem Nat) -> (n : Elem Nat) -> (h : Proof (Leq n m)) -> Proof (Eqt G (pow a (minus m n)) (times (pow a m) (Inv__inv G (pow a n)))) :=
-  G => x => a => m => n => h => eq_mul_inv_of_mul_eq G (pow a (minus m n)) (pow a m) (pow a n) (Eq__mpr (Eqt G (times (pow a (minus m n)) (pow a n)) (pow a m)) (Eqt G (pow a (plus (minus m n) n)) (pow a m)) (id (Eqt Prop (Eqt G (times (pow a (minus m n)) (pow a n)) (pow a m)) (Eqt G (pow a (plus (minus m n) n)) (pow a m))) (congrArg G Prop (times (pow a (minus m n)) (pow a n)) (pow a (plus (minus m n) n)) (a1 => Eqt G a1 (pow a m)) (Eq__symm G (pow a (plus (minus m n) n)) (times (pow a (minus m n)) (pow a n)) (pow_add G a (minus m n) n)))) (Eq__mpr (Eqt G (pow a (plus (minus m n) n)) (pow a m)) (Eqt G (pow a m) (pow a m)) (id (Eqt Prop (Eqt G (pow a (plus (minus m n) n)) (pow a m)) (Eqt G (pow a m) (pow a m))) (congrArg Nat Prop (plus (minus m n) n) m (a2 => Eqt G (pow a a2) (pow a m)) (Nat__sub_add_cancel m n h))) (Eq__refl G (pow a m)))).
+  G => D => a => m => n => h => eq_mul_inv_of_mul_eq G (pow a (minus m n)) (pow a m) (pow a n) (Eq__mpr (Eqt G (times (pow a (minus m n)) (pow a n)) (pow a m)) (Eqt G (pow a (plus (minus m n) n)) (pow a m)) (id (Eqt Prop (Eqt G (times (pow a (minus m n)) (pow a n)) (pow a m)) (Eqt G (pow a (plus (minus m n) n)) (pow a m))) (congrArg G Prop (times (pow a (minus m n)) (pow a n)) (pow a (plus (minus m n) n)) (a1 => Eqt G a1 (pow a m)) (Eq__symm G (pow a (plus (minus m n) n)) (times (pow a (minus m n)) (pow a n)) (pow_add G a (minus m n) n)))) (Eq__mpr (Eqt G (pow a (plus (minus m n) n)) (pow a m)) (Eqt G (pow a m) (pow a m)) (id (Eqt Prop (Eqt G (pow a (plus (minus m n) n)) (pow a m)) (Eqt G (pow a m) (pow a m))) (congrArg Nat Prop (plus (minus m n) n) m (a2 => Eqt G (pow a a2) (pow a m)) (Nat__sub_add_cancel m n h))) (Eq__refl G (pow a m)))).
 
 (; //LEAN:sub_nsmul ;)
 def sub_nsmul : (G : Set) -> (_ : Proof (AddGroup G)) -> (a : Elem G) -> (m : Elem Nat) -> (n : Elem Nat) -> (h : Proof (Leq n m)) -> Proof (Eqt G (HSMul__hSMul Nat G G (minus m n) a) (plus (HSMul__hSMul Nat G G m a) (Neg__neg G (HSMul__hSMul Nat G G n a)))) :=
-  G => x => a => m => n => h => eq_add_neg_of_add_eq G (HSMul__hSMul Nat G G (minus m n) a) (HSMul__hSMul Nat G G m a) (HSMul__hSMul Nat G G n a) (Eq__mpr (Eqt G (plus (HSMul__hSMul Nat G G (minus m n) a) (HSMul__hSMul Nat G G n a)) (HSMul__hSMul Nat G G m a)) (Eqt G (HSMul__hSMul Nat G G (plus (minus m n) n) a) (HSMul__hSMul Nat G G m a)) (id (Eqt Prop (Eqt G (plus (HSMul__hSMul Nat G G (minus m n) a) (HSMul__hSMul Nat G G n a)) (HSMul__hSMul Nat G G m a)) (Eqt G (HSMul__hSMul Nat G G (plus (minus m n) n) a) (HSMul__hSMul Nat G G m a))) (congrArg G Prop (plus (HSMul__hSMul Nat G G (minus m n) a) (HSMul__hSMul Nat G G n a)) (HSMul__hSMul Nat G G (plus (minus m n) n) a) (a1 => Eqt G a1 (HSMul__hSMul Nat G G m a)) (Eq__symm G (HSMul__hSMul Nat G G (plus (minus m n) n) a) (plus (HSMul__hSMul Nat G G (minus m n) a) (HSMul__hSMul Nat G G n a)) (add_nsmul G a (minus m n) n)))) (Eq__mpr (Eqt G (HSMul__hSMul Nat G G (plus (minus m n) n) a) (HSMul__hSMul Nat G G m a)) (Eqt G (HSMul__hSMul Nat G G m a) (HSMul__hSMul Nat G G m a)) (id (Eqt Prop (Eqt G (HSMul__hSMul Nat G G (plus (minus m n) n) a) (HSMul__hSMul Nat G G m a)) (Eqt G (HSMul__hSMul Nat G G m a) (HSMul__hSMul Nat G G m a))) (congrArg Nat Prop (plus (minus m n) n) m (a2 => Eqt G (HSMul__hSMul Nat G G a2 a) (HSMul__hSMul Nat G G m a)) (Nat__sub_add_cancel m n h))) (Eq__refl G (HSMul__hSMul Nat G G m a)))).
+  G => D => a => m => n => h => eq_add_neg_of_add_eq G (HSMul__hSMul Nat G G (minus m n) a) (HSMul__hSMul Nat G G m a) (HSMul__hSMul Nat G G n a) (Eq__mpr (Eqt G (plus (HSMul__hSMul Nat G G (minus m n) a) (HSMul__hSMul Nat G G n a)) (HSMul__hSMul Nat G G m a)) (Eqt G (HSMul__hSMul Nat G G (plus (minus m n) n) a) (HSMul__hSMul Nat G G m a)) (id (Eqt Prop (Eqt G (plus (HSMul__hSMul Nat G G (minus m n) a) (HSMul__hSMul Nat G G n a)) (HSMul__hSMul Nat G G m a)) (Eqt G (HSMul__hSMul Nat G G (plus (minus m n) n) a) (HSMul__hSMul Nat G G m a))) (congrArg G Prop (plus (HSMul__hSMul Nat G G (minus m n) a) (HSMul__hSMul Nat G G n a)) (HSMul__hSMul Nat G G (plus (minus m n) n) a) (a1 => Eqt G a1 (HSMul__hSMul Nat G G m a)) (Eq__symm G (HSMul__hSMul Nat G G (plus (minus m n) n) a) (plus (HSMul__hSMul Nat G G (minus m n) a) (HSMul__hSMul Nat G G n a)) (add_nsmul G a (minus m n) n)))) (Eq__mpr (Eqt G (HSMul__hSMul Nat G G (plus (minus m n) n) a) (HSMul__hSMul Nat G G m a)) (Eqt G (HSMul__hSMul Nat G G m a) (HSMul__hSMul Nat G G m a)) (id (Eqt Prop (Eqt G (HSMul__hSMul Nat G G (plus (minus m n) n) a) (HSMul__hSMul Nat G G m a)) (Eqt G (HSMul__hSMul Nat G G m a) (HSMul__hSMul Nat G G m a))) (congrArg Nat Prop (plus (minus m n) n) m (a2 => Eqt G (HSMul__hSMul Nat G G a2 a) (HSMul__hSMul Nat G G m a)) (Nat__sub_add_cancel m n h))) (Eq__refl G (HSMul__hSMul Nat G G m a)))).
 
 (; //LEAN:inv_pow_sub ;)
 inv_pow_sub : (G : Set) -> (_ : Proof (Group G)) -> (a : Elem G) -> (m : Elem Nat) -> (n : Elem Nat) -> (h : Proof (Leq n m)) -> Proof (Eqt G (pow (Inv__inv G a) (minus m n)) (times (Inv__inv G (pow a m)) (pow a n))).
@@ -1146,11 +1146,11 @@ add_one_zsmul : (G : Set) -> (_ : Proof (AddGroup G)) -> (a : Elem G) -> (n : El
 
 (; //LEAN:sub_one_zsmul ;)
 def sub_one_zsmul : (G : Set) -> (_ : Proof (AddGroup G)) -> (a : Elem G) -> (n : Elem Int) -> Proof (Eqt G (HSMul__hSMul Int G G (minus n 1) a) (plus (HSMul__hSMul Int G G n a) (Neg__neg G a))) :=
-  G => x => a => n => Trans__trans G G G (x1 => x2 => Eqt G x1 x2) (x3 => x4 => Eqt G x3 x4) (x5 => x6 => Eqt G x5 x6) (HSMul__hSMul Int G G (minus n 1) a) (plus (plus (HSMul__hSMul Int G G (minus n 1) a) a) (Neg__neg G a)) (plus (HSMul__hSMul Int G G n a) (Neg__neg G a)) (Eq__symm G (plus (plus (HSMul__hSMul Int G G (minus n 1) a) a) (Neg__neg G a)) (HSMul__hSMul Int G G (minus n 1) a) (add_neg_cancel_right G (HSMul__hSMul Int G G (minus n 1) a) a)) (Eq__mpr (Eqt G (plus (plus (HSMul__hSMul Int G G (minus n 1) a) a) (Neg__neg G a)) (plus (HSMul__hSMul Int G G n a) (Neg__neg G a))) (Eqt G (plus (HSMul__hSMul Int G G (plus (minus n 1) 1) a) (Neg__neg G a)) (plus (HSMul__hSMul Int G G n a) (Neg__neg G a))) (id (Eqt Prop (Eqt G (plus (plus (HSMul__hSMul Int G G (minus n 1) a) a) (Neg__neg G a)) (plus (HSMul__hSMul Int G G n a) (Neg__neg G a))) (Eqt G (plus (HSMul__hSMul Int G G (plus (minus n 1) 1) a) (Neg__neg G a)) (plus (HSMul__hSMul Int G G n a) (Neg__neg G a)))) (congrArg G Prop (plus (HSMul__hSMul Int G G (minus n 1) a) a) (HSMul__hSMul Int G G (plus (minus n 1) 1) a) (a1 => Eqt G (plus a1 (Neg__neg G a)) (plus (HSMul__hSMul Int G G n a) (Neg__neg G a))) (Eq__symm G (HSMul__hSMul Int G G (plus (minus n 1) 1) a) (plus (HSMul__hSMul Int G G (minus n 1) a) a) (add_one_zsmul G a (minus n 1))))) (Eq__mpr (Eqt G (plus (HSMul__hSMul Int G G (plus (minus n 1) 1) a) (Neg__neg G a)) (plus (HSMul__hSMul Int G G n a) (Neg__neg G a))) (Eqt G (plus (HSMul__hSMul Int G G n a) (Neg__neg G a)) (plus (HSMul__hSMul Int G G n a) (Neg__neg G a))) (id (Eqt Prop (Eqt G (plus (HSMul__hSMul Int G G (plus (minus n 1) 1) a) (Neg__neg G a)) (plus (HSMul__hSMul Int G G n a) (Neg__neg G a))) (Eqt G (plus (HSMul__hSMul Int G G n a) (Neg__neg G a)) (plus (HSMul__hSMul Int G G n a) (Neg__neg G a)))) (congrArg Int Prop (plus (minus n 1) 1) n (a2 => Eqt G (plus (HSMul__hSMul Int G G a2 a) (Neg__neg G a)) (plus (HSMul__hSMul Int G G n a) (Neg__neg G a))) (Int__sub_add_cancel n 1))) (Eq__refl G (plus (HSMul__hSMul Int G G n a) (Neg__neg G a))))).
+  G => D => a => n => Trans__trans G G G (x => x1 => Eqt G x x1) (x2 => x3 => Eqt G x2 x3) (x4 => x5 => Eqt G x4 x5) (HSMul__hSMul Int G G (minus n 1) a) (plus (plus (HSMul__hSMul Int G G (minus n 1) a) a) (Neg__neg G a)) (plus (HSMul__hSMul Int G G n a) (Neg__neg G a)) (Eq__symm G (plus (plus (HSMul__hSMul Int G G (minus n 1) a) a) (Neg__neg G a)) (HSMul__hSMul Int G G (minus n 1) a) (add_neg_cancel_right G (HSMul__hSMul Int G G (minus n 1) a) a)) (Eq__mpr (Eqt G (plus (plus (HSMul__hSMul Int G G (minus n 1) a) a) (Neg__neg G a)) (plus (HSMul__hSMul Int G G n a) (Neg__neg G a))) (Eqt G (plus (HSMul__hSMul Int G G (plus (minus n 1) 1) a) (Neg__neg G a)) (plus (HSMul__hSMul Int G G n a) (Neg__neg G a))) (id (Eqt Prop (Eqt G (plus (plus (HSMul__hSMul Int G G (minus n 1) a) a) (Neg__neg G a)) (plus (HSMul__hSMul Int G G n a) (Neg__neg G a))) (Eqt G (plus (HSMul__hSMul Int G G (plus (minus n 1) 1) a) (Neg__neg G a)) (plus (HSMul__hSMul Int G G n a) (Neg__neg G a)))) (congrArg G Prop (plus (HSMul__hSMul Int G G (minus n 1) a) a) (HSMul__hSMul Int G G (plus (minus n 1) 1) a) (a1 => Eqt G (plus a1 (Neg__neg G a)) (plus (HSMul__hSMul Int G G n a) (Neg__neg G a))) (Eq__symm G (HSMul__hSMul Int G G (plus (minus n 1) 1) a) (plus (HSMul__hSMul Int G G (minus n 1) a) a) (add_one_zsmul G a (minus n 1))))) (Eq__mpr (Eqt G (plus (HSMul__hSMul Int G G (plus (minus n 1) 1) a) (Neg__neg G a)) (plus (HSMul__hSMul Int G G n a) (Neg__neg G a))) (Eqt G (plus (HSMul__hSMul Int G G n a) (Neg__neg G a)) (plus (HSMul__hSMul Int G G n a) (Neg__neg G a))) (id (Eqt Prop (Eqt G (plus (HSMul__hSMul Int G G (plus (minus n 1) 1) a) (Neg__neg G a)) (plus (HSMul__hSMul Int G G n a) (Neg__neg G a))) (Eqt G (plus (HSMul__hSMul Int G G n a) (Neg__neg G a)) (plus (HSMul__hSMul Int G G n a) (Neg__neg G a)))) (congrArg Int Prop (plus (minus n 1) 1) n (a2 => Eqt G (plus (HSMul__hSMul Int G G a2 a) (Neg__neg G a)) (plus (HSMul__hSMul Int G G n a) (Neg__neg G a))) (Int__sub_add_cancel n 1))) (Eq__refl G (plus (HSMul__hSMul Int G G n a) (Neg__neg G a))))).
 
 (; //LEAN:zpow_sub_one ;)
 def zpow_sub_one : (G : Set) -> (_ : Proof (Group G)) -> (a : Elem G) -> (n : Elem Int) -> Proof (Eqt G (pow a (minus n 1)) (times (pow a n) (Inv__inv G a))) :=
-  G => x => a => n => Trans__trans G G G (x1 => x2 => Eqt G x1 x2) (x3 => x4 => Eqt G x3 x4) (x5 => x6 => Eqt G x5 x6) (pow a (minus n 1)) (times (times (pow a (minus n 1)) a) (Inv__inv G a)) (times (pow a n) (Inv__inv G a)) (Eq__symm G (times (times (pow a (minus n 1)) a) (Inv__inv G a)) (pow a (minus n 1)) (mul_inv_cancel_right G (pow a (minus n 1)) a)) (Eq__mpr (Eqt G (times (times (pow a (minus n 1)) a) (Inv__inv G a)) (times (pow a n) (Inv__inv G a))) (Eqt G (times (pow a (plus (minus n 1) 1)) (Inv__inv G a)) (times (pow a n) (Inv__inv G a))) (id (Eqt Prop (Eqt G (times (times (pow a (minus n 1)) a) (Inv__inv G a)) (times (pow a n) (Inv__inv G a))) (Eqt G (times (pow a (plus (minus n 1) 1)) (Inv__inv G a)) (times (pow a n) (Inv__inv G a)))) (congrArg G Prop (times (pow a (minus n 1)) a) (pow a (plus (minus n 1) 1)) (a1 => Eqt G (times a1 (Inv__inv G a)) (times (pow a n) (Inv__inv G a))) (Eq__symm G (pow a (plus (minus n 1) 1)) (times (pow a (minus n 1)) a) (zpow_add_one G a (minus n 1))))) (Eq__mpr (Eqt G (times (pow a (plus (minus n 1) 1)) (Inv__inv G a)) (times (pow a n) (Inv__inv G a))) (Eqt G (times (pow a n) (Inv__inv G a)) (times (pow a n) (Inv__inv G a))) (id (Eqt Prop (Eqt G (times (pow a (plus (minus n 1) 1)) (Inv__inv G a)) (times (pow a n) (Inv__inv G a))) (Eqt G (times (pow a n) (Inv__inv G a)) (times (pow a n) (Inv__inv G a)))) (congrArg Int Prop (plus (minus n 1) 1) n (a2 => Eqt G (times (pow a a2) (Inv__inv G a)) (times (pow a n) (Inv__inv G a))) (Int__sub_add_cancel n 1))) (Eq__refl G (times (pow a n) (Inv__inv G a))))).
+  G => D => a => n => Trans__trans G G G (x => x1 => Eqt G x x1) (x2 => x3 => Eqt G x2 x3) (x4 => x5 => Eqt G x4 x5) (pow a (minus n 1)) (times (times (pow a (minus n 1)) a) (Inv__inv G a)) (times (pow a n) (Inv__inv G a)) (Eq__symm G (times (times (pow a (minus n 1)) a) (Inv__inv G a)) (pow a (minus n 1)) (mul_inv_cancel_right G (pow a (minus n 1)) a)) (Eq__mpr (Eqt G (times (times (pow a (minus n 1)) a) (Inv__inv G a)) (times (pow a n) (Inv__inv G a))) (Eqt G (times (pow a (plus (minus n 1) 1)) (Inv__inv G a)) (times (pow a n) (Inv__inv G a))) (id (Eqt Prop (Eqt G (times (times (pow a (minus n 1)) a) (Inv__inv G a)) (times (pow a n) (Inv__inv G a))) (Eqt G (times (pow a (plus (minus n 1) 1)) (Inv__inv G a)) (times (pow a n) (Inv__inv G a)))) (congrArg G Prop (times (pow a (minus n 1)) a) (pow a (plus (minus n 1) 1)) (a1 => Eqt G (times a1 (Inv__inv G a)) (times (pow a n) (Inv__inv G a))) (Eq__symm G (pow a (plus (minus n 1) 1)) (times (pow a (minus n 1)) a) (zpow_add_one G a (minus n 1))))) (Eq__mpr (Eqt G (times (pow a (plus (minus n 1) 1)) (Inv__inv G a)) (times (pow a n) (Inv__inv G a))) (Eqt G (times (pow a n) (Inv__inv G a)) (times (pow a n) (Inv__inv G a))) (id (Eqt Prop (Eqt G (times (pow a (plus (minus n 1) 1)) (Inv__inv G a)) (times (pow a n) (Inv__inv G a))) (Eqt G (times (pow a n) (Inv__inv G a)) (times (pow a n) (Inv__inv G a)))) (congrArg Int Prop (plus (minus n 1) 1) n (a2 => Eqt G (times (pow a a2) (Inv__inv G a)) (times (pow a n) (Inv__inv G a))) (Int__sub_add_cancel n 1))) (Eq__refl G (times (pow a n) (Inv__inv G a))))).
 
 (; //LEAN:zpow_add ;)
 zpow_add : (G : Set) -> (_ : Proof (Group G)) -> (a : Elem G) -> (m : Elem Int) -> (n : Elem Int) -> Proof (Eqt G (pow a (plus m n)) (times (pow a m) (pow a n))).
@@ -1172,11 +1172,11 @@ mul_self_zpow : (G : Set) -> (_ : Proof (Group G)) -> (a : Elem G) -> (n : Elem 
 
 (; //LEAN:mul_zpow_self ;)
 def mul_zpow_self : (G : Set) -> (_ : Proof (Group G)) -> (a : Elem G) -> (n : Elem Int) -> Proof (Eqt G (times (pow a n) a) (pow a (plus n 1))) :=
-  G => x => a => n => Eq__symm G (pow a (plus n 1)) (times (pow a n) a) (zpow_add_one G a n).
+  G => D => a => n => Eq__symm G (pow a (plus n 1)) (times (pow a n) a) (zpow_add_one G a n).
 
 (; //LEAN:add_self_zsmul ;)
 def add_self_zsmul : (G : Set) -> (_ : Proof (AddGroup G)) -> (a : Elem G) -> (n : Elem Int) -> Proof (Eqt G (plus (HSMul__hSMul Int G G n a) a) (HSMul__hSMul Int G G (plus n 1) a)) :=
-  G => x => a => n => Eq__symm G (HSMul__hSMul Int G G (plus n 1) a) (plus (HSMul__hSMul Int G G n a) a) (add_one_zsmul G a n).
+  G => D => a => n => Eq__symm G (HSMul__hSMul Int G G (plus n 1) a) (plus (HSMul__hSMul Int G G n a) a) (add_one_zsmul G a n).
 
 (; //LEAN:zpow_sub ;)
 zpow_sub : (G : Set) -> (_ : Proof (Group G)) -> (a : Elem G) -> (m : Elem Int) -> (n : Elem Int) -> Proof (Eqt G (pow a (minus m n)) (times (pow a m) (Inv__inv G (pow a n)))).
@@ -1215,18 +1215,18 @@ mul_zpow_mul : (G : Set) -> (_ : Proof (Group G)) -> (a : Elem G) -> (b : Elem G
 add_zsmul_add : (G : Set) -> (_ : Proof (AddGroup G)) -> (a : Elem G) -> (b : Elem G) -> (n : Elem Int) -> Proof (Eqt G (plus (HSMul__hSMul Int G G n (plus a b)) a) (plus a (HSMul__hSMul Int G G n (plus b a)))).
 
 (; //LEAN:zpow_eq_zpow_emod ;)
-def zpow_eq_zpow_emod : (G : Set) -> (_ : Proof (Group G)) -> (x1 : Elem G) -> (m : Elem Int) -> (n : Elem Int) -> (h : Proof (Eqt G (pow x1 n) 1)) -> Proof (Eqt G (pow x1 m) (pow x1 (HMod__hMod Int Int Int m n))) :=
-  G => x => x1 => m => n => h => Trans__trans G G G (x2 => x3 => Eqt G x2 x3) (x4 => x5 => Eqt G x4 x5) (x6 => x7 => Eqt G x6 x7) (pow x1 m) (pow x1 (plus (HMod__hMod Int Int Int m n) (times n (div m n)))) (pow x1 (HMod__hMod Int Int Int m n)) (Eq__mpr (Eqt G (pow x1 m) (pow x1 (plus (HMod__hMod Int Int Int m n) (times n (div m n))))) (Eqt G (pow x1 m) (pow x1 m)) (id (Eqt Prop (Eqt G (pow x1 m) (pow x1 (plus (HMod__hMod Int Int Int m n) (times n (div m n))))) (Eqt G (pow x1 m) (pow x1 m))) (congrArg Int Prop (plus (HMod__hMod Int Int Int m n) (times n (div m n))) m (a => Eqt G (pow x1 m) (pow x1 a)) (Int__emod_add_mul_ediv m n))) (Eq__refl G (pow x1 m))) (of_eq_true (Eqt G (pow x1 (plus (HMod__hMod Int Int Int m n) (times n (div m n)))) (pow x1 (HMod__hMod Int Int Int m n))) (Eq__trans Prop (Eqt G (pow x1 (plus (HMod__hMod Int Int Int m n) (times n (div m n)))) (pow x1 (HMod__hMod Int Int Int m n))) (Eqt G (pow x1 (HMod__hMod Int Int Int m n)) (pow x1 (HMod__hMod Int Int Int m n))) True (congrFun' G Prop (x8 => Eqt G (pow x1 (plus (HMod__hMod Int Int Int m n) (times n (div m n)))) x8) (x9 => Eqt G (pow x1 (HMod__hMod Int Int Int m n)) x9) (congrArg G (Elem G -> Prop) (pow x1 (plus (HMod__hMod Int Int Int m n) (times n (div m n)))) (pow x1 (HMod__hMod Int Int Int m n)) (x11 => x12 => Eqt G x11 x12) (Eq__trans G (pow x1 (plus (HMod__hMod Int Int Int m n) (times n (div m n)))) (times (pow x1 (HMod__hMod Int Int Int m n)) (pow x1 (times n (div m n)))) (pow x1 (HMod__hMod Int Int Int m n)) (zpow_add G x1 (HMod__hMod Int Int Int m n) (times n (div m n))) (Eq__trans G (times (pow x1 (HMod__hMod Int Int Int m n)) (pow x1 (times n (div m n)))) (times (pow x1 (HMod__hMod Int Int Int m n)) 1) (pow x1 (HMod__hMod Int Int Int m n)) (congrArg G G (pow x1 (times n (div m n))) 1 (x13 => times (pow x1 (HMod__hMod Int Int Int m n)) x13) (Eq__trans G (pow x1 (times n (div m n))) (pow (pow x1 n) (div m n)) 1 (zpow_mul G x1 n (div m n)) (Eq__trans G (pow (pow x1 n) (div m n)) (pow 1 (div m n)) 1 (congrFun' Int G (x14 => pow (pow x1 n) x14) (x15 => pow 1 x15) (congrArg G (Elem Int -> Elem G) (pow x1 n) 1 (x17 => x18 => pow x17 x18) h) (div m n)) (one_zpow G (div m n))))) (mul_one G (pow x1 (HMod__hMod Int Int Int m n)))))) (pow x1 (HMod__hMod Int Int Int m n))) (eq_self G (pow x1 (HMod__hMod Int Int Int m n))))).
+def zpow_eq_zpow_emod : (G : Set) -> (_ : Proof (Group G)) -> (x : Elem G) -> (m : Elem Int) -> (n : Elem Int) -> (h : Proof (Eqt G (pow x n) 1)) -> Proof (Eqt G (pow x m) (pow x (HMod__hMod Int Int Int m n))) :=
+  G => D => x => m => n => h => Trans__trans G G G (x1 => x2 => Eqt G x1 x2) (x3 => x4 => Eqt G x3 x4) (x5 => x6 => Eqt G x5 x6) (pow x m) (pow x (plus (HMod__hMod Int Int Int m n) (times n (div m n)))) (pow x (HMod__hMod Int Int Int m n)) (Eq__mpr (Eqt G (pow x m) (pow x (plus (HMod__hMod Int Int Int m n) (times n (div m n))))) (Eqt G (pow x m) (pow x m)) (id (Eqt Prop (Eqt G (pow x m) (pow x (plus (HMod__hMod Int Int Int m n) (times n (div m n))))) (Eqt G (pow x m) (pow x m))) (congrArg Int Prop (plus (HMod__hMod Int Int Int m n) (times n (div m n))) m (a => Eqt G (pow x m) (pow x a)) (Int__emod_add_mul_ediv m n))) (Eq__refl G (pow x m))) (of_eq_true (Eqt G (pow x (plus (HMod__hMod Int Int Int m n) (times n (div m n)))) (pow x (HMod__hMod Int Int Int m n))) (Eq__trans Prop (Eqt G (pow x (plus (HMod__hMod Int Int Int m n) (times n (div m n)))) (pow x (HMod__hMod Int Int Int m n))) (Eqt G (pow x (HMod__hMod Int Int Int m n)) (pow x (HMod__hMod Int Int Int m n))) True (congrFun' G Prop (x7 => Eqt G (pow x (plus (HMod__hMod Int Int Int m n) (times n (div m n)))) x7) (x8 => Eqt G (pow x (HMod__hMod Int Int Int m n)) x8) (congrArg G (Elem G -> Prop) (pow x (plus (HMod__hMod Int Int Int m n) (times n (div m n)))) (pow x (HMod__hMod Int Int Int m n)) (x10 => x11 => Eqt G x10 x11) (Eq__trans G (pow x (plus (HMod__hMod Int Int Int m n) (times n (div m n)))) (times (pow x (HMod__hMod Int Int Int m n)) (pow x (times n (div m n)))) (pow x (HMod__hMod Int Int Int m n)) (zpow_add G x (HMod__hMod Int Int Int m n) (times n (div m n))) (Eq__trans G (times (pow x (HMod__hMod Int Int Int m n)) (pow x (times n (div m n)))) (times (pow x (HMod__hMod Int Int Int m n)) 1) (pow x (HMod__hMod Int Int Int m n)) (congrArg G G (pow x (times n (div m n))) 1 (x12 => times (pow x (HMod__hMod Int Int Int m n)) x12) (Eq__trans G (pow x (times n (div m n))) (pow (pow x n) (div m n)) 1 (zpow_mul G x n (div m n)) (Eq__trans G (pow (pow x n) (div m n)) (pow 1 (div m n)) 1 (congrFun' Int G (x13 => pow (pow x n) x13) (x14 => pow 1 x14) (congrArg G (Elem Int -> Elem G) (pow x n) 1 (x16 => x17 => pow x16 x17) h) (div m n)) (one_zpow G (div m n))))) (mul_one G (pow x (HMod__hMod Int Int Int m n)))))) (pow x (HMod__hMod Int Int Int m n))) (eq_self G (pow x (HMod__hMod Int Int Int m n))))).
 
 (; //LEAN:zpow_eq_zpow_emod' ;)
-def zpow_eq_zpow_emod' : (G : Set) -> (_ : Proof (Group G)) -> (x1 : Elem G) -> (m : Elem Int) -> (n : Elem Nat) -> (h : Proof (Eqt G (pow x1 n) 1)) -> Proof (Eqt G (pow x1 m) (pow x1 (HMod__hMod Int Int Int m (Nat__cast Int n)))) :=
-  G => x => x1 => m => n => h => zpow_eq_zpow_emod G x1 m (Nat__cast Int n) (Eq__mpr (Eqt G (pow x1 (Nat__cast Int n)) 1) (Eqt G (pow x1 n) 1) (id (Eqt Prop (Eqt G (pow x1 (Nat__cast Int n)) 1) (Eqt G (pow x1 n) 1)) (congrFun' G Prop (x2 => Eqt G (pow x1 (Nat__cast Int n)) x2) (x3 => Eqt G (pow x1 n) x3) (congrArg G (Elem G -> Prop) (pow x1 (Nat__cast Int n)) (pow x1 n) (x5 => x6 => Eqt G x5 x6) (zpow_natCast G x1 n)) 1)) h).
+def zpow_eq_zpow_emod' : (G : Set) -> (_ : Proof (Group G)) -> (x : Elem G) -> (m : Elem Int) -> (n : Elem Nat) -> (h : Proof (Eqt G (pow x n) 1)) -> Proof (Eqt G (pow x m) (pow x (HMod__hMod Int Int Int m (Nat__cast Int n)))) :=
+  G => D => x => m => n => h => zpow_eq_zpow_emod G x m (Nat__cast Int n) (Eq__mpr (Eqt G (pow x (Nat__cast Int n)) 1) (Eqt G (pow x n) 1) (id (Eqt Prop (Eqt G (pow x (Nat__cast Int n)) 1) (Eqt G (pow x n) 1)) (congrFun' G Prop (x1 => Eqt G (pow x (Nat__cast Int n)) x1) (x2 => Eqt G (pow x n) x2) (congrArg G (Elem G -> Prop) (pow x (Nat__cast Int n)) (pow x n) (x4 => x5 => Eqt G x4 x5) (zpow_natCast G x n)) 1)) h).
 
 (; //LEAN:zpow_iterate ;)
-zpow_iterate : (G : Set) -> (_ : Proof (Group G)) -> (k : Elem Int) -> (n : Elem Nat) -> Proof (Eqt (Elem G -> Elem G) (Nat__iterate__part1 (x4 => pow x4 k) n) (x5 => pow x5 (pow k n))).
+zpow_iterate : (G : Set) -> (_ : Proof (Group G)) -> (k : Elem Int) -> (n : Elem Nat) -> Proof (Eqt (Elem G -> Elem G) (Nat__iterate__part1 (x3 => pow x3 k) n) (x4 => pow x4 (pow k n))).
 
 (; //LEAN:zsmul_iterate ;)
-zsmul_iterate : (G : Set) -> (_ : Proof (AddGroup G)) -> (k : Elem Int) -> (n : Elem Nat) -> Proof (Eqt (Elem G -> Elem G) (Nat__iterate__part1 (x4 => HSMul__hSMul Int G G k x4) n) (x5 => HSMul__hSMul Int G G (pow k n) x5)).
+zsmul_iterate : (G : Set) -> (_ : Proof (AddGroup G)) -> (k : Elem Int) -> (n : Elem Nat) -> Proof (Eqt (Elem G -> Elem G) (Nat__iterate__part1 (x3 => HSMul__hSMul Int G G k x3) n) (x4 => HSMul__hSMul Int G G (pow k n) x4)).
 
 (; //LEAN:zpow_induction_left ;)
 zpow_induction_left : (G : Set) -> (_ : Proof (Group G)) -> (g : Elem G) -> (P : (Elem G -> Prop)) -> (h_one : Proof (P 1)) -> (h_mul : Proof (forall G (a1 => if (P a1) (P (times g a1))))) -> (h_inv : Proof (forall G (a => if (P a) (P (times (Inv__inv G g) a))))) -> (n : Elem Int) -> Proof (P (pow g n)).
@@ -1284,11 +1284,11 @@ sub_eq_sub_add_sub : (G : Set) -> (_ : Proof (AddCommGroup G)) -> (a : Elem G) -
 
 (; //LEAN:div_div_cancel ;)
 def div_div_cancel : (G : Set) -> (_ : Proof (CommGroup G)) -> (a : Elem G) -> (b : Elem G) -> Proof (Eqt G (div a (div a b)) b) :=
-  G => x => a => b => div_div_self' G a b.
+  G => D => a => b => div_div_self' G a b.
 
 (; //LEAN:sub_sub_cancel ;)
 def sub_sub_cancel : (G : Set) -> (_ : Proof (AddCommGroup G)) -> (a : Elem G) -> (b : Elem G) -> Proof (Eqt G (minus a (minus a b)) b) :=
-  G => x => a => b => sub_sub_self G a b.
+  G => D => a => b => sub_sub_self G a b.
 
 (; //LEAN:sub_sub_cancel_left ;)
 sub_sub_cancel_left : (G : Set) -> (_ : Proof (AddCommGroup G)) -> (a : Elem G) -> (b : Elem G) -> Proof (Eqt G (minus (minus a b) a) (Neg__neg G b)).
@@ -1393,12 +1393,12 @@ sub_eq_sub_iff_sub_eq_sub : (G : Set) -> (_ : Proof (AddCommGroup G)) -> (a : El
 div_eq_div_iff_div_eq_div : (G : Set) -> (_ : Proof (CommGroup G)) -> (a : Elem G) -> (b : Elem G) -> (c : Elem G) -> (d : Elem G) -> Proof (iff (Eqt G (div a b) (div c d)) (Eqt G (div a c) (div b d))).
 
 (; //LEAN:const_div_involutive ;)
-def const_div_involutive : (G : Set) -> (_ : Proof (CommGroup G)) -> (a : Elem G) -> Proof (Function__Involutive G (x1 => div a x1)) :=
-  G => x => a => forallI G (x1 => Eqt G (div a (div a x1)) x1) (x1 => div_div_cancel G a x1).
+def const_div_involutive : (G : Set) -> (_ : Proof (CommGroup G)) -> (a : Elem G) -> Proof (Function__Involutive G (x => div a x)) :=
+  G => D => a => forallI G (x => Eqt G (div a (div a x)) x) (x => div_div_cancel G a x).
 
 (; //LEAN:const_sub_involutive ;)
-def const_sub_involutive : (G : Set) -> (_ : Proof (AddCommGroup G)) -> (a : Elem G) -> Proof (Function__Involutive G (x1 => minus a x1)) :=
-  G => x => a => forallI G (x1 => Eqt G (minus a (minus a x1)) x1) (x1 => sub_sub_cancel G a x1).
+def const_sub_involutive : (G : Set) -> (_ : Proof (AddCommGroup G)) -> (a : Elem G) -> Proof (Function__Involutive G (x => minus a x)) :=
+  G => D => a => forallI G (x => Eqt G (minus a (minus a x)) x) (x => sub_sub_cancel G a x).
 
 (; //LEAN:multiplicative_of_symm_of_total ;)
 multiplicative_of_symm_of_total : (X : Set) -> (Y : Set) -> (_ : Proof (Monoid Y)) -> (p : (Elem X -> (Elem X -> Prop))) -> (r : (Elem X -> (Elem X -> Prop))) -> (_ : Proof (Std__Total X r)) -> (f : (Elem X -> (Elem X -> Elem Y))) -> (_ : Proof (Std__Symm X p)) -> (hf_swap : Proof (forall X (a2 => forall X (b2 => if (p a2 b2) (Eqt Y (times (f a2 b2) (f b2 a2)) 1))))) -> (hmul : Proof (forall X (a1 => forall X (b1 => forall X (c1 => if (r a1 b1) (if (r b1 c1) (if (p a1 b1) (if (p b1 c1) (if (p a1 c1) (Eqt Y (f a1 c1) (times (f a1 b1) (f b1 c1)))))))))))) -> (a : Elem X) -> (b : Elem X) -> (c : Elem X) -> (pab : Proof (p a b)) -> (pbc : Proof (p b c)) -> (pac : Proof (p a c)) -> Proof (Eqt Y (f a c) (times (f a b) (f b c))).

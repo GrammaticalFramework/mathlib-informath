@@ -244,7 +244,7 @@ GaloisInsertion : (X : Set) -> (Y : Set) -> (l : (Elem X -> Elem Y)) -> (u : (El
 GaloisInsertion__gc : (X : Set) -> (Y : Set) -> (_ : Proof (Preorder X)) -> (_ : Proof (Preorder Y)) -> (l : (Elem X -> Elem Y)) -> (u : (Elem Y -> Elem X)) -> (self : Elem (GaloisInsertion X Y l u)) -> Proof (GaloisConnection X Y l u).
 
 (; //LEAN:GaloisInsertion.mk ;)
-GaloisInsertion__mk : (X : Set) -> (Y : Set) -> (l : (Elem X -> Elem Y)) -> (u : (Elem Y -> Elem X)) -> (choice : ((x3 : Elem X) -> (Proof (Leq (u (l x3)) x3) -> Elem Y))) -> (gc : Proof (GaloisConnection X Y l u)) -> (le_l_u : Proof (forall Y (x2 => Leq x2 (l (u x2))))) -> (choice_eq : Proof (forall X (a => forall (Proof (Leq (u (l a)) a)) (h => Eqt Y (choice a h) (l a))))) -> Elem (GaloisInsertion X Y l u).
+GaloisInsertion__mk : (X : Set) -> (Y : Set) -> (l : (Elem X -> Elem Y)) -> (u : (Elem Y -> Elem X)) -> (choice : ((x1 : Elem X) -> (Proof (Leq (u (l x1)) x1) -> Elem Y))) -> (gc : Proof (GaloisConnection X Y l u)) -> (le_l_u : Proof (forall Y (x => Leq x (l (u x))))) -> (choice_eq : Proof (forall X (a => forall (Proof (Leq (u (l a)) a)) (h => Eqt Y (choice a h) (l a))))) -> Elem (GaloisInsertion X Y l u).
 
 (; doc: Heyting negation `￢`  Conventions for notations in identifiers:   * The recommended spelling of `￢` in identifiers is `hnot`. ;)
 (; //LEAN:HNot.hnot ;)
@@ -288,10 +288,10 @@ Inv__inv : (X : Set) -> (x : Elem X) -> Elem X.
 
 (; doc: Two elements `x` and `y` are complements of each other if `x ⊔ y = ⊤` and `x ⊓ y = ⊥`. ;)
 (; //LEAN:IsCompl ;)
-IsCompl : (X : Set) -> (x2 : Elem X) -> (y : Elem X) -> Prop.
+IsCompl : (X : Set) -> (x : Elem X) -> (y : Elem X) -> Prop.
 
 (; //LEAN:IsCompl.of_eq ;)
-IsCompl__of_eq : (X : Set) -> (_ : Proof (Lattice X)) -> (_ : Proof (BoundedOrder X)) -> (x2 : Elem X) -> (y : Elem X) -> (h1 : Proof (Eqt X (Min__min X x2 y) (Bot__bot X))) -> (h2 : Proof (Eqt X (Max__max X x2 y) (Top__top X))) -> Proof (IsCompl X x2 y).
+IsCompl__of_eq : (X : Set) -> (_ : Proof (Lattice X)) -> (_ : Proof (BoundedOrder X)) -> (x : Elem X) -> (y : Elem X) -> (h1 : Proof (Eqt X (Min__min X x y) (Bot__bot X))) -> (h2 : Proof (Eqt X (Max__max X x y) (Top__top X))) -> Proof (IsCompl X x y).
 
 (; doc: `IsEmpty α` expresses that `α` is empty.  ;)
 (; //LEAN:IsEmpty ;)
@@ -299,11 +299,11 @@ IsEmpty : (X : Set) -> Prop.
 
 (; doc: `a` is a greatest lower bound of a set `s`; for a partial order, it is unique if exists. ;)
 (; //LEAN:IsGLB ;)
-IsGLB : (X : Set) -> (s : Elem (powerset X)) -> (x1 : Elem X) -> Prop.
+IsGLB : (X : Set) -> (s : Elem (powerset X)) -> (x : Elem X) -> Prop.
 
 (; doc: `a` is a least upper bound of a set `s`; for a partial order, it is unique if exists. ;)
 (; //LEAN:IsLUB ;)
-IsLUB : (X : Set) -> (s : Elem (powerset X)) -> (x1 : Elem X) -> Prop.
+IsLUB : (X : Set) -> (s : Elem (powerset X)) -> (x : Elem X) -> Prop.
 
 (; doc: `LE α` is the typeclass which supports the notation `x ≤ y` where `x y : α`. ;)
 (; //LEAN:LE ;)

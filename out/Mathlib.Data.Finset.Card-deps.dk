@@ -113,7 +113,7 @@ Finset__erase_ssubset : (X : Set) -> (a : Elem X) -> (s : Elem (Finset X)) -> (h
 Finset__filter : (X : Set) -> (p : (Elem X -> Prop)) -> (s : Elem (Finset X)) -> Elem (Finset X).
 
 (; //LEAN:Finset.filter_subset ;)
-Finset__filter_subset : (X : Set) -> (p : (Elem X -> Prop)) -> (s : Elem (Finset X)) -> Proof (Set__Subset X (Finset__filter X (x1 => p x1) s) s).
+Finset__filter_subset : (X : Set) -> (p : (Elem X -> Prop)) -> (s : Elem (Finset X)) -> Proof (Set__Subset X (Finset__filter X (x => p x) s) s).
 
 (; doc: `image f s` is the forward image of `s` under `f`. ;)
 (; //LEAN:Finset.image ;)
@@ -161,7 +161,7 @@ Finset__strongInduction___proof_1 : (X : Set) -> (s : Elem (Finset X)) -> (t : E
 
 (; doc: Given a finset `s` and a predicate `p`, `s.subtype p` is the finset of `Subtype p` whose elements belong to `s`. ;)
 (; //LEAN:Finset.subtype ;)
-Finset__subtype : (X : Set) -> (p : (Elem X -> Prop)) -> (s : Elem (Finset X)) -> Elem (Finset (Subtype X (x1 => p x1))).
+Finset__subtype : (X : Set) -> (p : (Elem X -> Prop)) -> (s : Elem (Finset X)) -> Elem (Finset (Subtype X (x => p x))).
 
 (; doc: Produce a list of the elements in the finite set using choice. ;)
 (; //LEAN:Finset.toList ;)
@@ -257,7 +257,7 @@ List__countP : (X : Set) -> (p : (Elem X -> Elem Bool)) -> (l : Elem (List X)) -
 
 (; doc: `dedup l` removes duplicates from `l` \(taking only the last occurrence\). Defined as `pwFilter (≠)`.  See also `eraseDups` which keeps the first occurrence instead:  ``` dedup [2, 0, 1, 0, 2, 0] = [1, 2, 0] eraseDups [2, 0, 1, 0, 2, 0] = [2, 0, 1] ``` ;)
 (; //LEAN:List.dedup ;)
-List__dedup : (X : Set) -> (x1 : Elem (List X)) -> Elem (List X).
+List__dedup : (X : Set) -> (x : Elem (List X)) -> Elem (List X).
 
 (; //LEAN:List.isSetoid ;)
 List__isSetoid : (X : Set) -> Elem (Setoid__on (List X)).
@@ -430,7 +430,7 @@ Set__Subsingleton : (X : Set) -> (s : Elem (powerset X)) -> Prop.
 Set__SurjOn : (X : Set) -> (Y : Set) -> (f : (Elem X -> Elem Y)) -> (s : Elem (powerset X)) -> (t : Elem (powerset Y)) -> Prop.
 
 (; //LEAN:Set.mem_Iio._simp_2 ;)
-Set__mem_Iio___simp_2 : (X : Set) -> (_ : Proof (Preorder X)) -> (b : Elem X) -> (x1 : Elem X) -> Proof (Eqt Prop (Membership__mem X (powerset X) (Set__Iio X b) x1) (Lt x1 b)).
+Set__mem_Iio___simp_2 : (X : Set) -> (_ : Proof (Preorder X)) -> (b : Elem X) -> (x : Elem X) -> Proof (Eqt Prop (Membership__mem X (powerset X) (Set__Iio X b) x) (Lt x b)).
 
 (; doc: `s`, coerced to a type, is a subsingleton type if and only if `s` is a subsingleton set. ;)
 (; //LEAN:Set.subsingleton_coe ;)

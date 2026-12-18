@@ -2,7 +2,7 @@
 
 (; doc: Ceiling division. If `a > 0`, then `b ⌈/⌉ a` is the least `c` such that `b ≤ a • c`. ;)
 (; //LEAN:CeilDiv.ceilDiv ;)
-CeilDiv__ceilDiv : (X : Set) -> (Y : Set) -> (x : Proof (AddCommMonoid X)) -> (x1 : Proof (PartialOrder X)) -> (x2 : Proof (AddCommMonoid Y)) -> (x3 : Proof (PartialOrder Y)) -> (x4 : Proof (SMulZeroClass X Y)) -> (x5 : Elem Y) -> (x6 : Elem X) -> Elem Y.
+CeilDiv__ceilDiv : (X : Set) -> (Y : Set) -> (D : Proof (AddCommMonoid X)) -> (D1 : Proof (PartialOrder X)) -> (D2 : Proof (AddCommMonoid Y)) -> (D3 : Proof (PartialOrder Y)) -> (D4 : Proof (SMulZeroClass X Y)) -> (x : Elem Y) -> (x1 : Elem X) -> Elem Y.
 
 (; doc: `Finsupp α M`, denoted `α →₀ M`, is the type of functions `f : α → M` such that `f x = 0` for all but finitely many `x`. ;)
 (; //LEAN:Finsupp ;)
@@ -23,7 +23,7 @@ Finsupp__smulZeroClass : (X : Set) -> (M : Set) -> (R : Set) -> Elem (SMulZeroCl
 
 (; doc: Flooring division. If `a > 0`, then `b ⌊/⌋ a` is the greatest `c` such that `a • c ≤ b`. ;)
 (; //LEAN:FloorDiv.floorDiv ;)
-FloorDiv__floorDiv : (X : Set) -> (Y : Set) -> (x : Proof (AddCommMonoid X)) -> (x1 : Proof (PartialOrder X)) -> (x2 : Proof (AddCommMonoid Y)) -> (x3 : Proof (PartialOrder Y)) -> (x4 : Proof (SMulZeroClass X Y)) -> (x5 : Elem Y) -> (x6 : Elem X) -> Elem Y.
+FloorDiv__floorDiv : (X : Set) -> (Y : Set) -> (D : Proof (AddCommMonoid X)) -> (D1 : Proof (PartialOrder X)) -> (D2 : Proof (AddCommMonoid Y)) -> (D3 : Proof (PartialOrder Y)) -> (D4 : Proof (SMulZeroClass X Y)) -> (x : Elem Y) -> (x1 : Elem X) -> Elem Y.
 
 (; doc: `n.factorization` is the finitely supported function `ℕ →₀ ℕ` mapping each prime factor of `n` to its multiplicity in `n`. ;)
 (; //LEAN:Nat.factorization ;)

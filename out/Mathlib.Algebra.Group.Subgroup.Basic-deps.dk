@@ -4,10 +4,10 @@
 AddAut__addConj__app : (a1 : Elem G) -> Elem (AddAut G).
 
 (; a constant applied as a function: DFunLike.coe ;)
-AddAut__characteristic__app : (a1 : Elem (AddSubgroup G)) -> (a2 : Elem (AddAut G)) -> Elem (AddAut (Subtype G (x5 => Membership__mem G (AddSubgroup G) H x5))).
+AddAut__characteristic__app : (a1 : Elem (AddSubgroup G)) -> (a2 : Elem (AddAut G)) -> Elem (AddAut (Subtype G (x4 => Membership__mem G (AddSubgroup G) H x4))).
 
 (; a constant applied as a function: DFunLike.coe ;)
-AddEquiv__symm__app : (a1 : Elem (AddAut (Subtype G (x2 => Membership__mem G (AddSubgroup G) H x2)))) -> (a2 : Elem (Subtype G (x3 => Membership__mem G (AddSubgroup G) H x3))) -> Elem (Subtype G (x4 => Membership__mem G (AddSubgroup G) H x4)).
+AddEquiv__symm__app : (a1 : Elem (AddAut (Subtype G (x1 => Membership__mem G (AddSubgroup G) H x1)))) -> (a2 : Elem (Subtype G (x2 => Membership__mem G (AddSubgroup G) H x2))) -> Elem (Subtype G (x3 => Membership__mem G (AddSubgroup G) H x3)).
 
 (; a constant applied as a function: DFunLike.coe ;)
 AddEquiv__toAddMonoidHom__app : (a1 : Elem (AddEquiv G G)) -> (a2 : Elem G) -> Elem G.
@@ -37,13 +37,13 @@ MonoidHom__liftOfRightInverseAux__app : (a1 : Elem (MonoidHom X X1)) -> (a2 : (E
 MonoidHom__liftOfRightInverse__app : (a1 : Elem (MonoidHom X X1)) -> (a2 : (Elem X1 -> Elem X)) -> (a3 : Proof (Function__RightInverse X X1 f_inv f)) -> (a4 : Elem (Subtype (MonoidHom X X2) (g1 => Leq (MonoidHom__ker X X1 f) (MonoidHom__ker X X2 g1)))) -> Elem (MonoidHom X1 X2).
 
 (; a constant applied as a function: DFunLike.coe ;)
-MulAut__characteristic__app : (a1 : Elem (Subgroup G)) -> (a2 : Elem (MulAut G)) -> Elem (MulAut (Subtype G (x5 => Membership__mem G (Subgroup G) H x5))).
+MulAut__characteristic__app : (a1 : Elem (Subgroup G)) -> (a2 : Elem (MulAut G)) -> Elem (MulAut (Subtype G (x4 => Membership__mem G (Subgroup G) H x4))).
 
 (; a constant applied as a function: DFunLike.coe ;)
 MulAut__conj__app : (a1 : Elem G) -> Elem (MulAut G).
 
 (; a constant applied as a function: DFunLike.coe ;)
-MulEquiv__symm__app : (a1 : Elem (MulAut (Subtype G (x2 => Membership__mem G (Subgroup G) H x2)))) -> (a2 : Elem (Subtype G (x3 => Membership__mem G (Subgroup G) H x3))) -> Elem (Subtype G (x4 => Membership__mem G (Subgroup G) H x4)).
+MulEquiv__symm__app : (a1 : Elem (MulAut (Subtype G (x1 => Membership__mem G (Subgroup G) H x1)))) -> (a2 : Elem (Subtype G (x2 => Membership__mem G (Subgroup G) H x2))) -> Elem (Subtype G (x3 => Membership__mem G (Subgroup G) H x3)).
 
 (; a constant applied as a function: DFunLike.coe ;)
 MulEquiv__toMonoidHom__app : (a1 : Elem (MulEquiv G G)) -> (a2 : Elem G) -> Elem G.
@@ -56,25 +56,25 @@ Subtype__val__app : (a1 : Elem (Subtype (MonoidHom X X2) (g3 => Leq (MonoidHom__
 AddAut : (M : Set) -> Set.
 
 (; //LEAN:AddAut.characteristic._proof_1 ;)
-AddAut__characteristic___proof_1 : (G : Set) -> (_ : Proof (AddGroup G)) -> (H : Elem (AddSubgroup G)) -> (_ : Proof (AddSubgroup__Characteristic G H)) -> (phi : Elem (AddAut G)) -> (h1 : Elem (Subtype G (x2 => Membership__mem G (AddSubgroup G) H x2))) -> Proof (Membership__mem G (AddSubgroup G) (AddSubgroup__comap G G (AddEquiv__toAddMonoidHom G G phi) H) (Subtype__val G (x1 => Membership__mem G (AddSubgroup G) H x1) h1)).
+AddAut__characteristic___proof_1 : (G : Set) -> (_ : Proof (AddGroup G)) -> (H : Elem (AddSubgroup G)) -> (_ : Proof (AddSubgroup__Characteristic G H)) -> (phi : Elem (AddAut G)) -> (h1 : Elem (Subtype G (x1 => Membership__mem G (AddSubgroup G) H x1))) -> Proof (Membership__mem G (AddSubgroup G) (AddSubgroup__comap G G (AddEquiv__toAddMonoidHom G G phi) H) (Subtype__val G (x => Membership__mem G (AddSubgroup G) H x) h1)).
 
 (; //LEAN:AddAut.characteristic._proof_17 ;)
-AddAut__characteristic___proof_17 : (G : Set) -> (_ : Proof (AddGroup G)) -> (H : Elem (AddSubgroup G)) -> (_ : Proof (AddSubgroup__Characteristic G H)) -> Proof (Eqt (AddAut (Subtype G (x1 => Membership__mem G (AddSubgroup G) H x1))) (AddEquiv__mk (Subtype G (x2 => Membership__mem G (AddSubgroup G) H x2)) (Subtype G (x3 => Membership__mem G (AddSubgroup G) H x3)) (Equiv__mk (Subtype G (x4 => Membership__mem G (AddSubgroup G) H x4)) (Subtype G (x5 => Membership__mem G (AddSubgroup G) H x5)) (h1 => Subtype__mk G (x6 => Membership__mem G (AddSubgroup G) H x6) (OfNat__ofNat__app 0 (Subtype__val G (x7 => Membership__mem G (AddSubgroup G) H x7) h1)) (AddAut__characteristic___proof_9 G H h1)) (h2 => Subtype__mk G (x8 => Membership__mem G (AddSubgroup G) H x8) (AddEquiv__symm__app 0 (Subtype__val G (x9 => Membership__mem G (AddSubgroup G) H x9) h2)) (AddAut__characteristic___proof_10 G H h2)) (AddAut__characteristic___proof_12 G H) (AddAut__characteristic___proof_14 G H)) (AddAut__characteristic___proof_16 G H)) (AddEquiv__mk (Subtype G (x10 => Membership__mem G (AddSubgroup G) H x10)) (Subtype G (x11 => Membership__mem G (AddSubgroup G) H x11)) (Equiv__mk (Subtype G (x12 => Membership__mem G (AddSubgroup G) H x12)) (Subtype G (x13 => Membership__mem G (AddSubgroup G) H x13)) (h3 => Subtype__mk G (x14 => Membership__mem G (AddSubgroup G) H x14) (OfNat__ofNat__app 0 (Subtype__val G (x15 => Membership__mem G (AddSubgroup G) H x15) h3)) (AddAut__characteristic___proof_9 G H h3)) (h4 => Subtype__mk G (x16 => Membership__mem G (AddSubgroup G) H x16) (AddEquiv__symm__app 0 (Subtype__val G (x17 => Membership__mem G (AddSubgroup G) H x17) h4)) (AddAut__characteristic___proof_10 G H h4)) (AddAut__characteristic___proof_12 G H) (AddAut__characteristic___proof_14 G H)) (AddAut__characteristic___proof_16 G H))).
+AddAut__characteristic___proof_17 : (G : Set) -> (_ : Proof (AddGroup G)) -> (H : Elem (AddSubgroup G)) -> (_ : Proof (AddSubgroup__Characteristic G H)) -> Proof (Eqt (AddAut (Subtype G (x => Membership__mem G (AddSubgroup G) H x))) (AddEquiv__mk (Subtype G (x1 => Membership__mem G (AddSubgroup G) H x1)) (Subtype G (x2 => Membership__mem G (AddSubgroup G) H x2)) (Equiv__mk (Subtype G (x3 => Membership__mem G (AddSubgroup G) H x3)) (Subtype G (x4 => Membership__mem G (AddSubgroup G) H x4)) (h1 => Subtype__mk G (x5 => Membership__mem G (AddSubgroup G) H x5) (OfNat__ofNat__app 0 (Subtype__val G (x6 => Membership__mem G (AddSubgroup G) H x6) h1)) (AddAut__characteristic___proof_9 G H h1)) (h2 => Subtype__mk G (x7 => Membership__mem G (AddSubgroup G) H x7) (AddEquiv__symm__app 0 (Subtype__val G (x8 => Membership__mem G (AddSubgroup G) H x8) h2)) (AddAut__characteristic___proof_10 G H h2)) (AddAut__characteristic___proof_12 G H) (AddAut__characteristic___proof_14 G H)) (AddAut__characteristic___proof_16 G H)) (AddEquiv__mk (Subtype G (x9 => Membership__mem G (AddSubgroup G) H x9)) (Subtype G (x10 => Membership__mem G (AddSubgroup G) H x10)) (Equiv__mk (Subtype G (x11 => Membership__mem G (AddSubgroup G) H x11)) (Subtype G (x12 => Membership__mem G (AddSubgroup G) H x12)) (h3 => Subtype__mk G (x13 => Membership__mem G (AddSubgroup G) H x13) (OfNat__ofNat__app 0 (Subtype__val G (x14 => Membership__mem G (AddSubgroup G) H x14) h3)) (AddAut__characteristic___proof_9 G H h3)) (h4 => Subtype__mk G (x15 => Membership__mem G (AddSubgroup G) H x15) (AddEquiv__symm__app 0 (Subtype__val G (x16 => Membership__mem G (AddSubgroup G) H x16) h4)) (AddAut__characteristic___proof_10 G H h4)) (AddAut__characteristic___proof_12 G H) (AddAut__characteristic___proof_14 G H)) (AddAut__characteristic___proof_16 G H))).
 
 (; //LEAN:AddAut.characteristic._proof_2 ;)
-AddAut__characteristic___proof_2 : (G : Set) -> (_ : Proof (AddGroup G)) -> (H : Elem (AddSubgroup G)) -> (_ : Proof (AddSubgroup__Characteristic G H)) -> (phi : Elem (AddAut G)) -> (h1 : Elem (Subtype G (x2 => Membership__mem G (AddSubgroup G) H x2))) -> Proof (Membership__mem G (AddSubgroup G) (AddSubgroup__comap G G (AddEquiv__toAddMonoidHom G G (AddEquiv__symm G G phi)) H) (Subtype__val G (x1 => Membership__mem G (AddSubgroup G) H x1) h1)).
+AddAut__characteristic___proof_2 : (G : Set) -> (_ : Proof (AddGroup G)) -> (H : Elem (AddSubgroup G)) -> (_ : Proof (AddSubgroup__Characteristic G H)) -> (phi : Elem (AddAut G)) -> (h1 : Elem (Subtype G (x1 => Membership__mem G (AddSubgroup G) H x1))) -> Proof (Membership__mem G (AddSubgroup G) (AddSubgroup__comap G G (AddEquiv__toAddMonoidHom G G (AddEquiv__symm G G phi)) H) (Subtype__val G (x => Membership__mem G (AddSubgroup G) H x) h1)).
 
 (; //LEAN:AddAut.characteristic._proof_26 ;)
-AddAut__characteristic___proof_26 : (G : Set) -> (_ : Proof (AddGroup G)) -> (H : Elem (AddSubgroup G)) -> (_ : Proof (AddSubgroup__Characteristic G H)) -> (x1 : Elem (AddAut G)) -> (x2 : Elem (AddAut G)) -> Proof (Eqt (AddAut (Subtype G (x3 => Membership__mem G (AddSubgroup G) H x3))) (AddEquiv__mk (Subtype G (x4 => Membership__mem G (AddSubgroup G) H x4)) (Subtype G (x5 => Membership__mem G (AddSubgroup G) H x5)) (Equiv__mk (Subtype G (x6 => Membership__mem G (AddSubgroup G) H x6)) (Subtype G (x7 => Membership__mem G (AddSubgroup G) H x7)) (h1 => Subtype__mk G (x8 => Membership__mem G (AddSubgroup G) H x8) (HAdd__hAdd__app x1 x2 (Subtype__val G (x9 => Membership__mem G (AddSubgroup G) H x9) h1)) (AddAut__characteristic___proof_18 G H x1 x2 h1)) (h2 => Subtype__mk G (x10 => Membership__mem G (AddSubgroup G) H x10) (AddEquiv__symm__app (plus x1 x2) (Subtype__val G (x11 => Membership__mem G (AddSubgroup G) H x11) h2)) (AddAut__characteristic___proof_19 G H x1 x2 h2)) (AddAut__characteristic___proof_21 G H x1 x2) (AddAut__characteristic___proof_23 G H x1 x2)) (AddAut__characteristic___proof_25 G H x1 x2)) (AddEquiv__mk (Subtype G (x12 => Membership__mem G (AddSubgroup G) H x12)) (Subtype G (x13 => Membership__mem G (AddSubgroup G) H x13)) (Equiv__mk (Subtype G (x14 => Membership__mem G (AddSubgroup G) H x14)) (Subtype G (x15 => Membership__mem G (AddSubgroup G) H x15)) (h3 => Subtype__mk G (x16 => Membership__mem G (AddSubgroup G) H x16) (HAdd__hAdd__app x1 x2 (Subtype__val G (x17 => Membership__mem G (AddSubgroup G) H x17) h3)) (AddAut__characteristic___proof_18 G H x1 x2 h3)) (h4 => Subtype__mk G (x18 => Membership__mem G (AddSubgroup G) H x18) (AddEquiv__symm__app (plus x1 x2) (Subtype__val G (x19 => Membership__mem G (AddSubgroup G) H x19) h4)) (AddAut__characteristic___proof_19 G H x1 x2 h4)) (AddAut__characteristic___proof_21 G H x1 x2) (AddAut__characteristic___proof_23 G H x1 x2)) (AddAut__characteristic___proof_25 G H x1 x2))).
+AddAut__characteristic___proof_26 : (G : Set) -> (_ : Proof (AddGroup G)) -> (H : Elem (AddSubgroup G)) -> (_ : Proof (AddSubgroup__Characteristic G H)) -> (x : Elem (AddAut G)) -> (x1 : Elem (AddAut G)) -> Proof (Eqt (AddAut (Subtype G (x2 => Membership__mem G (AddSubgroup G) H x2))) (AddEquiv__mk (Subtype G (x3 => Membership__mem G (AddSubgroup G) H x3)) (Subtype G (x4 => Membership__mem G (AddSubgroup G) H x4)) (Equiv__mk (Subtype G (x5 => Membership__mem G (AddSubgroup G) H x5)) (Subtype G (x6 => Membership__mem G (AddSubgroup G) H x6)) (h1 => Subtype__mk G (x7 => Membership__mem G (AddSubgroup G) H x7) (HAdd__hAdd__app x x1 (Subtype__val G (x8 => Membership__mem G (AddSubgroup G) H x8) h1)) (AddAut__characteristic___proof_18 G H x x1 h1)) (h2 => Subtype__mk G (x9 => Membership__mem G (AddSubgroup G) H x9) (AddEquiv__symm__app (plus x x1) (Subtype__val G (x10 => Membership__mem G (AddSubgroup G) H x10) h2)) (AddAut__characteristic___proof_19 G H x x1 h2)) (AddAut__characteristic___proof_21 G H x x1) (AddAut__characteristic___proof_23 G H x x1)) (AddAut__characteristic___proof_25 G H x x1)) (AddEquiv__mk (Subtype G (x11 => Membership__mem G (AddSubgroup G) H x11)) (Subtype G (x12 => Membership__mem G (AddSubgroup G) H x12)) (Equiv__mk (Subtype G (x13 => Membership__mem G (AddSubgroup G) H x13)) (Subtype G (x14 => Membership__mem G (AddSubgroup G) H x14)) (h3 => Subtype__mk G (x15 => Membership__mem G (AddSubgroup G) H x15) (HAdd__hAdd__app x x1 (Subtype__val G (x16 => Membership__mem G (AddSubgroup G) H x16) h3)) (AddAut__characteristic___proof_18 G H x x1 h3)) (h4 => Subtype__mk G (x17 => Membership__mem G (AddSubgroup G) H x17) (AddEquiv__symm__app (plus x x1) (Subtype__val G (x18 => Membership__mem G (AddSubgroup G) H x18) h4)) (AddAut__characteristic___proof_19 G H x x1 h4)) (AddAut__characteristic___proof_21 G H x x1) (AddAut__characteristic___proof_23 G H x x1)) (AddAut__characteristic___proof_25 G H x x1))).
 
 (; //LEAN:AddAut.characteristic._proof_4 ;)
-AddAut__characteristic___proof_4 : (G : Set) -> (_ : Proof (AddGroup G)) -> (H : Elem (AddSubgroup G)) -> (_ : Proof (AddSubgroup__Characteristic G H)) -> (phi : Elem (AddAut G)) -> (h1 : Elem (Subtype G (x6 => Membership__mem G (AddSubgroup G) H x6))) -> Proof (Eqt (Subtype G (x1 => Membership__mem G (AddSubgroup G) H x1)) (Subtype__mk G (x2 => Membership__mem G (AddSubgroup G) H x2) (AddEquiv__symm__app phi (Subtype__val G (x3 => Membership__mem G (AddSubgroup G) H x3) (Subtype__mk G (x4 => Membership__mem G (AddSubgroup G) H x4) (phi (Subtype__val G (x5 => Membership__mem G (AddSubgroup G) H x5) h1)) (AddAut__characteristic___proof_1 G H phi h1)))) (AddAut__characteristic___proof_3 G H phi h1)) h1).
+AddAut__characteristic___proof_4 : (G : Set) -> (_ : Proof (AddGroup G)) -> (H : Elem (AddSubgroup G)) -> (_ : Proof (AddSubgroup__Characteristic G H)) -> (phi : Elem (AddAut G)) -> (h1 : Elem (Subtype G (x5 => Membership__mem G (AddSubgroup G) H x5))) -> Proof (Eqt (Subtype G (x => Membership__mem G (AddSubgroup G) H x)) (Subtype__mk G (x1 => Membership__mem G (AddSubgroup G) H x1) (AddEquiv__symm__app phi (Subtype__val G (x2 => Membership__mem G (AddSubgroup G) H x2) (Subtype__mk G (x3 => Membership__mem G (AddSubgroup G) H x3) (phi (Subtype__val G (x4 => Membership__mem G (AddSubgroup G) H x4) h1)) (AddAut__characteristic___proof_1 G H phi h1)))) (AddAut__characteristic___proof_3 G H phi h1)) h1).
 
 (; //LEAN:AddAut.characteristic._proof_6 ;)
-AddAut__characteristic___proof_6 : (G : Set) -> (_ : Proof (AddGroup G)) -> (H : Elem (AddSubgroup G)) -> (_ : Proof (AddSubgroup__Characteristic G H)) -> (phi : Elem (AddAut G)) -> (h1 : Elem (Subtype G (x6 => Membership__mem G (AddSubgroup G) H x6))) -> Proof (Eqt (Subtype G (x1 => Membership__mem G (AddSubgroup G) H x1)) (Subtype__mk G (x2 => Membership__mem G (AddSubgroup G) H x2) (phi (Subtype__val G (x3 => Membership__mem G (AddSubgroup G) H x3) (Subtype__mk G (x4 => Membership__mem G (AddSubgroup G) H x4) (AddEquiv__symm__app phi (Subtype__val G (x5 => Membership__mem G (AddSubgroup G) H x5) h1)) (AddAut__characteristic___proof_2 G H phi h1)))) (AddAut__characteristic___proof_5 G H phi h1)) h1).
+AddAut__characteristic___proof_6 : (G : Set) -> (_ : Proof (AddGroup G)) -> (H : Elem (AddSubgroup G)) -> (_ : Proof (AddSubgroup__Characteristic G H)) -> (phi : Elem (AddAut G)) -> (h1 : Elem (Subtype G (x5 => Membership__mem G (AddSubgroup G) H x5))) -> Proof (Eqt (Subtype G (x => Membership__mem G (AddSubgroup G) H x)) (Subtype__mk G (x1 => Membership__mem G (AddSubgroup G) H x1) (phi (Subtype__val G (x2 => Membership__mem G (AddSubgroup G) H x2) (Subtype__mk G (x3 => Membership__mem G (AddSubgroup G) H x3) (AddEquiv__symm__app phi (Subtype__val G (x4 => Membership__mem G (AddSubgroup G) H x4) h1)) (AddAut__characteristic___proof_2 G H phi h1)))) (AddAut__characteristic___proof_5 G H phi h1)) h1).
 
 (; //LEAN:AddAut.characteristic._proof_8 ;)
-AddAut__characteristic___proof_8 : (G : Set) -> (_ : Proof (AddGroup G)) -> (H : Elem (AddSubgroup G)) -> (_ : Proof (AddSubgroup__Characteristic G H)) -> (phi : Elem (AddAut G)) -> (h1 : Elem (Subtype G (x9 => Membership__mem G (AddSubgroup G) H x9))) -> (k : Elem (Subtype G (x8 => Membership__mem G (AddSubgroup G) H x8))) -> Proof (Eqt (Subtype G (x1 => Membership__mem G (AddSubgroup G) H x1)) (Subtype__mk G (x2 => Membership__mem G (AddSubgroup G) H x2) (phi (Subtype__val G (x3 => Membership__mem G (AddSubgroup G) H x3) (plus h1 k))) (AddAut__characteristic___proof_7 G H phi h1 k)) (plus (Subtype__mk G (x4 => Membership__mem G (AddSubgroup G) H x4) (phi (Subtype__val G (x5 => Membership__mem G (AddSubgroup G) H x5) h1)) (AddAut__characteristic___proof_1 G H phi h1)) (Subtype__mk G (x6 => Membership__mem G (AddSubgroup G) H x6) (phi (Subtype__val G (x7 => Membership__mem G (AddSubgroup G) H x7) k)) (AddAut__characteristic___proof_1 G H phi k)))).
+AddAut__characteristic___proof_8 : (G : Set) -> (_ : Proof (AddGroup G)) -> (H : Elem (AddSubgroup G)) -> (_ : Proof (AddSubgroup__Characteristic G H)) -> (phi : Elem (AddAut G)) -> (h1 : Elem (Subtype G (x8 => Membership__mem G (AddSubgroup G) H x8))) -> (k : Elem (Subtype G (x7 => Membership__mem G (AddSubgroup G) H x7))) -> Proof (Eqt (Subtype G (x => Membership__mem G (AddSubgroup G) H x)) (Subtype__mk G (x1 => Membership__mem G (AddSubgroup G) H x1) (phi (Subtype__val G (x2 => Membership__mem G (AddSubgroup G) H x2) (plus h1 k))) (AddAut__characteristic___proof_7 G H phi h1 k)) (plus (Subtype__mk G (x3 => Membership__mem G (AddSubgroup G) H x3) (phi (Subtype__val G (x4 => Membership__mem G (AddSubgroup G) H x4) h1)) (AddAut__characteristic___proof_1 G H phi h1)) (Subtype__mk G (x5 => Membership__mem G (AddSubgroup G) H x5) (phi (Subtype__val G (x6 => Membership__mem G (AddSubgroup G) H x6) k)) (AddAut__characteristic___proof_1 G H phi k)))).
 
 (; doc: An additive commutative group is an additive group with commutative `(+)`.  [Wikidata Q181296](https://www.wikidata.org/wiki/Q181296) ;)
 (; //LEAN:AddCommGroup ;)
@@ -89,7 +89,7 @@ AddCommute : (M : Set) -> (a : Elem M) -> (b : Elem M) -> Prop.
 AddEquiv : (A : Set) -> (B : Set) -> Set.
 
 (; //LEAN:AddEquiv.mk ;)
-AddEquiv__mk : (A : Set) -> (B : Set) -> (toEquiv : Elem (Equiv A B)) -> (map_add' : Proof (forall A (x2 => forall A (y => Eqt B (Equiv__toFun A B toEquiv (plus x2 y)) (plus (Equiv__toFun A B toEquiv x2) (Equiv__toFun A B toEquiv y)))))) -> Elem (AddEquiv A B).
+AddEquiv__mk : (A : Set) -> (B : Set) -> (toEquiv : Elem (Equiv A B)) -> (map_add' : Proof (forall A (x => forall A (y => Eqt B (Equiv__toFun A B toEquiv (plus x y)) (plus (Equiv__toFun A B toEquiv x) (Equiv__toFun A B toEquiv y)))))) -> Elem (AddEquiv A B).
 
 (; doc: A bijective `AddSemigroup` homomorphism is an isomorphism ;)
 (; //LEAN:AddEquiv.ofBijective ;)
@@ -101,7 +101,7 @@ AddEquiv__symm : (M : Set) -> (N : Set) -> (h : Elem (AddEquiv M N)) -> Elem (Ad
 
 (; doc: `e.symm` is a left inverse of `e`, written as `e.symm (e y) = y`. ;)
 (; //LEAN:AddEquiv.symm_apply_apply ;)
-AddEquiv__symm_apply_apply : (M : Set) -> (N : Set) -> (e : Elem (AddEquiv M N)) -> (x2 : Elem M) -> Proof (Eqt M (AddEquiv__symm__app e (e x2)) x2).
+AddEquiv__symm_apply_apply : (M : Set) -> (N : Set) -> (e : Elem (AddEquiv M N)) -> (x : Elem M) -> Proof (Eqt M (AddEquiv__symm__app e (e x)) x).
 
 (; doc: Extract the forward direction of an additive equivalence as an addition-preserving function. ;)
 (; //LEAN:AddEquiv.toAddMonoidHom ;)
@@ -120,7 +120,7 @@ AddMonoidHom : (M : Set) -> (N : Set) -> Set.
 AddMonoidHom__comp : (M : Set) -> (N : Set) -> (P : Set) -> (hnp : Elem (AddMonoidHom N P)) -> (hmn : Elem (AddMonoidHom M N)) -> Elem (AddMonoidHom M P).
 
 (; //LEAN:AddMonoidHom.ext ;)
-AddMonoidHom__ext : (M : Set) -> (N : Set) -> (_ : Proof (AddZero M)) -> (_ : Proof (AddZero N)) -> (f : Elem (AddMonoidHom M N)) -> (g : Elem (AddMonoidHom M N)) -> (h : Proof (forall M (x2 => Eqt N (f x2) (g x2)))) -> Proof (Eqt (AddMonoidHom M N) f g).
+AddMonoidHom__ext : (M : Set) -> (N : Set) -> (_ : Proof (AddZero M)) -> (_ : Proof (AddZero N)) -> (f : Elem (AddMonoidHom M N)) -> (g : Elem (AddMonoidHom M N)) -> (h : Proof (forall M (x => Eqt N (f x) (g x)))) -> Proof (Eqt (AddMonoidHom M N) f g).
 
 (; doc: Given additive monoids `A`, `B`, the natural projection homomorphism from `A × B` to `A` ;)
 (; //LEAN:AddMonoidHom.fst ;)
@@ -142,16 +142,16 @@ AddMonoidHom__ker : (G : Set) -> (M : Set) -> (f : Elem (AddMonoidHom G M)) -> E
 AddMonoidHom__liftOfRightInverse___proof_2 : (X : Set) -> (X1 : Set) -> (X2 : Set) -> (_ : Proof (AddGroup X)) -> (_ : Proof (AddGroup X1)) -> (_ : Proof (AddGroup X2)) -> (f : Elem (AddMonoidHom X X1)) -> (g : Elem (Subtype (AddMonoidHom X X2) (g2 => Leq (AddMonoidHom__ker X X1 f) (AddMonoidHom__ker X X2 g2)))) -> Proof (Leq (AddMonoidHom__ker X X1 f) (AddMonoidHom__ker X X2 (Subtype__val (AddMonoidHom X X2) (g1 => Leq (AddMonoidHom__ker X X1 f) (AddMonoidHom__ker X X2 g1)) g))).
 
 (; //LEAN:AddMonoidHom.liftOfRightInverse._proof_3 ;)
-AddMonoidHom__liftOfRightInverse___proof_3 : (X : Set) -> (X1 : Set) -> (X2 : Set) -> (_ : Proof (AddGroup X)) -> (_ : Proof (AddGroup X1)) -> (_ : Proof (AddGroup X2)) -> (f : Elem (AddMonoidHom X X1)) -> (f_neg : (Elem X1 -> Elem X)) -> (hf : Proof (Function__RightInverse X X1 f_neg f)) -> (g : Elem (Subtype (AddMonoidHom X X2) (g6 => Leq (AddMonoidHom__ker X X1 f) (AddMonoidHom__ker X X2 g6)))) -> Proof (Eqt (Subtype (AddMonoidHom X X2) (g1 => Leq (AddMonoidHom__ker X X1 f) (AddMonoidHom__ker X X2 g1))) ((phi => Subtype__mk (AddMonoidHom X X2) (g2 => Leq (AddMonoidHom__ker X X1 f) (AddMonoidHom__ker X X2 g2)) (AddMonoidHom__comp X X1 X2 phi f) (x3 => hx => iffEr (Membership__mem X (AddSubgroup X) (AddMonoidHom__ker X X2 (AddMonoidHom__comp X X1 X2 phi f)) x3) (Eqt X2 (AddMonoidHom__comp__app phi f x3) 0) (AddMonoidHom__mem_ker X X2 (AddMonoidHom__comp X X1 X2 phi f) x3) (AddMonoidHom__liftOfRightInverse___proof_1 X X1 X2 f phi x3 hx))) ((g3 => AddMonoidHom__liftOfRightInverseAux X X1 X2 f f_neg hf (Subtype__val (AddMonoidHom X X2) (g4 => Leq (AddMonoidHom__ker X X1 f) (AddMonoidHom__ker X X2 g4)) g3) (Subtype__property (AddMonoidHom X X2) (g5 => Leq (AddMonoidHom__ker X X1 f) (AddMonoidHom__ker X X2 g5)) g3)) g)) g).
+AddMonoidHom__liftOfRightInverse___proof_3 : (X : Set) -> (X1 : Set) -> (X2 : Set) -> (_ : Proof (AddGroup X)) -> (_ : Proof (AddGroup X1)) -> (_ : Proof (AddGroup X2)) -> (f : Elem (AddMonoidHom X X1)) -> (f_neg : (Elem X1 -> Elem X)) -> (hf : Proof (Function__RightInverse X X1 f_neg f)) -> (g : Elem (Subtype (AddMonoidHom X X2) (g6 => Leq (AddMonoidHom__ker X X1 f) (AddMonoidHom__ker X X2 g6)))) -> Proof (Eqt (Subtype (AddMonoidHom X X2) (g1 => Leq (AddMonoidHom__ker X X1 f) (AddMonoidHom__ker X X2 g1))) ((phi => Subtype__mk (AddMonoidHom X X2) (g2 => Leq (AddMonoidHom__ker X X1 f) (AddMonoidHom__ker X X2 g2)) (AddMonoidHom__comp X X1 X2 phi f) (x => hx => iffEr (Membership__mem X (AddSubgroup X) (AddMonoidHom__ker X X2 (AddMonoidHom__comp X X1 X2 phi f)) x) (Eqt X2 (AddMonoidHom__comp__app phi f x) 0) (AddMonoidHom__mem_ker X X2 (AddMonoidHom__comp X X1 X2 phi f) x) (AddMonoidHom__liftOfRightInverse___proof_1 X X1 X2 f phi x hx))) ((g3 => AddMonoidHom__liftOfRightInverseAux X X1 X2 f f_neg hf (Subtype__val (AddMonoidHom X X2) (g4 => Leq (AddMonoidHom__ker X X1 f) (AddMonoidHom__ker X X2 g4)) g3) (Subtype__property (AddMonoidHom X X2) (g5 => Leq (AddMonoidHom__ker X X1 f) (AddMonoidHom__ker X X2 g5)) g3)) g)) g).
 
 (; //LEAN:AddMonoidHom.liftOfRightInverse._proof_4 ;)
-AddMonoidHom__liftOfRightInverse___proof_4 : (X : Set) -> (X1 : Set) -> (X2 : Set) -> (_ : Proof (AddGroup X)) -> (_ : Proof (AddGroup X1)) -> (_ : Proof (AddGroup X2)) -> (f : Elem (AddMonoidHom X X1)) -> (f_neg : (Elem X1 -> Elem X)) -> (hf : Proof (Function__RightInverse X X1 f_neg f)) -> (phi : Elem (AddMonoidHom X1 X2)) -> Proof (Eqt (AddMonoidHom X1 X2) ((g => AddMonoidHom__liftOfRightInverseAux X X1 X2 f f_neg hf (Subtype__val (AddMonoidHom X X2) (g1 => Leq (AddMonoidHom__ker X X1 f) (AddMonoidHom__ker X X2 g1)) g) (Subtype__property (AddMonoidHom X X2) (g2 => Leq (AddMonoidHom__ker X X1 f) (AddMonoidHom__ker X X2 g2)) g)) ((phi1 => Subtype__mk (AddMonoidHom X X2) (g3 => Leq (AddMonoidHom__ker X X1 f) (AddMonoidHom__ker X X2 g3)) (AddMonoidHom__comp X X1 X2 phi1 f) (x3 => hx => iffEr (Membership__mem X (AddSubgroup X) (AddMonoidHom__ker X X2 (AddMonoidHom__comp X X1 X2 phi1 f)) x3) (Eqt X2 (AddMonoidHom__comp__app phi1 f x3) 0) (AddMonoidHom__mem_ker X X2 (AddMonoidHom__comp X X1 X2 phi1 f) x3) (AddMonoidHom__liftOfRightInverse___proof_1 X X1 X2 f phi1 x3 hx))) phi)) phi).
+AddMonoidHom__liftOfRightInverse___proof_4 : (X : Set) -> (X1 : Set) -> (X2 : Set) -> (_ : Proof (AddGroup X)) -> (_ : Proof (AddGroup X1)) -> (_ : Proof (AddGroup X2)) -> (f : Elem (AddMonoidHom X X1)) -> (f_neg : (Elem X1 -> Elem X)) -> (hf : Proof (Function__RightInverse X X1 f_neg f)) -> (phi : Elem (AddMonoidHom X1 X2)) -> Proof (Eqt (AddMonoidHom X1 X2) ((g => AddMonoidHom__liftOfRightInverseAux X X1 X2 f f_neg hf (Subtype__val (AddMonoidHom X X2) (g1 => Leq (AddMonoidHom__ker X X1 f) (AddMonoidHom__ker X X2 g1)) g) (Subtype__property (AddMonoidHom X X2) (g2 => Leq (AddMonoidHom__ker X X1 f) (AddMonoidHom__ker X X2 g2)) g)) ((phi1 => Subtype__mk (AddMonoidHom X X2) (g3 => Leq (AddMonoidHom__ker X X1 f) (AddMonoidHom__ker X X2 g3)) (AddMonoidHom__comp X X1 X2 phi1 f) (x => hx => iffEr (Membership__mem X (AddSubgroup X) (AddMonoidHom__ker X X2 (AddMonoidHom__comp X X1 X2 phi1 f)) x) (Eqt X2 (AddMonoidHom__comp__app phi1 f x) 0) (AddMonoidHom__mem_ker X X2 (AddMonoidHom__comp X X1 X2 phi1 f) x) (AddMonoidHom__liftOfRightInverse___proof_1 X X1 X2 f phi1 x hx))) phi)) phi).
 
 (; //LEAN:AddMonoidHom.liftOfRightInverse._proof_5 ;)
-AddMonoidHom__liftOfRightInverse___proof_5 : (X : Set) -> (X1 : Set) -> (X2 : Set) -> (_ : Proof (AddGroup X)) -> (_ : Proof (AddGroup X1)) -> (_ : Proof (AddGroup X2)) -> (f : Elem (AddMonoidHom X X1)) -> (phi : Elem (AddMonoidHom X1 X2)) -> (x3 : Elem X) -> (hx : Proof (Membership__mem X (AddSubgroup X) (AddMonoidHom__ker X X1 f) x3)) -> Proof (Membership__mem X (AddSubgroup X) (AddMonoidHom__ker X X2 (AddMonoidHom__comp X X1 X2 phi f)) x3).
+AddMonoidHom__liftOfRightInverse___proof_5 : (X : Set) -> (X1 : Set) -> (X2 : Set) -> (_ : Proof (AddGroup X)) -> (_ : Proof (AddGroup X1)) -> (_ : Proof (AddGroup X2)) -> (f : Elem (AddMonoidHom X X1)) -> (phi : Elem (AddMonoidHom X1 X2)) -> (x : Elem X) -> (hx : Proof (Membership__mem X (AddSubgroup X) (AddMonoidHom__ker X X1 f) x)) -> Proof (Membership__mem X (AddSubgroup X) (AddMonoidHom__ker X X2 (AddMonoidHom__comp X X1 X2 phi f)) x).
 
 (; //LEAN:AddMonoidHom.liftOfRightInverseAux._proof_1 ;)
-AddMonoidHom__liftOfRightInverseAux___proof_1 : (X : Set) -> (X1 : Set) -> (X2 : Set) -> (_ : Proof (AddGroup X)) -> (_ : Proof (AddGroup X1)) -> (_ : Proof (AddGroup X2)) -> (f : Elem (AddMonoidHom X X1)) -> (f_neg : (Elem X1 -> Elem X)) -> (hf : Proof (Function__RightInverse X X1 f_neg f)) -> (g : Elem (AddMonoidHom X X2)) -> (hg : Proof (Leq (AddMonoidHom__ker X X1 f) (AddMonoidHom__ker X X2 g))) -> (x3 : Elem X1) -> (y : Elem X1) -> Proof (Eqt X2 (g (f_neg (plus x3 y))) (plus (g (f_neg x3)) (g (f_neg y)))).
+AddMonoidHom__liftOfRightInverseAux___proof_1 : (X : Set) -> (X1 : Set) -> (X2 : Set) -> (_ : Proof (AddGroup X)) -> (_ : Proof (AddGroup X1)) -> (_ : Proof (AddGroup X2)) -> (f : Elem (AddMonoidHom X X1)) -> (f_neg : (Elem X1 -> Elem X)) -> (hf : Proof (Function__RightInverse X X1 f_neg f)) -> (g : Elem (AddMonoidHom X X2)) -> (hg : Proof (Leq (AddMonoidHom__ker X X1 f) (AddMonoidHom__ker X X2 g))) -> (x : Elem X1) -> (y : Elem X1) -> Proof (Eqt X2 (g (f_neg (plus x y))) (plus (g (f_neg x)) (g (f_neg y)))).
 
 (; //LEAN:AddMonoidHom.liftOfRightInverseAux._proof_2 ;)
 AddMonoidHom__liftOfRightInverseAux___proof_2 : (X : Set) -> (X1 : Set) -> (X2 : Set) -> (_ : Proof (AddGroup X)) -> (_ : Proof (AddGroup X1)) -> (_ : Proof (AddGroup X2)) -> (f : Elem (AddMonoidHom X X1)) -> (f_neg : (Elem X1 -> Elem X)) -> (hf : Proof (Function__RightInverse X X1 f_neg f)) -> (g : Elem (AddMonoidHom X X2)) -> (hg : Proof (Leq (AddMonoidHom__ker X X1 f) (AddMonoidHom__ker X X2 g))) -> Proof (Membership__mem X (AddSubgroup X) (AddMonoidHom__ker X X2 g) (f_neg 0)).
@@ -160,7 +160,7 @@ AddMonoidHom__liftOfRightInverseAux___proof_2 : (X : Set) -> (X1 : Set) -> (X2 :
 AddMonoidHom__liftOfSurjective___proof_1 : (X : Set) -> (X1 : Set) -> (_ : Proof (AddGroup X)) -> (_ : Proof (AddGroup X1)) -> (f : Elem (AddMonoidHom X X1)) -> (hf : Proof (Function__Surjective X X1 f)) -> Proof (Function__RightInverse X X1 (Function__surjInv X X1 f hf) f).
 
 (; //LEAN:AddMonoidHom.mk ;)
-AddMonoidHom__mk : (M : Set) -> (N : Set) -> (toZeroHom : Elem (ZeroHom M N)) -> (map_add' : Proof (forall M (x2 => forall M (y => Eqt N (ZeroHom__toFun M N toZeroHom (plus x2 y)) (plus (ZeroHom__toFun M N toZeroHom x2) (ZeroHom__toFun M N toZeroHom y)))))) -> Elem (AddMonoidHom M N).
+AddMonoidHom__mk : (M : Set) -> (N : Set) -> (toZeroHom : Elem (ZeroHom M N)) -> (map_add' : Proof (forall M (x => forall M (y => Eqt N (ZeroHom__toFun M N toZeroHom (plus x y)) (plus (ZeroHom__toFun M N toZeroHom x) (ZeroHom__toFun M N toZeroHom y)))))) -> Elem (AddMonoidHom M N).
 
 (; doc: Turn an element of a type `F` satisfying `AddMonoidHomClass F M N` into an actual `AddMonoidHom`. This is declared as the default coercion from `F` to `M →+ N`. ;)
 (; //LEAN:AddMonoidHom.ofClass ;)
@@ -191,14 +191,14 @@ AddSubgroup__Normal : (A : Set) -> (H : Elem (AddSubgroup A)) -> Prop.
 
 (; doc: `H` is closed under additive conjugation ;)
 (; //LEAN:AddSubgroup.Normal.conj_mem ;)
-AddSubgroup__Normal__conj_mem : (A : Set) -> (x : Proof (AddGroup A)) -> (H : Elem (AddSubgroup A)) -> (_ : Proof (AddSubgroup__Normal A H)) -> (n : Elem A) -> (h : Proof (Membership__mem A (AddSubgroup A) H n)) -> (g : Elem A) -> Proof (Membership__mem A (AddSubgroup A) H (plus (plus g n) (Neg__neg A g))).
+AddSubgroup__Normal__conj_mem : (A : Set) -> (D : Proof (AddGroup A)) -> (H : Elem (AddSubgroup A)) -> (_ : Proof (AddSubgroup__Normal A H)) -> (n : Elem A) -> (h : Proof (Membership__mem A (AddSubgroup A) H n)) -> (g : Elem A) -> Proof (Membership__mem A (AddSubgroup A) H (plus (plus g n) (Neg__neg A g))).
 
 (; //LEAN:AddSubgroup.Normal.mk ;)
 AddSubgroup__Normal__mk : (A : Set) -> (_ : Proof (AddGroup A)) -> (H : Elem (AddSubgroup A)) -> (conj_mem : Proof (forall A (n => if (Membership__mem A (AddSubgroup A) H n) (forall A (g => Membership__mem A (AddSubgroup A) H (plus (plus g n) (Neg__neg A g))))))) -> Proof (AddSubgroup__Normal A H).
 
 (; doc: For any subgroups `H` and `K`, view `H ⊓ K` as a subgroup of `K`. ;)
 (; //LEAN:AddSubgroup.addSubgroupOf ;)
-AddSubgroup__addSubgroupOf : (G : Set) -> (H : Elem (AddSubgroup G)) -> (K : Elem (AddSubgroup G)) -> Elem (AddSubgroup (Subtype G (x1 => Membership__mem G (AddSubgroup G) K x1))).
+AddSubgroup__addSubgroupOf : (G : Set) -> (H : Elem (AddSubgroup G)) -> (K : Elem (AddSubgroup G)) -> Elem (AddSubgroup (Subtype G (x => Membership__mem G (AddSubgroup G) K x))).
 
 (; doc: The `AddSubgroup` generated by a set ;)
 (; //LEAN:AddSubgroup.closure ;)
@@ -213,16 +213,16 @@ AddSubgroup__comap_top : (G : Set) -> (_ : Proof (AddGroup G)) -> (N : Set) -> (
 
 (; doc: Two `AddSubgroup`s are equal if they have the same elements. ;)
 (; //LEAN:AddSubgroup.ext ;)
-AddSubgroup__ext : (G : Set) -> (_ : Proof (AddGroup G)) -> (H : Elem (AddSubgroup G)) -> (K : Elem (AddSubgroup G)) -> (h : Proof (forall G (x1 => iff (Membership__mem G (AddSubgroup G) H x1) (Membership__mem G (AddSubgroup G) K x1)))) -> Proof (Eqt (AddSubgroup G) H K).
+AddSubgroup__ext : (G : Set) -> (_ : Proof (AddGroup G)) -> (H : Elem (AddSubgroup G)) -> (K : Elem (AddSubgroup G)) -> (h : Proof (forall G (x => iff (Membership__mem G (AddSubgroup G) H x) (Membership__mem G (AddSubgroup G) K x)))) -> Proof (Eqt (AddSubgroup G) H K).
 
 (; //LEAN:AddSubgroup.inertia._proof_1 ;)
-AddSubgroup__inertia___proof_1 : (M : Set) -> (_ : Proof (AddGroup M)) -> (I : Elem (AddSubgroup M)) -> (G : Set) -> (_ : Proof (Group G)) -> (_ : Proof (MulAction G M)) -> (a : Elem G) -> (b : Elem G) -> (ha : Proof (Membership__mem G (powerset G) (Set__ofPred G (sigma1 => forall M (x5 => Membership__mem M (AddSubgroup M) I (minus (HSMul__hSMul G M M sigma1 x5) x5)))) a)) -> (hb : Proof (Membership__mem G (powerset G) (Set__ofPred G ({|sigma|} => forall M (x4 => Membership__mem M (AddSubgroup M) I (minus (HSMul__hSMul G M M {|sigma|} x4) x4)))) b)) -> (x3 : Elem M) -> Proof (Membership__mem M (AddSubgroup M) I (minus (HSMul__hSMul G M M (times a b) x3) x3)).
+AddSubgroup__inertia___proof_1 : (M : Set) -> (_ : Proof (AddGroup M)) -> (I : Elem (AddSubgroup M)) -> (G : Set) -> (_ : Proof (Group G)) -> (_ : Proof (MulAction G M)) -> (a : Elem G) -> (b : Elem G) -> (ha : Proof (Membership__mem G (powerset G) (Set__ofPred G (sigma1 => forall M (x2 => Membership__mem M (AddSubgroup M) I (minus (HSMul__hSMul G M M sigma1 x2) x2)))) a)) -> (hb : Proof (Membership__mem G (powerset G) (Set__ofPred G ({|sigma|} => forall M (x1 => Membership__mem M (AddSubgroup M) I (minus (HSMul__hSMul G M M {|sigma|} x1) x1)))) b)) -> (x : Elem M) -> Proof (Membership__mem M (AddSubgroup M) I (minus (HSMul__hSMul G M M (times a b) x) x)).
 
 (; //LEAN:AddSubgroup.inertia._proof_3 ;)
-AddSubgroup__inertia___proof_3 : (M : Set) -> (_ : Proof (AddGroup M)) -> (I : Elem (AddSubgroup M)) -> (G : Set) -> (_ : Proof (Group G)) -> (_ : Proof (MulAction G M)) -> Proof (Membership__mem G (powerset G) (Set__ofPred G ({|sigma|} => forall M (x3 => Membership__mem M (AddSubgroup M) I (minus (HSMul__hSMul G M M {|sigma|} x3) x3)))) 1).
+AddSubgroup__inertia___proof_3 : (M : Set) -> (_ : Proof (AddGroup M)) -> (I : Elem (AddSubgroup M)) -> (G : Set) -> (_ : Proof (Group G)) -> (_ : Proof (MulAction G M)) -> Proof (Membership__mem G (powerset G) (Set__ofPred G ({|sigma|} => forall M (x => Membership__mem M (AddSubgroup M) I (minus (HSMul__hSMul G M M {|sigma|} x) x)))) 1).
 
 (; //LEAN:AddSubgroup.inertia._proof_4 ;)
-AddSubgroup__inertia___proof_4 : (M : Set) -> (_ : Proof (AddGroup M)) -> (I : Elem (AddSubgroup M)) -> (G : Set) -> (_ : Proof (Group G)) -> (_ : Proof (MulAction G M)) -> (a : Elem G) -> (ha : Proof (Membership__mem G (powerset G) (Set__ofPred G ({|sigma|} => forall M (x4 => Membership__mem M (AddSubgroup M) I (minus (HSMul__hSMul G M M {|sigma|} x4) x4)))) a)) -> (x3 : Elem M) -> Proof (Membership__mem M (AddSubgroup M) I (minus (HSMul__hSMul G M M (Inv__inv G a) x3) x3)).
+AddSubgroup__inertia___proof_4 : (M : Set) -> (_ : Proof (AddGroup M)) -> (I : Elem (AddSubgroup M)) -> (G : Set) -> (_ : Proof (Group G)) -> (_ : Proof (MulAction G M)) -> (a : Elem G) -> (ha : Proof (Membership__mem G (powerset G) (Set__ofPred G ({|sigma|} => forall M (x1 => Membership__mem M (AddSubgroup M) I (minus (HSMul__hSMul G M M {|sigma|} x1) x1)))) a)) -> (x : Elem M) -> Proof (Membership__mem M (AddSubgroup M) I (minus (HSMul__hSMul G M M (Inv__inv G a) x) x)).
 
 (; //LEAN:AddSubgroup.instSetLike ;)
 AddSubgroup__instSetLike : (G : Set) -> Proof (SetLike (AddSubgroup G) G).
@@ -235,25 +235,25 @@ AddSubgroup__le_normalizer : (G : Set) -> (_ : Proof (AddGroup G)) -> (H : Elem 
 AddSubgroup__map : (G : Set) -> (N : Set) -> (f : Elem (AddMonoidHom G N)) -> (H : Elem (AddSubgroup G)) -> Elem (AddSubgroup N).
 
 (; //LEAN:AddSubgroup.mem_bot ;)
-AddSubgroup__mem_bot : (G : Set) -> (_ : Proof (AddGroup G)) -> (x1 : Elem G) -> Proof (iff (Membership__mem G (AddSubgroup G) (Bot__bot (AddSubgroup G)) x1) (Eqt G x1 0)).
+AddSubgroup__mem_bot : (G : Set) -> (_ : Proof (AddGroup G)) -> (x : Elem G) -> Proof (iff (Membership__mem G (AddSubgroup G) (Bot__bot (AddSubgroup G)) x) (Eqt G x 0)).
 
 (; //LEAN:AddSubgroup.mem_comap ;)
-AddSubgroup__mem_comap : (G : Set) -> (_ : Proof (AddGroup G)) -> (N : Set) -> (_ : Proof (AddGroup N)) -> (K : Elem (AddSubgroup N)) -> (f : Elem (AddMonoidHom G N)) -> (x2 : Elem G) -> Proof (iff (Membership__mem G (AddSubgroup G) (AddSubgroup__comap G N f K) x2) (Membership__mem N (AddSubgroup N) K (f x2))).
+AddSubgroup__mem_comap : (G : Set) -> (_ : Proof (AddGroup G)) -> (N : Set) -> (_ : Proof (AddGroup N)) -> (K : Elem (AddSubgroup N)) -> (f : Elem (AddMonoidHom G N)) -> (x : Elem G) -> Proof (iff (Membership__mem G (AddSubgroup G) (AddSubgroup__comap G N f K) x) (Membership__mem N (AddSubgroup N) K (f x))).
 
 (; //LEAN:AddSubgroup.mem_top ;)
-AddSubgroup__mem_top : (G : Set) -> (_ : Proof (AddGroup G)) -> (x1 : Elem G) -> Proof (Membership__mem G (AddSubgroup G) (Top__top (AddSubgroup G)) x1).
+AddSubgroup__mem_top : (G : Set) -> (_ : Proof (AddGroup G)) -> (x : Elem G) -> Proof (Membership__mem G (AddSubgroup G) (Top__top (AddSubgroup G)) x).
 
 (; //LEAN:AddSubgroup.mk ;)
-AddSubgroup__mk : (G : Set) -> (toAddSubmonoid : Elem (AddSubmonoid G)) -> (neg_mem' : Proof (forall G (x1 => if (Membership__mem G (powerset G) (AddSubsemigroup__carrier G (AddSubmonoid__toAddSubsemigroup G toAddSubmonoid)) x1) (Membership__mem G (powerset G) (AddSubsemigroup__carrier G (AddSubmonoid__toAddSubsemigroup G toAddSubmonoid)) (Neg__neg G x1))))) -> Elem (AddSubgroup G).
+AddSubgroup__mk : (G : Set) -> (toAddSubmonoid : Elem (AddSubmonoid G)) -> (neg_mem' : Proof (forall G (x => if (Membership__mem G (powerset G) (AddSubsemigroup__carrier G (AddSubmonoid__toAddSubsemigroup G toAddSubmonoid)) x) (Membership__mem G (powerset G) (AddSubsemigroup__carrier G (AddSubmonoid__toAddSubsemigroup G toAddSubmonoid)) (Neg__neg G x))))) -> Elem (AddSubgroup G).
 
 (; //LEAN:AddSubgroup.normalCore._proof_1 ;)
 AddSubgroup__normalCore___proof_1 : (G : Set) -> (_ : Proof (AddGroup G)) -> (H : Elem (AddSubgroup G)) -> (a : Elem G) -> Proof (Membership__mem G (AddSubgroup G) H (plus (plus a 0) (Neg__neg G a))).
 
 (; //LEAN:AddSubgroup.normalCore._proof_2 ;)
-AddSubgroup__normalCore___proof_2 : (G : Set) -> (_ : Proof (AddGroup G)) -> (H : Elem (AddSubgroup G)) -> (x1 : Elem G) -> (x2 : Elem G) -> (ha : Proof (Membership__mem G (powerset G) (Set__ofPred G (a1 => forall G (b1 => Membership__mem G (AddSubgroup G) H (plus (plus b1 a1) (Neg__neg G b1))))) x1)) -> (hb : Proof (Membership__mem G (powerset G) (Set__ofPred G (a => forall G (b => Membership__mem G (AddSubgroup G) H (plus (plus b a) (Neg__neg G b))))) x2)) -> (c : Elem G) -> Proof (Membership__mem G (AddSubgroup G) H (plus (plus c (plus x1 x2)) (Neg__neg G c))).
+AddSubgroup__normalCore___proof_2 : (G : Set) -> (_ : Proof (AddGroup G)) -> (H : Elem (AddSubgroup G)) -> (x : Elem G) -> (x1 : Elem G) -> (ha : Proof (Membership__mem G (powerset G) (Set__ofPred G (a1 => forall G (b1 => Membership__mem G (AddSubgroup G) H (plus (plus b1 a1) (Neg__neg G b1))))) x)) -> (hb : Proof (Membership__mem G (powerset G) (Set__ofPred G (a => forall G (b => Membership__mem G (AddSubgroup G) H (plus (plus b a) (Neg__neg G b))))) x1)) -> (c : Elem G) -> Proof (Membership__mem G (AddSubgroup G) H (plus (plus c (plus x x1)) (Neg__neg G c))).
 
 (; //LEAN:AddSubgroup.normalCore._proof_3 ;)
-AddSubgroup__normalCore___proof_3 : (G : Set) -> (_ : Proof (AddGroup G)) -> (H : Elem (AddSubgroup G)) -> (x1 : Elem G) -> (h : Proof (Membership__mem G (powerset G) (Set__ofPred G (a => forall G (b1 => Membership__mem G (AddSubgroup G) H (plus (plus b1 a) (Neg__neg G b1))))) x1)) -> (b : Elem G) -> Proof (Membership__mem G (AddSubgroup G) H (plus (plus b (Neg__neg G x1)) (Neg__neg G b))).
+AddSubgroup__normalCore___proof_3 : (G : Set) -> (_ : Proof (AddGroup G)) -> (H : Elem (AddSubgroup G)) -> (x : Elem G) -> (h : Proof (Membership__mem G (powerset G) (Set__ofPred G (a => forall G (b1 => Membership__mem G (AddSubgroup G) H (plus (plus b1 a) (Neg__neg G b1))))) x)) -> (b : Elem G) -> Proof (Membership__mem G (AddSubgroup G) H (plus (plus b (Neg__neg G x)) (Neg__neg G b))).
 
 (; //LEAN:AddSubgroup.normalCore_normal ;)
 AddSubgroup__normalCore_normal : (G : Set) -> (_ : Proof (AddGroup G)) -> (H : Elem (AddSubgroup G)) -> Proof (AddSubgroup__Normal G (AddSubgroup__normalCore G H)).
@@ -263,16 +263,16 @@ AddSubgroup__normalCore_normal : (G : Set) -> (_ : Proof (AddGroup G)) -> (H : E
 AddSubgroup__normalizer : (G : Set) -> (S : Elem (powerset G)) -> Elem (AddSubgroup G).
 
 (; //LEAN:AddSubgroup.pi._proof_1 ;)
-AddSubgroup__pi___proof_1 : (X : Set) -> (f : (Elem X -> Set)) -> (_ : Proof ((i8 : Elem X) -> Proof (AddGroup (f i8)))) -> (I : Elem (powerset X)) -> (H : ((i7 : Elem X) -> Elem (AddSubgroup (f i7)))) -> (x1 : ((i6 : Elem X) -> Elem (f i6))) -> (hp : Proof (Membership__mem ((i1 : Elem X) -> Elem (f i1)) (powerset ((i2 : Elem X) -> Elem (f i2))) (AddSubsemigroup__carrier ((i3 : Elem X) -> Elem (f i3)) (AddSubmonoid__toAddSubsemigroup ((i4 : Elem X) -> Elem (f i4)) (AddSubmonoid__pi X f I (i5 => AddSubgroup__toAddSubmonoid (f i5) (H i5))))) x1)) -> (i : Elem X) -> (hI : Proof (Membership__mem X (powerset X) I i)) -> Proof (Membership__mem (f i) (AddSubgroup (f i)) (H i) (Neg__neg (f i) (x1 i))).
+AddSubgroup__pi___proof_1 : (X : Set) -> (f : (Elem X -> Set)) -> (_ : Proof ((i8 : Elem X) -> Proof (AddGroup (f i8)))) -> (I : Elem (powerset X)) -> (H : ((i7 : Elem X) -> Elem (AddSubgroup (f i7)))) -> (x : ((i6 : Elem X) -> Elem (f i6))) -> (hp : Proof (Membership__mem ((i1 : Elem X) -> Elem (f i1)) (powerset ((i2 : Elem X) -> Elem (f i2))) (AddSubsemigroup__carrier ((i3 : Elem X) -> Elem (f i3)) (AddSubmonoid__toAddSubsemigroup ((i4 : Elem X) -> Elem (f i4)) (AddSubmonoid__pi X f I (i5 => AddSubgroup__toAddSubmonoid (f i5) (H i5))))) x)) -> (i : Elem X) -> (hI : Proof (Membership__mem X (powerset X) I i)) -> Proof (Membership__mem (f i) (AddSubgroup (f i)) (H i) (Neg__neg (f i) (x i))).
 
 (; //LEAN:AddSubgroup.prod._proof_1 ;)
-AddSubgroup__prod___proof_1 : (G : Set) -> (_ : Proof (AddGroup G)) -> (N : Set) -> (_ : Proof (AddGroup N)) -> (H : Elem (AddSubgroup G)) -> (K : Elem (AddSubgroup N)) -> (x2 : Elem (Prod G N)) -> (hx : Proof (Membership__mem (Prod G N) (powerset (Prod G N)) (AddSubsemigroup__carrier (Prod G N) (AddSubmonoid__toAddSubsemigroup (Prod G N) (AddSubmonoid__prod N G (AddSubgroup__toAddSubmonoid G H) (AddSubgroup__toAddSubmonoid N K)))) x2)) -> Proof (and (Membership__mem G (powerset G) (SetLike__coe (AddSubmonoid G) G (AddSubgroup__toAddSubmonoid G H)) (Prod__fst G N (Neg__neg (Prod G N) x2))) (Membership__mem N (powerset N) (SetLike__coe (AddSubmonoid N) N (AddSubgroup__toAddSubmonoid N K)) (Prod__snd G N (Neg__neg (Prod G N) x2)))).
+AddSubgroup__prod___proof_1 : (G : Set) -> (_ : Proof (AddGroup G)) -> (N : Set) -> (_ : Proof (AddGroup N)) -> (H : Elem (AddSubgroup G)) -> (K : Elem (AddSubgroup N)) -> (x : Elem (Prod G N)) -> (hx : Proof (Membership__mem (Prod G N) (powerset (Prod G N)) (AddSubsemigroup__carrier (Prod G N) (AddSubmonoid__toAddSubsemigroup (Prod G N) (AddSubmonoid__prod N G (AddSubgroup__toAddSubmonoid G H) (AddSubgroup__toAddSubmonoid N K)))) x)) -> Proof (and (Membership__mem G (powerset G) (SetLike__coe (AddSubmonoid G) G (AddSubgroup__toAddSubmonoid G H)) (Prod__fst G N (Neg__neg (Prod G N) x))) (Membership__mem N (powerset N) (SetLike__coe (AddSubmonoid N) N (AddSubgroup__toAddSubmonoid N K)) (Prod__snd G N (Neg__neg (Prod G N) x)))).
 
 (; //LEAN:AddSubgroup.prodEquiv._proof_1 ;)
-AddSubgroup__prodEquiv___proof_1 : (G : Set) -> (_ : Proof (AddGroup G)) -> (N : Set) -> (_ : Proof (AddGroup N)) -> (H : Elem (AddSubgroup G)) -> (K : Elem (AddSubgroup N)) -> (x2 : Elem (Subtype (Prod G N) (x7 => Membership__mem (Prod G N) (AddSubgroup (Prod G N)) (AddSubgroup__prod G N H K) x7))) -> (x3 : Elem (Subtype (Prod G N) (x6 => Membership__mem (Prod G N) (AddSubgroup (Prod G N)) (AddSubgroup__prod G N H K) x6))) -> Proof (Eqt (Prod (Subtype G (x4 => Membership__mem G (AddSubgroup G) H x4)) (Subtype N (x5 => Membership__mem N (AddSubgroup N) K x5))) (Equiv__toFun (Set__Elem (Prod G N) (SProd__sprod (powerset G) (powerset N) (powerset (Prod G N)) (SetLike__coe (AddSubgroup G) G H) (SetLike__coe (AddSubgroup N) N K))) (Prod (Set__Elem G (SetLike__coe (AddSubgroup G) G H)) (Set__Elem N (SetLike__coe (AddSubgroup N) N K))) (Equiv__Set__prod G N (SetLike__coe (AddSubgroup G) G H) (SetLike__coe (AddSubgroup N) N K)) (plus x2 x3)) (Equiv__toFun (Set__Elem (Prod G N) (SProd__sprod (powerset G) (powerset N) (powerset (Prod G N)) (SetLike__coe (AddSubgroup G) G H) (SetLike__coe (AddSubgroup N) N K))) (Prod (Set__Elem G (SetLike__coe (AddSubgroup G) G H)) (Set__Elem N (SetLike__coe (AddSubgroup N) N K))) (Equiv__Set__prod G N (SetLike__coe (AddSubgroup G) G H) (SetLike__coe (AddSubgroup N) N K)) (plus x2 x3))).
+AddSubgroup__prodEquiv___proof_1 : (G : Set) -> (_ : Proof (AddGroup G)) -> (N : Set) -> (_ : Proof (AddGroup N)) -> (H : Elem (AddSubgroup G)) -> (K : Elem (AddSubgroup N)) -> (x : Elem (Subtype (Prod G N) (x5 => Membership__mem (Prod G N) (AddSubgroup (Prod G N)) (AddSubgroup__prod G N H K) x5))) -> (x1 : Elem (Subtype (Prod G N) (x4 => Membership__mem (Prod G N) (AddSubgroup (Prod G N)) (AddSubgroup__prod G N H K) x4))) -> Proof (Eqt (Prod (Subtype G (x2 => Membership__mem G (AddSubgroup G) H x2)) (Subtype N (x3 => Membership__mem N (AddSubgroup N) K x3))) (Equiv__toFun (Set__Elem (Prod G N) (SProd__sprod (powerset G) (powerset N) (powerset (Prod G N)) (SetLike__coe (AddSubgroup G) G H) (SetLike__coe (AddSubgroup N) N K))) (Prod (Set__Elem G (SetLike__coe (AddSubgroup G) G H)) (Set__Elem N (SetLike__coe (AddSubgroup N) N K))) (Equiv__Set__prod G N (SetLike__coe (AddSubgroup G) G H) (SetLike__coe (AddSubgroup N) N K)) (plus x x1)) (Equiv__toFun (Set__Elem (Prod G N) (SProd__sprod (powerset G) (powerset N) (powerset (Prod G N)) (SetLike__coe (AddSubgroup G) G H) (SetLike__coe (AddSubgroup N) N K))) (Prod (Set__Elem G (SetLike__coe (AddSubgroup G) G H)) (Set__Elem N (SetLike__coe (AddSubgroup N) N K))) (Equiv__Set__prod G N (SetLike__coe (AddSubgroup G) G H) (SetLike__coe (AddSubgroup N) N K)) (plus x x1))).
 
 (; //LEAN:AddSubgroup.range_subtype ;)
-AddSubgroup__range_subtype : (G : Set) -> (_ : Proof (AddGroup G)) -> (H : Elem (AddSubgroup G)) -> Proof (Eqt (AddSubgroup G) (AddMonoidHom__range (Subtype G (x1 => Membership__mem G (AddSubgroup G) H x1)) G (AddSubgroup__subtype G H)) H).
+AddSubgroup__range_subtype : (G : Set) -> (_ : Proof (AddGroup G)) -> (H : Elem (AddSubgroup G)) -> Proof (Eqt (AddSubgroup G) (AddMonoidHom__range (Subtype G (x => Membership__mem G (AddSubgroup G) H x)) G (AddSubgroup__subtype G H)) H).
 
 (; doc: The `AddSubgroup` generated by a set includes the set. ;)
 (; //LEAN:AddSubgroup.subset_closure ;)
@@ -280,7 +280,7 @@ AddSubgroup__subset_closure : (G : Set) -> (_ : Proof (AddGroup G)) -> (k : Elem
 
 (; doc: The natural group hom from an `AddSubgroup` of `AddGroup` `G` to `G`. ;)
 (; //LEAN:AddSubgroup.subtype ;)
-AddSubgroup__subtype : (G : Set) -> (H : Elem (AddSubgroup G)) -> Elem (AddMonoidHom (Subtype G (x1 => Membership__mem G (AddSubgroup G) H x1)) G).
+AddSubgroup__subtype : (G : Set) -> (H : Elem (AddSubgroup G)) -> Elem (AddMonoidHom (Subtype G (x => Membership__mem G (AddSubgroup G) H x)) G).
 
 (; doc: Reinterpret an `AddSubgroup` as an `AddSubmonoid`. ;)
 (; //LEAN:AddSubgroup.toAddSubmonoid ;)
@@ -337,7 +337,7 @@ ConjClasses : (X : Set) -> Set.
 
 (; doc: Given a conjugacy class `a`, `carrier a` is the set it represents. ;)
 (; //LEAN:ConjClasses.carrier ;)
-ConjClasses__carrier : (X : Set) -> (x1 : Elem (ConjClasses X)) -> Elem (powerset X).
+ConjClasses__carrier : (X : Set) -> (x : Elem (ConjClasses X)) -> Elem (powerset X).
 
 (; doc: Two elements of a lattice are disjoint if their inf is the bottom element.   (This generalizes disjoint sets, viewed as members of the subset lattice.)  Note that we define this without reference to `⊓`, as this allows us to talk about orders where the infimum is not unique, or where implementing `Inf` would require additional `Decidable` arguments. ;)
 (; //LEAN:Disjoint ;)
@@ -460,7 +460,7 @@ Max__max : (X : Set) -> (x : Elem X) -> (x1 : Elem X) -> Elem X.
 
 (; doc: `Maximal P x` means that `x` is a maximal element satisfying `P`. ;)
 (; //LEAN:Maximal ;)
-Maximal : (X : Set) -> (P : (Elem X -> Prop)) -> (x1 : Elem X) -> Prop.
+Maximal : (X : Set) -> (P : (Elem X -> Prop)) -> (x : Elem X) -> Prop.
 
 (; doc: The membership relation `a ∈ s : Prop` where `a : α`, `s : γ`.  Conventions for notations in identifiers:   * The recommended spelling of `∈` in identifiers is `mem`. ;)
 (; //LEAN:Membership.mem ;)
@@ -483,7 +483,7 @@ MonoidHom : (M : Set) -> (N : Set) -> Set.
 MonoidHom__comp : (M : Set) -> (N : Set) -> (P : Set) -> (hnp : Elem (MonoidHom N P)) -> (hmn : Elem (MonoidHom M N)) -> Elem (MonoidHom M P).
 
 (; //LEAN:MonoidHom.ext ;)
-MonoidHom__ext : (M : Set) -> (N : Set) -> (_ : Proof (MulOne M)) -> (_ : Proof (MulOne N)) -> (f : Elem (MonoidHom M N)) -> (g : Elem (MonoidHom M N)) -> (h : Proof (forall M (x2 => Eqt N (f x2) (g x2)))) -> Proof (Eqt (MonoidHom M N) f g).
+MonoidHom__ext : (M : Set) -> (N : Set) -> (_ : Proof (MulOne M)) -> (_ : Proof (MulOne N)) -> (f : Elem (MonoidHom M N)) -> (g : Elem (MonoidHom M N)) -> (h : Proof (forall M (x => Eqt N (f x) (g x)))) -> Proof (Eqt (MonoidHom M N) f g).
 
 (; doc: Given monoids `M`, `N`, the natural projection homomorphism from `M × N` to `M`. ;)
 (; //LEAN:MonoidHom.fst ;)
@@ -505,16 +505,16 @@ MonoidHom__ker : (G : Set) -> (M : Set) -> (f : Elem (MonoidHom G M)) -> Elem (S
 MonoidHom__liftOfRightInverse___proof_2 : (X : Set) -> (X1 : Set) -> (X2 : Set) -> (_ : Proof (Group X)) -> (_ : Proof (Group X1)) -> (_ : Proof (Group X2)) -> (f : Elem (MonoidHom X X1)) -> (g : Elem (Subtype (MonoidHom X X2) (g2 => Leq (MonoidHom__ker X X1 f) (MonoidHom__ker X X2 g2)))) -> Proof (Leq (MonoidHom__ker X X1 f) (MonoidHom__ker X X2 (Subtype__val (MonoidHom X X2) (g1 => Leq (MonoidHom__ker X X1 f) (MonoidHom__ker X X2 g1)) g))).
 
 (; //LEAN:MonoidHom.liftOfRightInverse._proof_3 ;)
-MonoidHom__liftOfRightInverse___proof_3 : (X : Set) -> (X1 : Set) -> (X2 : Set) -> (_ : Proof (Group X)) -> (_ : Proof (Group X1)) -> (_ : Proof (Group X2)) -> (f : Elem (MonoidHom X X1)) -> (f_inv : (Elem X1 -> Elem X)) -> (hf : Proof (Function__RightInverse X X1 f_inv f)) -> (g : Elem (Subtype (MonoidHom X X2) (g6 => Leq (MonoidHom__ker X X1 f) (MonoidHom__ker X X2 g6)))) -> Proof (Eqt (Subtype (MonoidHom X X2) (g1 => Leq (MonoidHom__ker X X1 f) (MonoidHom__ker X X2 g1))) ((phi => Subtype__mk (MonoidHom X X2) (g2 => Leq (MonoidHom__ker X X1 f) (MonoidHom__ker X X2 g2)) (MonoidHom__comp X X1 X2 phi f) (x3 => hx => iffEr (Membership__mem X (Subgroup X) (MonoidHom__ker X X2 (MonoidHom__comp X X1 X2 phi f)) x3) (Eqt X2 (MonoidHom__comp__app phi f x3) 1) (MonoidHom__mem_ker X X2 (MonoidHom__comp X X1 X2 phi f) x3) (MonoidHom__liftOfRightInverse___proof_1 X X1 X2 f phi x3 hx))) ((g3 => MonoidHom__liftOfRightInverseAux X X1 X2 f f_inv hf (Subtype__val (MonoidHom X X2) (g4 => Leq (MonoidHom__ker X X1 f) (MonoidHom__ker X X2 g4)) g3) (Subtype__property (MonoidHom X X2) (g5 => Leq (MonoidHom__ker X X1 f) (MonoidHom__ker X X2 g5)) g3)) g)) g).
+MonoidHom__liftOfRightInverse___proof_3 : (X : Set) -> (X1 : Set) -> (X2 : Set) -> (_ : Proof (Group X)) -> (_ : Proof (Group X1)) -> (_ : Proof (Group X2)) -> (f : Elem (MonoidHom X X1)) -> (f_inv : (Elem X1 -> Elem X)) -> (hf : Proof (Function__RightInverse X X1 f_inv f)) -> (g : Elem (Subtype (MonoidHom X X2) (g6 => Leq (MonoidHom__ker X X1 f) (MonoidHom__ker X X2 g6)))) -> Proof (Eqt (Subtype (MonoidHom X X2) (g1 => Leq (MonoidHom__ker X X1 f) (MonoidHom__ker X X2 g1))) ((phi => Subtype__mk (MonoidHom X X2) (g2 => Leq (MonoidHom__ker X X1 f) (MonoidHom__ker X X2 g2)) (MonoidHom__comp X X1 X2 phi f) (x => hx => iffEr (Membership__mem X (Subgroup X) (MonoidHom__ker X X2 (MonoidHom__comp X X1 X2 phi f)) x) (Eqt X2 (MonoidHom__comp__app phi f x) 1) (MonoidHom__mem_ker X X2 (MonoidHom__comp X X1 X2 phi f) x) (MonoidHom__liftOfRightInverse___proof_1 X X1 X2 f phi x hx))) ((g3 => MonoidHom__liftOfRightInverseAux X X1 X2 f f_inv hf (Subtype__val (MonoidHom X X2) (g4 => Leq (MonoidHom__ker X X1 f) (MonoidHom__ker X X2 g4)) g3) (Subtype__property (MonoidHom X X2) (g5 => Leq (MonoidHom__ker X X1 f) (MonoidHom__ker X X2 g5)) g3)) g)) g).
 
 (; //LEAN:MonoidHom.liftOfRightInverse._proof_4 ;)
-MonoidHom__liftOfRightInverse___proof_4 : (X : Set) -> (X1 : Set) -> (X2 : Set) -> (_ : Proof (Group X)) -> (_ : Proof (Group X1)) -> (_ : Proof (Group X2)) -> (f : Elem (MonoidHom X X1)) -> (f_inv : (Elem X1 -> Elem X)) -> (hf : Proof (Function__RightInverse X X1 f_inv f)) -> (phi : Elem (MonoidHom X1 X2)) -> Proof (Eqt (MonoidHom X1 X2) ((g => MonoidHom__liftOfRightInverseAux X X1 X2 f f_inv hf (Subtype__val (MonoidHom X X2) (g1 => Leq (MonoidHom__ker X X1 f) (MonoidHom__ker X X2 g1)) g) (Subtype__property (MonoidHom X X2) (g2 => Leq (MonoidHom__ker X X1 f) (MonoidHom__ker X X2 g2)) g)) ((phi1 => Subtype__mk (MonoidHom X X2) (g3 => Leq (MonoidHom__ker X X1 f) (MonoidHom__ker X X2 g3)) (MonoidHom__comp X X1 X2 phi1 f) (x3 => hx => iffEr (Membership__mem X (Subgroup X) (MonoidHom__ker X X2 (MonoidHom__comp X X1 X2 phi1 f)) x3) (Eqt X2 (MonoidHom__comp__app phi1 f x3) 1) (MonoidHom__mem_ker X X2 (MonoidHom__comp X X1 X2 phi1 f) x3) (MonoidHom__liftOfRightInverse___proof_1 X X1 X2 f phi1 x3 hx))) phi)) phi).
+MonoidHom__liftOfRightInverse___proof_4 : (X : Set) -> (X1 : Set) -> (X2 : Set) -> (_ : Proof (Group X)) -> (_ : Proof (Group X1)) -> (_ : Proof (Group X2)) -> (f : Elem (MonoidHom X X1)) -> (f_inv : (Elem X1 -> Elem X)) -> (hf : Proof (Function__RightInverse X X1 f_inv f)) -> (phi : Elem (MonoidHom X1 X2)) -> Proof (Eqt (MonoidHom X1 X2) ((g => MonoidHom__liftOfRightInverseAux X X1 X2 f f_inv hf (Subtype__val (MonoidHom X X2) (g1 => Leq (MonoidHom__ker X X1 f) (MonoidHom__ker X X2 g1)) g) (Subtype__property (MonoidHom X X2) (g2 => Leq (MonoidHom__ker X X1 f) (MonoidHom__ker X X2 g2)) g)) ((phi1 => Subtype__mk (MonoidHom X X2) (g3 => Leq (MonoidHom__ker X X1 f) (MonoidHom__ker X X2 g3)) (MonoidHom__comp X X1 X2 phi1 f) (x => hx => iffEr (Membership__mem X (Subgroup X) (MonoidHom__ker X X2 (MonoidHom__comp X X1 X2 phi1 f)) x) (Eqt X2 (MonoidHom__comp__app phi1 f x) 1) (MonoidHom__mem_ker X X2 (MonoidHom__comp X X1 X2 phi1 f) x) (MonoidHom__liftOfRightInverse___proof_1 X X1 X2 f phi1 x hx))) phi)) phi).
 
 (; //LEAN:MonoidHom.liftOfRightInverse._proof_5 ;)
-MonoidHom__liftOfRightInverse___proof_5 : (X : Set) -> (X1 : Set) -> (X2 : Set) -> (_ : Proof (Group X)) -> (_ : Proof (Group X1)) -> (_ : Proof (Group X2)) -> (f : Elem (MonoidHom X X1)) -> (phi : Elem (MonoidHom X1 X2)) -> (x3 : Elem X) -> (hx : Proof (Membership__mem X (Subgroup X) (MonoidHom__ker X X1 f) x3)) -> Proof (Membership__mem X (Subgroup X) (MonoidHom__ker X X2 (MonoidHom__comp X X1 X2 phi f)) x3).
+MonoidHom__liftOfRightInverse___proof_5 : (X : Set) -> (X1 : Set) -> (X2 : Set) -> (_ : Proof (Group X)) -> (_ : Proof (Group X1)) -> (_ : Proof (Group X2)) -> (f : Elem (MonoidHom X X1)) -> (phi : Elem (MonoidHom X1 X2)) -> (x : Elem X) -> (hx : Proof (Membership__mem X (Subgroup X) (MonoidHom__ker X X1 f) x)) -> Proof (Membership__mem X (Subgroup X) (MonoidHom__ker X X2 (MonoidHom__comp X X1 X2 phi f)) x).
 
 (; //LEAN:MonoidHom.liftOfRightInverseAux._proof_1 ;)
-MonoidHom__liftOfRightInverseAux___proof_1 : (X : Set) -> (X1 : Set) -> (X2 : Set) -> (_ : Proof (Group X)) -> (_ : Proof (Group X1)) -> (_ : Proof (Group X2)) -> (f : Elem (MonoidHom X X1)) -> (f_inv : (Elem X1 -> Elem X)) -> (hf : Proof (Function__RightInverse X X1 f_inv f)) -> (g : Elem (MonoidHom X X2)) -> (hg : Proof (Leq (MonoidHom__ker X X1 f) (MonoidHom__ker X X2 g))) -> (x3 : Elem X1) -> (y : Elem X1) -> Proof (Eqt X2 (g (f_inv (times x3 y))) (times (g (f_inv x3)) (g (f_inv y)))).
+MonoidHom__liftOfRightInverseAux___proof_1 : (X : Set) -> (X1 : Set) -> (X2 : Set) -> (_ : Proof (Group X)) -> (_ : Proof (Group X1)) -> (_ : Proof (Group X2)) -> (f : Elem (MonoidHom X X1)) -> (f_inv : (Elem X1 -> Elem X)) -> (hf : Proof (Function__RightInverse X X1 f_inv f)) -> (g : Elem (MonoidHom X X2)) -> (hg : Proof (Leq (MonoidHom__ker X X1 f) (MonoidHom__ker X X2 g))) -> (x : Elem X1) -> (y : Elem X1) -> Proof (Eqt X2 (g (f_inv (times x y))) (times (g (f_inv x)) (g (f_inv y)))).
 
 (; //LEAN:MonoidHom.liftOfRightInverseAux._proof_2 ;)
 MonoidHom__liftOfRightInverseAux___proof_2 : (X : Set) -> (X1 : Set) -> (X2 : Set) -> (_ : Proof (Group X)) -> (_ : Proof (Group X1)) -> (_ : Proof (Group X2)) -> (f : Elem (MonoidHom X X1)) -> (f_inv : (Elem X1 -> Elem X)) -> (hf : Proof (Function__RightInverse X X1 f_inv f)) -> (g : Elem (MonoidHom X X2)) -> (hg : Proof (Leq (MonoidHom__ker X X1 f) (MonoidHom__ker X X2 g))) -> Proof (Membership__mem X (Subgroup X) (MonoidHom__ker X X2 g) (f_inv 1)).
@@ -523,7 +523,7 @@ MonoidHom__liftOfRightInverseAux___proof_2 : (X : Set) -> (X1 : Set) -> (X2 : Se
 MonoidHom__liftOfSurjective___proof_1 : (X : Set) -> (X1 : Set) -> (_ : Proof (Group X)) -> (_ : Proof (Group X1)) -> (f : Elem (MonoidHom X X1)) -> (hf : Proof (Function__Surjective X X1 f)) -> Proof (Function__RightInverse X X1 (Function__surjInv X X1 f hf) f).
 
 (; //LEAN:MonoidHom.mk ;)
-MonoidHom__mk : (M : Set) -> (N : Set) -> (toOneHom : Elem (OneHom M N)) -> (map_mul' : Proof (forall M (x2 => forall M (y => Eqt N (OneHom__toFun M N toOneHom (times x2 y)) (times (OneHom__toFun M N toOneHom x2) (OneHom__toFun M N toOneHom y)))))) -> Elem (MonoidHom M N).
+MonoidHom__mk : (M : Set) -> (N : Set) -> (toOneHom : Elem (OneHom M N)) -> (map_mul' : Proof (forall M (x => forall M (y => Eqt N (OneHom__toFun M N toOneHom (times x y)) (times (OneHom__toFun M N toOneHom x) (OneHom__toFun M N toOneHom y)))))) -> Elem (MonoidHom M N).
 
 (; doc: Turn an element of a type `F` satisfying `MonoidHomClass F M N` into an actual `MonoidHom`. This is declared as the default coercion from `F` to `M →* N`. ;)
 (; //LEAN:MonoidHom.ofClass ;)
@@ -557,32 +557,32 @@ MulAction : (X : Set) -> (Y : Set) -> Prop.
 MulAut : (M : Set) -> Set.
 
 (; //LEAN:MulAut.characteristic._proof_1 ;)
-MulAut__characteristic___proof_1 : (G : Set) -> (_ : Proof (Group G)) -> (H : Elem (Subgroup G)) -> (_ : Proof (Subgroup__Characteristic G H)) -> (phi : Elem (MulAut G)) -> (h1 : Elem (Subtype G (x2 => Membership__mem G (Subgroup G) H x2))) -> Proof (Membership__mem G (Subgroup G) (Subgroup__comap G G (MulEquiv__toMonoidHom G G phi) H) (Subtype__val G (x1 => Membership__mem G (Subgroup G) H x1) h1)).
+MulAut__characteristic___proof_1 : (G : Set) -> (_ : Proof (Group G)) -> (H : Elem (Subgroup G)) -> (_ : Proof (Subgroup__Characteristic G H)) -> (phi : Elem (MulAut G)) -> (h1 : Elem (Subtype G (x1 => Membership__mem G (Subgroup G) H x1))) -> Proof (Membership__mem G (Subgroup G) (Subgroup__comap G G (MulEquiv__toMonoidHom G G phi) H) (Subtype__val G (x => Membership__mem G (Subgroup G) H x) h1)).
 
 (; //LEAN:MulAut.characteristic._proof_17 ;)
-MulAut__characteristic___proof_17 : (G : Set) -> (_ : Proof (Group G)) -> (H : Elem (Subgroup G)) -> (_ : Proof (Subgroup__Characteristic G H)) -> Proof (Eqt (MulAut (Subtype G (x1 => Membership__mem G (Subgroup G) H x1))) (MulEquiv__mk (Subtype G (x2 => Membership__mem G (Subgroup G) H x2)) (Subtype G (x3 => Membership__mem G (Subgroup G) H x3)) (Equiv__mk (Subtype G (x4 => Membership__mem G (Subgroup G) H x4)) (Subtype G (x5 => Membership__mem G (Subgroup G) H x5)) (h1 => Subtype__mk G (x6 => Membership__mem G (Subgroup G) H x6) (OfNat__ofNat__app 1 (Subtype__val G (x7 => Membership__mem G (Subgroup G) H x7) h1)) (MulAut__characteristic___proof_9 G H h1)) (h2 => Subtype__mk G (x8 => Membership__mem G (Subgroup G) H x8) (MulEquiv__symm__app 1 (Subtype__val G (x9 => Membership__mem G (Subgroup G) H x9) h2)) (MulAut__characteristic___proof_10 G H h2)) (MulAut__characteristic___proof_12 G H) (MulAut__characteristic___proof_14 G H)) (MulAut__characteristic___proof_16 G H)) (MulEquiv__mk (Subtype G (x10 => Membership__mem G (Subgroup G) H x10)) (Subtype G (x11 => Membership__mem G (Subgroup G) H x11)) (Equiv__mk (Subtype G (x12 => Membership__mem G (Subgroup G) H x12)) (Subtype G (x13 => Membership__mem G (Subgroup G) H x13)) (h3 => Subtype__mk G (x14 => Membership__mem G (Subgroup G) H x14) (OfNat__ofNat__app 1 (Subtype__val G (x15 => Membership__mem G (Subgroup G) H x15) h3)) (MulAut__characteristic___proof_9 G H h3)) (h4 => Subtype__mk G (x16 => Membership__mem G (Subgroup G) H x16) (MulEquiv__symm__app 1 (Subtype__val G (x17 => Membership__mem G (Subgroup G) H x17) h4)) (MulAut__characteristic___proof_10 G H h4)) (MulAut__characteristic___proof_12 G H) (MulAut__characteristic___proof_14 G H)) (MulAut__characteristic___proof_16 G H))).
+MulAut__characteristic___proof_17 : (G : Set) -> (_ : Proof (Group G)) -> (H : Elem (Subgroup G)) -> (_ : Proof (Subgroup__Characteristic G H)) -> Proof (Eqt (MulAut (Subtype G (x => Membership__mem G (Subgroup G) H x))) (MulEquiv__mk (Subtype G (x1 => Membership__mem G (Subgroup G) H x1)) (Subtype G (x2 => Membership__mem G (Subgroup G) H x2)) (Equiv__mk (Subtype G (x3 => Membership__mem G (Subgroup G) H x3)) (Subtype G (x4 => Membership__mem G (Subgroup G) H x4)) (h1 => Subtype__mk G (x5 => Membership__mem G (Subgroup G) H x5) (OfNat__ofNat__app 1 (Subtype__val G (x6 => Membership__mem G (Subgroup G) H x6) h1)) (MulAut__characteristic___proof_9 G H h1)) (h2 => Subtype__mk G (x7 => Membership__mem G (Subgroup G) H x7) (MulEquiv__symm__app 1 (Subtype__val G (x8 => Membership__mem G (Subgroup G) H x8) h2)) (MulAut__characteristic___proof_10 G H h2)) (MulAut__characteristic___proof_12 G H) (MulAut__characteristic___proof_14 G H)) (MulAut__characteristic___proof_16 G H)) (MulEquiv__mk (Subtype G (x9 => Membership__mem G (Subgroup G) H x9)) (Subtype G (x10 => Membership__mem G (Subgroup G) H x10)) (Equiv__mk (Subtype G (x11 => Membership__mem G (Subgroup G) H x11)) (Subtype G (x12 => Membership__mem G (Subgroup G) H x12)) (h3 => Subtype__mk G (x13 => Membership__mem G (Subgroup G) H x13) (OfNat__ofNat__app 1 (Subtype__val G (x14 => Membership__mem G (Subgroup G) H x14) h3)) (MulAut__characteristic___proof_9 G H h3)) (h4 => Subtype__mk G (x15 => Membership__mem G (Subgroup G) H x15) (MulEquiv__symm__app 1 (Subtype__val G (x16 => Membership__mem G (Subgroup G) H x16) h4)) (MulAut__characteristic___proof_10 G H h4)) (MulAut__characteristic___proof_12 G H) (MulAut__characteristic___proof_14 G H)) (MulAut__characteristic___proof_16 G H))).
 
 (; //LEAN:MulAut.characteristic._proof_2 ;)
-MulAut__characteristic___proof_2 : (G : Set) -> (_ : Proof (Group G)) -> (H : Elem (Subgroup G)) -> (_ : Proof (Subgroup__Characteristic G H)) -> (phi : Elem (MulAut G)) -> (h1 : Elem (Subtype G (x2 => Membership__mem G (Subgroup G) H x2))) -> Proof (Membership__mem G (Subgroup G) (Subgroup__comap G G (MulEquiv__toMonoidHom G G (MulEquiv__symm G G phi)) H) (Subtype__val G (x1 => Membership__mem G (Subgroup G) H x1) h1)).
+MulAut__characteristic___proof_2 : (G : Set) -> (_ : Proof (Group G)) -> (H : Elem (Subgroup G)) -> (_ : Proof (Subgroup__Characteristic G H)) -> (phi : Elem (MulAut G)) -> (h1 : Elem (Subtype G (x1 => Membership__mem G (Subgroup G) H x1))) -> Proof (Membership__mem G (Subgroup G) (Subgroup__comap G G (MulEquiv__toMonoidHom G G (MulEquiv__symm G G phi)) H) (Subtype__val G (x => Membership__mem G (Subgroup G) H x) h1)).
 
 (; //LEAN:MulAut.characteristic._proof_26 ;)
-MulAut__characteristic___proof_26 : (G : Set) -> (_ : Proof (Group G)) -> (H : Elem (Subgroup G)) -> (_ : Proof (Subgroup__Characteristic G H)) -> (x1 : Elem (MulAut G)) -> (x2 : Elem (MulAut G)) -> Proof (Eqt (MulAut (Subtype G (x3 => Membership__mem G (Subgroup G) H x3))) (MulEquiv__mk (Subtype G (x4 => Membership__mem G (Subgroup G) H x4)) (Subtype G (x5 => Membership__mem G (Subgroup G) H x5)) (Equiv__mk (Subtype G (x6 => Membership__mem G (Subgroup G) H x6)) (Subtype G (x7 => Membership__mem G (Subgroup G) H x7)) (h1 => Subtype__mk G (x8 => Membership__mem G (Subgroup G) H x8) (HMul__hMul__app x1 x2 (Subtype__val G (x9 => Membership__mem G (Subgroup G) H x9) h1)) (MulAut__characteristic___proof_18 G H x1 x2 h1)) (h2 => Subtype__mk G (x10 => Membership__mem G (Subgroup G) H x10) (MulEquiv__symm__app (times x1 x2) (Subtype__val G (x11 => Membership__mem G (Subgroup G) H x11) h2)) (MulAut__characteristic___proof_19 G H x1 x2 h2)) (MulAut__characteristic___proof_21 G H x1 x2) (MulAut__characteristic___proof_23 G H x1 x2)) (MulAut__characteristic___proof_25 G H x1 x2)) (MulEquiv__mk (Subtype G (x12 => Membership__mem G (Subgroup G) H x12)) (Subtype G (x13 => Membership__mem G (Subgroup G) H x13)) (Equiv__mk (Subtype G (x14 => Membership__mem G (Subgroup G) H x14)) (Subtype G (x15 => Membership__mem G (Subgroup G) H x15)) (h3 => Subtype__mk G (x16 => Membership__mem G (Subgroup G) H x16) (HMul__hMul__app x1 x2 (Subtype__val G (x17 => Membership__mem G (Subgroup G) H x17) h3)) (MulAut__characteristic___proof_18 G H x1 x2 h3)) (h4 => Subtype__mk G (x18 => Membership__mem G (Subgroup G) H x18) (MulEquiv__symm__app (times x1 x2) (Subtype__val G (x19 => Membership__mem G (Subgroup G) H x19) h4)) (MulAut__characteristic___proof_19 G H x1 x2 h4)) (MulAut__characteristic___proof_21 G H x1 x2) (MulAut__characteristic___proof_23 G H x1 x2)) (MulAut__characteristic___proof_25 G H x1 x2))).
+MulAut__characteristic___proof_26 : (G : Set) -> (_ : Proof (Group G)) -> (H : Elem (Subgroup G)) -> (_ : Proof (Subgroup__Characteristic G H)) -> (x : Elem (MulAut G)) -> (x1 : Elem (MulAut G)) -> Proof (Eqt (MulAut (Subtype G (x2 => Membership__mem G (Subgroup G) H x2))) (MulEquiv__mk (Subtype G (x3 => Membership__mem G (Subgroup G) H x3)) (Subtype G (x4 => Membership__mem G (Subgroup G) H x4)) (Equiv__mk (Subtype G (x5 => Membership__mem G (Subgroup G) H x5)) (Subtype G (x6 => Membership__mem G (Subgroup G) H x6)) (h1 => Subtype__mk G (x7 => Membership__mem G (Subgroup G) H x7) (HMul__hMul__app x x1 (Subtype__val G (x8 => Membership__mem G (Subgroup G) H x8) h1)) (MulAut__characteristic___proof_18 G H x x1 h1)) (h2 => Subtype__mk G (x9 => Membership__mem G (Subgroup G) H x9) (MulEquiv__symm__app (times x x1) (Subtype__val G (x10 => Membership__mem G (Subgroup G) H x10) h2)) (MulAut__characteristic___proof_19 G H x x1 h2)) (MulAut__characteristic___proof_21 G H x x1) (MulAut__characteristic___proof_23 G H x x1)) (MulAut__characteristic___proof_25 G H x x1)) (MulEquiv__mk (Subtype G (x11 => Membership__mem G (Subgroup G) H x11)) (Subtype G (x12 => Membership__mem G (Subgroup G) H x12)) (Equiv__mk (Subtype G (x13 => Membership__mem G (Subgroup G) H x13)) (Subtype G (x14 => Membership__mem G (Subgroup G) H x14)) (h3 => Subtype__mk G (x15 => Membership__mem G (Subgroup G) H x15) (HMul__hMul__app x x1 (Subtype__val G (x16 => Membership__mem G (Subgroup G) H x16) h3)) (MulAut__characteristic___proof_18 G H x x1 h3)) (h4 => Subtype__mk G (x17 => Membership__mem G (Subgroup G) H x17) (MulEquiv__symm__app (times x x1) (Subtype__val G (x18 => Membership__mem G (Subgroup G) H x18) h4)) (MulAut__characteristic___proof_19 G H x x1 h4)) (MulAut__characteristic___proof_21 G H x x1) (MulAut__characteristic___proof_23 G H x x1)) (MulAut__characteristic___proof_25 G H x x1))).
 
 (; //LEAN:MulAut.characteristic._proof_4 ;)
-MulAut__characteristic___proof_4 : (G : Set) -> (_ : Proof (Group G)) -> (H : Elem (Subgroup G)) -> (_ : Proof (Subgroup__Characteristic G H)) -> (phi : Elem (MulAut G)) -> (h1 : Elem (Subtype G (x6 => Membership__mem G (Subgroup G) H x6))) -> Proof (Eqt (Subtype G (x1 => Membership__mem G (Subgroup G) H x1)) (Subtype__mk G (x2 => Membership__mem G (Subgroup G) H x2) (MulEquiv__symm__app phi (Subtype__val G (x3 => Membership__mem G (Subgroup G) H x3) (Subtype__mk G (x4 => Membership__mem G (Subgroup G) H x4) (phi (Subtype__val G (x5 => Membership__mem G (Subgroup G) H x5) h1)) (MulAut__characteristic___proof_1 G H phi h1)))) (MulAut__characteristic___proof_3 G H phi h1)) h1).
+MulAut__characteristic___proof_4 : (G : Set) -> (_ : Proof (Group G)) -> (H : Elem (Subgroup G)) -> (_ : Proof (Subgroup__Characteristic G H)) -> (phi : Elem (MulAut G)) -> (h1 : Elem (Subtype G (x5 => Membership__mem G (Subgroup G) H x5))) -> Proof (Eqt (Subtype G (x => Membership__mem G (Subgroup G) H x)) (Subtype__mk G (x1 => Membership__mem G (Subgroup G) H x1) (MulEquiv__symm__app phi (Subtype__val G (x2 => Membership__mem G (Subgroup G) H x2) (Subtype__mk G (x3 => Membership__mem G (Subgroup G) H x3) (phi (Subtype__val G (x4 => Membership__mem G (Subgroup G) H x4) h1)) (MulAut__characteristic___proof_1 G H phi h1)))) (MulAut__characteristic___proof_3 G H phi h1)) h1).
 
 (; //LEAN:MulAut.characteristic._proof_6 ;)
-MulAut__characteristic___proof_6 : (G : Set) -> (_ : Proof (Group G)) -> (H : Elem (Subgroup G)) -> (_ : Proof (Subgroup__Characteristic G H)) -> (phi : Elem (MulAut G)) -> (h1 : Elem (Subtype G (x6 => Membership__mem G (Subgroup G) H x6))) -> Proof (Eqt (Subtype G (x1 => Membership__mem G (Subgroup G) H x1)) (Subtype__mk G (x2 => Membership__mem G (Subgroup G) H x2) (phi (Subtype__val G (x3 => Membership__mem G (Subgroup G) H x3) (Subtype__mk G (x4 => Membership__mem G (Subgroup G) H x4) (MulEquiv__symm__app phi (Subtype__val G (x5 => Membership__mem G (Subgroup G) H x5) h1)) (MulAut__characteristic___proof_2 G H phi h1)))) (MulAut__characteristic___proof_5 G H phi h1)) h1).
+MulAut__characteristic___proof_6 : (G : Set) -> (_ : Proof (Group G)) -> (H : Elem (Subgroup G)) -> (_ : Proof (Subgroup__Characteristic G H)) -> (phi : Elem (MulAut G)) -> (h1 : Elem (Subtype G (x5 => Membership__mem G (Subgroup G) H x5))) -> Proof (Eqt (Subtype G (x => Membership__mem G (Subgroup G) H x)) (Subtype__mk G (x1 => Membership__mem G (Subgroup G) H x1) (phi (Subtype__val G (x2 => Membership__mem G (Subgroup G) H x2) (Subtype__mk G (x3 => Membership__mem G (Subgroup G) H x3) (MulEquiv__symm__app phi (Subtype__val G (x4 => Membership__mem G (Subgroup G) H x4) h1)) (MulAut__characteristic___proof_2 G H phi h1)))) (MulAut__characteristic___proof_5 G H phi h1)) h1).
 
 (; //LEAN:MulAut.characteristic._proof_8 ;)
-MulAut__characteristic___proof_8 : (G : Set) -> (_ : Proof (Group G)) -> (H : Elem (Subgroup G)) -> (_ : Proof (Subgroup__Characteristic G H)) -> (phi : Elem (MulAut G)) -> (h1 : Elem (Subtype G (x9 => Membership__mem G (Subgroup G) H x9))) -> (k : Elem (Subtype G (x8 => Membership__mem G (Subgroup G) H x8))) -> Proof (Eqt (Subtype G (x1 => Membership__mem G (Subgroup G) H x1)) (Subtype__mk G (x2 => Membership__mem G (Subgroup G) H x2) (phi (Subtype__val G (x3 => Membership__mem G (Subgroup G) H x3) (times h1 k))) (MulAut__characteristic___proof_7 G H phi h1 k)) (times (Subtype__mk G (x4 => Membership__mem G (Subgroup G) H x4) (phi (Subtype__val G (x5 => Membership__mem G (Subgroup G) H x5) h1)) (MulAut__characteristic___proof_1 G H phi h1)) (Subtype__mk G (x6 => Membership__mem G (Subgroup G) H x6) (phi (Subtype__val G (x7 => Membership__mem G (Subgroup G) H x7) k)) (MulAut__characteristic___proof_1 G H phi k)))).
+MulAut__characteristic___proof_8 : (G : Set) -> (_ : Proof (Group G)) -> (H : Elem (Subgroup G)) -> (_ : Proof (Subgroup__Characteristic G H)) -> (phi : Elem (MulAut G)) -> (h1 : Elem (Subtype G (x8 => Membership__mem G (Subgroup G) H x8))) -> (k : Elem (Subtype G (x7 => Membership__mem G (Subgroup G) H x7))) -> Proof (Eqt (Subtype G (x => Membership__mem G (Subgroup G) H x)) (Subtype__mk G (x1 => Membership__mem G (Subgroup G) H x1) (phi (Subtype__val G (x2 => Membership__mem G (Subgroup G) H x2) (times h1 k))) (MulAut__characteristic___proof_7 G H phi h1 k)) (times (Subtype__mk G (x3 => Membership__mem G (Subgroup G) H x3) (phi (Subtype__val G (x4 => Membership__mem G (Subgroup G) H x4) h1)) (MulAut__characteristic___proof_1 G H phi h1)) (Subtype__mk G (x5 => Membership__mem G (Subgroup G) H x5) (phi (Subtype__val G (x6 => Membership__mem G (Subgroup G) H x6) k)) (MulAut__characteristic___proof_1 G H phi k)))).
 
 (; doc: `MulEquiv α β` is the type of an equiv `α ≃ β` which preserves multiplication. ;)
 (; //LEAN:MulEquiv ;)
 MulEquiv : (M : Set) -> (N : Set) -> Set.
 
 (; //LEAN:MulEquiv.mk ;)
-MulEquiv__mk : (M : Set) -> (N : Set) -> (toEquiv : Elem (Equiv M N)) -> (map_mul' : Proof (forall M (x2 => forall M (y => Eqt N (Equiv__toFun M N toEquiv (times x2 y)) (times (Equiv__toFun M N toEquiv x2) (Equiv__toFun M N toEquiv y)))))) -> Elem (MulEquiv M N).
+MulEquiv__mk : (M : Set) -> (N : Set) -> (toEquiv : Elem (Equiv M N)) -> (map_mul' : Proof (forall M (x => forall M (y => Eqt N (Equiv__toFun M N toEquiv (times x y)) (times (Equiv__toFun M N toEquiv x) (Equiv__toFun M N toEquiv y)))))) -> Elem (MulEquiv M N).
 
 (; doc: A bijective `Semigroup` homomorphism is an isomorphism ;)
 (; //LEAN:MulEquiv.ofBijective ;)
@@ -594,7 +594,7 @@ MulEquiv__symm : (M : Set) -> (N : Set) -> (h : Elem (MulEquiv M N)) -> Elem (Mu
 
 (; doc: `e.symm` is a left inverse of `e`, written as `e.symm (e y) = y`. ;)
 (; //LEAN:MulEquiv.symm_apply_apply ;)
-MulEquiv__symm_apply_apply : (M : Set) -> (N : Set) -> (e : Elem (MulEquiv M N)) -> (x2 : Elem M) -> Proof (Eqt M (MulEquiv__symm__app e (e x2)) x2).
+MulEquiv__symm_apply_apply : (M : Set) -> (N : Set) -> (e : Elem (MulEquiv M N)) -> (x : Elem M) -> Proof (Eqt M (MulEquiv__symm__app e (e x)) x).
 
 (; doc: Extract the forward direction of a multiplicative equivalence as a multiplication-preserving function. ;)
 (; //LEAN:MulEquiv.toMonoidHom ;)
@@ -612,7 +612,7 @@ OneHom__mk : (M : Set) -> (N : Set) -> (toFun : (Elem M -> Elem N)) -> (map_one'
 
 (; doc: By definition, if we have `OneMemClass S M`, we have `1 ∈ s` for all `s : S`. ;)
 (; //LEAN:OneMemClass.one_mem ;)
-OneMemClass__one_mem : (S : Set) -> (M : Set) -> (x : Proof (One M)) -> (x1 : Proof (SetLike S M)) -> (_ : Proof (OneMemClass S M)) -> (s : Elem S) -> Proof (Membership__mem M S s 1).
+OneMemClass__one_mem : (S : Set) -> (M : Set) -> (D : Proof (One M)) -> (D1 : Proof (SetLike S M)) -> (_ : Proof (OneMemClass S M)) -> (s : Elem S) -> Proof (Membership__mem M S s 1).
 
 (; doc: Evaluation of functions into an indexed collection of additive monoids at a point is an additive monoid homomorphism. This is `Function.eval i` as an `AddMonoidHom`.  ;)
 (; //LEAN:Pi.evalAddMonoidHom ;)
@@ -624,11 +624,11 @@ Pi__evalMonoidHom : (I : Set) -> (f : (Elem I -> Set)) -> (i : Elem I) -> Elem (
 
 (; doc: The function supported at `i`, with value `x` there, and `1` elsewhere. ;)
 (; //LEAN:Pi.mulSingle ;)
-Pi__mulSingle : (I : Set) -> (M : (Elem I -> Set)) -> (i : Elem I) -> (x2 : Elem (M i)) -> (j : Elem I) -> Elem (M j).
+Pi__mulSingle : (I : Set) -> (M : (Elem I -> Set)) -> (i : Elem I) -> (x : Elem (M i)) -> (j : Elem I) -> Elem (M j).
 
 (; doc: The function supported at `i`, with value `x` there, and `0` elsewhere. ;)
 (; //LEAN:Pi.single ;)
-Pi__single : (I : Set) -> (M : (Elem I -> Set)) -> (i : Elem I) -> (x2 : Elem (M i)) -> (j : Elem I) -> Elem (M j).
+Pi__single : (I : Set) -> (M : (Elem I -> Set)) -> (i : Elem I) -> (x : Elem (M i)) -> (j : Elem I) -> Elem (M j).
 
 (; doc: The product type, usually written `α × β`. Product types are also called pair or tuple types. Elements of this type are pairs in which the first element is an `α` and the second element is a `β`.  Products nest to the right, so `(x, y, z) : α × β × γ` is equivalent to `(x, (y, z)) : α × (β × γ)`.  Conventions for notations in identifiers:   * The recommended spelling of `×` in identifiers is `Prod`. ;)
 (; //LEAN:Prod ;)
@@ -643,10 +643,10 @@ Prod__fst : (X : Set) -> (Y : Set) -> (self : Elem (Prod X Y)) -> Elem X.
 Prod__mk : (X : Set) -> (Y : Set) -> (fst : Elem X) -> (snd : Elem Y) -> Elem (Prod X Y).
 
 (; //LEAN:Prod.mk_eq_one._simp_2 ;)
-Prod__mk_eq_one___simp_2 : (M : Set) -> (N : Set) -> (x2 : Elem M) -> (y : Elem N) -> Proof (Eqt Prop (Eqt (Prod M N) (Prod__mk M N x2 y) 1) (and (Eqt M x2 1) (Eqt N y 1))).
+Prod__mk_eq_one___simp_2 : (M : Set) -> (N : Set) -> (x : Elem M) -> (y : Elem N) -> Proof (Eqt Prop (Eqt (Prod M N) (Prod__mk M N x y) 1) (and (Eqt M x 1) (Eqt N y 1))).
 
 (; //LEAN:Prod.mk_eq_zero ;)
-Prod__mk_eq_zero : (M : Set) -> (N : Set) -> (x2 : Elem M) -> (y : Elem N) -> Proof (iff (Eqt (Prod M N) (Prod__mk M N x2 y) 0) (and (Eqt M x2 0) (Eqt N y 0))).
+Prod__mk_eq_zero : (M : Set) -> (N : Set) -> (x : Elem M) -> (y : Elem N) -> Proof (iff (Eqt (Prod M N) (Prod__mk M N x y) 0) (and (Eqt M x 0) (Eqt N y 0))).
 
 (; doc: The second element of a pair. ;)
 (; //LEAN:Prod.snd ;)
@@ -760,7 +760,7 @@ Subgroup__Normal : (G : Set) -> (H : Elem (Subgroup G)) -> Prop.
 
 (; doc: `H` is closed under conjugation ;)
 (; //LEAN:Subgroup.Normal.conj_mem ;)
-Subgroup__Normal__conj_mem : (G : Set) -> (x : Proof (Group G)) -> (H : Elem (Subgroup G)) -> (_ : Proof (Subgroup__Normal G H)) -> (n : Elem G) -> (h : Proof (Membership__mem G (Subgroup G) H n)) -> (g : Elem G) -> Proof (Membership__mem G (Subgroup G) H (times (times g n) (Inv__inv G g))).
+Subgroup__Normal__conj_mem : (G : Set) -> (D : Proof (Group G)) -> (H : Elem (Subgroup G)) -> (_ : Proof (Subgroup__Normal G H)) -> (n : Elem G) -> (h : Proof (Membership__mem G (Subgroup G) H n)) -> (g : Elem G) -> Proof (Membership__mem G (Subgroup G) H (times (times g n) (Inv__inv G g))).
 
 (; //LEAN:Subgroup.Normal.mk ;)
 Subgroup__Normal__mk : (G : Set) -> (_ : Proof (Group G)) -> (H : Elem (Subgroup G)) -> (conj_mem : Proof (forall G (n => if (Membership__mem G (Subgroup G) H n) (forall G (g => Membership__mem G (Subgroup G) H (times (times g n) (Inv__inv G g))))))) -> Proof (Subgroup__Normal G H).
@@ -778,7 +778,7 @@ Subgroup__comap_top : (G : Set) -> (_ : Proof (Group G)) -> (N : Set) -> (_ : Pr
 
 (; doc: Two subgroups are equal if they have the same elements. ;)
 (; //LEAN:Subgroup.ext ;)
-Subgroup__ext : (G : Set) -> (_ : Proof (Group G)) -> (H : Elem (Subgroup G)) -> (K : Elem (Subgroup G)) -> (h : Proof (forall G (x1 => iff (Membership__mem G (Subgroup G) H x1) (Membership__mem G (Subgroup G) K x1)))) -> Proof (Eqt (Subgroup G) H K).
+Subgroup__ext : (G : Set) -> (_ : Proof (Group G)) -> (H : Elem (Subgroup G)) -> (K : Elem (Subgroup G)) -> (h : Proof (forall G (x => iff (Membership__mem G (Subgroup G) H x) (Membership__mem G (Subgroup G) K x)))) -> Proof (Eqt (Subgroup G) H K).
 
 (; //LEAN:Subgroup.instSetLike ;)
 Subgroup__instSetLike : (G : Set) -> Proof (SetLike (Subgroup G) G).
@@ -791,19 +791,19 @@ Subgroup__le_normalizer : (G : Set) -> (_ : Proof (Group G)) -> (H : Elem (Subgr
 Subgroup__map : (G : Set) -> (N : Set) -> (f : Elem (MonoidHom G N)) -> (H : Elem (Subgroup G)) -> Elem (Subgroup N).
 
 (; //LEAN:Subgroup.mem_comap._simp_2 ;)
-Subgroup__mem_comap___simp_2 : (G : Set) -> (_ : Proof (Group G)) -> (N : Set) -> (_ : Proof (Group N)) -> (K : Elem (Subgroup N)) -> (f : Elem (MonoidHom G N)) -> (x2 : Elem G) -> Proof (Eqt Prop (Membership__mem G (Subgroup G) (Subgroup__comap G N f K) x2) (Membership__mem N (Subgroup N) K (f x2))).
+Subgroup__mem_comap___simp_2 : (G : Set) -> (_ : Proof (Group G)) -> (N : Set) -> (_ : Proof (Group N)) -> (K : Elem (Subgroup N)) -> (f : Elem (MonoidHom G N)) -> (x : Elem G) -> Proof (Eqt Prop (Membership__mem G (Subgroup G) (Subgroup__comap G N f K) x) (Membership__mem N (Subgroup N) K (f x))).
 
 (; //LEAN:Subgroup.mk ;)
-Subgroup__mk : (G : Set) -> (toSubmonoid : Elem (Submonoid G)) -> (inv_mem' : Proof (forall G (x1 => if (Membership__mem G (powerset G) (Subsemigroup__carrier G (Submonoid__toSubsemigroup G toSubmonoid)) x1) (Membership__mem G (powerset G) (Subsemigroup__carrier G (Submonoid__toSubsemigroup G toSubmonoid)) (Inv__inv G x1))))) -> Elem (Subgroup G).
+Subgroup__mk : (G : Set) -> (toSubmonoid : Elem (Submonoid G)) -> (inv_mem' : Proof (forall G (x => if (Membership__mem G (powerset G) (Subsemigroup__carrier G (Submonoid__toSubsemigroup G toSubmonoid)) x) (Membership__mem G (powerset G) (Subsemigroup__carrier G (Submonoid__toSubsemigroup G toSubmonoid)) (Inv__inv G x))))) -> Elem (Subgroup G).
 
 (; //LEAN:Subgroup.normalCore._proof_1 ;)
 Subgroup__normalCore___proof_1 : (G : Set) -> (_ : Proof (Group G)) -> (H : Elem (Subgroup G)) -> (a : Elem G) -> Proof (Membership__mem G (Subgroup G) H (times (times a 1) (Inv__inv G a))).
 
 (; //LEAN:Subgroup.normalCore._proof_2 ;)
-Subgroup__normalCore___proof_2 : (G : Set) -> (_ : Proof (Group G)) -> (H : Elem (Subgroup G)) -> (x1 : Elem G) -> (x2 : Elem G) -> (ha : Proof (Membership__mem G (powerset G) (Set__ofPred G (a1 => forall G (b1 => Membership__mem G (Subgroup G) H (times (times b1 a1) (Inv__inv G b1))))) x1)) -> (hb : Proof (Membership__mem G (powerset G) (Set__ofPred G (a => forall G (b => Membership__mem G (Subgroup G) H (times (times b a) (Inv__inv G b))))) x2)) -> (c : Elem G) -> Proof (Membership__mem G (Subgroup G) H (times (times c (times x1 x2)) (Inv__inv G c))).
+Subgroup__normalCore___proof_2 : (G : Set) -> (_ : Proof (Group G)) -> (H : Elem (Subgroup G)) -> (x : Elem G) -> (x1 : Elem G) -> (ha : Proof (Membership__mem G (powerset G) (Set__ofPred G (a1 => forall G (b1 => Membership__mem G (Subgroup G) H (times (times b1 a1) (Inv__inv G b1))))) x)) -> (hb : Proof (Membership__mem G (powerset G) (Set__ofPred G (a => forall G (b => Membership__mem G (Subgroup G) H (times (times b a) (Inv__inv G b))))) x1)) -> (c : Elem G) -> Proof (Membership__mem G (Subgroup G) H (times (times c (times x x1)) (Inv__inv G c))).
 
 (; //LEAN:Subgroup.normalCore._proof_3 ;)
-Subgroup__normalCore___proof_3 : (G : Set) -> (_ : Proof (Group G)) -> (H : Elem (Subgroup G)) -> (x1 : Elem G) -> (h : Proof (Membership__mem G (powerset G) (Set__ofPred G (a => forall G (b1 => Membership__mem G (Subgroup G) H (times (times b1 a) (Inv__inv G b1))))) x1)) -> (b : Elem G) -> Proof (Membership__mem G (Subgroup G) H (times (times b (Inv__inv G x1)) (Inv__inv G b))).
+Subgroup__normalCore___proof_3 : (G : Set) -> (_ : Proof (Group G)) -> (H : Elem (Subgroup G)) -> (x : Elem G) -> (h : Proof (Membership__mem G (powerset G) (Set__ofPred G (a => forall G (b1 => Membership__mem G (Subgroup G) H (times (times b1 a) (Inv__inv G b1))))) x)) -> (b : Elem G) -> Proof (Membership__mem G (Subgroup G) H (times (times b (Inv__inv G x)) (Inv__inv G b))).
 
 (; //LEAN:Subgroup.normalCore_normal ;)
 Subgroup__normalCore_normal : (G : Set) -> (_ : Proof (Group G)) -> (H : Elem (Subgroup G)) -> Proof (Subgroup__Normal G (Subgroup__normalCore G H)).
@@ -813,20 +813,20 @@ Subgroup__normalCore_normal : (G : Set) -> (_ : Proof (Group G)) -> (H : Elem (S
 Subgroup__normalizer : (G : Set) -> (S : Elem (powerset G)) -> Elem (Subgroup G).
 
 (; //LEAN:Subgroup.pi._proof_1 ;)
-Subgroup__pi___proof_1 : (X : Set) -> (f : (Elem X -> Set)) -> (_ : Proof ((i8 : Elem X) -> Proof (Group (f i8)))) -> (I : Elem (powerset X)) -> (H : ((i7 : Elem X) -> Elem (Subgroup (f i7)))) -> (x1 : ((i6 : Elem X) -> Elem (f i6))) -> (hp : Proof (Membership__mem ((i1 : Elem X) -> Elem (f i1)) (powerset ((i2 : Elem X) -> Elem (f i2))) (Subsemigroup__carrier ((i3 : Elem X) -> Elem (f i3)) (Submonoid__toSubsemigroup ((i4 : Elem X) -> Elem (f i4)) (Submonoid__pi X f I (i5 => Subgroup__toSubmonoid (f i5) (H i5))))) x1)) -> (i : Elem X) -> (hI : Proof (Membership__mem X (powerset X) I i)) -> Proof (Membership__mem (f i) (Subgroup (f i)) (H i) (Inv__inv (f i) (x1 i))).
+Subgroup__pi___proof_1 : (X : Set) -> (f : (Elem X -> Set)) -> (_ : Proof ((i8 : Elem X) -> Proof (Group (f i8)))) -> (I : Elem (powerset X)) -> (H : ((i7 : Elem X) -> Elem (Subgroup (f i7)))) -> (x : ((i6 : Elem X) -> Elem (f i6))) -> (hp : Proof (Membership__mem ((i1 : Elem X) -> Elem (f i1)) (powerset ((i2 : Elem X) -> Elem (f i2))) (Subsemigroup__carrier ((i3 : Elem X) -> Elem (f i3)) (Submonoid__toSubsemigroup ((i4 : Elem X) -> Elem (f i4)) (Submonoid__pi X f I (i5 => Subgroup__toSubmonoid (f i5) (H i5))))) x)) -> (i : Elem X) -> (hI : Proof (Membership__mem X (powerset X) I i)) -> Proof (Membership__mem (f i) (Subgroup (f i)) (H i) (Inv__inv (f i) (x i))).
 
 (; //LEAN:Subgroup.prod._proof_1 ;)
-Subgroup__prod___proof_1 : (G : Set) -> (_ : Proof (Group G)) -> (N : Set) -> (_ : Proof (Group N)) -> (H : Elem (Subgroup G)) -> (K : Elem (Subgroup N)) -> (x2 : Elem (Prod G N)) -> (hx : Proof (Membership__mem (Prod G N) (powerset (Prod G N)) (Subsemigroup__carrier (Prod G N) (Submonoid__toSubsemigroup (Prod G N) (Submonoid__prod N G (Subgroup__toSubmonoid G H) (Subgroup__toSubmonoid N K)))) x2)) -> Proof (and (Membership__mem G (powerset G) (SetLike__coe (Submonoid G) G (Subgroup__toSubmonoid G H)) (Prod__fst G N (Inv__inv (Prod G N) x2))) (Membership__mem N (powerset N) (SetLike__coe (Submonoid N) N (Subgroup__toSubmonoid N K)) (Prod__snd G N (Inv__inv (Prod G N) x2)))).
+Subgroup__prod___proof_1 : (G : Set) -> (_ : Proof (Group G)) -> (N : Set) -> (_ : Proof (Group N)) -> (H : Elem (Subgroup G)) -> (K : Elem (Subgroup N)) -> (x : Elem (Prod G N)) -> (hx : Proof (Membership__mem (Prod G N) (powerset (Prod G N)) (Subsemigroup__carrier (Prod G N) (Submonoid__toSubsemigroup (Prod G N) (Submonoid__prod N G (Subgroup__toSubmonoid G H) (Subgroup__toSubmonoid N K)))) x)) -> Proof (and (Membership__mem G (powerset G) (SetLike__coe (Submonoid G) G (Subgroup__toSubmonoid G H)) (Prod__fst G N (Inv__inv (Prod G N) x))) (Membership__mem N (powerset N) (SetLike__coe (Submonoid N) N (Subgroup__toSubmonoid N K)) (Prod__snd G N (Inv__inv (Prod G N) x)))).
 
 (; //LEAN:Subgroup.prodEquiv._proof_1 ;)
-Subgroup__prodEquiv___proof_1 : (G : Set) -> (_ : Proof (Group G)) -> (N : Set) -> (_ : Proof (Group N)) -> (H : Elem (Subgroup G)) -> (K : Elem (Subgroup N)) -> (x2 : Elem (Subtype (Prod G N) (x7 => Membership__mem (Prod G N) (Subgroup (Prod G N)) (Subgroup__prod G N H K) x7))) -> (x3 : Elem (Subtype (Prod G N) (x6 => Membership__mem (Prod G N) (Subgroup (Prod G N)) (Subgroup__prod G N H K) x6))) -> Proof (Eqt (Prod (Subtype G (x4 => Membership__mem G (Subgroup G) H x4)) (Subtype N (x5 => Membership__mem N (Subgroup N) K x5))) (Equiv__toFun (Set__Elem (Prod G N) (SProd__sprod (powerset G) (powerset N) (powerset (Prod G N)) (SetLike__coe (Subgroup G) G H) (SetLike__coe (Subgroup N) N K))) (Prod (Set__Elem G (SetLike__coe (Subgroup G) G H)) (Set__Elem N (SetLike__coe (Subgroup N) N K))) (Equiv__Set__prod G N (SetLike__coe (Subgroup G) G H) (SetLike__coe (Subgroup N) N K)) (times x2 x3)) (Equiv__toFun (Set__Elem (Prod G N) (SProd__sprod (powerset G) (powerset N) (powerset (Prod G N)) (SetLike__coe (Subgroup G) G H) (SetLike__coe (Subgroup N) N K))) (Prod (Set__Elem G (SetLike__coe (Subgroup G) G H)) (Set__Elem N (SetLike__coe (Subgroup N) N K))) (Equiv__Set__prod G N (SetLike__coe (Subgroup G) G H) (SetLike__coe (Subgroup N) N K)) (times x2 x3))).
+Subgroup__prodEquiv___proof_1 : (G : Set) -> (_ : Proof (Group G)) -> (N : Set) -> (_ : Proof (Group N)) -> (H : Elem (Subgroup G)) -> (K : Elem (Subgroup N)) -> (x : Elem (Subtype (Prod G N) (x5 => Membership__mem (Prod G N) (Subgroup (Prod G N)) (Subgroup__prod G N H K) x5))) -> (x1 : Elem (Subtype (Prod G N) (x4 => Membership__mem (Prod G N) (Subgroup (Prod G N)) (Subgroup__prod G N H K) x4))) -> Proof (Eqt (Prod (Subtype G (x2 => Membership__mem G (Subgroup G) H x2)) (Subtype N (x3 => Membership__mem N (Subgroup N) K x3))) (Equiv__toFun (Set__Elem (Prod G N) (SProd__sprod (powerset G) (powerset N) (powerset (Prod G N)) (SetLike__coe (Subgroup G) G H) (SetLike__coe (Subgroup N) N K))) (Prod (Set__Elem G (SetLike__coe (Subgroup G) G H)) (Set__Elem N (SetLike__coe (Subgroup N) N K))) (Equiv__Set__prod G N (SetLike__coe (Subgroup G) G H) (SetLike__coe (Subgroup N) N K)) (times x x1)) (Equiv__toFun (Set__Elem (Prod G N) (SProd__sprod (powerset G) (powerset N) (powerset (Prod G N)) (SetLike__coe (Subgroup G) G H) (SetLike__coe (Subgroup N) N K))) (Prod (Set__Elem G (SetLike__coe (Subgroup G) G H)) (Set__Elem N (SetLike__coe (Subgroup N) N K))) (Equiv__Set__prod G N (SetLike__coe (Subgroup G) G H) (SetLike__coe (Subgroup N) N K)) (times x x1))).
 
 (; //LEAN:Subgroup.range_subtype ;)
-Subgroup__range_subtype : (G : Set) -> (_ : Proof (Group G)) -> (H : Elem (Subgroup G)) -> Proof (Eqt (Subgroup G) (MonoidHom__range (Subtype G (x1 => Membership__mem G (Subgroup G) H x1)) G (Subgroup__subtype G H)) H).
+Subgroup__range_subtype : (G : Set) -> (_ : Proof (Group G)) -> (H : Elem (Subgroup G)) -> Proof (Eqt (Subgroup G) (MonoidHom__range (Subtype G (x => Membership__mem G (Subgroup G) H x)) G (Subgroup__subtype G H)) H).
 
 (; doc: For any subgroups `H` and `K`, view `H ⊓ K` as a subgroup of `K`. ;)
 (; //LEAN:Subgroup.subgroupOf ;)
-Subgroup__subgroupOf : (G : Set) -> (H : Elem (Subgroup G)) -> (K : Elem (Subgroup G)) -> Elem (Subgroup (Subtype G (x1 => Membership__mem G (Subgroup G) K x1))).
+Subgroup__subgroupOf : (G : Set) -> (H : Elem (Subgroup G)) -> (K : Elem (Subgroup G)) -> Elem (Subgroup (Subtype G (x => Membership__mem G (Subgroup G) K x))).
 
 (; doc: The subgroup generated by a set includes the set. ;)
 (; //LEAN:Subgroup.subset_closure ;)
@@ -834,10 +834,10 @@ Subgroup__subset_closure : (G : Set) -> (_ : Proof (Group G)) -> (k : Elem (powe
 
 (; doc: The natural group hom from a subgroup of group `G` to `G`. ;)
 (; //LEAN:Subgroup.subtype ;)
-Subgroup__subtype : (G : Set) -> (H : Elem (Subgroup G)) -> Elem (MonoidHom (Subtype G (x1 => Membership__mem G (Subgroup G) H x1)) G).
+Subgroup__subtype : (G : Set) -> (H : Elem (Subgroup G)) -> Elem (MonoidHom (Subtype G (x => Membership__mem G (Subgroup G) H x)) G).
 
 (; //LEAN:Subgroup.subtype_injective ;)
-Subgroup__subtype_injective : (G : Set) -> (_ : Proof (Group G)) -> (s : Elem (Subgroup G)) -> Proof (Function__Injective (Subtype G (x1 => Membership__mem G (Subgroup G) s x1)) G (Subgroup__subtype G s)).
+Subgroup__subtype_injective : (G : Set) -> (_ : Proof (Group G)) -> (s : Elem (Subgroup G)) -> Proof (Function__Injective (Subtype G (x => Membership__mem G (Subgroup G) s x)) G (Subgroup__subtype G s)).
 
 (; doc: Reinterpret a `Subgroup` as a `Submonoid`. ;)
 (; //LEAN:Subgroup.toSubmonoid ;)
@@ -909,11 +909,11 @@ ZeroHom__mk : (M : Set) -> (N : Set) -> (toFun : (Elem M -> Elem N)) -> (map_zer
 
 (; doc: The underlying function ;)
 (; //LEAN:ZeroHom.toFun ;)
-ZeroHom__toFun : (M : Set) -> (N : Set) -> (self : Elem (ZeroHom M N)) -> (x2 : Elem M) -> Elem N.
+ZeroHom__toFun : (M : Set) -> (N : Set) -> (self : Elem (ZeroHom M N)) -> (x : Elem M) -> Elem N.
 
 (; doc: By definition, if we have `ZeroMemClass S M`, we have `0 ∈ s` for all `s : S`. ;)
 (; //LEAN:ZeroMemClass.zero_mem ;)
-ZeroMemClass__zero_mem : (S : Set) -> (M : Set) -> (x : Proof (Zero M)) -> (x1 : Proof (SetLike S M)) -> (_ : Proof (ZeroMemClass S M)) -> (s : Elem S) -> Proof (Membership__mem M S s 0).
+ZeroMemClass__zero_mem : (S : Set) -> (M : Set) -> (D : Proof (Zero M)) -> (D1 : Proof (SetLike S M)) -> (_ : Proof (ZeroMemClass S M)) -> (s : Elem S) -> Proof (Membership__mem M S s 0).
 
 (; doc: Given an element `a`, `addConjugatesOf a` is the set of additive conjugates. ;)
 (; //LEAN:addConjugatesOf ;)
@@ -1035,7 +1035,7 @@ le_refl : (X : Set) -> (_ : Proof (Preorder X)) -> (a : Elem X) -> Proof (Leq a 
 le_rfl : (X : Set) -> (_ : Proof (Preorder X)) -> (a : Elem X) -> Proof (Leq a a).
 
 (; //LEAN:map_add ;)
-map_add : (M : Set) -> (N : Set) -> (F : Set) -> (f : Elem F) -> (x3 : Elem M) -> (y : Elem M) -> Proof (Eqt N (f (plus x3 y)) (plus (f x3) (f y))).
+map_add : (M : Set) -> (N : Set) -> (F : Set) -> (f : Elem F) -> (x : Elem M) -> (y : Elem M) -> Proof (Eqt N (f (plus x y)) (plus (f x) (f y))).
 
 (; doc: Group homomorphisms preserve inverse.  See note [hom simp lemma priority] ;)
 (; //LEAN:map_inv ;)
@@ -1043,7 +1043,7 @@ map_inv : (G : Set) -> (H : Set) -> (F : Set) -> (_ : Proof (Group G)) -> (_ : P
 
 (; doc: See note [hom simp lemma priority] ;)
 (; //LEAN:map_mul ;)
-map_mul : (M : Set) -> (N : Set) -> (F : Set) -> (f : Elem F) -> (x3 : Elem M) -> (y : Elem M) -> Proof (Eqt N (f (times x3 y)) (times (f x3) (f y))).
+map_mul : (M : Set) -> (N : Set) -> (F : Set) -> (f : Elem F) -> (x : Elem M) -> (y : Elem M) -> Proof (Eqt N (f (times x y)) (times (f x) (f y))).
 
 (; doc: Additive group homomorphisms preserve negation. ;)
 (; //LEAN:map_neg ;)

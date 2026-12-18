@@ -4,13 +4,13 @@
 Finsupp__linearCombination__app : (a1 : Set) -> (a2 : (Elem I -> Elem M)) -> (a3 : Elem (Finsupp I R)) -> Elem M.
 
 (; a constant applied as a function: DFunLike.coe ;)
-LinearEquiv__symm__app : (a1 : Elem (LinearEquiv R R (RingHom__id R) (RingHom__id R) (Finsupp I R) (Subtype M (x6 => Membership__mem M (Submodule R M) (Submodule__span R M (Set__range M I v)) x6)))) -> (a2 : Elem (Subtype M (x7 => Membership__mem M (Submodule R M) (Submodule__span R M (Set__range M I v)) x7))) -> Elem (Finsupp I R).
+LinearEquiv__symm__app : (a1 : Elem (LinearEquiv R R (RingHom__id R) (RingHom__id R) (Finsupp I R) (Subtype M (x3 => Membership__mem M (Submodule R M) (Submodule__span R M (Set__range M I v)) x3)))) -> (a2 : Elem (Subtype M (x4 => Membership__mem M (Submodule R M) (Submodule__span R M (Set__range M I v)) x4))) -> Elem (Finsupp I R).
 
 (; a constant applied as a function: DFunLike.coe ;)
-LinearIndependent__linearCombinationEquiv__app : (a1 : Proof (LinearIndependent I R M v)) -> (a2 : Elem (Finsupp I R)) -> Elem (Subtype M (x5 => Membership__mem M (Submodule R M) (Submodule__span R M (Set__range M I v)) x5)).
+LinearIndependent__linearCombinationEquiv__app : (a1 : Proof (LinearIndependent I R M v)) -> (a2 : Elem (Finsupp I R)) -> Elem (Subtype M (x2 => Membership__mem M (Submodule R M) (Submodule__span R M (Set__range M I v)) x2)).
 
 (; a constant applied as a function: DFunLike.coe ;)
-LinearIndependent__repr__app : (a1 : Proof (LinearIndependent I R M v)) -> (a2 : Elem (Subtype M (x4 => Membership__mem M (Submodule R M) (Submodule__span R M (Set__range M I v)) x4))) -> Elem (Finsupp I R).
+LinearIndependent__repr__app : (a1 : Proof (LinearIndependent I R M v)) -> (a2 : Elem (Subtype M (x1 => Membership__mem M (Submodule R M) (Submodule__span R M (Set__range M I v)) x1))) -> Elem (Finsupp I R).
 
 (; a constant with an instance argument that the statement gives ;)
 Membership__mem__part1 : (a1 : Elem (Submodule R M)) -> (Elem M -> Prop).
@@ -25,7 +25,7 @@ Set__image__part1 : (a1 : (Elem I -> Elem M)) -> (Elem (powerset I) -> Elem (pow
 Submodule__span__part1 : (a1 : Set) -> (Elem (powerset M) -> Elem (Submodule R M)).
 
 (; a constant with an instance argument that the statement gives ;)
-Subtype__val__part1 : (Elem (Subtype M (x4 => Membership__mem M (powerset M) s x4)) -> Elem M).
+Subtype__val__part1 : (Elem (Subtype M (x1 => Membership__mem M (powerset M) s x1)) -> Elem M).
 
 (; doc: An additive commutative group is an additive group with commutative `(+)`.  [Wikidata Q181296](https://www.wikidata.org/wiki/Q181296) ;)
 (; //LEAN:AddCommGroup ;)
@@ -36,11 +36,11 @@ AddCommGroup : (G : Set) -> Prop.
 AddCommMonoid : (M : Set) -> Prop.
 
 (; //LEAN:AddHom.mk ;)
-AddHom__mk : (M : Set) -> (N : Set) -> (toFun : (Elem M -> Elem N)) -> (map_add' : Proof (forall M (x2 => forall M (y => Eqt N (toFun (plus x2 y)) (plus (toFun x2) (toFun y)))))) -> Elem (AddHom M N).
+AddHom__mk : (M : Set) -> (N : Set) -> (toFun : (Elem M -> Elem N)) -> (map_add' : Proof (forall M (x => forall M (y => Eqt N (toFun (plus x y)) (plus (toFun x) (toFun y)))))) -> Elem (AddHom M N).
 
 (; doc: The underlying function ;)
 (; //LEAN:AddHom.toFun ;)
-AddHom__toFun : (M : Set) -> (N : Set) -> (self : Elem (AddHom M N)) -> (x2 : Elem M) -> Elem N.
+AddHom__toFun : (M : Set) -> (N : Set) -> (self : Elem (AddHom M N)) -> (x : Elem M) -> Elem N.
 
 (; doc: The bot (`⊥`, `\bot`) element  Conventions for notations in identifiers:   * The recommended spelling of `⊥` in identifiers is `bot`. ;)
 (; //LEAN:Bot.bot ;)
@@ -128,7 +128,7 @@ Finsupp__linearCombination : (X : Set) -> (M : Set) -> (R : Set) -> (v : (Elem X
 
 (; doc: `Finsupp.linearCombinationOn M v s` interprets `p : α →₀ R` as a linear combination of a subset of the vectors in `v`, mapping it to the span of those vectors.  The subset is indicated by a set `s : Set α` of indices. ;)
 (; //LEAN:Finsupp.linearCombinationOn ;)
-Finsupp__linearCombinationOn : (X : Set) -> (M : Set) -> (R : Set) -> (v : (Elem X -> Elem M)) -> (s : Elem (powerset X)) -> Elem (LinearMap R R (RingHom__id R) (Subtype (Finsupp X R) (x3 => Membership__mem (Finsupp X R) (Submodule R (Finsupp X R)) (Finsupp__supported X R R s) x3)) (Subtype M (x4 => Membership__mem M (Submodule R M) (Submodule__span R M (Set__image X M v s)) x4))).
+Finsupp__linearCombinationOn : (X : Set) -> (M : Set) -> (R : Set) -> (v : (Elem X -> Elem M)) -> (s : Elem (powerset X)) -> Elem (LinearMap R R (RingHom__id R) (Subtype (Finsupp X R) (x => Membership__mem (Finsupp X R) (Submodule R (Finsupp X R)) (Finsupp__supported X R R s) x)) (Subtype M (x1 => Membership__mem M (Submodule R M) (Submodule__span R M (Set__image X M v s)) x1))).
 
 (; //LEAN:Finsupp.module ;)
 Finsupp__module : (X : Set) -> (M : Set) -> (R : Set) -> Elem (Module__on R (Finsupp X M)).
@@ -219,11 +219,11 @@ LinearEquiv__ofBijective___proof_2 : (R : Set) -> (X : Set) -> (M : Set) -> (X1 
 
 (; doc: An `Injective` linear map `f : M →ₗ[R] M₂` defines a linear equivalence between `M` and `f.range`. See also `LinearMap.ofLeftInverse`. ;)
 (; //LEAN:LinearEquiv.ofInjective ;)
-LinearEquiv__ofInjective : (R : Set) -> (X : Set) -> (M : Set) -> (X1 : Set) -> (module_M : Proof (Module R M)) -> (module_M2 : Proof (Module X X1)) -> (sigma12 : Elem (RingHom R X)) -> (sigma21 : Elem (RingHom X R)) -> (f : Elem (LinearMap R X sigma12 M X1)) -> (h2 : Proof (Function__Injective M X1 f)) -> Elem (LinearEquiv R X sigma12 sigma21 M (Subtype X1 (x4 => Membership__mem X1 (Submodule X X1) (LinearMap__range R X M X1 sigma12 f) x4))).
+LinearEquiv__ofInjective : (R : Set) -> (X : Set) -> (M : Set) -> (X1 : Set) -> (module_M : Proof (Module R M)) -> (module_M2 : Proof (Module X X1)) -> (sigma12 : Elem (RingHom R X)) -> (sigma21 : Elem (RingHom X R)) -> (f : Elem (LinearMap R X sigma12 M X1)) -> (h2 : Proof (Function__Injective M X1 f)) -> Elem (LinearEquiv R X sigma12 sigma21 M (Subtype X1 (x => Membership__mem X1 (Submodule X X1) (LinearMap__range R X M X1 sigma12 f) x))).
 
 (; doc: The top submodule of `M` is linearly equivalent to `M`. ;)
 (; //LEAN:LinearEquiv.ofTop ;)
-LinearEquiv__ofTop : (R : Set) -> (M : Set) -> (module_M : Proof (Module R M)) -> (p : Elem (Submodule R M)) -> (h : Proof (Eqt (Submodule R M) p (Top__top (Submodule R M)))) -> Elem (LinearEquiv R R (RingHom__id R) (RingHom__id R) (Subtype M (x2 => Membership__mem M (Submodule R M) p x2)) M).
+LinearEquiv__ofTop : (R : Set) -> (M : Set) -> (module_M : Proof (Module R M)) -> (p : Elem (Submodule R M)) -> (h : Proof (Eqt (Submodule R M) p (Top__top (Submodule R M)))) -> Elem (LinearEquiv R R (RingHom__id R) (RingHom__id R) (Subtype M (x => Membership__mem M (Submodule R M) p x)) M).
 
 (; doc: Linear equivalences are symmetric. ;)
 (; //LEAN:LinearEquiv.symm ;)
@@ -241,7 +241,7 @@ LinearEquiv__toLinearMap : (R : Set) -> (S : Set) -> ({|sigma|} : Elem (RingHom 
 LinearIndependent__linearCombinationEquiv___proof_1 : (I : Set) -> (R : Set) -> (M : Set) -> (v : (Elem I -> Elem M)) -> (_ : Proof (Semiring R)) -> (_ : Proof (AddCommMonoid M)) -> (_ : Proof (Module R M)) -> (c : Elem (Finsupp I R)) -> Proof (Membership__mem M (Submodule R M) (Submodule__span R M (Set__range M I v)) (Finsupp__linearCombination__app R v c)).
 
 (; //LEAN:LinearIndependent.linearCombinationEquiv._proof_2 ;)
-LinearIndependent__linearCombinationEquiv___proof_2 : (I : Set) -> (R : Set) -> (M : Set) -> (v : (Elem I -> Elem M)) -> (_ : Proof (Semiring R)) -> (_ : Proof (AddCommMonoid M)) -> (_ : Proof (Module R M)) -> (hv : Proof (LinearIndependent I R M v)) -> Proof (and (Function__Injective (Finsupp I R) (Subtype M (x3 => Membership__mem M (Submodule R M) (Submodule__span R M (Set__range M I v)) x3)) (LinearMap__codRestrict R R (Finsupp I R) M (RingHom__id R) (Submodule__span R M (Set__range M I v)) (Finsupp__linearCombination I M R v) (LinearIndependent__linearCombinationEquiv___proof_1 I R M v))) (Function__Surjective (Finsupp I R) (Subtype M (x4 => Membership__mem M (Submodule R M) (Submodule__span R M (Set__range M I v)) x4)) (LinearMap__codRestrict R R (Finsupp I R) M (RingHom__id R) (Submodule__span R M (Set__range M I v)) (Finsupp__linearCombination I M R v) (LinearIndependent__linearCombinationEquiv___proof_1 I R M v)))).
+LinearIndependent__linearCombinationEquiv___proof_2 : (I : Set) -> (R : Set) -> (M : Set) -> (v : (Elem I -> Elem M)) -> (_ : Proof (Semiring R)) -> (_ : Proof (AddCommMonoid M)) -> (_ : Proof (Module R M)) -> (hv : Proof (LinearIndependent I R M v)) -> Proof (and (Function__Injective (Finsupp I R) (Subtype M (x => Membership__mem M (Submodule R M) (Submodule__span R M (Set__range M I v)) x)) (LinearMap__codRestrict R R (Finsupp I R) M (RingHom__id R) (Submodule__span R M (Set__range M I v)) (Finsupp__linearCombination I M R v) (LinearIndependent__linearCombinationEquiv___proof_1 I R M v))) (Function__Surjective (Finsupp I R) (Subtype M (x1 => Membership__mem M (Submodule R M) (Submodule__span R M (Set__range M I v)) x1)) (LinearMap__codRestrict R R (Finsupp I R) M (RingHom__id R) (Submodule__span R M (Set__range M I v)) (Finsupp__linearCombination I M R v) (LinearIndependent__linearCombinationEquiv___proof_1 I R M v)))).
 
 (; doc: A map `f` between an `R`-module and an `S`-module over a ring homomorphism `σ : R →+* S` is semilinear if it satisfies the two properties `f (x + y) = f x + f y` and `f (c • x) = (σ c) • f x`. Elements of `LinearMap σ M M₂` (available under the notation `M →ₛₗ[σ] M₂`) are bundled versions of such maps. For plain linear maps (i.e. for which `σ = RingHom.id R`), the notation `M →ₗ[R] M₂` is available. An unbundled version of plain linear maps is available with the predicate `IsLinearMap`, but it should be avoided most of the time. ;)
 (; //LEAN:LinearMap ;)
@@ -249,14 +249,14 @@ LinearMap : (R : Set) -> (S : Set) -> ({|sigma|} : Elem (RingHom R S)) -> (M : S
 
 (; doc: A linear map `f : M₂ → M` whose values lie in a submodule `p ⊆ M` can be restricted to a linear map M₂ → p.  See also `LinearMap.codLift`. ;)
 (; //LEAN:LinearMap.codRestrict ;)
-LinearMap__codRestrict : (R : Set) -> (X : Set) -> (M : Set) -> (X1 : Set) -> (sigma12 : Elem (RingHom R X)) -> (p : Elem (Submodule X X1)) -> (f : Elem (LinearMap R X sigma12 M X1)) -> (h : Proof (forall M (c => Membership__mem X1 (Submodule X X1) p (f c)))) -> Elem (LinearMap R X sigma12 M (Subtype X1 (x6 => Membership__mem X1 (Submodule X X1) p x6))).
+LinearMap__codRestrict : (R : Set) -> (X : Set) -> (M : Set) -> (X1 : Set) -> (sigma12 : Elem (RingHom R X)) -> (p : Elem (Submodule X X1)) -> (f : Elem (LinearMap R X sigma12 M X1)) -> (h : Proof (forall M (c => Membership__mem X1 (Submodule X X1) p (f c)))) -> Elem (LinearMap R X sigma12 M (Subtype X1 (x => Membership__mem X1 (Submodule X X1) p x))).
 
 (; doc: Composition of two linear maps is a linear map ;)
 (; //LEAN:LinearMap.comp ;)
 LinearMap__comp : (X : Set) -> (X1 : Set) -> (X2 : Set) -> (X3 : Set) -> (X4 : Set) -> (X5 : Set) -> (module_M1 : Proof (Module X X3)) -> (module_M2 : Proof (Module X1 X4)) -> (module_M3 : Proof (Module X2 X5)) -> (sigma12 : Elem (RingHom X X1)) -> (sigma23 : Elem (RingHom X1 X2)) -> (sigma13 : Elem (RingHom X X2)) -> (f : Elem (LinearMap X1 X2 sigma23 X4 X5)) -> (g : Elem (LinearMap X X1 sigma12 X3 X4)) -> Elem (LinearMap X X2 sigma13 X3 X5).
 
 (; //LEAN:LinearMap.ext ;)
-LinearMap__ext : (R : Set) -> (S : Set) -> (M : Set) -> (X : Set) -> (_ : Proof (Semiring R)) -> (_ : Proof (Semiring S)) -> (_ : Proof (AddCommMonoid M)) -> (_ : Proof (AddCommMonoid X)) -> (_ : Proof (Module R M)) -> (_ : Proof (Module S X)) -> ({|sigma|} : Elem (RingHom R S)) -> (f : Elem (LinearMap R S {|sigma|} M X)) -> (g : Elem (LinearMap R S {|sigma|} M X)) -> (h : Proof (forall M (x6 => Eqt X (f x6) (g x6)))) -> Proof (Eqt (LinearMap R S {|sigma|} M X) f g).
+LinearMap__ext : (R : Set) -> (S : Set) -> (M : Set) -> (X : Set) -> (_ : Proof (Semiring R)) -> (_ : Proof (Semiring S)) -> (_ : Proof (AddCommMonoid M)) -> (_ : Proof (AddCommMonoid X)) -> (_ : Proof (Module R M)) -> (_ : Proof (Module S X)) -> ({|sigma|} : Elem (RingHom R S)) -> (f : Elem (LinearMap R S {|sigma|} M X)) -> (g : Elem (LinearMap R S {|sigma|} M X)) -> (h : Proof (forall M (x => Eqt X (f x) (g x)))) -> Proof (Eqt (LinearMap R S {|sigma|} M X) f g).
 
 (; //LEAN:LinearMap.injOn_of_disjoint_ker ;)
 LinearMap__injOn_of_disjoint_ker : (R : Set) -> (X : Set) -> (M : Set) -> (X1 : Set) -> (_ : Proof (Ring R)) -> (_ : Proof (Ring X)) -> (_ : Proof (AddCommGroup M)) -> (_ : Proof (AddCommGroup X1)) -> (_ : Proof (Module R M)) -> (_ : Proof (Module X X1)) -> (tau12 : Elem (RingHom R X)) -> (f : Elem (LinearMap R X tau12 M X1)) -> (p : Elem (Submodule R M)) -> (s : Elem (powerset M)) -> (h : Proof (Set__Subset M s (SetLike__coe (Submodule R M) M p))) -> (hd : Proof (Disjoint (Submodule R M) p (LinearMap__ker R X M X1 tau12 f))) -> Proof (Set__InjOn M X1 f s).
@@ -269,7 +269,7 @@ LinearMap__ker : (R : Set) -> (X : Set) -> (M : Set) -> (X1 : Set) -> (tau12 : E
 LinearMap__ker_eq_bot : (R : Set) -> (X : Set) -> (M : Set) -> (X1 : Set) -> (_ : Proof (Ring R)) -> (_ : Proof (Ring X)) -> (_ : Proof (AddCommGroup M)) -> (_ : Proof (AddCommGroup X1)) -> (_ : Proof (Module R M)) -> (_ : Proof (Module X X1)) -> (tau12 : Elem (RingHom R X)) -> (f : Elem (LinearMap R X tau12 M X1)) -> Proof (iff (Eqt (Submodule R M) (LinearMap__ker R X M X1 tau12 f) (Bot__bot (Submodule R M))) (Function__Injective M X1 f)).
 
 (; //LEAN:LinearMap.mk ;)
-LinearMap__mk : (R : Set) -> (S : Set) -> ({|sigma|} : Elem (RingHom R S)) -> (M : Set) -> (X : Set) -> (toAddHom : Elem (AddHom M X)) -> (map_smul' : Proof (forall R (m => forall M (x6 => Eqt X (AddHom__toFun M X toAddHom (HSMul__hSMul R M M m x6)) (HSMul__hSMul S X X ({|sigma|} m) (AddHom__toFun M X toAddHom x6)))))) -> Elem (LinearMap R S {|sigma|} M X).
+LinearMap__mk : (R : Set) -> (S : Set) -> ({|sigma|} : Elem (RingHom R S)) -> (M : Set) -> (X : Set) -> (toAddHom : Elem (AddHom M X)) -> (map_smul' : Proof (forall R (m => forall M (x => Eqt X (AddHom__toFun M X toAddHom (HSMul__hSMul R M M m x)) (HSMul__hSMul S X X ({|sigma|} m) (AddHom__toFun M X toAddHom x)))))) -> Elem (LinearMap R S {|sigma|} M X).
 
 (; doc: The range of a linear map `f : M → M₂` is a submodule of `M₂`. See Note [range copy pattern]. ;)
 (; //LEAN:LinearMap.range ;)
@@ -374,14 +374,14 @@ Singleton__singleton : (X : Set) -> (Y : Set) -> (x : Elem X) -> Elem Y.
 
 (; doc: Pick some representation of `x : span R w` as a linear combination in `w`, `((Finsupp.mem_span_iff_linearCombination _ _ _).mp x.2).choose` ;)
 (; //LEAN:Span.repr ;)
-Span__repr : (R : Set) -> (M : Set) -> (w : Elem (powerset M)) -> (x3 : Elem (Subtype M (x4 => Membership__mem M (Submodule R M) (Submodule__span R M w) x4))) -> Elem (Finsupp (Set__Elem M w) R).
+Span__repr : (R : Set) -> (M : Set) -> (w : Elem (powerset M)) -> (x : Elem (Subtype M (x1 => Membership__mem M (Submodule R M) (Submodule__span R M w) x1))) -> Elem (Finsupp (Set__Elem M w) R).
 
 (; doc: A submodule of a module is one which is closed under vector operations. This is a sufficient condition for the subset of vectors in the submodule to themselves form a module. ;)
 (; //LEAN:Submodule ;)
 Submodule : (R : Set) -> (M : Set) -> Set.
 
 (; //LEAN:Submodule.module ;)
-Submodule__module : (R : Set) -> (M : Set) -> (module_M : Proof (Module R M)) -> (p : Elem (Submodule R M)) -> Elem (Module__on R (Subtype M (x2 => Membership__mem M (Submodule R M) p x2))).
+Submodule__module : (R : Set) -> (M : Set) -> (module_M : Proof (Module R M)) -> (p : Elem (Submodule R M)) -> Elem (Module__on R (Subtype M (x => Membership__mem M (Submodule R M) p x))).
 
 (; doc: The span of a set `s ⊆ M` is the smallest submodule of M that contains `s`. ;)
 (; //LEAN:Submodule.span ;)
@@ -389,7 +389,7 @@ Submodule__span : (R : Set) -> (M : Set) -> (s : Elem (powerset M)) -> Elem (Sub
 
 (; doc: Embedding of a submodule `p` to the ambient space `M`. ;)
 (; //LEAN:Submodule.subtype ;)
-Submodule__subtype : (R : Set) -> (M : Set) -> (module_M : Proof (Module R M)) -> (p : Elem (Submodule R M)) -> Elem (LinearMap R R (RingHom__id R) (Subtype M (x2 => Membership__mem M (Submodule R M) p x2)) M).
+Submodule__subtype : (R : Set) -> (M : Set) -> (module_M : Proof (Module R M)) -> (p : Elem (Submodule R M)) -> Elem (LinearMap R R (RingHom__id R) (Subtype M (x => Membership__mem M (Submodule R M) p x)) M).
 
 (; doc: A _subsingleton_ is a type with at most one element. It is either empty or has a unique element.  All propositions are subsingletons because of proof irrelevance: false propositions are empty, and all proofs of a true proposition are equal to one another. Some non-propositional types are also subsingletons. ;)
 (; //LEAN:Subsingleton ;)

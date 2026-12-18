@@ -28,7 +28,7 @@ Asymptotics__IsLittleO : (X : Set) -> (E : Set) -> (F : Set) -> (l : Elem (Filte
 Asymptotics__IsTheta : (X : Set) -> (E : Set) -> (F : Set) -> (l : Elem (Filter X)) -> (f : (Elem X -> Elem E)) -> (g : (Elem X -> Elem F)) -> Prop.
 
 (; //LEAN:Asymptotics.isLittleO_pow_pow ;)
-Asymptotics__isLittleO_pow_pow : (X : Set) -> (_ : Proof (NormedDivisionRing X)) -> (m : Elem Nat) -> (n : Elem Nat) -> (h : Proof (Lt m n)) -> Proof (Asymptotics__IsLittleO X X X (nhds X 0) (x1 => pow x1 n) (x2 => pow x2 m)).
+Asymptotics__isLittleO_pow_pow : (X : Set) -> (_ : Proof (NormedDivisionRing X)) -> (m : Elem Nat) -> (n : Elem Nat) -> (h : Proof (Lt m n)) -> Proof (Asymptotics__IsLittleO X X X (nhds X 0) (x => pow x n) (x1 => pow x1 m)).
 
 (; doc: The filter of cobounded sets in a bornology. ;)
 (; //LEAN:Bornology.cobounded ;)
@@ -58,7 +58,7 @@ Complex__re : (self : Elem Complex) -> Elem Real.
 Continuous : (X : Set) -> (Y : Set) -> (f : (Elem X -> Elem Y)) -> Prop.
 
 (; //LEAN:Continuous.continuousAt ;)
-Continuous__continuousAt : (X : Set) -> (Y : Set) -> (_ : Proof (TopologicalSpace X)) -> (_ : Proof (TopologicalSpace Y)) -> (f : (Elem X -> Elem Y)) -> (x2 : Elem X) -> (h : Proof (Continuous X Y f)) -> Proof (ContinuousAt X Y f x2).
+Continuous__continuousAt : (X : Set) -> (Y : Set) -> (_ : Proof (TopologicalSpace X)) -> (_ : Proof (TopologicalSpace Y)) -> (f : (Elem X -> Elem Y)) -> (x : Elem X) -> (h : Proof (Continuous X Y f)) -> Proof (ContinuousAt X Y f x).
 
 (; //LEAN:Continuous.continuousOn ;)
 Continuous__continuousOn : (X : Set) -> (Y : Set) -> (_ : Proof (TopologicalSpace X)) -> (_ : Proof (TopologicalSpace Y)) -> (f : (Elem X -> Elem Y)) -> (s : Elem (powerset X)) -> (h : Proof (Continuous X Y f)) -> Proof (ContinuousOn X Y f s).
@@ -76,11 +76,11 @@ Continuous__image_Ioc_of_strictMono : (X : Set) -> (_ : Proof (TopologicalSpace 
 Continuous__image_Ioo_of_strictMono : (X : Set) -> (_ : Proof (TopologicalSpace X)) -> (_ : Proof (ConditionallyCompleteLinearOrder X)) -> (_ : Proof (OrderTopology X)) -> (_ : Proof (DenselyOrdered X)) -> (W : Set) -> (_ : Proof (LinearOrder W)) -> (_ : Proof (TopologicalSpace W)) -> (_ : Proof (OrderClosedTopology W)) -> (a : Elem X) -> (b : Elem X) -> (f : (Elem X -> Elem W)) -> (hf_c : Proof (Continuous X W f)) -> (hf : Proof (StrictMono X W f)) -> Proof (Eqt (powerset W) (Set__image X W f (Set__Ioo X a b)) (Set__Ioo W (f a) (f b))).
 
 (; //LEAN:Continuous.tendsto ;)
-Continuous__tendsto : (X : Set) -> (Y : Set) -> (_ : Proof (TopologicalSpace X)) -> (_ : Proof (TopologicalSpace Y)) -> (f : (Elem X -> Elem Y)) -> (hf : Proof (Continuous X Y f)) -> (x2 : Elem X) -> Proof (Filter__Tendsto X Y f (nhds X x2) (nhds Y (f x2))).
+Continuous__tendsto : (X : Set) -> (Y : Set) -> (_ : Proof (TopologicalSpace X)) -> (_ : Proof (TopologicalSpace Y)) -> (f : (Elem X -> Elem Y)) -> (hf : Proof (Continuous X Y f)) -> (x : Elem X) -> Proof (Filter__Tendsto X Y f (nhds X x) (nhds Y (f x))).
 
 (; doc: A function between topological spaces is continuous at a point `x₀` if `f x` tends to `f x₀` when `x` tends to `x₀`. ;)
 (; //LEAN:ContinuousAt ;)
-ContinuousAt : (X : Set) -> (Y : Set) -> (f : (Elem X -> Elem Y)) -> (x2 : Elem X) -> Prop.
+ContinuousAt : (X : Set) -> (Y : Set) -> (f : (Elem X -> Elem Y)) -> (x : Elem X) -> Prop.
 
 (; doc: A function between topological spaces is continuous on a subset `s` when it's continuous at every point of `s` within `s`. ;)
 (; //LEAN:ContinuousOn ;)
@@ -97,7 +97,7 @@ ContinuousOn__image_uIcc_of_monotoneOn : (X : Set) -> (_ : Proof (TopologicalSpa
 
 (; doc: A function between topological spaces is continuous at a point `x₀` within a subset `s` if `f x` tends to `f x₀` when `x` tends to `x₀` while staying within `s`. ;)
 (; //LEAN:ContinuousWithinAt ;)
-ContinuousWithinAt : (X : Set) -> (Y : Set) -> (f : (Elem X -> Elem Y)) -> (s : Elem (powerset X)) -> (x2 : Elem X) -> Prop.
+ContinuousWithinAt : (X : Set) -> (Y : Set) -> (f : (Elem X -> Elem Y)) -> (s : Elem (powerset X)) -> (x : Elem X) -> Prop.
 
 (; doc: Distance between two points ;)
 (; //LEAN:Dist.dist ;)
@@ -216,7 +216,7 @@ Homeomorph__isOpenEmbedding : (X : Set) -> (Y : Set) -> (_ : Proof (TopologicalS
 Inv__inv : (X : Set) -> (x : Elem X) -> Elem X.
 
 (; //LEAN:IsOpen.isOpenEmbedding_subtypeVal ;)
-IsOpen__isOpenEmbedding_subtypeVal : (X : Set) -> (_ : Proof (TopologicalSpace X)) -> (s : Elem (powerset X)) -> (hs : Proof (IsOpen X s)) -> Proof (Topology__IsOpenEmbedding (Subtype X (x1 => Membership__mem X (powerset X) s x1)) X Subtype__val__part1).
+IsOpen__isOpenEmbedding_subtypeVal : (X : Set) -> (_ : Proof (TopologicalSpace X)) -> (s : Elem (powerset X)) -> (hs : Proof (IsOpen X s)) -> Proof (Topology__IsOpenEmbedding (Subtype X (x => Membership__mem X (powerset X) s x)) X Subtype__val__part1).
 
 (; doc: **Alias** of `le_of_lt`. ;)
 (; //LEAN:LT.lt.le ;)
@@ -235,14 +235,14 @@ Membership__mem : (X : Set) -> (Z : Set) -> (x : Elem Z) -> (x1 : Elem X) -> Pro
 Min__min : (X : Set) -> (x : Elem X) -> (x1 : Elem X) -> Elem X.
 
 (; //LEAN:Monotone.isBoundedUnder_le_comp_iff ;)
-Monotone__isBoundedUnder_le_comp_iff : (X : Set) -> (Y : Set) -> (Z : Set) -> (_ : Proof (LinearOrder Y)) -> (_ : Proof (Preorder Z)) -> (_ : Proof (NoMaxOrder Z)) -> (g : (Elem Y -> Elem Z)) -> (f : (Elem X -> Elem Y)) -> (l : Elem (Filter X)) -> (hg : Proof (Monotone Y Z g)) -> (hg' : Proof (Filter__Tendsto Y Z g (Filter__atTop Y) (Filter__atTop Z))) -> Proof (iff (Filter__IsBoundedUnder Z X (x2 => x3 => Leq x2 x3) l (Function__comp X Y Z g f)) (Filter__IsBoundedUnder Y X (x4 => x5 => Leq x4 x5) l f)).
+Monotone__isBoundedUnder_le_comp_iff : (X : Set) -> (Y : Set) -> (Z : Set) -> (_ : Proof (LinearOrder Y)) -> (_ : Proof (Preorder Z)) -> (_ : Proof (NoMaxOrder Z)) -> (g : (Elem Y -> Elem Z)) -> (f : (Elem X -> Elem Y)) -> (l : Elem (Filter X)) -> (hg : Proof (Monotone Y Z g)) -> (hg' : Proof (Filter__Tendsto Y Z g (Filter__atTop Y) (Filter__atTop Z))) -> Proof (iff (Filter__IsBoundedUnder Z X (x => x1 => Leq x x1) l (Function__comp X Y Z g f)) (Filter__IsBoundedUnder Y X (x2 => x3 => Leq x2 x3) l f)).
 
 (; //LEAN:Monotone.monotoneOn ;)
 Monotone__monotoneOn : (X : Set) -> (Y : Set) -> (_ : Proof (Preorder X)) -> (_ : Proof (Preorder Y)) -> (f : (Elem X -> Elem Y)) -> (hf : Proof (Monotone X Y f)) -> (s : Elem (powerset X)) -> Proof (MonotoneOn X Y f s).
 
 (; doc: The canonical homomorphism `Nat → R`. In most use cases, the target type will have a (semi)ring structure, and this homomorphism should be a (semi)ring homomorphism.  `NatCast` and `IntCast` exist to allow different libraries with their own types that can be notated as natural numbers to have consistent `simp` normal forms without needing to create coercion simplification sets that are aware of all combinations. Libraries should make it easy to work with `NatCast` where possible. For instance, in Mathlib there will be such a homomorphism (and thus a `NatCast R` instance) whenever `R` is an additive monoid with a `1`.  The prototypical example is `Int.ofNat`. ;)
 (; //LEAN:Nat.cast ;)
-Nat__cast : (R : Set) -> (x1 : Elem Nat) -> Elem R.
+Nat__cast : (R : Set) -> (x : Elem Nat) -> Elem R.
 
 (; //LEAN:Nat.lt_succ_self ;)
 Nat__lt_succ_self : (n : Elem Nat) -> Proof (Lt n (succ n)).
@@ -393,7 +393,7 @@ TopologicalSpace : (X : Set) -> Prop.
 Topology__IsEmbedding__toIsInducing : (X : Set) -> (Y : Set) -> (_ : Proof (TopologicalSpace X)) -> (_ : Proof (TopologicalSpace Y)) -> (f : (Elem X -> Elem Y)) -> (self : Proof (Topology__IsEmbedding X Y f)) -> Proof (Topology__IsInducing X Y f).
 
 (; //LEAN:Topology.IsInducing.nhds_eq_comap ;)
-Topology__IsInducing__nhds_eq_comap : (X : Set) -> (Y : Set) -> (f : (Elem X -> Elem Y)) -> (_ : Proof (TopologicalSpace Y)) -> (_ : Proof (TopologicalSpace X)) -> (hf : Proof (Topology__IsInducing X Y f)) -> (x2 : Elem X) -> Proof (Eqt (Filter X) (nhds X x2) (Filter__comap X Y f (nhds Y (f x2)))).
+Topology__IsInducing__nhds_eq_comap : (X : Set) -> (Y : Set) -> (f : (Elem X -> Elem Y)) -> (_ : Proof (TopologicalSpace Y)) -> (_ : Proof (TopologicalSpace X)) -> (hf : Proof (Topology__IsInducing X Y f)) -> (x : Elem X) -> Proof (Eqt (Filter X) (nhds X x) (Filter__comap X Y f (nhds Y (f x)))).
 
 (; doc: An open embedding is an embedding with open range. ;)
 (; //LEAN:Topology.IsOpenEmbedding ;)
@@ -403,7 +403,7 @@ Topology__IsOpenEmbedding : (X : Set) -> (Y : Set) -> (f : (Elem X -> Elem Y)) -
 Topology__IsOpenEmbedding__comp : (X : Set) -> (Y : Set) -> (Z : Set) -> (f : (Elem X -> Elem Y)) -> (g : (Elem Y -> Elem Z)) -> (_ : Proof (TopologicalSpace X)) -> (_ : Proof (TopologicalSpace Y)) -> (_ : Proof (TopologicalSpace Z)) -> (hg : Proof (Topology__IsOpenEmbedding Y Z g)) -> (hf : Proof (Topology__IsOpenEmbedding X Y f)) -> Proof (Topology__IsOpenEmbedding X Z (Function__comp X Y Z g f)).
 
 (; //LEAN:Topology.IsOpenEmbedding.map_nhds_eq ;)
-Topology__IsOpenEmbedding__map_nhds_eq : (X : Set) -> (Y : Set) -> (f : (Elem X -> Elem Y)) -> (_ : Proof (TopologicalSpace X)) -> (_ : Proof (TopologicalSpace Y)) -> (hf : Proof (Topology__IsOpenEmbedding X Y f)) -> (x2 : Elem X) -> Proof (Eqt (Filter Y) (Filter__map X Y f (nhds X x2)) (nhds Y (f x2))).
+Topology__IsOpenEmbedding__map_nhds_eq : (X : Set) -> (Y : Set) -> (f : (Elem X -> Elem Y)) -> (_ : Proof (TopologicalSpace X)) -> (_ : Proof (TopologicalSpace Y)) -> (hf : Proof (Topology__IsOpenEmbedding X Y f)) -> (x : Elem X) -> Proof (Eqt (Filter Y) (Filter__map X Y f (nhds X x)) (nhds Y (f x))).
 
 (; //LEAN:Topology.IsOpenEmbedding.toIsEmbedding ;)
 Topology__IsOpenEmbedding__toIsEmbedding : (X : Set) -> (Y : Set) -> (_ : Proof (TopologicalSpace X)) -> (_ : Proof (TopologicalSpace Y)) -> (f : (Elem X -> Elem Y)) -> (self : Proof (Topology__IsOpenEmbedding X Y f)) -> Proof (Topology__IsEmbedding X Y f).
@@ -437,10 +437,10 @@ congrFun' : (X : Set) -> (Y : Set) -> (f : (Elem X -> Elem Y)) -> (g : (Elem X -
 
 (; doc: If a function is locally Lipschitz around a point, then it is continuous at this point.  ;)
 (; //LEAN:continuousAt_of_locally_lipschitz ;)
-continuousAt_of_locally_lipschitz : (X : Set) -> (Y : Set) -> (_ : Proof (PseudoMetricSpace X)) -> (_ : Proof (PseudoMetricSpace Y)) -> (f : (Elem X -> Elem Y)) -> (x2 : Elem X) -> (r : Elem Real) -> (hr : Proof (Lt 0 r)) -> (K : Elem Real) -> (h : Proof (forall X (y => if (Lt (Dist__dist X y x2) r) (Leq (Dist__dist Y (f y) (f x2)) (times K (Dist__dist X y x2)))))) -> Proof (ContinuousAt X Y f x2).
+continuousAt_of_locally_lipschitz : (X : Set) -> (Y : Set) -> (_ : Proof (PseudoMetricSpace X)) -> (_ : Proof (PseudoMetricSpace Y)) -> (f : (Elem X -> Elem Y)) -> (x : Elem X) -> (r : Elem Real) -> (hr : Proof (Lt 0 r)) -> (K : Elem Real) -> (h : Proof (forall X (y => if (Lt (Dist__dist X y x) r) (Leq (Dist__dist Y (f y) (f x)) (times K (Dist__dist X y x)))))) -> Proof (ContinuousAt X Y f x).
 
 (; //LEAN:continuous_iff_continuousAt ;)
-continuous_iff_continuousAt : (X : Set) -> (Y : Set) -> (_ : Proof (TopologicalSpace X)) -> (_ : Proof (TopologicalSpace Y)) -> (f : (Elem X -> Elem Y)) -> Proof (iff (Continuous X Y f) (forall X (x2 => ContinuousAt X Y f x2))).
+continuous_iff_continuousAt : (X : Set) -> (Y : Set) -> (_ : Proof (TopologicalSpace X)) -> (_ : Proof (TopologicalSpace Y)) -> (f : (Elem X -> Elem Y)) -> Proof (iff (Continuous X Y f) (forall X (x => ContinuousAt X Y f x))).
 
 (; doc: **Alias** of `dist_eq_norm_sub`. ;)
 (; //LEAN:dist_eq_norm ;)
@@ -464,7 +464,7 @@ id : (X : Set) -> (a : Elem X) -> Elem X.
 implies_congr : (X : Set) -> (X1 : Set) -> (X2 : Set) -> (X3 : Set) -> (h1 : Proof (Eqt Set X X1)) -> (h2 : Proof (Eqt Set X2 X3)) -> Proof (Eqt Set (Elem X -> Elem X2) (Elem X1 -> Elem X3)).
 
 (; //LEAN:inv_eq_one_div ;)
-inv_eq_one_div : (G : Set) -> (_ : Proof (DivInvMonoid G)) -> (x1 : Elem G) -> Proof (Eqt G (Inv__inv G x1) (div 1 x1)).
+inv_eq_one_div : (G : Set) -> (_ : Proof (DivInvMonoid G)) -> (x : Elem G) -> Proof (Eqt G (Inv__inv G x) (div 1 x)).
 
 (; //LEAN:isOpen_Ioi ;)
 isOpen_Ioi : (X : Set) -> (_ : Proof (TopologicalSpace X)) -> (_ : Proof (LinearOrder X)) -> (_ : Proof (ClosedIicTopology X)) -> (a : Elem X) -> Proof (IsOpen X (Set__Ioi X a)).
@@ -478,11 +478,11 @@ neg_neg : (G : Set) -> (_ : Proof (InvolutiveNeg G)) -> (a : Elem G) -> Proof (E
 
 (; doc: A set is called a neighborhood of `x` if it contains an open set around `x`. The set of all neighborhoods of `x` forms a filter, the neighborhood filter at `x`, is here defined as the infimum over the principal filters of all open sets containing `x`. ;)
 (; //LEAN:nhds ;)
-nhds : (X : Set) -> (x1 : Elem X) -> Elem (Filter X).
+nhds : (X : Set) -> (x : Elem X) -> Elem (Filter X).
 
 (; doc: The "neighborhood within" filter. Elements of `𝓝[s] x` are sets containing the intersection of `s` and a neighborhood of `x`. ;)
 (; //LEAN:nhdsWithin ;)
-nhdsWithin : (X : Set) -> (x1 : Elem X) -> (s : Elem (powerset X)) -> Elem (Filter X).
+nhdsWithin : (X : Set) -> (x : Elem X) -> (s : Elem (powerset X)) -> Elem (Filter X).
 
 (; //LEAN:of_eq_true ;)
 of_eq_true : (p : Prop) -> (h : Proof (Eqt Prop p True)) -> Proof p.

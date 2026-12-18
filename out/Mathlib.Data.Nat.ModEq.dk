@@ -18,7 +18,7 @@ AddCommGroup__natCast_modEq_natCast : (M : Set) -> (_ : Proof (AddCommMonoidWith
 
 (; //LEAN:Nat.ModEq.of_natCast ;)
 def Nat__ModEq__of_natCast : (M : Set) -> (_ : Proof (AddCommMonoidWithOne M)) -> (a : Elem Nat) -> (b : Elem Nat) -> (n : Elem Nat) -> (h1 : Proof (AddCommGroup__ModEq M (Nat__cast M n) (Nat__cast M a) (Nat__cast M b))) -> Proof (Nat__ModEq n a b) :=
-  M => x => a => b => n => iffEl (AddCommGroup__ModEq M (Nat__cast M n) (Nat__cast M a) (Nat__cast M b)) (Nat__ModEq n a b) (AddCommGroup__natCast_modEq_natCast M a b n).
+  M => D => a => b => n => iffEl (AddCommGroup__ModEq M (Nat__cast M n) (Nat__cast M a) (Nat__cast M b)) (Nat__ModEq n a b) (AddCommGroup__natCast_modEq_natCast M a b n).
 
 (; //LEAN:Nat.ModEq.refl ;)
 def Nat__ModEq__refl : (n : Elem Nat) -> (a : Elem Nat) -> Proof (Nat__ModEq n a a) :=

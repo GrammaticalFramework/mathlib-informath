@@ -9,25 +9,25 @@ def Fintype__subtype_card : (X : Set) -> (p : (Elem X -> Prop)) -> (s : Elem (Fi
   X => p => s => H => Multiset__card_pmap X (Subtype X (x => p x)) (x1 => p x1) Subtype__mk__part1 (Finset__val X s) (Fintype__subtype___proof_1 X p s H).
 
 (; //LEAN:Fintype.card_of_subtype ;)
-Fintype__card_of_subtype : (X : Set) -> (p : (Elem X -> Prop)) -> (s : Elem (Finset X)) -> (H : Proof (forall X (x3 => iff (Membership__mem X (Finset X) s x3) (p x3)))) -> (_ : Proof (Fintype (Subtype X (x2 => p x2)))) -> Proof (Eq (Fintype__card (Subtype X (x1 => p x1))) (Finset__card X s)).
+Fintype__card_of_subtype : (X : Set) -> (p : (Elem X -> Prop)) -> (s : Elem (Finset X)) -> (H : Proof (forall X (x2 => iff (Membership__mem X (Finset X) s x2) (p x2)))) -> (_ : Proof (Fintype (Subtype X (x1 => p x1)))) -> Proof (Eq (Fintype__card (Subtype X (x => p x))) (Finset__card X s)).
 
 (; //LEAN:Fintype.card_ofFinset ;)
 def Fintype__card_ofFinset : (X : Set) -> (p : Elem (powerset X)) -> (s : Elem (Finset X)) -> (H : Proof (forall X (x => iff (Membership__mem X (Finset X) s x) (Membership__mem X (powerset X) p x)))) -> Proof (Eq (Fintype__card (Set__Elem X p)) (Finset__card X s)) :=
   X => p => s => H => Fintype__subtype_card X (Membership__mem__part1 p) s H.
 
 (; //LEAN:Fintype.card_of_finset' ;)
-Fintype__card_of_finset' : (X : Set) -> (p : Elem (powerset X)) -> (s : Elem (Finset X)) -> (H : Proof (forall X (x1 => iff (Membership__mem X (Finset X) s x1) (Membership__mem X (powerset X) p x1)))) -> (_ : Proof (Fintype (Set__Elem X p))) -> Proof (Eq (Fintype__card (Set__Elem X p)) (Finset__card X s)).
+Fintype__card_of_finset' : (X : Set) -> (p : Elem (powerset X)) -> (s : Elem (Finset X)) -> (H : Proof (forall X (x => iff (Membership__mem X (Finset X) s x) (Membership__mem X (powerset X) p x)))) -> (_ : Proof (Fintype (Set__Elem X p))) -> Proof (Eq (Fintype__card (Set__Elem X p)) (Finset__card X s)).
 
 (; //LEAN:Fintype.ofEquiv_card ;)
 def Fintype__ofEquiv_card : (X : Set) -> (Y : Set) -> (_ : Proof (Fintype X)) -> (f : Elem (Equiv X Y)) -> Proof (Eq (Fintype__card Y) (Fintype__card X)) :=
-  X => Y => x => f => Multiset__card_map X Y (Function__Embedding__mk X Y f (Fintype__ofBijective___proof_1 X Y f (Equiv__bijective X Y f))) (Finset__val X (Finset__univ X)).
+  X => Y => D => f => Multiset__card_map X Y (Function__Embedding__mk X Y f (Fintype__ofBijective___proof_1 X Y f (Equiv__bijective X Y f))) (Finset__val X (Finset__univ X)).
 
 (; //LEAN:Fintype.card_congr ;)
 Fintype__card_congr : (X : Set) -> (Y : Set) -> (_ : Proof (Fintype X)) -> (_ : Proof (Fintype Y)) -> (f : Elem (Equiv X Y)) -> Proof (Eq (Fintype__card X) (Fintype__card Y)).
 
 (; //LEAN:Fintype.card_congr' ;)
 def Fintype__card_congr' : (X : Set) -> (Y : Set) -> (_ : Proof (Fintype X)) -> (_ : Proof (Fintype Y)) -> (h : Proof (Eqt Set X Y)) -> Proof (Eq (Fintype__card X) (Fintype__card Y)) :=
-  X => Y => x => x1 => h => Fintype__card_congr X Y (Eq__mpr (Equiv X Y) (Equiv Y Y) (id (Eqt Set (Equiv X Y) (Equiv Y Y)) (congrArg Set Set X Y (a => Equiv a Y) h)) (Equiv__refl Y)).
+  X => Y => D => D1 => h => Fintype__card_congr X Y (Eq__mpr (Equiv X Y) (Equiv Y Y) (id (Eqt Set (Equiv X Y) (Equiv Y Y)) (congrArg Set Set X Y (a => Equiv a Y) h)) (Equiv__refl Y)).
 
 (; //LEAN:Fintype.card_ofSubsingleton ;)
 def Fintype__card_ofSubsingleton : (X : Set) -> (a : Elem X) -> (_ : Proof (Subsingleton X)) -> Proof (Eq (Fintype__card X) 1) :=
@@ -42,42 +42,42 @@ def Fintype__card_ofIsEmpty : (X : Set) -> (_ : Proof (IsEmpty X)) -> Proof (Eq 
 
 (; //LEAN:Set.toFinset_card ;)
 def Set__toFinset_card : (X : Set) -> (s : Elem (powerset X)) -> (_ : Proof (Fintype (Set__Elem X s))) -> Proof (Eq (Finset__card X (Set__toFinset X s)) (Fintype__card (Set__Elem X s))) :=
-  X => s => x => Multiset__card_map (Subtype X (x1 => Membership__mem X (powerset X) s x1)) X Subtype__val__part1 (Finset__val (Subtype X (x3 => Membership__mem X (powerset X) s x3)) (Finset__univ (Subtype X (x4 => Membership__mem X (powerset X) s x4)))).
+  X => s => D => Multiset__card_map (Subtype X (x => Membership__mem X (powerset X) s x)) X Subtype__val__part1 (Finset__val (Subtype X (x2 => Membership__mem X (powerset X) s x2)) (Finset__univ (Subtype X (x3 => Membership__mem X (powerset X) s x3)))).
 
 (; //LEAN:Finset.card_univ ;)
 def Finset__card_univ : (X : Set) -> (_ : Proof (Fintype X)) -> Proof (Eq (Finset__card X (Finset__univ X)) (Fintype__card X)) :=
-  X => x => rfl Nat (Finset__card X (Finset__univ X)).
+  X => D => rfl Nat (Finset__card X (Finset__univ X)).
 
 (; //LEAN:Finset.eq_univ_of_card ;)
 def Finset__eq_univ_of_card : (X : Set) -> (_ : Proof (Fintype X)) -> (s : Elem (Finset X)) -> (hs : Proof (Eq (Finset__card X s) (Fintype__card X))) -> Proof (Eqt (Finset X) s (Finset__univ X)) :=
-  X => x => s => hs => Finset__eq_of_subset_of_card_le X s (Finset__univ X) (Finset__subset_univ X s) (Eq__mpr (Leq (Finset__card X (Finset__univ X)) (Finset__card X s)) (Leq (Finset__card X (Finset__univ X)) (Fintype__card X)) (id (Eqt Prop (Leq (Finset__card X (Finset__univ X)) (Finset__card X s)) (Leq (Finset__card X (Finset__univ X)) (Fintype__card X))) (congrArg Nat Prop (Finset__card X s) (Fintype__card X) (a => Leq (Finset__card X (Finset__univ X)) a) hs)) (Eq__mpr (Leq (Finset__card X (Finset__univ X)) (Fintype__card X)) (Leq (Fintype__card X) (Fintype__card X)) (id (Eqt Prop (Leq (Finset__card X (Finset__univ X)) (Fintype__card X)) (Leq (Fintype__card X) (Fintype__card X))) (congrArg Nat Prop (Finset__card X (Finset__univ X)) (Fintype__card X) (a1 => Leq a1 (Fintype__card X)) (Finset__card_univ X))) (le_refl Nat (Fintype__card X)))).
+  X => D => s => hs => Finset__eq_of_subset_of_card_le X s (Finset__univ X) (Finset__subset_univ X s) (Eq__mpr (Leq (Finset__card X (Finset__univ X)) (Finset__card X s)) (Leq (Finset__card X (Finset__univ X)) (Fintype__card X)) (id (Eqt Prop (Leq (Finset__card X (Finset__univ X)) (Finset__card X s)) (Leq (Finset__card X (Finset__univ X)) (Fintype__card X))) (congrArg Nat Prop (Finset__card X s) (Fintype__card X) (a => Leq (Finset__card X (Finset__univ X)) a) hs)) (Eq__mpr (Leq (Finset__card X (Finset__univ X)) (Fintype__card X)) (Leq (Fintype__card X) (Fintype__card X)) (id (Eqt Prop (Leq (Finset__card X (Finset__univ X)) (Fintype__card X)) (Leq (Fintype__card X) (Fintype__card X))) (congrArg Nat Prop (Finset__card X (Finset__univ X)) (Fintype__card X) (a1 => Leq a1 (Fintype__card X)) (Finset__card_univ X))) (le_refl Nat (Fintype__card X)))).
 
 (; //LEAN:Finset.card_eq_iff_eq_univ ;)
 def Finset__card_eq_iff_eq_univ : (X : Set) -> (_ : Proof (Fintype X)) -> (s : Elem (Finset X)) -> Proof (iff (Eq (Finset__card X s) (Fintype__card X)) (Eqt (Finset X) s (Finset__univ X))) :=
-  X => x => s => iffI (Eq (Finset__card X s) (Fintype__card X)) (Eqt (Finset X) s (Finset__univ X)) (Finset__eq_univ_of_card X s) (h => Eq__ndrec (Finset X) (Finset__univ X) (s1 => Eq (Finset__card X s1) (Fintype__card X)) (Finset__card_univ X) s (Eq__symm (Finset X) s (Finset__univ X) h)).
+  X => D => s => iffI (Eq (Finset__card X s) (Fintype__card X)) (Eqt (Finset X) s (Finset__univ X)) (Finset__eq_univ_of_card X s) (h => Eq__ndrec (Finset X) (Finset__univ X) (s1 => Eq (Finset__card X s1) (Fintype__card X)) (Finset__card_univ X) s (Eq__symm (Finset X) s (Finset__univ X) h)).
 
 (; //LEAN:Finset.card_le_univ ;)
 def Finset__card_le_univ : (X : Set) -> (_ : Proof (Fintype X)) -> (s : Elem (Finset X)) -> Proof (Leq (Finset__card X s) (Fintype__card X)) :=
-  X => x => s => Finset__card_le_card X s (Finset__univ X) (Finset__subset_univ X s).
+  X => D => s => Finset__card_le_card X s (Finset__univ X) (Finset__subset_univ X s).
 
 (; //LEAN:Finset.card_lt_univ_of_notMem ;)
-def Finset__card_lt_univ_of_notMem : (X : Set) -> (_ : Proof (Fintype X)) -> (s : Elem (Finset X)) -> (x1 : Elem X) -> (hx : Proof (not (Membership__mem X (Finset X) s x1))) -> Proof (Lt (Finset__card X s) (Fintype__card X)) :=
-  X => x => s => x1 => hx => Finset__card_lt_card X s (Finset__univ X) (andI (Set__Subset X s (Finset__univ X)) (not (Set__Subset X (Finset__univ X) s)) (Finset__subset_univ X s) (iffEr (not (forall X (x2 => if (Membership__mem X (Finset X) (Finset__univ X) x2) (Membership__mem X (Finset X) s x2)))) (exists X (x3 => not (if (Membership__mem X (Finset X) (Finset__univ X) x3) (Membership__mem X (Finset X) s x3)))) (Classical__not_forall X (x4 => if (Membership__mem X (Finset X) (Finset__univ X) x4) (Membership__mem X (Finset X) s x4))) (existsI X (x5 => not (if (Membership__mem X (Finset X) (Finset__univ X) x5) (Membership__mem X (Finset X) s x5))) x1 (hx' => ifE (Membership__mem X (Finset X) s x1) false hx (ifE (Membership__mem X (Finset X) (Finset__univ X) x1) (Membership__mem X (Finset X) s x1) hx' (Finset__mem_univ X x1)))))).
+def Finset__card_lt_univ_of_notMem : (X : Set) -> (_ : Proof (Fintype X)) -> (s : Elem (Finset X)) -> (x : Elem X) -> (hx : Proof (not (Membership__mem X (Finset X) s x))) -> Proof (Lt (Finset__card X s) (Fintype__card X)) :=
+  X => D => s => x => hx => Finset__card_lt_card X s (Finset__univ X) (andI (Set__Subset X s (Finset__univ X)) (not (Set__Subset X (Finset__univ X) s)) (Finset__subset_univ X s) (iffEr (not (forall X (x1 => if (Membership__mem X (Finset X) (Finset__univ X) x1) (Membership__mem X (Finset X) s x1)))) (exists X (x2 => not (if (Membership__mem X (Finset X) (Finset__univ X) x2) (Membership__mem X (Finset X) s x2)))) (Classical__not_forall X (x3 => if (Membership__mem X (Finset X) (Finset__univ X) x3) (Membership__mem X (Finset X) s x3))) (existsI X (x4 => not (if (Membership__mem X (Finset X) (Finset__univ X) x4) (Membership__mem X (Finset X) s x4))) x (hx' => ifE (Membership__mem X (Finset X) s x) false hx (ifE (Membership__mem X (Finset X) (Finset__univ X) x) (Membership__mem X (Finset X) s x) hx' (Finset__mem_univ X x)))))).
 
 (; //LEAN:Finset.card_lt_iff_ne_univ ;)
 def Finset__card_lt_iff_ne_univ : (X : Set) -> (_ : Proof (Fintype X)) -> (s : Elem (Finset X)) -> Proof (iff (Lt (Finset__card X s) (Fintype__card X)) (Neq s (Finset__univ X))) :=
-  X => x => s => Iff__trans (Lt (Finset__card X s) (Fintype__card X)) (Neq (Finset__card X s) (Fintype__card X)) (Neq s (Finset__univ X)) (LE__le__lt_iff_ne Nat (Finset__card X s) (Fintype__card X) (Finset__card_le_univ X s)) (not_congr (Eq (Finset__card X s) (Fintype__card X)) (Eqt (Finset X) s (Finset__univ X)) (Finset__card_eq_iff_eq_univ X s)).
+  X => D => s => Iff__trans (Lt (Finset__card X s) (Fintype__card X)) (Neq (Finset__card X s) (Fintype__card X)) (Neq s (Finset__univ X)) (LE__le__lt_iff_ne Nat (Finset__card X s) (Fintype__card X) (Finset__card_le_univ X s)) (not_congr (Eq (Finset__card X s) (Fintype__card X)) (Eqt (Finset X) s (Finset__univ X)) (Finset__card_eq_iff_eq_univ X s)).
 
 (; //LEAN:Finset.card_compl_lt_iff_nonempty ;)
 def Finset__card_compl_lt_iff_nonempty : (X : Set) -> (_ : Proof (Fintype X)) -> (s : Elem (Finset X)) -> Proof (iff (Lt (Finset__card X (Compl__compl (Finset X) s)) (Fintype__card X)) (Finset__Nonempty X s)) :=
-  X => x => s => Iff__trans (Lt (Finset__card X (Compl__compl (Finset X) s)) (Fintype__card X)) (Neq (Compl__compl (Finset X) s) (Finset__univ X)) (Finset__Nonempty X s) (Finset__card_lt_iff_ne_univ X (Compl__compl (Finset X) s)) (Finset__compl_ne_univ_iff_nonempty X s).
+  X => D => s => Iff__trans (Lt (Finset__card X (Compl__compl (Finset X) s)) (Fintype__card X)) (Neq (Compl__compl (Finset X) s) (Finset__univ X)) (Finset__Nonempty X s) (Finset__card_lt_iff_ne_univ X (Compl__compl (Finset X) s)) (Finset__compl_ne_univ_iff_nonempty X s).
 
 (; //LEAN:Finset.card_univ_sdiff ;)
 Finset__card_univ_sdiff : (X : Set) -> (_ : Proof (Fintype X)) -> (s : Elem (Finset X)) -> Proof (Eq (Finset__card X (SDiff__sdiff (Finset X) (Finset__univ X) s)) (minus (Fintype__card X) (Finset__card X s))).
 
 (; //LEAN:Finset.card_compl ;)
 def Finset__card_compl : (X : Set) -> (_ : Proof (Fintype X)) -> (s : Elem (Finset X)) -> Proof (Eq (Finset__card X (Compl__compl (Finset X) s)) (minus (Fintype__card X) (Finset__card X s))) :=
-  X => x1 => s => Finset__card_univ_sdiff X s.
+  X => D1 => s => Finset__card_univ_sdiff X s.
 
 (; //LEAN:Finset.card_add_card_compl ;)
 Finset__card_add_card_compl : (X : Set) -> (_ : Proof (Fintype X)) -> (s : Elem (Finset X)) -> Proof (Eq (plus (Finset__card X s) (Finset__card X (Compl__compl (Finset X) s))) (Fintype__card X)).
@@ -87,18 +87,18 @@ Finset__card_compl_add_card : (X : Set) -> (_ : Proof (Fintype X)) -> (s : Elem 
 
 (; //LEAN:Finset.compl_eq_of_disjoint_of_card_add_eq ;)
 def Finset__compl_eq_of_disjoint_of_card_add_eq : (I : Set) -> (_ : Proof (Fintype I)) -> (S1 : Elem (Finset I)) -> (S2 : Elem (Finset I)) -> (h : Proof (Disjoint (Finset I) S1 S2)) -> (h' : Proof (Eq (plus (Finset__card I S1) (Finset__card I S2)) (Finset__card I (Finset__univ I)))) -> Proof (Eqt (Finset I) (Compl__compl (Finset I) S1) S2) :=
-  I => x1 => S1 => S2 => h => h' => Eq__symm (Finset I) S2 (Compl__compl (Finset I) S1) (Finset__eq_of_subset_of_card_le I S2 (Compl__compl (Finset I) S1) (Eq__mpr (Set__Subset I S2 (Compl__compl (Finset I) S1)) (Disjoint (Finset I) S1 S2) (id (Eqt Prop (Set__Subset I S2 (Compl__compl (Finset I) S1)) (Disjoint (Finset I) S1 S2)) (congrArg Prop Prop (Set__Subset I S2 (Compl__compl (Finset I) S1)) (Disjoint (Finset I) S1 S2) (a => a) (propext (Set__Subset I S2 (Compl__compl (Finset I) S1)) (Disjoint (Finset I) S1 S2) (Finset__subset_compl_iff_disjoint_left I S2 S1)))) h) (of_eq_true (Leq (Finset__card I (Compl__compl (Finset I) S1)) (Finset__card I S2)) (Eq__trans Prop (Leq (Finset__card I (Compl__compl (Finset I) S1)) (Finset__card I S2)) (Leq (plus (Finset__card I S1) (Finset__card I (Compl__compl (Finset I) S1))) (plus (Finset__card I S1) (Finset__card I S2))) True ((forallI Nat (x_0 => forall Nat (x_13 => Eqt Prop (Leq x_0 x_13) (Leq (plus (Finset__card I S1) x_0) (plus (Finset__card I S1) x_13)))) (x_0 => forallI Nat (x_1 => Eqt Prop (Leq x_0 x_1) (Leq (plus (Finset__card I S1) x_0) (plus (Finset__card I S1) x_1))) (x_1 => Eq__symm Prop (Leq (plus (Finset__card I S1) x_0) (plus (Finset__card I S1) x_1)) (Leq x_0 x_1) (propext (Leq (plus (Finset__card I S1) x_0) (plus (Finset__card I S1) x_1)) (Leq x_0 x_1) ((forallI Nat (x_01 => forall Nat (x_12 => iff (Leq (plus (Finset__card I S1) x_01) (plus (Finset__card I S1) x_12)) (Leq x_01 x_12))) (x_01 => forallI Nat (x_11 => iff (Leq (plus (Finset__card I S1) x_01) (plus (Finset__card I S1) x_11)) (Leq x_01 x_11)) (x_11 => Nat__add_le_add_iff_left x_01 x_11 (Finset__card I S1)))) x_0 x_1))))) (Finset__card I (Compl__compl (Finset I) S1)) (Finset__card I S2)) (Eq__trans Prop (Leq (plus (Finset__card I S1) (Finset__card I (Compl__compl (Finset I) S1))) (plus (Finset__card I S1) (Finset__card I S2))) (Leq (Fintype__card I) (Fintype__card I)) True (congr Nat Prop (x2 => Leq (plus (Finset__card I S1) (Finset__card I (Compl__compl (Finset I) S1))) x2) (x3 => Leq (Fintype__card I) x3) (plus (Finset__card I S1) (Finset__card I S2)) (Fintype__card I) (congrArg Nat (Elem Nat -> Prop) (plus (Finset__card I S1) (Finset__card I (Compl__compl (Finset I) S1))) (Fintype__card I) (x5 => x6 => Leq x5 x6) (Finset__card_add_card_compl I S1)) h') (Std__le_refl___simp_1 Nat (Fintype__card I)))))).
+  I => D1 => S1 => S2 => h => h' => Eq__symm (Finset I) S2 (Compl__compl (Finset I) S1) (Finset__eq_of_subset_of_card_le I S2 (Compl__compl (Finset I) S1) (Eq__mpr (Set__Subset I S2 (Compl__compl (Finset I) S1)) (Disjoint (Finset I) S1 S2) (id (Eqt Prop (Set__Subset I S2 (Compl__compl (Finset I) S1)) (Disjoint (Finset I) S1 S2)) (congrArg Prop Prop (Set__Subset I S2 (Compl__compl (Finset I) S1)) (Disjoint (Finset I) S1 S2) (a => a) (propext (Set__Subset I S2 (Compl__compl (Finset I) S1)) (Disjoint (Finset I) S1 S2) (Finset__subset_compl_iff_disjoint_left I S2 S1)))) h) (of_eq_true (Leq (Finset__card I (Compl__compl (Finset I) S1)) (Finset__card I S2)) (Eq__trans Prop (Leq (Finset__card I (Compl__compl (Finset I) S1)) (Finset__card I S2)) (Leq (plus (Finset__card I S1) (Finset__card I (Compl__compl (Finset I) S1))) (plus (Finset__card I S1) (Finset__card I S2))) True ((forallI Nat (x_0 => forall Nat (x_13 => Eqt Prop (Leq x_0 x_13) (Leq (plus (Finset__card I S1) x_0) (plus (Finset__card I S1) x_13)))) (x_0 => forallI Nat (x_1 => Eqt Prop (Leq x_0 x_1) (Leq (plus (Finset__card I S1) x_0) (plus (Finset__card I S1) x_1))) (x_1 => Eq__symm Prop (Leq (plus (Finset__card I S1) x_0) (plus (Finset__card I S1) x_1)) (Leq x_0 x_1) (propext (Leq (plus (Finset__card I S1) x_0) (plus (Finset__card I S1) x_1)) (Leq x_0 x_1) ((forallI Nat (x_01 => forall Nat (x_12 => iff (Leq (plus (Finset__card I S1) x_01) (plus (Finset__card I S1) x_12)) (Leq x_01 x_12))) (x_01 => forallI Nat (x_11 => iff (Leq (plus (Finset__card I S1) x_01) (plus (Finset__card I S1) x_11)) (Leq x_01 x_11)) (x_11 => Nat__add_le_add_iff_left x_01 x_11 (Finset__card I S1)))) x_0 x_1))))) (Finset__card I (Compl__compl (Finset I) S1)) (Finset__card I S2)) (Eq__trans Prop (Leq (plus (Finset__card I S1) (Finset__card I (Compl__compl (Finset I) S1))) (plus (Finset__card I S1) (Finset__card I S2))) (Leq (Fintype__card I) (Fintype__card I)) True (congr Nat Prop (x => Leq (plus (Finset__card I S1) (Finset__card I (Compl__compl (Finset I) S1))) x) (x1 => Leq (Fintype__card I) x1) (plus (Finset__card I S1) (Finset__card I S2)) (Fintype__card I) (congrArg Nat (Elem Nat -> Prop) (plus (Finset__card I S1) (Finset__card I (Compl__compl (Finset I) S1))) (Fintype__card I) (x3 => x4 => Leq x3 x4) (Finset__card_add_card_compl I S1)) h') (Std__le_refl___simp_1 Nat (Fintype__card I)))))).
 
 (; //LEAN:Fintype.card_compl_set ;)
 Fintype__card_compl_set : (X : Set) -> (_ : Proof (Fintype X)) -> (s : Elem (powerset X)) -> (_ : Proof (Fintype (Set__Elem X s))) -> (_ : Proof (Fintype (Set__Elem X (Compl__compl (powerset X) s)))) -> Proof (Eq (Fintype__card (Set__Elem X (Compl__compl (powerset X) s))) (minus (Fintype__card X) (Fintype__card (Set__Elem X s)))).
 
 (; //LEAN:Fintype.card_subtype_eq ;)
-def Fintype__card_subtype_eq : (X : Set) -> (y : Elem X) -> (_ : Proof (Fintype (Subtype X (x2 => Eqt X x2 y)))) -> Proof (Eq (Fintype__card (Subtype X (x1 => Eqt X x1 y))) 1) :=
-  X => y => x => Fintype__card_unique (Subtype X (x1 => Eqt X x1 y)).
+def Fintype__card_subtype_eq : (X : Set) -> (y : Elem X) -> (_ : Proof (Fintype (Subtype X (x1 => Eqt X x1 y)))) -> Proof (Eq (Fintype__card (Subtype X (x => Eqt X x y))) 1) :=
+  X => y => D => Fintype__card_unique (Subtype X (x => Eqt X x y)).
 
 (; //LEAN:Fintype.card_subtype_eq' ;)
-def Fintype__card_subtype_eq' : (X : Set) -> (y : Elem X) -> (_ : Proof (Fintype (Subtype X (x2 => Eqt X y x2)))) -> Proof (Eq (Fintype__card (Subtype X (x1 => Eqt X y x1))) 1) :=
-  X => y => x => Fintype__card_unique (Subtype X (x1 => Eqt X y x1)).
+def Fintype__card_subtype_eq' : (X : Set) -> (y : Elem X) -> (_ : Proof (Fintype (Subtype X (x1 => Eqt X y x1)))) -> Proof (Eq (Fintype__card (Subtype X (x => Eqt X y x))) 1) :=
+  X => y => D => Fintype__card_unique (Subtype X (x => Eqt X y x)).
 
 (; //LEAN:Fintype.card_empty ;)
 def Fintype__card_empty : Proof (Eq (Fintype__card Empty) 0) :=
@@ -122,19 +122,19 @@ def Fintype__card_bool : Proof (Eq (Fintype__card Bool) 2) :=
 
 (; //LEAN:Fintype.card_ulift ;)
 def Fintype__card_ulift : (X : Set) -> (_ : Proof (Fintype X)) -> Proof (Eq (Fintype__card (ULift X)) (Fintype__card X)) :=
-  X => x => Fintype__ofEquiv_card X (ULift X) (Equiv__symm (ULift X) X (Equiv__ulift X)).
+  X => D => Fintype__ofEquiv_card X (ULift X) (Equiv__symm (ULift X) X (Equiv__ulift X)).
 
 (; //LEAN:Fintype.card_plift ;)
 def Fintype__card_plift : (X : Set) -> (_ : Proof (Fintype X)) -> Proof (Eq (Fintype__card (PLift X)) (Fintype__card X)) :=
-  X => x => Fintype__ofEquiv_card X (PLift X) (Equiv__symm (PLift X) X (Equiv__plift X)).
+  X => D => Fintype__ofEquiv_card X (PLift X) (Equiv__symm (PLift X) X (Equiv__plift X)).
 
 (; //LEAN:Fintype.card_orderDual ;)
 def Fintype__card_orderDual : (X : Set) -> (_ : Proof (Fintype X)) -> Proof (Eq (Fintype__card (OrderDual X)) (Fintype__card X)) :=
-  X => x => rfl Nat (Fintype__card (OrderDual X)).
+  X => D => rfl Nat (Fintype__card (OrderDual X)).
 
 (; //LEAN:Fintype.card_lex ;)
 def Fintype__card_lex : (X : Set) -> (_ : Proof (Fintype X)) -> Proof (Eq (Fintype__card (Lex X)) (Fintype__card X)) :=
-  X => x => rfl Nat (Fintype__card (Lex X)).
+  X => D => rfl Nat (Fintype__card (Lex X)).
 
 (; //LEAN:Fintype.card_setUniv ;)
 Fintype__card_setUniv : (X : Set) -> (_ : Proof (Fintype X)) -> (h : Proof (Fintype (Set__Elem X (Set__univ X)))) -> Proof (Eq (Fintype__card (Set__Elem X (Set__univ X))) (Fintype__card X)).
@@ -158,44 +158,44 @@ List__Nodup__length_le_card : (X : Set) -> (_ : Proof (Fintype X)) -> (l : Elem 
 
 (; //LEAN:Fintype.card_le_of_injective ;)
 def Fintype__card_le_of_injective : (X : Set) -> (Y : Set) -> (_ : Proof (Fintype X)) -> (_ : Proof (Fintype Y)) -> (f : (Elem X -> Elem Y)) -> (hf : Proof (Function__Injective X Y f)) -> Proof (Leq (Fintype__card X) (Fintype__card Y)) :=
-  X => Y => x => x1 => f => hf => Finset__card_le_card_of_injOn X Y (Finset__univ X) (Finset__univ Y) f (forallI X (x2 => if (Membership__mem X (powerset X) (SetLike__coe (Finset X) X (Finset__univ X)) x2) (Membership__mem Y (Finset Y) (Finset__univ Y) (f x2))) (x2 => ifI (Membership__mem X (powerset X) (SetLike__coe (Finset X) X (Finset__univ X)) x2) (Membership__mem Y (Finset Y) (Finset__univ Y) (f x2)) (h => Finset__mem_univ Y (f x2)))) (forallI X (x3 => if (Membership__mem X (powerset X) (SetLike__coe (Finset X) X (Finset__univ X)) x3) (forall X (x6 => if (Membership__mem X (powerset X) (SetLike__coe (Finset X) X (Finset__univ X)) x6) (if (Eqt Y (f x3) (f x6)) (Eqt X x3 x6))))) (x3 => ifI (Membership__mem X (powerset X) (SetLike__coe (Finset X) X (Finset__univ X)) x3) (forall X (x5 => if (Membership__mem X (powerset X) (SetLike__coe (Finset X) X (Finset__univ X)) x5) (if (Eqt Y (f x3) (f x5)) (Eqt X x3 x5)))) (h2 => forallI X (x4 => if (Membership__mem X (powerset X) (SetLike__coe (Finset X) X (Finset__univ X)) x4) (if (Eqt Y (f x3) (f x4)) (Eqt X x3 x4))) (x4 => ifI (Membership__mem X (powerset X) (SetLike__coe (Finset X) X (Finset__univ X)) x4) (if (Eqt Y (f x3) (f x4)) (Eqt X x3 x4)) (h3 => ifI (Eqt Y (f x3) (f x4)) (Eqt X x3 x4) (h4 => ifE (Eqt Y (f x3) (f x4)) (Eqt X x3 x4) (forallE X (a21 => if (Eqt Y (f x3) (f a21)) (Eqt X x3 a21)) (forallE X (a1 => forall X (a2 => if (Eqt Y (f a1) (f a2)) (Eqt X a1 a2))) hf x3) x4) h4)))))).
+  X => Y => D => D1 => f => hf => Finset__card_le_card_of_injOn X Y (Finset__univ X) (Finset__univ Y) f (forallI X (x => if (Membership__mem X (powerset X) (SetLike__coe (Finset X) X (Finset__univ X)) x) (Membership__mem Y (Finset Y) (Finset__univ Y) (f x))) (x => ifI (Membership__mem X (powerset X) (SetLike__coe (Finset X) X (Finset__univ X)) x) (Membership__mem Y (Finset Y) (Finset__univ Y) (f x)) (h => Finset__mem_univ Y (f x)))) (forallI X (x1 => if (Membership__mem X (powerset X) (SetLike__coe (Finset X) X (Finset__univ X)) x1) (forall X (x4 => if (Membership__mem X (powerset X) (SetLike__coe (Finset X) X (Finset__univ X)) x4) (if (Eqt Y (f x1) (f x4)) (Eqt X x1 x4))))) (x1 => ifI (Membership__mem X (powerset X) (SetLike__coe (Finset X) X (Finset__univ X)) x1) (forall X (x3 => if (Membership__mem X (powerset X) (SetLike__coe (Finset X) X (Finset__univ X)) x3) (if (Eqt Y (f x1) (f x3)) (Eqt X x1 x3)))) (h2 => forallI X (x2 => if (Membership__mem X (powerset X) (SetLike__coe (Finset X) X (Finset__univ X)) x2) (if (Eqt Y (f x1) (f x2)) (Eqt X x1 x2))) (x2 => ifI (Membership__mem X (powerset X) (SetLike__coe (Finset X) X (Finset__univ X)) x2) (if (Eqt Y (f x1) (f x2)) (Eqt X x1 x2)) (h3 => ifI (Eqt Y (f x1) (f x2)) (Eqt X x1 x2) (h4 => ifE (Eqt Y (f x1) (f x2)) (Eqt X x1 x2) (forallE X (a21 => if (Eqt Y (f x1) (f a21)) (Eqt X x1 a21)) (forallE X (a1 => forall X (a2 => if (Eqt Y (f a1) (f a2)) (Eqt X a1 a2))) hf x1) x2) h4)))))).
 
 (; //LEAN:Fintype.not_injective_of_card_lt ;)
 def Fintype__not_injective_of_card_lt : (X : Set) -> (Y : Set) -> (_ : Proof (Fintype X)) -> (_ : Proof (Fintype Y)) -> (f : (Elem X -> Elem Y)) -> (h : Proof (Lt (Fintype__card Y) (Fintype__card X))) -> Proof (not (Function__Injective X Y f)) :=
-  X => Y => x => x1 => f => h => Function__comp (Function__Injective X Y f) (Leq (Fintype__card X) (Fintype__card Y)) false (Nat__not_le_of_lt (Fintype__card Y) (Fintype__card X) h) (Fintype__card_le_of_injective X Y f).
+  X => Y => D => D1 => f => h => Function__comp (Function__Injective X Y f) (Leq (Fintype__card X) (Fintype__card Y)) false (Nat__not_le_of_lt (Fintype__card Y) (Fintype__card X) h) (Fintype__card_le_of_injective X Y f).
 
 (; //LEAN:Fintype.card_le_of_embedding ;)
 def Fintype__card_le_of_embedding : (X : Set) -> (Y : Set) -> (_ : Proof (Fintype X)) -> (_ : Proof (Fintype Y)) -> (f : Elem (Function__Embedding X Y)) -> Proof (Leq (Fintype__card X) (Fintype__card Y)) :=
-  X => Y => x => x1 => f => Fintype__card_le_of_injective X Y f (Function__Embedding__inj' X Y f).
+  X => Y => D => D1 => f => Fintype__card_le_of_injective X Y f (Function__Embedding__inj' X Y f).
 
 (; //LEAN:Fintype.card_lt_of_injective_of_notMem ;)
 def Fintype__card_lt_of_injective_of_notMem : (X : Set) -> (Y : Set) -> (_ : Proof (Fintype X)) -> (_ : Proof (Fintype Y)) -> (f : (Elem X -> Elem Y)) -> (h : Proof (Function__Injective X Y f)) -> (b : Elem Y) -> (w : Proof (not (Membership__mem Y (powerset Y) (Set__range Y X f) b))) -> Proof (Lt (Fintype__card X) (Fintype__card Y)) :=
-  X => Y => x => x1 => f => h => b => w => Trans__trans Nat Nat Nat (x2 => x3 => Eq x2 x3) (x4 => x5 => Lt x4 x5) (x6 => x7 => Lt x6 x7) (Fintype__card X) (Finset__card Y (Finset__map X Y (Function__Embedding__mk X Y f h) (Finset__univ X))) (Fintype__card Y) (Eq__symm Nat (Finset__card Y (Finset__map X Y (Function__Embedding__mk X Y f h) (Finset__univ X))) (Finset__card X (Finset__univ X)) (Finset__card_map X Y (Finset__univ X) (Function__Embedding__mk X Y f h))) (Finset__card_lt_univ_of_notMem Y (Finset__map X Y (Function__Embedding__mk X Y f h) (Finset__univ X)) b (Eq__mpr (not (Membership__mem Y (Finset Y) (Finset__map X Y (Function__Embedding__mk X Y f h) (Finset__univ X)) b)) (not (Membership__mem Y (powerset Y) (SetLike__coe (Finset Y) Y (Finset__map X Y (Function__Embedding__mk X Y f h) (Finset__univ X))) b)) (id (Eqt Prop (not (Membership__mem Y (Finset Y) (Finset__map X Y (Function__Embedding__mk X Y f h) (Finset__univ X)) b)) (not (Membership__mem Y (powerset Y) (SetLike__coe (Finset Y) Y (Finset__map X Y (Function__Embedding__mk X Y f h) (Finset__univ X))) b))) (congrArg Prop Prop (Membership__mem Y (Finset Y) (Finset__map X Y (Function__Embedding__mk X Y f h) (Finset__univ X)) b) (Membership__mem Y (powerset Y) (SetLike__coe (Finset Y) Y (Finset__map X Y (Function__Embedding__mk X Y f h) (Finset__univ X))) b) (a => not a) (Eq__symm Prop (Membership__mem Y (powerset Y) (SetLike__coe (Finset Y) Y (Finset__map X Y (Function__Embedding__mk X Y f h) (Finset__univ X))) b) (Membership__mem Y (Finset Y) (Finset__map X Y (Function__Embedding__mk X Y f h) (Finset__univ X)) b) (propext (Membership__mem Y (powerset Y) (SetLike__coe (Finset Y) Y (Finset__map X Y (Function__Embedding__mk X Y f h) (Finset__univ X))) b) (Membership__mem Y (Finset Y) (Finset__map X Y (Function__Embedding__mk X Y f h) (Finset__univ X)) b) (Finset__mem_coe Y b (Finset__map X Y (Function__Embedding__mk X Y f h) (Finset__univ X))))))) (Eq__mpr (not (Membership__mem Y (powerset Y) (SetLike__coe (Finset Y) Y (Finset__map X Y (Function__Embedding__mk X Y f h) (Finset__univ X))) b)) (not (Membership__mem Y (powerset Y) (Set__image X Y (Function__Embedding__mk X Y f h) (SetLike__coe (Finset X) X (Finset__univ X))) b)) (id (Eqt Prop (not (Membership__mem Y (powerset Y) (SetLike__coe (Finset Y) Y (Finset__map X Y (Function__Embedding__mk X Y f h) (Finset__univ X))) b)) (not (Membership__mem Y (powerset Y) (Set__image X Y (Function__Embedding__mk X Y f h) (SetLike__coe (Finset X) X (Finset__univ X))) b))) (congrArg (powerset Y) Prop (SetLike__coe (Finset Y) Y (Finset__map X Y (Function__Embedding__mk X Y f h) (Finset__univ X))) (Set__image X Y (Function__Embedding__mk X Y f h) (SetLike__coe (Finset X) X (Finset__univ X))) (a1 => not (Membership__mem Y (powerset Y) a1 b)) (Finset__coe_map X Y (Function__Embedding__mk X Y f h) (Finset__univ X)))) (Eq__mpr (not (Membership__mem Y (powerset Y) (Set__image X Y (Function__Embedding__mk X Y f h) (SetLike__coe (Finset X) X (Finset__univ X))) b)) (not (Membership__mem Y (powerset Y) (Set__image X Y (Function__Embedding__mk X Y f h) (Set__univ X)) b)) (id (Eqt Prop (not (Membership__mem Y (powerset Y) (Set__image X Y (Function__Embedding__mk X Y f h) (SetLike__coe (Finset X) X (Finset__univ X))) b)) (not (Membership__mem Y (powerset Y) (Set__image X Y (Function__Embedding__mk X Y f h) (Set__univ X)) b))) (congrArg (powerset X) Prop (SetLike__coe (Finset X) X (Finset__univ X)) (Set__univ X) (a2 => not (Membership__mem Y (powerset Y) (Set__image X Y (Function__Embedding__mk X Y f h) a2) b)) (Finset__coe_univ X))) (Eq__mpr (not (Membership__mem Y (powerset Y) (Set__image X Y (Function__Embedding__mk X Y f h) (Set__univ X)) b)) (not (Membership__mem Y (powerset Y) (Set__range Y X (Function__Embedding__mk X Y f h)) b)) (id (Eqt Prop (not (Membership__mem Y (powerset Y) (Set__image X Y (Function__Embedding__mk X Y f h) (Set__univ X)) b)) (not (Membership__mem Y (powerset Y) (Set__range Y X (Function__Embedding__mk X Y f h)) b))) (congrArg (powerset Y) Prop (Set__image X Y (Function__Embedding__mk X Y f h) (Set__univ X)) (Set__range Y X (Function__Embedding__mk X Y f h)) (a3 => not (Membership__mem Y (powerset Y) a3 b)) (Set__image_univ X Y (Function__Embedding__mk X Y f h)))) w))))).
+  X => Y => D => D1 => f => h => b => w => Trans__trans Nat Nat Nat (x => x1 => Eq x x1) (x2 => x3 => Lt x2 x3) (x4 => x5 => Lt x4 x5) (Fintype__card X) (Finset__card Y (Finset__map X Y (Function__Embedding__mk X Y f h) (Finset__univ X))) (Fintype__card Y) (Eq__symm Nat (Finset__card Y (Finset__map X Y (Function__Embedding__mk X Y f h) (Finset__univ X))) (Finset__card X (Finset__univ X)) (Finset__card_map X Y (Finset__univ X) (Function__Embedding__mk X Y f h))) (Finset__card_lt_univ_of_notMem Y (Finset__map X Y (Function__Embedding__mk X Y f h) (Finset__univ X)) b (Eq__mpr (not (Membership__mem Y (Finset Y) (Finset__map X Y (Function__Embedding__mk X Y f h) (Finset__univ X)) b)) (not (Membership__mem Y (powerset Y) (SetLike__coe (Finset Y) Y (Finset__map X Y (Function__Embedding__mk X Y f h) (Finset__univ X))) b)) (id (Eqt Prop (not (Membership__mem Y (Finset Y) (Finset__map X Y (Function__Embedding__mk X Y f h) (Finset__univ X)) b)) (not (Membership__mem Y (powerset Y) (SetLike__coe (Finset Y) Y (Finset__map X Y (Function__Embedding__mk X Y f h) (Finset__univ X))) b))) (congrArg Prop Prop (Membership__mem Y (Finset Y) (Finset__map X Y (Function__Embedding__mk X Y f h) (Finset__univ X)) b) (Membership__mem Y (powerset Y) (SetLike__coe (Finset Y) Y (Finset__map X Y (Function__Embedding__mk X Y f h) (Finset__univ X))) b) (a => not a) (Eq__symm Prop (Membership__mem Y (powerset Y) (SetLike__coe (Finset Y) Y (Finset__map X Y (Function__Embedding__mk X Y f h) (Finset__univ X))) b) (Membership__mem Y (Finset Y) (Finset__map X Y (Function__Embedding__mk X Y f h) (Finset__univ X)) b) (propext (Membership__mem Y (powerset Y) (SetLike__coe (Finset Y) Y (Finset__map X Y (Function__Embedding__mk X Y f h) (Finset__univ X))) b) (Membership__mem Y (Finset Y) (Finset__map X Y (Function__Embedding__mk X Y f h) (Finset__univ X)) b) (Finset__mem_coe Y b (Finset__map X Y (Function__Embedding__mk X Y f h) (Finset__univ X))))))) (Eq__mpr (not (Membership__mem Y (powerset Y) (SetLike__coe (Finset Y) Y (Finset__map X Y (Function__Embedding__mk X Y f h) (Finset__univ X))) b)) (not (Membership__mem Y (powerset Y) (Set__image X Y (Function__Embedding__mk X Y f h) (SetLike__coe (Finset X) X (Finset__univ X))) b)) (id (Eqt Prop (not (Membership__mem Y (powerset Y) (SetLike__coe (Finset Y) Y (Finset__map X Y (Function__Embedding__mk X Y f h) (Finset__univ X))) b)) (not (Membership__mem Y (powerset Y) (Set__image X Y (Function__Embedding__mk X Y f h) (SetLike__coe (Finset X) X (Finset__univ X))) b))) (congrArg (powerset Y) Prop (SetLike__coe (Finset Y) Y (Finset__map X Y (Function__Embedding__mk X Y f h) (Finset__univ X))) (Set__image X Y (Function__Embedding__mk X Y f h) (SetLike__coe (Finset X) X (Finset__univ X))) (a1 => not (Membership__mem Y (powerset Y) a1 b)) (Finset__coe_map X Y (Function__Embedding__mk X Y f h) (Finset__univ X)))) (Eq__mpr (not (Membership__mem Y (powerset Y) (Set__image X Y (Function__Embedding__mk X Y f h) (SetLike__coe (Finset X) X (Finset__univ X))) b)) (not (Membership__mem Y (powerset Y) (Set__image X Y (Function__Embedding__mk X Y f h) (Set__univ X)) b)) (id (Eqt Prop (not (Membership__mem Y (powerset Y) (Set__image X Y (Function__Embedding__mk X Y f h) (SetLike__coe (Finset X) X (Finset__univ X))) b)) (not (Membership__mem Y (powerset Y) (Set__image X Y (Function__Embedding__mk X Y f h) (Set__univ X)) b))) (congrArg (powerset X) Prop (SetLike__coe (Finset X) X (Finset__univ X)) (Set__univ X) (a2 => not (Membership__mem Y (powerset Y) (Set__image X Y (Function__Embedding__mk X Y f h) a2) b)) (Finset__coe_univ X))) (Eq__mpr (not (Membership__mem Y (powerset Y) (Set__image X Y (Function__Embedding__mk X Y f h) (Set__univ X)) b)) (not (Membership__mem Y (powerset Y) (Set__range Y X (Function__Embedding__mk X Y f h)) b)) (id (Eqt Prop (not (Membership__mem Y (powerset Y) (Set__image X Y (Function__Embedding__mk X Y f h) (Set__univ X)) b)) (not (Membership__mem Y (powerset Y) (Set__range Y X (Function__Embedding__mk X Y f h)) b))) (congrArg (powerset Y) Prop (Set__image X Y (Function__Embedding__mk X Y f h) (Set__univ X)) (Set__range Y X (Function__Embedding__mk X Y f h)) (a3 => not (Membership__mem Y (powerset Y) a3 b)) (Set__image_univ X Y (Function__Embedding__mk X Y f h)))) w))))).
 
 (; //LEAN:Fintype.existsUnique_notMem_image_of_injective_of_card_eq_add_one ;)
-Fintype__existsUnique_notMem_image_of_injective_of_card_eq_add_one : (X : Set) -> (Y : Set) -> (_ : Proof (Fintype X)) -> (_ : Proof (Fintype Y)) -> (f : (Elem X -> Elem Y)) -> (hf : Proof (Function__Injective X Y f)) -> (h : Proof (Eq (Fintype__card Y) (plus (Fintype__card X) 1))) -> Proof (ExistsUnique Y (x3 => not (Membership__mem Y (Finset Y) (Finset__image X Y f (Finset__univ X)) x3))).
+Fintype__existsUnique_notMem_image_of_injective_of_card_eq_add_one : (X : Set) -> (Y : Set) -> (_ : Proof (Fintype X)) -> (_ : Proof (Fintype Y)) -> (f : (Elem X -> Elem Y)) -> (hf : Proof (Function__Injective X Y f)) -> (h : Proof (Eq (Fintype__card Y) (plus (Fintype__card X) 1))) -> Proof (ExistsUnique Y (x => not (Membership__mem Y (Finset Y) (Finset__image X Y f (Finset__univ X)) x))).
 
 (; //LEAN:Fintype.card_lt_of_injective_not_surjective ;)
 def Fintype__card_lt_of_injective_not_surjective : (X : Set) -> (Y : Set) -> (_ : Proof (Fintype X)) -> (_ : Proof (Fintype Y)) -> (f : (Elem X -> Elem Y)) -> (h : Proof (Function__Injective X Y f)) -> (h' : Proof (not (Function__Surjective X Y f))) -> Proof (Lt (Fintype__card X) (Fintype__card Y)) :=
-  X => Y => x => x1 => f => h => h' => existsE Y (x2 => not (exists X (a => Eqt Y (f a) x2))) (Lt (Fintype__card X) (Fintype__card Y)) (iffEl (not (forall Y (x3 => exists X (a1 => Eqt Y (f a1) x3)))) (exists Y (x4 => not (exists X (a2 => Eqt Y (f a2) x4)))) (Classical__not_forall Y (x5 => exists X (a3 => Eqt Y (f a3) x5))) h') (y => hy => Fintype__card_lt_of_injective_of_notMem X Y f h y hy).
+  X => Y => D => D1 => f => h => h' => existsE Y (x => not (exists X (a => Eqt Y (f a) x))) (Lt (Fintype__card X) (Fintype__card Y)) (iffEl (not (forall Y (x1 => exists X (a1 => Eqt Y (f a1) x1)))) (exists Y (x2 => not (exists X (a2 => Eqt Y (f a2) x2)))) (Classical__not_forall Y (x3 => exists X (a3 => Eqt Y (f a3) x3))) h') (y => hy => Fintype__card_lt_of_injective_of_notMem X Y f h y hy).
 
 (; //LEAN:Fintype.card_le_of_surjective ;)
 def Fintype__card_le_of_surjective : (X : Set) -> (Y : Set) -> (_ : Proof (Fintype X)) -> (_ : Proof (Fintype Y)) -> (f : (Elem X -> Elem Y)) -> (h : Proof (Function__Surjective X Y f)) -> Proof (Leq (Fintype__card Y) (Fintype__card X)) :=
-  X => Y => x => x1 => f => h => Fintype__card_le_of_injective Y X (Function__surjInv X Y f h) (Function__injective_surjInv X Y f h).
+  X => Y => D => D1 => f => h => Fintype__card_le_of_injective Y X (Function__surjInv X Y f h) (Function__injective_surjInv X Y f h).
 
 (; //LEAN:Fintype.card_range_le ;)
 Fintype__card_range_le : (X : Set) -> (Y : Set) -> (f : (Elem X -> Elem Y)) -> (_ : Proof (Fintype X)) -> (_ : Proof (Fintype (Set__Elem Y (Set__range Y X f)))) -> Proof (Leq (Fintype__card (Set__Elem Y (Set__range Y X f))) (Fintype__card X)).
 
 (; //LEAN:Fintype.card_range ;)
 def Fintype__card_range : (X : Set) -> (Y : Set) -> (F : Set) -> (_ : Proof (EmbeddingLike F X Y)) -> (f : Elem F) -> (_ : Proof (Fintype X)) -> (_ : Proof (Fintype (Set__Elem Y (Set__range Y X f)))) -> Proof (Eq (Fintype__card (Set__Elem Y (Set__range Y X f))) (Fintype__card X)) :=
-  X => Y => F => h => f => x1 => x2 => Eq__symm Nat (Fintype__card X) (Fintype__card (Set__Elem Y (Set__range Y X f))) (Fintype__card_congr X (Set__Elem Y (Set__range Y X f)) (Equiv__ofInjective X Y f (EmbeddingLike__injective F X Y f))).
+  X => Y => F => h => f => D1 => D2 => Eq__symm Nat (Fintype__card X) (Fintype__card (Set__Elem Y (Set__range Y X f))) (Fintype__card_congr X (Set__Elem Y (Set__range Y X f)) (Equiv__ofInjective X Y f (EmbeddingLike__injective F X Y f))).
 
 (; //LEAN:Fintype.card_eq_zero_iff ;)
 Fintype__card_eq_zero_iff : (X : Set) -> (_ : Proof (Fintype X)) -> Proof (iff (Eq (Fintype__card X) 0) (IsEmpty X)).
 
 (; //LEAN:Fintype.card_eq_zero ;)
 def Fintype__card_eq_zero : (X : Set) -> (_ : Proof (Fintype X)) -> (_ : Proof (IsEmpty X)) -> Proof (Eq (Fintype__card X) 0) :=
-  X => x => h => iffEr (Eq (Fintype__card X) 0) (IsEmpty X) (Fintype__card_eq_zero_iff X) h.
+  X => D => h => iffEr (Eq (Fintype__card X) 0) (IsEmpty X) (Fintype__card_eq_zero_iff X) h.
 
 (; //LEAN:Fintype.card_of_isEmpty ;)
 def Fintype__card_of_isEmpty : (X : Set) -> (_ : Proof (Fintype X)) -> (_ : Proof (IsEmpty X)) -> Proof (Eq (Fintype__card X) 0) :=
@@ -207,25 +207,25 @@ def Fintype__cardEqZeroEquivEquivEmpty : (X : Set) -> Elem (Equiv (Eq (Fintype__
 
 (; //LEAN:Fintype.card_pos_iff ;)
 def Fintype__card_pos_iff : (X : Set) -> (_ : Proof (Fintype X)) -> Proof (iff (Lt 0 (Fintype__card X)) (Nonempty X)) :=
-  X => x => Iff__trans (Lt 0 (Fintype__card X)) (Neq (Fintype__card X) 0) (Nonempty X) (Nat__pos_iff_ne_zero (Fintype__card X)) (iffEl (iff (not (Nonempty X)) (Eq (Fintype__card X) 0)) (iff (not (Eq (Fintype__card X) 0)) (Nonempty X)) (not_iff_comm (Nonempty X) (Eq (Fintype__card X) 0)) (Iff__trans (not (Nonempty X)) (IsEmpty X) (Eq (Fintype__card X) 0) (not_nonempty_iff X) (Iff__symm (Eq (Fintype__card X) 0) (IsEmpty X) (Fintype__card_eq_zero_iff X)))).
+  X => D => Iff__trans (Lt 0 (Fintype__card X)) (Neq (Fintype__card X) 0) (Nonempty X) (Nat__pos_iff_ne_zero (Fintype__card X)) (iffEl (iff (not (Nonempty X)) (Eq (Fintype__card X) 0)) (iff (not (Eq (Fintype__card X) 0)) (Nonempty X)) (not_iff_comm (Nonempty X) (Eq (Fintype__card X) 0)) (Iff__trans (not (Nonempty X)) (IsEmpty X) (Eq (Fintype__card X) 0) (not_nonempty_iff X) (Iff__symm (Eq (Fintype__card X) 0) (IsEmpty X) (Fintype__card_eq_zero_iff X)))).
 
 (; //LEAN:Fintype.card_pos ;)
 def Fintype__card_pos : (X : Set) -> (_ : Proof (Fintype X)) -> (_ : Proof (Nonempty X)) -> Proof (Lt 0 (Fintype__card X)) :=
-  X => x => h => iffEr (Lt 0 (Fintype__card X)) (Nonempty X) (Fintype__card_pos_iff X) h.
+  X => D => h => iffEr (Lt 0 (Fintype__card X)) (Nonempty X) (Fintype__card_pos_iff X) h.
 
 (; //LEAN:Fintype.card_ne_zero ;)
 def Fintype__card_ne_zero : (X : Set) -> (_ : Proof (Fintype X)) -> Proof (Neq (Fintype__card X) 0) :=
-  X => x => ne_of_gt Nat (Fintype__card X) 0 (Fintype__card_pos X).
+  X => D => ne_of_gt Nat (Fintype__card X) 0 (Fintype__card_pos X).
 
 (; //LEAN:Fintype.existsUnique_iff_card_one ;)
-Fintype__existsUnique_iff_card_one : (X : Set) -> (_ : Proof (Fintype X)) -> (p : (Elem X -> Prop)) -> Proof (iff (ExistsUnique X (a => p a)) (Eq (Finset__card X (Finset__filter X (x2 => p x2) (Finset__univ X))) 1)).
+Fintype__existsUnique_iff_card_one : (X : Set) -> (_ : Proof (Fintype X)) -> (p : (Elem X -> Prop)) -> Proof (iff (ExistsUnique X (a => p a)) (Eq (Finset__card X (Finset__filter X (x => p x) (Finset__univ X))) 1)).
 
 (; //LEAN:Fintype.two_lt_card_iff ;)
 Fintype__two_lt_card_iff : (X : Set) -> (_ : Proof (Fintype X)) -> Proof (iff (Lt 2 (Fintype__card X)) (exists X (a => exists X (b => exists X (c => and (Neq a b) (and (Neq a c) (Neq b c))))))).
 
 (; //LEAN:Fintype.card_of_bijective ;)
 def Fintype__card_of_bijective : (X : Set) -> (Y : Set) -> (_ : Proof (Fintype X)) -> (_ : Proof (Fintype Y)) -> (f : (Elem X -> Elem Y)) -> (hf : Proof (Function__Bijective X Y f)) -> Proof (Eq (Fintype__card X) (Fintype__card Y)) :=
-  X => Y => x => x1 => f => hf => Fintype__card_congr X Y (Equiv__ofBijective X Y f hf).
+  X => Y => D => D1 => f => hf => Fintype__card_congr X Y (Equiv__ofBijective X Y f hf).
 
 (; //LEAN:Finite.surjective_of_injective ;)
 Finite__surjective_of_injective : (X : Set) -> (_ : Proof (Finite X)) -> (f : (Elem X -> Elem X)) -> (hinj : Proof (Function__Injective X X f)) -> Proof (Function__Surjective X X f).
@@ -261,8 +261,8 @@ def Function__Surjective__injective_of_finite : (X : Set) -> (Y : Set) -> (_ : P
   X => Y => h => f => e => iffEr (Function__Injective X Y f) (Function__Surjective X Y f) (Finite__injective_iff_surjective_of_equiv X Y f e).
 
 (; //LEAN:Fintype.card_coe ;)
-def Fintype__card_coe : (X : Set) -> (s : Elem (Finset X)) -> (_ : Proof (Fintype (Subtype X (x2 => Membership__mem X (Finset X) s x2)))) -> Proof (Eq (Fintype__card (Subtype X (x1 => Membership__mem X (Finset X) s x1))) (Finset__card X s)) :=
-  X => s => x => Fintype__card_of_finset' X (SetLike__coe (Finset X) X s) s (forallI X (x1 => iff (Membership__mem X (Finset X) s x1) (Membership__mem X (Finset X) s x1)) (x1 => Iff__rfl (Membership__mem X (Finset X) s x1))).
+def Fintype__card_coe : (X : Set) -> (s : Elem (Finset X)) -> (_ : Proof (Fintype (Subtype X (x1 => Membership__mem X (Finset X) s x1)))) -> Proof (Eq (Fintype__card (Subtype X (x => Membership__mem X (Finset X) s x))) (Finset__card X s)) :=
+  X => s => D => Fintype__card_of_finset' X (SetLike__coe (Finset X) X s) s (forallI X (x => iff (Membership__mem X (Finset X) s x) (Membership__mem X (Finset X) s x)) (x => Iff__rfl (Membership__mem X (Finset X) s x))).
 
 (; //LEAN:Finset.exists_superset_card_eq ;)
 Finset__exists_superset_card_eq : (X : Set) -> (_ : Proof (Fintype X)) -> (n : Elem Nat) -> (s : Elem (Finset X)) -> (hsn : Proof (Leq (Finset__card X s) n)) -> (hnalpha : Proof (Leq n (Fintype__card X))) -> Proof (exists (Finset X) (t => and (Set__Subset X s t) (Eq (Finset__card X t) n))).
@@ -273,38 +273,38 @@ def Fintype__card_prop : Proof (Eq (Fintype__card Prop) 2) :=
 
 (; //LEAN:set_fintype_card_le_univ ;)
 def set_fintype_card_le_univ : (X : Set) -> (_ : Proof (Fintype X)) -> (s : Elem (powerset X)) -> (_ : Proof (Fintype (Set__Elem X s))) -> Proof (Leq (Fintype__card (Set__Elem X s)) (Fintype__card X)) :=
-  X => x => s => x1 => Fintype__card_le_of_embedding (Set__Elem X s) X (Function__Embedding__subtype X (x2 => Membership__mem X (powerset X) s x2)).
+  X => D => s => D1 => Fintype__card_le_of_embedding (Set__Elem X s) X (Function__Embedding__subtype X (x => Membership__mem X (powerset X) s x)).
 
 (; //LEAN:set_fintype_card_eq_univ_iff ;)
 set_fintype_card_eq_univ_iff : (X : Set) -> (_ : Proof (Fintype X)) -> (s : Elem (powerset X)) -> (_ : Proof (Fintype (Set__Elem X s))) -> Proof (iff (Eq (Fintype__card (Set__Elem X s)) (Fintype__card X)) (Eqt (powerset X) s (Set__univ X))).
 
 (; //LEAN:Fintype.card_subtype_le ;)
-def Fintype__card_subtype_le : (X : Set) -> (_ : Proof (Fintype X)) -> (p : (Elem X -> Prop)) -> (_ : Proof (Fintype (Subtype X (a => p a)))) -> Proof (Leq (Fintype__card (Subtype X (x2 => p x2))) (Fintype__card X)) :=
-  X => x => p => x1 => Fintype__card_le_of_embedding (Subtype X (x2 => p x2)) X (Function__Embedding__subtype X (x3 => p x3)).
+def Fintype__card_subtype_le : (X : Set) -> (_ : Proof (Fintype X)) -> (p : (Elem X -> Prop)) -> (_ : Proof (Fintype (Subtype X (a => p a)))) -> Proof (Leq (Fintype__card (Subtype X (x => p x))) (Fintype__card X)) :=
+  X => D => p => D1 => Fintype__card_le_of_embedding (Subtype X (x => p x)) X (Function__Embedding__subtype X (x1 => p x1)).
 
 (; //LEAN:Fintype.card_subtype_lt ;)
-def Fintype__card_subtype_lt : (X : Set) -> (_ : Proof (Fintype X)) -> (p : (Elem X -> Prop)) -> (_ : Proof (Fintype (Subtype X (a => p a)))) -> (x2 : Elem X) -> (hx : Proof (not (p x2))) -> Proof (Lt (Fintype__card (Subtype X (x3 => p x3))) (Fintype__card X)) :=
-  X => x => p => x1 => x2 => hx => Fintype__card_lt_of_injective_of_notMem (Subtype X (x3 => p x3)) X Subtype__val__part1 (Subtype__coe_injective X (x5 => p x5)) x2 (Eq__mpr (not (Membership__mem X (powerset X) (Set__range X (Subtype X (x6 => p x6)) Subtype__val__part1) x2)) (not (Membership__mem X (powerset X) (Set__ofPred X (x7 => p x7)) x2)) (id (Eqt Prop (not (Membership__mem X (powerset X) (Set__range X (Subtype X (x8 => p x8)) Subtype__val__part1) x2)) (not (Membership__mem X (powerset X) (Set__ofPred X (x9 => p x9)) x2))) (congrArg (powerset X) Prop (Set__range X (Subtype X (x10 => p x10)) Subtype__val__part1) (Set__ofPred X (x11 => p x11)) (a => not (Membership__mem X (powerset X) a x2)) (Subtype__range_coe_subtype X (x12 => p x12)))) hx).
+def Fintype__card_subtype_lt : (X : Set) -> (_ : Proof (Fintype X)) -> (p : (Elem X -> Prop)) -> (_ : Proof (Fintype (Subtype X (a => p a)))) -> (x : Elem X) -> (hx : Proof (not (p x))) -> Proof (Lt (Fintype__card (Subtype X (x1 => p x1))) (Fintype__card X)) :=
+  X => D => p => D1 => x => hx => Fintype__card_lt_of_injective_of_notMem (Subtype X (x1 => p x1)) X Subtype__val__part1 (Subtype__coe_injective X (x3 => p x3)) x (Eq__mpr (not (Membership__mem X (powerset X) (Set__range X (Subtype X (x4 => p x4)) Subtype__val__part1) x)) (not (Membership__mem X (powerset X) (Set__ofPred X (x5 => p x5)) x)) (id (Eqt Prop (not (Membership__mem X (powerset X) (Set__range X (Subtype X (x6 => p x6)) Subtype__val__part1) x)) (not (Membership__mem X (powerset X) (Set__ofPred X (x7 => p x7)) x))) (congrArg (powerset X) Prop (Set__range X (Subtype X (x8 => p x8)) Subtype__val__part1) (Set__ofPred X (x9 => p x9)) (a => not (Membership__mem X (powerset X) a x)) (Subtype__range_coe_subtype X (x10 => p x10)))) hx).
 
 (; //LEAN:Fintype.card_subtype ;)
-Fintype__card_subtype : (X : Set) -> (_ : Proof (Fintype X)) -> (p : (Elem X -> Prop)) -> (_ : Proof (Fintype (Subtype X (a => p a)))) -> Proof (Eq (Fintype__card (Subtype X (x3 => p x3))) (Finset__card X (Finset__filter X (x4 => p x4) (Finset__univ X)))).
+Fintype__card_subtype : (X : Set) -> (_ : Proof (Fintype X)) -> (p : (Elem X -> Prop)) -> (_ : Proof (Fintype (Subtype X (a => p a)))) -> Proof (Eq (Fintype__card (Subtype X (x => p x))) (Finset__card X (Finset__filter X (x1 => p x1) (Finset__univ X)))).
 
 (; //LEAN:Fintype.card_subtype_compl ;)
-Fintype__card_subtype_compl : (X : Set) -> (_ : Proof (Fintype X)) -> (p : (Elem X -> Prop)) -> (_ : Proof (Fintype (Subtype X (x6 => p x6)))) -> (_ : Proof (Fintype (Subtype X (x5 => not (p x5))))) -> Proof (Eq (Fintype__card (Subtype X (x3 => not (p x3)))) (minus (Fintype__card X) (Fintype__card (Subtype X (x4 => p x4))))).
+Fintype__card_subtype_compl : (X : Set) -> (_ : Proof (Fintype X)) -> (p : (Elem X -> Prop)) -> (_ : Proof (Fintype (Subtype X (x3 => p x3)))) -> (_ : Proof (Fintype (Subtype X (x2 => not (p x2))))) -> Proof (Eq (Fintype__card (Subtype X (x => not (p x)))) (minus (Fintype__card X) (Fintype__card (Subtype X (x1 => p x1))))).
 
 (; //LEAN:Fintype.card_subtype_mono ;)
-def Fintype__card_subtype_mono : (X : Set) -> (p : (Elem X -> Prop)) -> (q : (Elem X -> Prop)) -> (h : Proof (Leq p q)) -> (_ : Proof (Fintype (Subtype X (x5 => p x5)))) -> (_ : Proof (Fintype (Subtype X (x4 => q x4)))) -> Proof (Leq (Fintype__card (Subtype X (x2 => p x2))) (Fintype__card (Subtype X (x3 => q x3)))) :=
-  X => p => q => h => x => x1 => Fintype__card_le_of_embedding (Subtype X (x2 => p x2)) (Subtype X (x3 => q x3)) (Subtype__impEmbedding X p q h).
+def Fintype__card_subtype_mono : (X : Set) -> (p : (Elem X -> Prop)) -> (q : (Elem X -> Prop)) -> (h : Proof (Leq p q)) -> (_ : Proof (Fintype (Subtype X (x3 => p x3)))) -> (_ : Proof (Fintype (Subtype X (x2 => q x2)))) -> Proof (Leq (Fintype__card (Subtype X (x => p x))) (Fintype__card (Subtype X (x1 => q x1)))) :=
+  X => p => q => h => D => D1 => Fintype__card_le_of_embedding (Subtype X (x => p x)) (Subtype X (x1 => q x1)) (Subtype__impEmbedding X p q h).
 
 (; //LEAN:Fintype.card_compl_eq_card_compl ;)
-Fintype__card_compl_eq_card_compl : (X : Set) -> (_ : Proof (Finite X)) -> (p : (Elem X -> Prop)) -> (q : (Elem X -> Prop)) -> (_ : Proof (Fintype (Subtype X (x11 => p x11)))) -> (_ : Proof (Fintype (Subtype X (x10 => not (p x10))))) -> (_ : Proof (Fintype (Subtype X (x9 => q x9)))) -> (_ : Proof (Fintype (Subtype X (x8 => not (q x8))))) -> (h1 : Proof (Eq (Fintype__card (Subtype X (x6 => p x6))) (Fintype__card (Subtype X (x7 => q x7))))) -> Proof (Eq (Fintype__card (Subtype X (x4 => not (p x4)))) (Fintype__card (Subtype X (x5 => not (q x5))))).
+Fintype__card_compl_eq_card_compl : (X : Set) -> (_ : Proof (Finite X)) -> (p : (Elem X -> Prop)) -> (q : (Elem X -> Prop)) -> (_ : Proof (Fintype (Subtype X (x7 => p x7)))) -> (_ : Proof (Fintype (Subtype X (x6 => not (p x6))))) -> (_ : Proof (Fintype (Subtype X (x5 => q x5)))) -> (_ : Proof (Fintype (Subtype X (x4 => not (q x4))))) -> (h1 : Proof (Eq (Fintype__card (Subtype X (x2 => p x2))) (Fintype__card (Subtype X (x3 => q x3))))) -> Proof (Eq (Fintype__card (Subtype X (x => not (p x)))) (Fintype__card (Subtype X (x1 => not (q x1))))).
 
 (; //LEAN:Fintype.card_quotient_le ;)
 def Fintype__card_quotient_le : (X : Set) -> (_ : Proof (Fintype X)) -> (s : Proof (Setoid X)) -> Proof (Leq (Fintype__card (Quotient X s)) (Fintype__card X)) :=
-  X => x => s => Fintype__card_le_of_surjective X (Quotient X s) (Quotient__mk' X) (Quotient__mk'_surjective X).
+  X => D => s => Fintype__card_le_of_surjective X (Quotient X s) (Quotient__mk' X) (Quotient__mk'_surjective X).
 
 (; //LEAN:univ_eq_singleton_of_card_one ;)
-univ_eq_singleton_of_card_one : (X : Set) -> (_ : Proof (Fintype X)) -> (x1 : Elem X) -> (h : Proof (Eq (Fintype__card X) 1)) -> Proof (Eqt (Finset X) (Finset__univ X) (Singleton__singleton X (Finset X) x1)).
+univ_eq_singleton_of_card_one : (X : Set) -> (_ : Proof (Fintype X)) -> (x : Elem X) -> (h : Proof (Eq (Fintype__card X) 1)) -> Proof (Eqt (Finset X) (Finset__univ X) (Singleton__singleton X (Finset X) x)).
 
 (; //LEAN:Finite.wellFounded_of_trans_of_irrefl ;)
 Finite__wellFounded_of_trans_of_irrefl : (X : Set) -> (_ : Proof (Finite X)) -> (r : (Elem X -> (Elem X -> Prop))) -> (_ : Proof (IsTrans X r)) -> (_ : Proof (Std__Irrefl X r)) -> Proof (WellFounded X r).
@@ -314,7 +314,7 @@ def truncOfCardPos : (X : Set) -> (h : Proof (Lt 0 (Fintype__card X))) -> Elem (
   X => h => truncOfNonemptyFintype X.
 
 (; //LEAN:Fintype.induction_subsingleton_or_nontrivial ;)
-Fintype__induction_subsingleton_or_nontrivial : (P : ((X3 : Set) -> (Proof (Fintype X3) -> Prop))) -> (X : Set) -> (_ : Proof (Fintype X)) -> (hbase : Proof (forall Set (X2 => forall (Fintype X2) (x3 => if (Subsingleton X2) (P X2 x3))))) -> (hstep : Proof (forall Set (X1 => forall (Fintype X1) (x1 => if (Nontrivial X1) (if (forall Set (Y => forall (Fintype Y) (x2 => if (Lt (Fintype__card Y) (Fintype__card X1)) (P Y x2)))) (P X1 x1)))))) -> Proof (P X x).
+Fintype__induction_subsingleton_or_nontrivial : (P : ((X3 : Set) -> (Proof (Fintype X3) -> Prop))) -> (X : Set) -> (_ : Proof (Fintype X)) -> (hbase : Proof (forall Set (X2 => forall (Fintype X2) (D3 => if (Subsingleton X2) (P X2 D3))))) -> (hstep : Proof (forall Set (X1 => forall (Fintype X1) (D1 => if (Nontrivial X1) (if (forall Set (Y => forall (Fintype Y) (D2 => if (Lt (Fintype__card Y) (Fintype__card X1)) (P Y D2)))) (P X1 D1)))))) -> Proof (P X D).
 
 (; //LEAN:Fintype.card_fin ;)
 def Fintype__card_fin : (n : Elem Nat) -> Proof (Eq (Fintype__card (Fin n)) n) :=

@@ -1,14 +1,14 @@
 (; constants used by Mathlib.RingTheory.Ideal.Defs, declared with their translated types ;)
 
 (; //LEAN:AddSubgroup.coe_mem_inertia ;)
-AddSubgroup__coe_mem_inertia : (M : Set) -> (_ : Proof (AddGroup M)) -> (I : Elem (AddSubgroup M)) -> (G : Set) -> (_ : Proof (Group G)) -> (_ : Proof (MulAction G M)) -> (H : Elem (Subgroup G)) -> ({|sigma|} : Elem (Subtype G (x7 => Membership__mem G (Subgroup G) H x7))) -> Proof (iff (Membership__mem G (Subgroup G) (AddSubgroup__inertia M I G) (Subtype__val G (x3 => Membership__mem G (Subgroup G) H x3) {|sigma|})) (Membership__mem (Subtype G (x4 => Membership__mem G (Subgroup G) H x4)) (Subgroup (Subtype G (x5 => Membership__mem G (Subgroup G) H x5))) (AddSubgroup__inertia M I (Subtype G (x6 => Membership__mem G (Subgroup G) H x6))) {|sigma|})).
+AddSubgroup__coe_mem_inertia : (M : Set) -> (_ : Proof (AddGroup M)) -> (I : Elem (AddSubgroup M)) -> (G : Set) -> (_ : Proof (Group G)) -> (_ : Proof (MulAction G M)) -> (H : Elem (Subgroup G)) -> ({|sigma|} : Elem (Subtype G (x4 => Membership__mem G (Subgroup G) H x4))) -> Proof (iff (Membership__mem G (Subgroup G) (AddSubgroup__inertia M I G) (Subtype__val G (x => Membership__mem G (Subgroup G) H x) {|sigma|})) (Membership__mem (Subtype G (x1 => Membership__mem G (Subgroup G) H x1)) (Subgroup (Subtype G (x2 => Membership__mem G (Subgroup G) H x2))) (AddSubgroup__inertia M I (Subtype G (x3 => Membership__mem G (Subgroup G) H x3))) {|sigma|})).
 
 (; doc: Suppose `G` acts on `M` and `I` is a subgroup of `M`. The inertia subgroup of `I` is the subgroup of `G` whose action is trivial mod `I`. ;)
 (; //LEAN:AddSubgroup.inertia ;)
 AddSubgroup__inertia : (M : Set) -> (I : Elem (AddSubgroup M)) -> (G : Set) -> Elem (Subgroup G).
 
 (; //LEAN:AddSubgroup.mem_inertia ;)
-AddSubgroup__mem_inertia : (M : Set) -> (_ : Proof (AddGroup M)) -> (I : Elem (AddSubgroup M)) -> (G : Set) -> (_ : Proof (Group G)) -> (_ : Proof (MulAction G M)) -> ({|sigma|} : Elem G) -> Proof (iff (Membership__mem G (Subgroup G) (AddSubgroup__inertia M I G) {|sigma|}) (forall M (x3 => Membership__mem M (AddSubgroup M) I (minus (HSMul__hSMul G M M {|sigma|} x3) x3)))).
+AddSubgroup__mem_inertia : (M : Set) -> (_ : Proof (AddGroup M)) -> (I : Elem (AddSubgroup M)) -> (G : Set) -> (_ : Proof (Group G)) -> (_ : Proof (MulAction G M)) -> ({|sigma|} : Elem G) -> Proof (iff (Membership__mem G (Subgroup G) (AddSubgroup__inertia M I G) {|sigma|}) (forall M (x => Membership__mem M (AddSubgroup M) I (minus (HSMul__hSMul G M M {|sigma|} x) x)))).
 
 (; //LEAN:AddSubmonoid.mk ;)
 AddSubmonoid__mk : (M : Set) -> (toAddSubsemigroup : Elem (AddSubsemigroup M)) -> (zero_mem' : Proof (Membership__mem M (powerset M) (AddSubsemigroup__carrier M toAddSubsemigroup) 0)) -> Elem (AddSubmonoid M).
@@ -37,13 +37,13 @@ IsUnit : (M : Set) -> (a : Elem M) -> Prop.
 Membership__mem : (X : Set) -> (Z : Set) -> (x : Elem Z) -> (x1 : Elem X) -> Prop.
 
 (; //LEAN:Module.eqIdeal._proof_1 ;)
-Module__eqIdeal___proof_1 : (R : Set) -> (M : Set) -> (_ : Proof (Semiring R)) -> (_ : Proof (AddCommMonoid M)) -> (_ : Proof (Module R M)) -> (m : Elem M) -> (m' : Elem M) -> (x3 : Elem R) -> (x4 : Elem R) -> (h : Proof (Membership__mem R (powerset R) (Set__ofPred R (r2 => Eqt M (HSMul__hSMul R M M r2 m) (HSMul__hSMul R M M r2 m'))) x3)) -> (h' : Proof (Membership__mem R (powerset R) (Set__ofPred R (r1 => Eqt M (HSMul__hSMul R M M r1 m) (HSMul__hSMul R M M r1 m'))) x4)) -> Proof (Membership__mem R (powerset R) (Set__ofPred R (r => Eqt M (HSMul__hSMul R M M r m) (HSMul__hSMul R M M r m'))) (plus x3 x4)).
+Module__eqIdeal___proof_1 : (R : Set) -> (M : Set) -> (_ : Proof (Semiring R)) -> (_ : Proof (AddCommMonoid M)) -> (_ : Proof (Module R M)) -> (m : Elem M) -> (m' : Elem M) -> (x : Elem R) -> (x1 : Elem R) -> (h : Proof (Membership__mem R (powerset R) (Set__ofPred R (r2 => Eqt M (HSMul__hSMul R M M r2 m) (HSMul__hSMul R M M r2 m'))) x)) -> (h' : Proof (Membership__mem R (powerset R) (Set__ofPred R (r1 => Eqt M (HSMul__hSMul R M M r1 m) (HSMul__hSMul R M M r1 m'))) x1)) -> Proof (Membership__mem R (powerset R) (Set__ofPred R (r => Eqt M (HSMul__hSMul R M M r m) (HSMul__hSMul R M M r m'))) (plus x x1)).
 
 (; //LEAN:Module.eqIdeal._proof_3 ;)
 Module__eqIdeal___proof_3 : (R : Set) -> (M : Set) -> (_ : Proof (Semiring R)) -> (_ : Proof (AddCommMonoid M)) -> (_ : Proof (Module R M)) -> (m : Elem M) -> (m' : Elem M) -> Proof (Membership__mem R (powerset R) (Set__ofPred R (r => Eqt M (HSMul__hSMul R M M r m) (HSMul__hSMul R M M r m'))) 0).
 
 (; //LEAN:Module.eqIdeal._proof_4 ;)
-Module__eqIdeal___proof_4 : (R : Set) -> (M : Set) -> (_ : Proof (Semiring R)) -> (_ : Proof (AddCommMonoid M)) -> (_ : Proof (Module R M)) -> (m : Elem M) -> (m' : Elem M) -> (x3 : Elem R) -> (x4 : Elem R) -> (h : Proof (Membership__mem R (powerset R) (Set__ofPred R (r1 => Eqt M (HSMul__hSMul R M M r1 m) (HSMul__hSMul R M M r1 m'))) x4)) -> Proof (Membership__mem R (powerset R) (Set__ofPred R (r => Eqt M (HSMul__hSMul R M M r m) (HSMul__hSMul R M M r m'))) (HSMul__hSMul R R R x3 x4)).
+Module__eqIdeal___proof_4 : (R : Set) -> (M : Set) -> (_ : Proof (Semiring R)) -> (_ : Proof (AddCommMonoid M)) -> (_ : Proof (Module R M)) -> (m : Elem M) -> (m' : Elem M) -> (x : Elem R) -> (x1 : Elem R) -> (h : Proof (Membership__mem R (powerset R) (Set__ofPred R (r1 => Eqt M (HSMul__hSMul R M M r1 m) (HSMul__hSMul R M M r1 m'))) x1)) -> Proof (Membership__mem R (powerset R) (Set__ofPred R (r => Eqt M (HSMul__hSMul R M M r m) (HSMul__hSMul R M M r m'))) (HSMul__hSMul R R R x x1)).
 
 (; doc: Type class for monoid actions on types, with notation `g • p`.  The `MulAction G P` typeclass says that the monoid `G` acts multiplicatively on a type `P`. More precisely this means that the action satisfies the two axioms `1 • p = p` and `(g₁ * g₂) • p = g₁ • (g₂ • p)`. A mathematician might simply say that the monoid `G` acts on `P`.  For example, if `G` is a group and `X` is a type, if a mathematician says say "let `G` act on the set `X`" they will probably mean `[MulAction G X]`.  [Wikidata Q288465](https://www.wikidata.org/wiki/Q288465) ;)
 (; //LEAN:MulAction ;)
@@ -77,28 +77,28 @@ Subgroup : (G : Set) -> Set.
 Submodule : (R : Set) -> (M : Set) -> Set.
 
 (; //LEAN:Submodule.add_mem ;)
-Submodule__add_mem : (R : Set) -> (M : Set) -> (_ : Proof (Semiring R)) -> (_ : Proof (AddCommMonoid M)) -> (module_M : Proof (Module R M)) -> (p : Elem (Submodule R M)) -> (x2 : Elem M) -> (y : Elem M) -> (h1 : Proof (Membership__mem M (Submodule R M) p x2)) -> (h2 : Proof (Membership__mem M (Submodule R M) p y)) -> Proof (Membership__mem M (Submodule R M) p (plus x2 y)).
+Submodule__add_mem : (R : Set) -> (M : Set) -> (_ : Proof (Semiring R)) -> (_ : Proof (AddCommMonoid M)) -> (module_M : Proof (Module R M)) -> (p : Elem (Submodule R M)) -> (x : Elem M) -> (y : Elem M) -> (h1 : Proof (Membership__mem M (Submodule R M) p x)) -> (h2 : Proof (Membership__mem M (Submodule R M) p y)) -> Proof (Membership__mem M (Submodule R M) p (plus x y)).
 
 (; //LEAN:Submodule.add_mem_iff_left ;)
-Submodule__add_mem_iff_left : (R : Set) -> (M : Set) -> (_ : Proof (Ring R)) -> (_ : Proof (AddCommGroup M)) -> (module_M : Proof (Module R M)) -> (p : Elem (Submodule R M)) -> (x2 : Elem M) -> (y : Elem M) -> (h : Proof (Membership__mem M (Submodule R M) p y)) -> Proof (iff (Membership__mem M (Submodule R M) p (plus x2 y)) (Membership__mem M (Submodule R M) p x2)).
+Submodule__add_mem_iff_left : (R : Set) -> (M : Set) -> (_ : Proof (Ring R)) -> (_ : Proof (AddCommGroup M)) -> (module_M : Proof (Module R M)) -> (p : Elem (Submodule R M)) -> (x : Elem M) -> (y : Elem M) -> (h : Proof (Membership__mem M (Submodule R M) p y)) -> Proof (iff (Membership__mem M (Submodule R M) p (plus x y)) (Membership__mem M (Submodule R M) p x)).
 
 (; //LEAN:Submodule.add_mem_iff_right ;)
-Submodule__add_mem_iff_right : (R : Set) -> (M : Set) -> (_ : Proof (Ring R)) -> (_ : Proof (AddCommGroup M)) -> (module_M : Proof (Module R M)) -> (p : Elem (Submodule R M)) -> (x2 : Elem M) -> (y : Elem M) -> (h : Proof (Membership__mem M (Submodule R M) p x2)) -> Proof (iff (Membership__mem M (Submodule R M) p (plus x2 y)) (Membership__mem M (Submodule R M) p y)).
+Submodule__add_mem_iff_right : (R : Set) -> (M : Set) -> (_ : Proof (Ring R)) -> (_ : Proof (AddCommGroup M)) -> (module_M : Proof (Module R M)) -> (p : Elem (Submodule R M)) -> (x : Elem M) -> (y : Elem M) -> (h : Proof (Membership__mem M (Submodule R M) p x)) -> Proof (iff (Membership__mem M (Submodule R M) p (plus x y)) (Membership__mem M (Submodule R M) p y)).
 
 (; //LEAN:Submodule.ext ;)
-Submodule__ext : (R : Set) -> (M : Set) -> (_ : Proof (Semiring R)) -> (_ : Proof (AddCommMonoid M)) -> (_ : Proof (Module R M)) -> (p : Elem (Submodule R M)) -> (q : Elem (Submodule R M)) -> (h : Proof (forall M (x3 => iff (Membership__mem M (Submodule R M) p x3) (Membership__mem M (Submodule R M) q x3)))) -> Proof (Eqt (Submodule R M) p q).
+Submodule__ext : (R : Set) -> (M : Set) -> (_ : Proof (Semiring R)) -> (_ : Proof (AddCommMonoid M)) -> (_ : Proof (Module R M)) -> (p : Elem (Submodule R M)) -> (q : Elem (Submodule R M)) -> (h : Proof (forall M (x => iff (Membership__mem M (Submodule R M) p x) (Membership__mem M (Submodule R M) q x)))) -> Proof (Eqt (Submodule R M) p q).
 
 (; //LEAN:Submodule.mk ;)
-Submodule__mk : (R : Set) -> (M : Set) -> (toAddSubmonoid : Elem (AddSubmonoid M)) -> (smul_mem' : Proof (forall R (c => forall M (x3 => if (Membership__mem M (powerset M) (AddSubsemigroup__carrier M (AddSubmonoid__toAddSubsemigroup M toAddSubmonoid)) x3) (Membership__mem M (powerset M) (AddSubsemigroup__carrier M (AddSubmonoid__toAddSubsemigroup M toAddSubmonoid)) (HSMul__hSMul R M M c x3)))))) -> Elem (Submodule R M).
+Submodule__mk : (R : Set) -> (M : Set) -> (toAddSubmonoid : Elem (AddSubmonoid M)) -> (smul_mem' : Proof (forall R (c => forall M (x => if (Membership__mem M (powerset M) (AddSubsemigroup__carrier M (AddSubmonoid__toAddSubsemigroup M toAddSubmonoid)) x) (Membership__mem M (powerset M) (AddSubsemigroup__carrier M (AddSubmonoid__toAddSubsemigroup M toAddSubmonoid)) (HSMul__hSMul R M M c x)))))) -> Elem (Submodule R M).
 
 (; //LEAN:Submodule.neg_mem_iff ;)
-Submodule__neg_mem_iff : (R : Set) -> (M : Set) -> (_ : Proof (Ring R)) -> (_ : Proof (AddCommGroup M)) -> (module_M : Proof (Module R M)) -> (p : Elem (Submodule R M)) -> (x2 : Elem M) -> Proof (iff (Membership__mem M (Submodule R M) p (Neg__neg M x2)) (Membership__mem M (Submodule R M) p x2)).
+Submodule__neg_mem_iff : (R : Set) -> (M : Set) -> (_ : Proof (Ring R)) -> (_ : Proof (AddCommGroup M)) -> (module_M : Proof (Module R M)) -> (p : Elem (Submodule R M)) -> (x : Elem M) -> Proof (iff (Membership__mem M (Submodule R M) p (Neg__neg M x)) (Membership__mem M (Submodule R M) p x)).
 
 (; //LEAN:Submodule.smul_mem ;)
-Submodule__smul_mem : (R : Set) -> (M : Set) -> (_ : Proof (Semiring R)) -> (_ : Proof (AddCommMonoid M)) -> (module_M : Proof (Module R M)) -> (p : Elem (Submodule R M)) -> (x2 : Elem M) -> (r : Elem R) -> (h : Proof (Membership__mem M (Submodule R M) p x2)) -> Proof (Membership__mem M (Submodule R M) p (HSMul__hSMul R M M r x2)).
+Submodule__smul_mem : (R : Set) -> (M : Set) -> (_ : Proof (Semiring R)) -> (_ : Proof (AddCommMonoid M)) -> (module_M : Proof (Module R M)) -> (p : Elem (Submodule R M)) -> (x : Elem M) -> (r : Elem R) -> (h : Proof (Membership__mem M (Submodule R M) p x)) -> Proof (Membership__mem M (Submodule R M) p (HSMul__hSMul R M M r x)).
 
 (; //LEAN:Submodule.sub_mem ;)
-Submodule__sub_mem : (R : Set) -> (M : Set) -> (_ : Proof (Ring R)) -> (_ : Proof (AddCommGroup M)) -> (module_M : Proof (Module R M)) -> (p : Elem (Submodule R M)) -> (x2 : Elem M) -> (y : Elem M) -> (h : Proof (Membership__mem M (Submodule R M) p x2)) -> (h1 : Proof (Membership__mem M (Submodule R M) p y)) -> Proof (Membership__mem M (Submodule R M) p (minus x2 y)).
+Submodule__sub_mem : (R : Set) -> (M : Set) -> (_ : Proof (Ring R)) -> (_ : Proof (AddCommGroup M)) -> (module_M : Proof (Module R M)) -> (p : Elem (Submodule R M)) -> (x : Elem M) -> (y : Elem M) -> (h : Proof (Membership__mem M (Submodule R M) p x)) -> (h1 : Proof (Membership__mem M (Submodule R M) p y)) -> Proof (Membership__mem M (Submodule R M) p (minus x y)).
 
 (; doc: Reinterpret a submodule as an additive subgroup. ;)
 (; //LEAN:Submodule.toAddSubgroup ;)

@@ -7,7 +7,7 @@ ZeroHom : (M : Set) -> (N : Set) -> Set.
 ZeroHom__mk : (M : Set) -> (N : Set) -> (toFun : (Elem M -> Elem N)) -> (map_zero' : Proof (Eqt N (toFun 0) 0)) -> Elem (ZeroHom M N).
 
 (; //LEAN:ZeroHom.toFun ;)
-ZeroHom__toFun : (M : Set) -> (N : Set) -> (self : Elem (ZeroHom M N)) -> (x2 : Elem M) -> Elem N.
+ZeroHom__toFun : (M : Set) -> (N : Set) -> (self : Elem (ZeroHom M N)) -> (x : Elem M) -> Elem N.
 
 (; //LEAN:ZeroHom.map_zero' ;)
 ZeroHom__map_zero' : (M : Set) -> (N : Set) -> (self : Elem (ZeroHom M N)) -> Proof (Eqt N (ZeroHom__toFun M N self 0) 0).
@@ -19,19 +19,19 @@ ZeroHomClass : (F : Set) -> (M : Set) -> (N : Set) -> Prop.
 ZeroHomClass__mk : (F : Set) -> (M : Set) -> (N : Set) -> (map_zero : Proof (forall F (f => Eqt N (f 0) 0))) -> Proof (ZeroHomClass F M N).
 
 (; //LEAN:ZeroHomClass.map_zero ;)
-ZeroHomClass__map_zero : (F : Set) -> (M : Set) -> (N : Set) -> (x : Proof (Zero M)) -> (x1 : Proof (Zero N)) -> (x2 : Proof (FunLike F M N)) -> (f : Elem F) -> Proof (Eqt N (f 0) 0).
+ZeroHomClass__map_zero : (F : Set) -> (M : Set) -> (N : Set) -> (D : Proof (Zero M)) -> (D1 : Proof (Zero N)) -> (D2 : Proof (FunLike F M N)) -> (f : Elem F) -> Proof (Eqt N (f 0) 0).
 
 (; //LEAN:AddHom ;)
 AddHom : (M : Set) -> (N : Set) -> Set.
 
 (; //LEAN:AddHom.mk ;)
-AddHom__mk : (M : Set) -> (N : Set) -> (toFun : (Elem M -> Elem N)) -> (map_add' : Proof (forall M (x2 => forall M (y => Eqt N (toFun (plus x2 y)) (plus (toFun x2) (toFun y)))))) -> Elem (AddHom M N).
+AddHom__mk : (M : Set) -> (N : Set) -> (toFun : (Elem M -> Elem N)) -> (map_add' : Proof (forall M (x => forall M (y => Eqt N (toFun (plus x y)) (plus (toFun x) (toFun y)))))) -> Elem (AddHom M N).
 
 (; //LEAN:AddHom.toFun ;)
-AddHom__toFun : (M : Set) -> (N : Set) -> (self : Elem (AddHom M N)) -> (x2 : Elem M) -> Elem N.
+AddHom__toFun : (M : Set) -> (N : Set) -> (self : Elem (AddHom M N)) -> (x : Elem M) -> Elem N.
 
 (; //LEAN:AddHom.map_add' ;)
-AddHom__map_add' : (M : Set) -> (N : Set) -> (self : Elem (AddHom M N)) -> (x2 : Elem M) -> (y : Elem M) -> Proof (Eqt N (AddHom__toFun M N self (plus x2 y)) (plus (AddHom__toFun M N self x2) (AddHom__toFun M N self y))).
+AddHom__map_add' : (M : Set) -> (N : Set) -> (self : Elem (AddHom M N)) -> (x : Elem M) -> (y : Elem M) -> Proof (Eqt N (AddHom__toFun M N self (plus x y)) (plus (AddHom__toFun M N self x) (AddHom__toFun M N self y))).
 
 (; //LEAN:«term_→ₙ+_» ;)
 term__u2192__u2099__u2b__ : Elem Lean__TrailingParserDescr.
@@ -40,10 +40,10 @@ term__u2192__u2099__u2b__ : Elem Lean__TrailingParserDescr.
 AddHomClass : (F : Set) -> (M : Set) -> (N : Set) -> Prop.
 
 (; //LEAN:AddHomClass.mk ;)
-AddHomClass__mk : (F : Set) -> (M : Set) -> (N : Set) -> (map_add : Proof (forall F (f => forall M (x3 => forall M (y => Eqt N (f (plus x3 y)) (plus (f x3) (f y))))))) -> Proof (AddHomClass F M N).
+AddHomClass__mk : (F : Set) -> (M : Set) -> (N : Set) -> (map_add : Proof (forall F (f => forall M (x => forall M (y => Eqt N (f (plus x y)) (plus (f x) (f y))))))) -> Proof (AddHomClass F M N).
 
 (; //LEAN:AddHomClass.map_add ;)
-AddHomClass__map_add : (F : Set) -> (M : Set) -> (N : Set) -> (x : Proof (Add M)) -> (x1 : Proof (Add N)) -> (x2 : Proof (FunLike F M N)) -> (f : Elem F) -> (x3 : Elem M) -> (y : Elem M) -> Proof (Eqt N (f (plus x3 y)) (plus (f x3) (f y))).
+AddHomClass__map_add : (F : Set) -> (M : Set) -> (N : Set) -> (D : Proof (Add M)) -> (D1 : Proof (Add N)) -> (D2 : Proof (FunLike F M N)) -> (f : Elem F) -> (x : Elem M) -> (y : Elem M) -> Proof (Eqt N (f (plus x y)) (plus (f x) (f y))).
 
 (; //LEAN:AddMonoidHom ;)
 AddMonoidHom : (M : Set) -> (N : Set) -> Set.
@@ -52,13 +52,13 @@ AddMonoidHom : (M : Set) -> (N : Set) -> Set.
 AddMonoidHom__toAddHom : (M : Set) -> (N : Set) -> (self : Elem (AddMonoidHom M N)) -> Elem (AddHom M N).
 
 (; //LEAN:AddMonoidHom.mk ;)
-AddMonoidHom__mk : (M : Set) -> (N : Set) -> (toZeroHom : Elem (ZeroHom M N)) -> (map_add' : Proof (forall M (x2 => forall M (y => Eqt N (ZeroHom__toFun M N toZeroHom (plus x2 y)) (plus (ZeroHom__toFun M N toZeroHom x2) (ZeroHom__toFun M N toZeroHom y)))))) -> Elem (AddMonoidHom M N).
+AddMonoidHom__mk : (M : Set) -> (N : Set) -> (toZeroHom : Elem (ZeroHom M N)) -> (map_add' : Proof (forall M (x => forall M (y => Eqt N (ZeroHom__toFun M N toZeroHom (plus x y)) (plus (ZeroHom__toFun M N toZeroHom x) (ZeroHom__toFun M N toZeroHom y)))))) -> Elem (AddMonoidHom M N).
 
 (; //LEAN:AddMonoidHom.toZeroHom ;)
 AddMonoidHom__toZeroHom : (M : Set) -> (N : Set) -> (self : Elem (AddMonoidHom M N)) -> Elem (ZeroHom M N).
 
 (; //LEAN:AddMonoidHom.map_add' ;)
-AddMonoidHom__map_add' : (M : Set) -> (N : Set) -> (_ : Proof (AddZero M)) -> (_ : Proof (AddZero N)) -> (self : Elem (AddMonoidHom M N)) -> (x2 : Elem M) -> (y : Elem M) -> Proof (Eqt N (ZeroHom__toFun M N (AddMonoidHom__toZeroHom M N self) (plus x2 y)) (plus (ZeroHom__toFun M N (AddMonoidHom__toZeroHom M N self) x2) (ZeroHom__toFun M N (AddMonoidHom__toZeroHom M N self) y))).
+AddMonoidHom__map_add' : (M : Set) -> (N : Set) -> (_ : Proof (AddZero M)) -> (_ : Proof (AddZero N)) -> (self : Elem (AddMonoidHom M N)) -> (x : Elem M) -> (y : Elem M) -> Proof (Eqt N (ZeroHom__toFun M N (AddMonoidHom__toZeroHom M N self) (plus x y)) (plus (ZeroHom__toFun M N (AddMonoidHom__toZeroHom M N self) x) (ZeroHom__toFun M N (AddMonoidHom__toZeroHom M N self) y))).
 
 (; //LEAN:«term_→+_» ;)
 term__u2192__u2b__ : Elem Lean__TrailingParserDescr.
@@ -76,7 +76,7 @@ OneHom : (M : Set) -> (N : Set) -> Set.
 OneHom__mk : (M : Set) -> (N : Set) -> (toFun : (Elem M -> Elem N)) -> (map_one' : Proof (Eqt N (toFun 1) 1)) -> Elem (OneHom M N).
 
 (; //LEAN:OneHom.toFun ;)
-OneHom__toFun : (M : Set) -> (N : Set) -> (self : Elem (OneHom M N)) -> (x2 : Elem M) -> Elem N.
+OneHom__toFun : (M : Set) -> (N : Set) -> (self : Elem (OneHom M N)) -> (x : Elem M) -> Elem N.
 
 (; //LEAN:OneHom.map_one' ;)
 OneHom__map_one' : (M : Set) -> (N : Set) -> (self : Elem (OneHom M N)) -> Proof (Eqt N (OneHom__toFun M N self 1) 1).
@@ -88,7 +88,7 @@ OneHomClass : (F : Set) -> (M : Set) -> (N : Set) -> Prop.
 OneHomClass__mk : (F : Set) -> (M : Set) -> (N : Set) -> (map_one : Proof (forall F (f => Eqt N (f 1) 1))) -> Proof (OneHomClass F M N).
 
 (; //LEAN:OneHomClass.map_one ;)
-OneHomClass__map_one : (F : Set) -> (M : Set) -> (N : Set) -> (x : Proof (One M)) -> (x1 : Proof (One N)) -> (x2 : Proof (FunLike F M N)) -> (f : Elem F) -> Proof (Eqt N (f 1) 1).
+OneHomClass__map_one : (F : Set) -> (M : Set) -> (N : Set) -> (D : Proof (One M)) -> (D1 : Proof (One N)) -> (D2 : Proof (FunLike F M N)) -> (f : Elem F) -> Proof (Eqt N (f 1) 1).
 
 (; //LEAN:LibraryNote.hom_simp_lemma_priority ;)
 def LibraryNote__hom_simp_lemma_priority : Elem Batteries__Util__LibraryNote :=
@@ -96,11 +96,11 @@ def LibraryNote__hom_simp_lemma_priority : Elem Batteries__Util__LibraryNote :=
 
 (; //LEAN:map_one ;)
 def map_one : (M : Set) -> (N : Set) -> (F : Set) -> (f : Elem F) -> Proof (Eqt N (f 1) 1) :=
-  M => N => F => f => OneHomClass__map_one F M N x x1 x2 f.
+  M => N => F => f => OneHomClass__map_one F M N D D1 D2 f.
 
 (; //LEAN:map_zero ;)
 def map_zero : (M : Set) -> (N : Set) -> (F : Set) -> (f : Elem F) -> Proof (Eqt N (f 0) 0) :=
-  M => N => F => f => ZeroHomClass__map_zero F M N x x1 x2 f.
+  M => N => F => f => ZeroHomClass__map_zero F M N D D1 D2 f.
 
 (; //LEAN:map_comp_zero ;)
 map_comp_zero : (I : Set) -> (M : Set) -> (N : Set) -> (F : Set) -> (f : Elem F) -> Proof (Eqt (Elem I -> Elem N) (Function__comp I M N f 0) 0).
@@ -110,43 +110,43 @@ map_comp_one : (I : Set) -> (M : Set) -> (N : Set) -> (F : Set) -> (f : Elem F) 
 
 (; //LEAN:Subsingleton.of_oneHomClass ;)
 def Subsingleton__of_oneHomClass : (M : Set) -> (N : Set) -> (F : Set) -> (_ : Proof (Subsingleton M)) -> Proof (Subsingleton F) :=
-  M => N => F => h => Subsingleton__intro F (forallI F (f => forall F (g1 => Eqt F f g1)) (f => forallI F (g => Eqt F f g) (g => DFunLike__ext F M (x3 => N) f g (forallI M (x4 => Eqt N (f x4) (g x4)) (x4 => of_eq_true (Eqt N (f x4) (g x4)) (Eq__trans Prop (Eqt N (f x4) (g x4)) (Eqt N 1 1) True (congr N Prop (x5 => Eqt N (f x4) x5) (x6 => Eqt N 1 x6) (g x4) 1 (congrArg N (Elem N -> Prop) (f x4) 1 (x8 => x9 => Eqt N x8 x9) (Eq__trans N (f x4) (f 1) 1 (congrArg M N x4 1 f (Subsingleton__elim M x4 1)) (map_one M N F f))) (Eq__trans N (g x4) (g 1) 1 (congrArg M N x4 1 g (Subsingleton__elim M x4 1)) (map_one M N F g))) (eq_self N 1))))))).
+  M => N => F => h => Subsingleton__intro F (forallI F (f => forall F (g1 => Eqt F f g1)) (f => forallI F (g => Eqt F f g) (g => DFunLike__ext F M (x => N) f g (forallI M (x1 => Eqt N (f x1) (g x1)) (x1 => of_eq_true (Eqt N (f x1) (g x1)) (Eq__trans Prop (Eqt N (f x1) (g x1)) (Eqt N 1 1) True (congr N Prop (x2 => Eqt N (f x1) x2) (x3 => Eqt N 1 x3) (g x1) 1 (congrArg N (Elem N -> Prop) (f x1) 1 (x5 => x6 => Eqt N x5 x6) (Eq__trans N (f x1) (f 1) 1 (congrArg M N x1 1 f (Subsingleton__elim M x1 1)) (map_one M N F f))) (Eq__trans N (g x1) (g 1) 1 (congrArg M N x1 1 g (Subsingleton__elim M x1 1)) (map_one M N F g))) (eq_self N 1))))))).
 
 (; //LEAN:Subsingleton.of_zeroHomClass ;)
 def Subsingleton__of_zeroHomClass : (M : Set) -> (N : Set) -> (F : Set) -> (_ : Proof (Subsingleton M)) -> Proof (Subsingleton F) :=
-  M => N => F => h => Subsingleton__intro F (forallI F (f => forall F (g1 => Eqt F f g1)) (f => forallI F (g => Eqt F f g) (g => DFunLike__ext F M (x3 => N) f g (forallI M (x4 => Eqt N (f x4) (g x4)) (x4 => of_eq_true (Eqt N (f x4) (g x4)) (Eq__trans Prop (Eqt N (f x4) (g x4)) (Eqt N 0 0) True (congr N Prop (x5 => Eqt N (f x4) x5) (x6 => Eqt N 0 x6) (g x4) 0 (congrArg N (Elem N -> Prop) (f x4) 0 (x8 => x9 => Eqt N x8 x9) (Eq__trans N (f x4) (f 0) 0 (congrArg M N x4 0 f (Subsingleton__elim M x4 0)) (map_zero M N F f))) (Eq__trans N (g x4) (g 0) 0 (congrArg M N x4 0 g (Subsingleton__elim M x4 0)) (map_zero M N F g))) (eq_self N 0))))))).
+  M => N => F => h => Subsingleton__intro F (forallI F (f => forall F (g1 => Eqt F f g1)) (f => forallI F (g => Eqt F f g) (g => DFunLike__ext F M (x => N) f g (forallI M (x1 => Eqt N (f x1) (g x1)) (x1 => of_eq_true (Eqt N (f x1) (g x1)) (Eq__trans Prop (Eqt N (f x1) (g x1)) (Eqt N 0 0) True (congr N Prop (x2 => Eqt N (f x1) x2) (x3 => Eqt N 0 x3) (g x1) 0 (congrArg N (Elem N -> Prop) (f x1) 0 (x5 => x6 => Eqt N x5 x6) (Eq__trans N (f x1) (f 0) 0 (congrArg M N x1 0 f (Subsingleton__elim M x1 0)) (map_zero M N F f))) (Eq__trans N (g x1) (g 0) 0 (congrArg M N x1 0 g (Subsingleton__elim M x1 0)) (map_zero M N F g))) (eq_self N 0))))))).
 
 (; //LEAN:map_eq_zero_iff ;)
-def map_eq_zero_iff : (M : Set) -> (N : Set) -> (F : Set) -> (f : Elem F) -> (hf : Proof (Function__Injective M N f)) -> (x3 : Elem M) -> Proof (iff (Eqt N (f x3) 0) (Eqt M x3 0)) :=
-  M => N => F => f => hf => x3 => Function__Injective__eq_iff' M N f hf x3 0 0 (map_zero M N F f).
+def map_eq_zero_iff : (M : Set) -> (N : Set) -> (F : Set) -> (f : Elem F) -> (hf : Proof (Function__Injective M N f)) -> (x : Elem M) -> Proof (iff (Eqt N (f x) 0) (Eqt M x 0)) :=
+  M => N => F => f => hf => x => Function__Injective__eq_iff' M N f hf x 0 0 (map_zero M N F f).
 
 (; //LEAN:map_eq_one_iff ;)
-def map_eq_one_iff : (M : Set) -> (N : Set) -> (F : Set) -> (f : Elem F) -> (hf : Proof (Function__Injective M N f)) -> (x3 : Elem M) -> Proof (iff (Eqt N (f x3) 1) (Eqt M x3 1)) :=
-  M => N => F => f => hf => x3 => Function__Injective__eq_iff' M N f hf x3 1 1 (map_one M N F f).
+def map_eq_one_iff : (M : Set) -> (N : Set) -> (F : Set) -> (f : Elem F) -> (hf : Proof (Function__Injective M N f)) -> (x : Elem M) -> Proof (iff (Eqt N (f x) 1) (Eqt M x 1)) :=
+  M => N => F => f => hf => x => Function__Injective__eq_iff' M N f hf x 1 1 (map_one M N F f).
 
 (; //LEAN:map_ne_one_iff ;)
-def map_ne_one_iff : (R : Set) -> (S : Set) -> (F : Set) -> (f : Elem F) -> (hf : Proof (Function__Injective R S f)) -> (x3 : Elem R) -> Proof (iff (Neq (f x3) 1) (Neq x3 1)) :=
-  R => S => F => f => hf => x3 => Iff__not (Eqt S (f x3) 1) (Eqt R x3 1) (map_eq_one_iff R S F f hf x3).
+def map_ne_one_iff : (R : Set) -> (S : Set) -> (F : Set) -> (f : Elem F) -> (hf : Proof (Function__Injective R S f)) -> (x : Elem R) -> Proof (iff (Neq (f x) 1) (Neq x 1)) :=
+  R => S => F => f => hf => x => Iff__not (Eqt S (f x) 1) (Eqt R x 1) (map_eq_one_iff R S F f hf x).
 
 (; //LEAN:map_ne_zero_iff ;)
-def map_ne_zero_iff : (R : Set) -> (S : Set) -> (F : Set) -> (f : Elem F) -> (hf : Proof (Function__Injective R S f)) -> (x3 : Elem R) -> Proof (iff (Neq (f x3) 0) (Neq x3 0)) :=
-  R => S => F => f => hf => x3 => Iff__not (Eqt S (f x3) 0) (Eqt R x3 0) (map_eq_zero_iff R S F f hf x3).
+def map_ne_zero_iff : (R : Set) -> (S : Set) -> (F : Set) -> (f : Elem F) -> (hf : Proof (Function__Injective R S f)) -> (x : Elem R) -> Proof (iff (Neq (f x) 0) (Neq x 0)) :=
+  R => S => F => f => hf => x => Iff__not (Eqt S (f x) 0) (Eqt R x 0) (map_eq_zero_iff R S F f hf x).
 
 (; //LEAN:ne_zero_of_map ;)
-def ne_zero_of_map : (R : Set) -> (S : Set) -> (F : Set) -> (f : Elem F) -> (x3 : Elem R) -> (hx : Proof (Neq (f x3) 0)) -> Proof (Neq x3 0) :=
-  R => S => F => f => x3 => hx => ne_of_apply_ne R S f x3 0 (Eq__mpr (Neq (f x3) (f 0)) (Neq (f x3) 0) (id (Eqt Prop (Neq (f x3) (f 0)) (Neq (f x3) 0)) (congrArg S Prop (f 0) 0 (a => Neq (f x3) a) (map_zero R S F f))) hx).
+def ne_zero_of_map : (R : Set) -> (S : Set) -> (F : Set) -> (f : Elem F) -> (x : Elem R) -> (hx : Proof (Neq (f x) 0)) -> Proof (Neq x 0) :=
+  R => S => F => f => x => hx => ne_of_apply_ne R S f x 0 (Eq__mpr (Neq (f x) (f 0)) (Neq (f x) 0) (id (Eqt Prop (Neq (f x) (f 0)) (Neq (f x) 0)) (congrArg S Prop (f 0) 0 (a => Neq (f x) a) (map_zero R S F f))) hx).
 
 (; //LEAN:ne_one_of_map ;)
-def ne_one_of_map : (R : Set) -> (S : Set) -> (F : Set) -> (f : Elem F) -> (x3 : Elem R) -> (hx : Proof (Neq (f x3) 1)) -> Proof (Neq x3 1) :=
-  R => S => F => f => x3 => hx => ne_of_apply_ne R S f x3 1 (Eq__mpr (Neq (f x3) (f 1)) (Neq (f x3) 1) (id (Eqt Prop (Neq (f x3) (f 1)) (Neq (f x3) 1)) (congrArg S Prop (f 1) 1 (a => Neq (f x3) a) (map_one R S F f))) hx).
+def ne_one_of_map : (R : Set) -> (S : Set) -> (F : Set) -> (f : Elem F) -> (x : Elem R) -> (hx : Proof (Neq (f x) 1)) -> Proof (Neq x 1) :=
+  R => S => F => f => x => hx => ne_of_apply_ne R S f x 1 (Eq__mpr (Neq (f x) (f 1)) (Neq (f x) 1) (id (Eqt Prop (Neq (f x) (f 1)) (Neq (f x) 1)) (congrArg S Prop (f 1) 1 (a => Neq (f x) a) (map_one R S F f))) hx).
 
 (; //LEAN:OneHomClass.toOneHom ;)
 def OneHomClass__toOneHom : (M : Set) -> (N : Set) -> (F : Set) -> (f : Elem F) -> Elem (OneHom M N) :=
-  M => N => F => f => OneHom__mk M N f (OneHomClass__map_one F M N x x1 x2 f).
+  M => N => F => f => OneHom__mk M N f (OneHomClass__map_one F M N D D1 D2 f).
 
 (; //LEAN:ZeroHomClass.toZeroHom ;)
 def ZeroHomClass__toZeroHom : (M : Set) -> (N : Set) -> (F : Set) -> (f : Elem F) -> Elem (ZeroHom M N) :=
-  M => N => F => f => ZeroHom__mk M N f (ZeroHomClass__map_zero F M N x x1 x2 f).
+  M => N => F => f => ZeroHom__mk M N f (ZeroHomClass__map_zero F M N D D1 D2 f).
 
 (; //LEAN:ZeroHom.coe_coe ;)
 def ZeroHom__coe_coe : (M : Set) -> (N : Set) -> (F : Set) -> (f : Elem F) -> Proof (Eqt (Elem M -> Elem N) (ZeroHomClass__toZeroHom M N F f) f) :=
@@ -160,13 +160,13 @@ def OneHom__coe_coe : (M : Set) -> (N : Set) -> (F : Set) -> (f : Elem F) -> Pro
 MulHom : (M : Set) -> (N : Set) -> Set.
 
 (; //LEAN:MulHom.mk ;)
-MulHom__mk : (M : Set) -> (N : Set) -> (toFun : (Elem M -> Elem N)) -> (map_mul' : Proof (forall M (x2 => forall M (y => Eqt N (toFun (times x2 y)) (times (toFun x2) (toFun y)))))) -> Elem (MulHom M N).
+MulHom__mk : (M : Set) -> (N : Set) -> (toFun : (Elem M -> Elem N)) -> (map_mul' : Proof (forall M (x => forall M (y => Eqt N (toFun (times x y)) (times (toFun x) (toFun y)))))) -> Elem (MulHom M N).
 
 (; //LEAN:MulHom.toFun ;)
-MulHom__toFun : (M : Set) -> (N : Set) -> (self : Elem (MulHom M N)) -> (x2 : Elem M) -> Elem N.
+MulHom__toFun : (M : Set) -> (N : Set) -> (self : Elem (MulHom M N)) -> (x : Elem M) -> Elem N.
 
 (; //LEAN:MulHom.map_mul' ;)
-MulHom__map_mul' : (M : Set) -> (N : Set) -> (self : Elem (MulHom M N)) -> (x2 : Elem M) -> (y : Elem M) -> Proof (Eqt N (MulHom__toFun M N self (times x2 y)) (times (MulHom__toFun M N self x2) (MulHom__toFun M N self y))).
+MulHom__map_mul' : (M : Set) -> (N : Set) -> (self : Elem (MulHom M N)) -> (x : Elem M) -> (y : Elem M) -> Proof (Eqt N (MulHom__toFun M N self (times x y)) (times (MulHom__toFun M N self x) (MulHom__toFun M N self y))).
 
 (; //LEAN:«term_→ₙ*_» ;)
 term__u2192__u2099__u2a__ : Elem Lean__TrailingParserDescr.
@@ -175,18 +175,18 @@ term__u2192__u2099__u2a__ : Elem Lean__TrailingParserDescr.
 MulHomClass : (F : Set) -> (M : Set) -> (N : Set) -> Prop.
 
 (; //LEAN:MulHomClass.mk ;)
-MulHomClass__mk : (F : Set) -> (M : Set) -> (N : Set) -> (map_mul : Proof (forall F (f => forall M (x3 => forall M (y => Eqt N (f (times x3 y)) (times (f x3) (f y))))))) -> Proof (MulHomClass F M N).
+MulHomClass__mk : (F : Set) -> (M : Set) -> (N : Set) -> (map_mul : Proof (forall F (f => forall M (x => forall M (y => Eqt N (f (times x y)) (times (f x) (f y))))))) -> Proof (MulHomClass F M N).
 
 (; //LEAN:MulHomClass.map_mul ;)
-MulHomClass__map_mul : (F : Set) -> (M : Set) -> (N : Set) -> (x : Proof (Mul M)) -> (x1 : Proof (Mul N)) -> (x2 : Proof (FunLike F M N)) -> (f : Elem F) -> (x3 : Elem M) -> (y : Elem M) -> Proof (Eqt N (f (times x3 y)) (times (f x3) (f y))).
+MulHomClass__map_mul : (F : Set) -> (M : Set) -> (N : Set) -> (D : Proof (Mul M)) -> (D1 : Proof (Mul N)) -> (D2 : Proof (FunLike F M N)) -> (f : Elem F) -> (x : Elem M) -> (y : Elem M) -> Proof (Eqt N (f (times x y)) (times (f x) (f y))).
 
 (; //LEAN:map_mul ;)
-def map_mul : (M : Set) -> (N : Set) -> (F : Set) -> (f : Elem F) -> (x3 : Elem M) -> (y : Elem M) -> Proof (Eqt N (f (times x3 y)) (times (f x3) (f y))) :=
-  M => N => F => f => x3 => y => MulHomClass__map_mul F M N x x1 x2 f x3 y.
+def map_mul : (M : Set) -> (N : Set) -> (F : Set) -> (f : Elem F) -> (x : Elem M) -> (y : Elem M) -> Proof (Eqt N (f (times x y)) (times (f x) (f y))) :=
+  M => N => F => f => x => y => MulHomClass__map_mul F M N D D1 D2 f x y.
 
 (; //LEAN:map_add ;)
-def map_add : (M : Set) -> (N : Set) -> (F : Set) -> (f : Elem F) -> (x3 : Elem M) -> (y : Elem M) -> Proof (Eqt N (f (plus x3 y)) (plus (f x3) (f y))) :=
-  M => N => F => f => x3 => y => AddHomClass__map_add F M N x x1 x2 f x3 y.
+def map_add : (M : Set) -> (N : Set) -> (F : Set) -> (f : Elem F) -> (x : Elem M) -> (y : Elem M) -> Proof (Eqt N (f (plus x y)) (plus (f x) (f y))) :=
+  M => N => F => f => x => y => AddHomClass__map_add F M N D D1 D2 f x y.
 
 (; //LEAN:map_comp_add ;)
 map_comp_add : (I : Set) -> (M : Set) -> (N : Set) -> (F : Set) -> (f : Elem F) -> (g : (Elem I -> Elem M)) -> (h1 : (Elem I -> Elem M)) -> Proof (Eqt (Elem I -> Elem N) (Function__comp I M N f (plus g h1)) (plus (Function__comp I M N f g) (Function__comp I M N f h1))).
@@ -196,11 +196,11 @@ map_comp_mul : (I : Set) -> (M : Set) -> (N : Set) -> (F : Set) -> (f : Elem F) 
 
 (; //LEAN:MulHomClass.toMulHom ;)
 def MulHomClass__toMulHom : (M : Set) -> (N : Set) -> (F : Set) -> (f : Elem F) -> Elem (MulHom M N) :=
-  M => N => F => f => MulHom__mk M N f (MulHomClass__map_mul F M N x x1 x2 f).
+  M => N => F => f => MulHom__mk M N f (MulHomClass__map_mul F M N D D1 D2 f).
 
 (; //LEAN:AddHomClass.toAddHom ;)
 def AddHomClass__toAddHom : (M : Set) -> (N : Set) -> (F : Set) -> (f : Elem F) -> Elem (AddHom M N) :=
-  M => N => F => f => AddHom__mk M N f (AddHomClass__map_add F M N x x1 x2 f).
+  M => N => F => f => AddHom__mk M N f (AddHomClass__map_add F M N D D1 D2 f).
 
 (; //LEAN:AddHom.coe_coe ;)
 def AddHom__coe_coe : (M : Set) -> (N : Set) -> (F : Set) -> (f : Elem F) -> Proof (Eqt (Elem M -> Elem N) (AddHomClass__toAddHom M N F f) f) :=
@@ -217,13 +217,13 @@ MonoidHom : (M : Set) -> (N : Set) -> Set.
 MonoidHom__toMulHom : (M : Set) -> (N : Set) -> (self : Elem (MonoidHom M N)) -> Elem (MulHom M N).
 
 (; //LEAN:MonoidHom.mk ;)
-MonoidHom__mk : (M : Set) -> (N : Set) -> (toOneHom : Elem (OneHom M N)) -> (map_mul' : Proof (forall M (x2 => forall M (y => Eqt N (OneHom__toFun M N toOneHom (times x2 y)) (times (OneHom__toFun M N toOneHom x2) (OneHom__toFun M N toOneHom y)))))) -> Elem (MonoidHom M N).
+MonoidHom__mk : (M : Set) -> (N : Set) -> (toOneHom : Elem (OneHom M N)) -> (map_mul' : Proof (forall M (x => forall M (y => Eqt N (OneHom__toFun M N toOneHom (times x y)) (times (OneHom__toFun M N toOneHom x) (OneHom__toFun M N toOneHom y)))))) -> Elem (MonoidHom M N).
 
 (; //LEAN:MonoidHom.toOneHom ;)
 MonoidHom__toOneHom : (M : Set) -> (N : Set) -> (self : Elem (MonoidHom M N)) -> Elem (OneHom M N).
 
 (; //LEAN:MonoidHom.map_mul' ;)
-MonoidHom__map_mul' : (M : Set) -> (N : Set) -> (_ : Proof (MulOne M)) -> (_ : Proof (MulOne N)) -> (self : Elem (MonoidHom M N)) -> (x2 : Elem M) -> (y : Elem M) -> Proof (Eqt N (OneHom__toFun M N (MonoidHom__toOneHom M N self) (times x2 y)) (times (OneHom__toFun M N (MonoidHom__toOneHom M N self) x2) (OneHom__toFun M N (MonoidHom__toOneHom M N self) y))).
+MonoidHom__map_mul' : (M : Set) -> (N : Set) -> (_ : Proof (MulOne M)) -> (_ : Proof (MulOne N)) -> (self : Elem (MonoidHom M N)) -> (x : Elem M) -> (y : Elem M) -> Proof (Eqt N (OneHom__toFun M N (MonoidHom__toOneHom M N self) (times x y)) (times (OneHom__toFun M N (MonoidHom__toOneHom M N self) x) (OneHom__toFun M N (MonoidHom__toOneHom M N self) y))).
 
 (; //LEAN:«term_→*_» ;)
 term__u2192__u2a__ : Elem Lean__TrailingParserDescr.
@@ -244,11 +244,11 @@ def AddMonoidHom__ofClass : (M : Set) -> (N : Set) -> (F : Set) -> (f : Elem F) 
 
 (; //LEAN:MonoidHom.coe_ofClass ;)
 def MonoidHom__coe_ofClass : (M : Set) -> (N : Set) -> (F : Set) -> (_ : Proof (MulOne M)) -> (_ : Proof (MulOne N)) -> (f : Elem F) -> Proof (Eqt (Elem M -> Elem N) (MonoidHom__ofClass M N F f) f) :=
-  M => N => F => x => x1 => f => rfl (Elem M -> Elem N) (MonoidHom__ofClass M N F f).
+  M => N => F => D => D1 => f => rfl (Elem M -> Elem N) (MonoidHom__ofClass M N F f).
 
 (; //LEAN:AddMonoidHom.coe_ofClass ;)
 def AddMonoidHom__coe_ofClass : (M : Set) -> (N : Set) -> (F : Set) -> (_ : Proof (AddZero M)) -> (_ : Proof (AddZero N)) -> (f : Elem F) -> Proof (Eqt (Elem M -> Elem N) (AddMonoidHom__ofClass M N F f) f) :=
-  M => N => F => x => x1 => f => rfl (Elem M -> Elem N) (AddMonoidHom__ofClass M N F f).
+  M => N => F => D => D1 => f => rfl (Elem M -> Elem N) (AddMonoidHom__ofClass M N F f).
 
 (; //LEAN:map_add_eq_zero ;)
 map_add_eq_zero : (M : Set) -> (N : Set) -> (F : Set) -> (_ : Proof (AddZero M)) -> (_ : Proof (AddZero N)) -> (f : Elem F) -> (a : Elem M) -> (b : Elem M) -> (h1 : Proof (Eqt M (plus a b) 0)) -> Proof (Eqt N (plus (f a) (f b)) 0).
@@ -270,11 +270,11 @@ map_comp_div' : (I : Set) -> (G : Set) -> (H : Set) -> (F : Set) -> (_ : Proof (
 
 (; //LEAN:map_inv ;)
 def map_inv : (G : Set) -> (H : Set) -> (F : Set) -> (_ : Proof (Group G)) -> (_ : Proof (DivisionMonoid H)) -> (f : Elem F) -> (a : Elem G) -> Proof (Eqt H (f (Inv__inv G a)) (Inv__inv H (f a))) :=
-  G => H => F => x1 => x2 => f => a => eq_inv_of_mul_eq_one_left H (f (Inv__inv G a)) (f a) (map_mul_eq_one G H F f (Inv__inv G a) a (inv_mul_cancel G a)).
+  G => H => F => D1 => D2 => f => a => eq_inv_of_mul_eq_one_left H (f (Inv__inv G a)) (f a) (map_mul_eq_one G H F f (Inv__inv G a) a (inv_mul_cancel G a)).
 
 (; //LEAN:map_neg ;)
 def map_neg : (G : Set) -> (H : Set) -> (F : Set) -> (_ : Proof (AddGroup G)) -> (_ : Proof (SubtractionMonoid H)) -> (f : Elem F) -> (a : Elem G) -> Proof (Eqt H (f (Neg__neg G a)) (Neg__neg H (f a))) :=
-  G => H => F => x1 => x2 => f => a => eq_neg_of_add_eq_zero_left H (f (Neg__neg G a)) (f a) (map_add_eq_zero G H F f (Neg__neg G a) a (neg_add_cancel G a)).
+  G => H => F => D1 => D2 => f => a => eq_neg_of_add_eq_zero_left H (f (Neg__neg G a)) (f a) (map_add_eq_zero G H F f (Neg__neg G a) a (neg_add_cancel G a)).
 
 (; //LEAN:map_comp_inv ;)
 map_comp_inv : (I : Set) -> (G : Set) -> (H : Set) -> (F : Set) -> (_ : Proof (Group G)) -> (_ : Proof (DivisionMonoid H)) -> (f : Elem F) -> (g : (Elem I -> Elem G)) -> Proof (Eqt (Elem I -> Elem H) (Function__comp I G H f (Inv__inv (Elem I -> Elem G) g)) (Inv__inv (Elem I -> Elem H) (Function__comp I G H f g))).
@@ -296,11 +296,11 @@ map_comp_mul_inv : (I : Set) -> (G : Set) -> (H : Set) -> (F : Set) -> (_ : Proo
 
 (; //LEAN:map_div ;)
 def map_div : (G : Set) -> (H : Set) -> (F : Set) -> (_ : Proof (Group G)) -> (_ : Proof (DivisionMonoid H)) -> (f : Elem F) -> (a : Elem G) -> (b : Elem G) -> Proof (Eqt H (f (div a b)) (div (f a) (f b))) :=
-  G => H => F => x1 => x2 => f => map_div' G H F f (map_inv G H F f).
+  G => H => F => D1 => D2 => f => map_div' G H F f (map_inv G H F f).
 
 (; //LEAN:map_sub ;)
 def map_sub : (G : Set) -> (H : Set) -> (F : Set) -> (_ : Proof (AddGroup G)) -> (_ : Proof (SubtractionMonoid H)) -> (f : Elem F) -> (a : Elem G) -> (b : Elem G) -> Proof (Eqt H (f (minus a b)) (minus (f a) (f b))) :=
-  G => H => F => x1 => x2 => f => map_sub' G H F f (map_neg G H F f).
+  G => H => F => D1 => D2 => f => map_sub' G H F f (map_neg G H F f).
 
 (; //LEAN:map_comp_div ;)
 map_comp_div : (I : Set) -> (G : Set) -> (H : Set) -> (F : Set) -> (_ : Proof (Group G)) -> (_ : Proof (DivisionMonoid H)) -> (f : Elem F) -> (g : (Elem I -> Elem G)) -> (h1 : (Elem I -> Elem G)) -> Proof (Eqt (Elem I -> Elem H) (Function__comp I G H f (div g h1)) (div (Function__comp I G H f g) (Function__comp I G H f h1))).
@@ -321,24 +321,24 @@ map_comp_nsmul : (I : Set) -> (G : Set) -> (H : Set) -> (F : Set) -> (_ : Proof 
 map_comp_pow : (I : Set) -> (G : Set) -> (H : Set) -> (F : Set) -> (_ : Proof (Monoid G)) -> (_ : Proof (Monoid H)) -> (f : Elem F) -> (g : (Elem I -> Elem G)) -> (n : Elem Nat) -> Proof (Eqt (Elem I -> Elem H) (Function__comp I G H f (pow g n)) (pow (Function__comp I G H f g) n)).
 
 (; //LEAN:map_zpow' ;)
-map_zpow' : (G : Set) -> (H : Set) -> (F : Set) -> (_ : Proof (DivInvMonoid G)) -> (_ : Proof (DivInvMonoid H)) -> (f : Elem F) -> (hf : Proof (forall G (x3 => Eqt H (f (Inv__inv G x3)) (Inv__inv H (f x3))))) -> (a : Elem G) -> (n : Elem Int) -> Proof (Eqt H (f (pow a n)) (pow (f a) n)).
+map_zpow' : (G : Set) -> (H : Set) -> (F : Set) -> (_ : Proof (DivInvMonoid G)) -> (_ : Proof (DivInvMonoid H)) -> (f : Elem F) -> (hf : Proof (forall G (x => Eqt H (f (Inv__inv G x)) (Inv__inv H (f x))))) -> (a : Elem G) -> (n : Elem Int) -> Proof (Eqt H (f (pow a n)) (pow (f a) n)).
 
 (; //LEAN:map_zsmul' ;)
-map_zsmul' : (G : Set) -> (H : Set) -> (F : Set) -> (_ : Proof (SubNegMonoid G)) -> (_ : Proof (SubNegMonoid H)) -> (f : Elem F) -> (hf : Proof (forall G (x3 => Eqt H (f (Neg__neg G x3)) (Neg__neg H (f x3))))) -> (a : Elem G) -> (n : Elem Int) -> Proof (Eqt H (f (HSMul__hSMul Int G G n a)) (HSMul__hSMul Int H H n (f a))).
+map_zsmul' : (G : Set) -> (H : Set) -> (F : Set) -> (_ : Proof (SubNegMonoid G)) -> (_ : Proof (SubNegMonoid H)) -> (f : Elem F) -> (hf : Proof (forall G (x => Eqt H (f (Neg__neg G x)) (Neg__neg H (f x))))) -> (a : Elem G) -> (n : Elem Int) -> Proof (Eqt H (f (HSMul__hSMul Int G G n a)) (HSMul__hSMul Int H H n (f a))).
 
 (; //LEAN:map_comp_zsmul' ;)
-map_comp_zsmul' : (I : Set) -> (G : Set) -> (H : Set) -> (F : Set) -> (_ : Proof (SubNegMonoid G)) -> (_ : Proof (SubNegMonoid H)) -> (f : Elem F) -> (hf : Proof (forall G (x9 => Eqt H (f (Neg__neg G x9)) (Neg__neg H (f x9))))) -> (g : (Elem I -> Elem G)) -> (n : Elem Int) -> Proof (Eqt (Elem I -> Elem H) (Function__comp I G H f (HSMul__hSMul Int (Elem I -> Elem G) (Elem I -> Elem G) n g)) (HSMul__hSMul Int (Elem I -> Elem H) (Elem I -> Elem H) n (Function__comp I G H f g))).
+map_comp_zsmul' : (I : Set) -> (G : Set) -> (H : Set) -> (F : Set) -> (_ : Proof (SubNegMonoid G)) -> (_ : Proof (SubNegMonoid H)) -> (f : Elem F) -> (hf : Proof (forall G (x6 => Eqt H (f (Neg__neg G x6)) (Neg__neg H (f x6))))) -> (g : (Elem I -> Elem G)) -> (n : Elem Int) -> Proof (Eqt (Elem I -> Elem H) (Function__comp I G H f (HSMul__hSMul Int (Elem I -> Elem G) (Elem I -> Elem G) n g)) (HSMul__hSMul Int (Elem I -> Elem H) (Elem I -> Elem H) n (Function__comp I G H f g))).
 
 (; //LEAN:map_comp_zpow' ;)
-map_comp_zpow' : (I : Set) -> (G : Set) -> (H : Set) -> (F : Set) -> (_ : Proof (DivInvMonoid G)) -> (_ : Proof (DivInvMonoid H)) -> (f : Elem F) -> (hf : Proof (forall G (x5 => Eqt H (f (Inv__inv G x5)) (Inv__inv H (f x5))))) -> (g : (Elem I -> Elem G)) -> (n : Elem Int) -> Proof (Eqt (Elem I -> Elem H) (Function__comp I G H f (pow g n)) (pow (Function__comp I G H f g) n)).
+map_comp_zpow' : (I : Set) -> (G : Set) -> (H : Set) -> (F : Set) -> (_ : Proof (DivInvMonoid G)) -> (_ : Proof (DivInvMonoid H)) -> (f : Elem F) -> (hf : Proof (forall G (x2 => Eqt H (f (Inv__inv G x2)) (Inv__inv H (f x2))))) -> (g : (Elem I -> Elem G)) -> (n : Elem Int) -> Proof (Eqt (Elem I -> Elem H) (Function__comp I G H f (pow g n)) (pow (Function__comp I G H f g) n)).
 
 (; //LEAN:map_zpow ;)
 def map_zpow : (G : Set) -> (H : Set) -> (F : Set) -> (_ : Proof (Group G)) -> (_ : Proof (DivisionMonoid H)) -> (f : Elem F) -> (g : Elem G) -> (n : Elem Int) -> Proof (Eqt H (f (pow g n)) (pow (f g) n)) :=
-  G => H => F => x1 => x2 => f => g => n => map_zpow' G H F f (map_inv G H F f) g n.
+  G => H => F => D1 => D2 => f => g => n => map_zpow' G H F f (map_inv G H F f) g n.
 
 (; //LEAN:map_zsmul ;)
 def map_zsmul : (G : Set) -> (H : Set) -> (F : Set) -> (_ : Proof (AddGroup G)) -> (_ : Proof (SubtractionMonoid H)) -> (f : Elem F) -> (n : Elem Int) -> (g : Elem G) -> Proof (Eqt H (f (HSMul__hSMul Int G G n g)) (HSMul__hSMul Int H H n (f g))) :=
-  G => H => F => x1 => x2 => f => n => g => map_zsmul' G H F f (map_neg G H F f) g n.
+  G => H => F => D1 => D2 => f => n => g => map_zsmul' G H F f (map_neg G H F f) g n.
 
 (; //LEAN:map_comp_zpow ;)
 map_comp_zpow : (I : Set) -> (G : Set) -> (H : Set) -> (F : Set) -> (_ : Proof (Group G)) -> (_ : Proof (DivisionMonoid H)) -> (f : Elem F) -> (g : (Elem I -> Elem G)) -> (n : Elem Int) -> Proof (Eqt (Elem I -> Elem H) (Function__comp I G H f (pow g n)) (pow (Function__comp I G H f g) n)).
@@ -351,15 +351,15 @@ Function__Injective__isMulTorsionFree : (M : Set) -> (N : Set) -> (_ : Proof (Mo
 
 (; //LEAN:Function.Injective.isAddTorsionFree ;)
 def Function__Injective__isAddTorsionFree : (M : Set) -> (N : Set) -> (_ : Proof (AddMonoid M)) -> (_ : Proof (AddMonoid N)) -> (_ : Proof (IsAddTorsionFree N)) -> (f : Elem (AddMonoidHom M N)) -> (hf : Proof (Function__Injective M N f)) -> Proof (IsAddTorsionFree M) :=
-  M => N => x => x1 => h => f => hf => IsAddTorsionFree__mk M (forallI Nat (n => if (Neq n 0) (forall M (x14 => forall M (y3 => if (AddCommute M x14 y3) (if (Eqt M (HSMul__hSMul Nat M M n x14) (HSMul__hSMul Nat M M n y3)) (Eqt M x14 y3)))))) (n => ifI (Neq n 0) (forall M (x13 => forall M (y2 => if (AddCommute M x13 y2) (if (Eqt M (HSMul__hSMul Nat M M n x13) (HSMul__hSMul Nat M M n y2)) (Eqt M x13 y2))))) (hn => forallI M (x2 => forall M (y1 => if (AddCommute M x2 y1) (if (Eqt M (HSMul__hSMul Nat M M n x2) (HSMul__hSMul Nat M M n y1)) (Eqt M x2 y1)))) (x2 => forallI M (y => if (AddCommute M x2 y) (if (Eqt M (HSMul__hSMul Nat M M n x2) (HSMul__hSMul Nat M M n y)) (Eqt M x2 y))) (y => ifI (AddCommute M x2 y) (if (Eqt M (HSMul__hSMul Nat M M n x2) (HSMul__hSMul Nat M M n y)) (Eqt M x2 y)) (h1 => ifI (Eqt M (HSMul__hSMul Nat M M n x2) (HSMul__hSMul Nat M M n y)) (Eqt M x2 y) (hxy => ifE (Eqt N (f x2) (f y)) (Eqt M x2 y) (forallE M (a21 => if (Eqt N (f x2) (f a21)) (Eqt M x2 a21)) (forallE M (a1 => forall M (a2 => if (Eqt N (f a1) (f a2)) (Eqt M a1 a2))) hf x2) y) (IsAddTorsionFree__eq_of_nsmul_eq_nsmul_of_addCommute N x1 n hn (f x2) (f y) (Eq__mpr (AddCommute N (f x2) (f y)) (Eqt N (plus (f x2) (f y)) (plus (f y) (f x2))) (id (Eqt Prop (AddCommute N (f x2) (f y)) (Eqt N (plus (f x2) (f y)) (plus (f y) (f x2)))) (propext (AddCommute N (f x2) (f y)) (Eqt N (plus (f x2) (f y)) (plus (f y) (f x2))) (addCommute_iff_eq N (f x2) (f y)))) (Eq__mp (Eqt N (f (plus x2 y)) (f (plus y x2))) (Eqt N (plus (f x2) (f y)) (plus (f y) (f x2))) (congr N Prop (x3 => Eqt N (f (plus x2 y)) x3) (x4 => Eqt N (plus (f x2) (f y)) x4) (f (plus y x2)) (plus (f y) (f x2)) (congrArg N (Elem N -> Prop) (f (plus x2 y)) (plus (f x2) (f y)) (x6 => x7 => Eqt N x6 x7) (map_add M N (AddMonoidHom M N) f x2 y)) (map_add M N (AddMonoidHom M N) f y x2)) (congrArg M N (plus x2 y) (plus y x2) f h1))) (Eq__mp (Eqt N (f (HSMul__hSMul Nat M M n x2)) (f (HSMul__hSMul Nat M M n y))) (Eqt N (HSMul__hSMul Nat N N n (f x2)) (HSMul__hSMul Nat N N n (f y))) (congr N Prop (x8 => Eqt N (f (HSMul__hSMul Nat M M n x2)) x8) (x9 => Eqt N (HSMul__hSMul Nat N N n (f x2)) x9) (f (HSMul__hSMul Nat M M n y)) (HSMul__hSMul Nat N N n (f y)) (congrArg N (Elem N -> Prop) (f (HSMul__hSMul Nat M M n x2)) (HSMul__hSMul Nat N N n (f x2)) (x11 => x12 => Eqt N x11 x12) (map_nsmul M N (AddMonoidHom M N) f n x2)) (map_nsmul M N (AddMonoidHom M N) f n y)) (congrArg M N (HSMul__hSMul Nat M M n x2) (HSMul__hSMul Nat M M n y) f hxy)))))))))).
+  M => N => D => D1 => h => f => hf => IsAddTorsionFree__mk M (forallI Nat (n => if (Neq n 0) (forall M (x12 => forall M (y3 => if (AddCommute M x12 y3) (if (Eqt M (HSMul__hSMul Nat M M n x12) (HSMul__hSMul Nat M M n y3)) (Eqt M x12 y3)))))) (n => ifI (Neq n 0) (forall M (x11 => forall M (y2 => if (AddCommute M x11 y2) (if (Eqt M (HSMul__hSMul Nat M M n x11) (HSMul__hSMul Nat M M n y2)) (Eqt M x11 y2))))) (hn => forallI M (x => forall M (y1 => if (AddCommute M x y1) (if (Eqt M (HSMul__hSMul Nat M M n x) (HSMul__hSMul Nat M M n y1)) (Eqt M x y1)))) (x => forallI M (y => if (AddCommute M x y) (if (Eqt M (HSMul__hSMul Nat M M n x) (HSMul__hSMul Nat M M n y)) (Eqt M x y))) (y => ifI (AddCommute M x y) (if (Eqt M (HSMul__hSMul Nat M M n x) (HSMul__hSMul Nat M M n y)) (Eqt M x y)) (h1 => ifI (Eqt M (HSMul__hSMul Nat M M n x) (HSMul__hSMul Nat M M n y)) (Eqt M x y) (hxy => ifE (Eqt N (f x) (f y)) (Eqt M x y) (forallE M (a21 => if (Eqt N (f x) (f a21)) (Eqt M x a21)) (forallE M (a1 => forall M (a2 => if (Eqt N (f a1) (f a2)) (Eqt M a1 a2))) hf x) y) (IsAddTorsionFree__eq_of_nsmul_eq_nsmul_of_addCommute N D1 n hn (f x) (f y) (Eq__mpr (AddCommute N (f x) (f y)) (Eqt N (plus (f x) (f y)) (plus (f y) (f x))) (id (Eqt Prop (AddCommute N (f x) (f y)) (Eqt N (plus (f x) (f y)) (plus (f y) (f x)))) (propext (AddCommute N (f x) (f y)) (Eqt N (plus (f x) (f y)) (plus (f y) (f x))) (addCommute_iff_eq N (f x) (f y)))) (Eq__mp (Eqt N (f (plus x y)) (f (plus y x))) (Eqt N (plus (f x) (f y)) (plus (f y) (f x))) (congr N Prop (x1 => Eqt N (f (plus x y)) x1) (x2 => Eqt N (plus (f x) (f y)) x2) (f (plus y x)) (plus (f y) (f x)) (congrArg N (Elem N -> Prop) (f (plus x y)) (plus (f x) (f y)) (x4 => x5 => Eqt N x4 x5) (map_add M N (AddMonoidHom M N) f x y)) (map_add M N (AddMonoidHom M N) f y x)) (congrArg M N (plus x y) (plus y x) f h1))) (Eq__mp (Eqt N (f (HSMul__hSMul Nat M M n x)) (f (HSMul__hSMul Nat M M n y))) (Eqt N (HSMul__hSMul Nat N N n (f x)) (HSMul__hSMul Nat N N n (f y))) (congr N Prop (x6 => Eqt N (f (HSMul__hSMul Nat M M n x)) x6) (x7 => Eqt N (HSMul__hSMul Nat N N n (f x)) x7) (f (HSMul__hSMul Nat M M n y)) (HSMul__hSMul Nat N N n (f y)) (congrArg N (Elem N -> Prop) (f (HSMul__hSMul Nat M M n x)) (HSMul__hSMul Nat N N n (f x)) (x9 => x10 => Eqt N x9 x10) (map_nsmul M N (AddMonoidHom M N) f n x)) (map_nsmul M N (AddMonoidHom M N) f n y)) (congrArg M N (HSMul__hSMul Nat M M n x) (HSMul__hSMul Nat M M n y) f hxy)))))))))).
 
 (; //LEAN:Function.Injective.hasUniqueRoots ;)
 def Function__Injective__hasUniqueRoots : (M : Set) -> (N : Set) -> (_ : Proof (Monoid M)) -> (_ : Proof (Monoid N)) -> (_ : Proof (HasUniqueRoots N)) -> (f : Elem (MonoidHom M N)) -> (hf : Proof (Function__Injective M N f)) -> Proof (HasUniqueRoots M) :=
-  M => N => x => x1 => h => f => hf => HasUniqueRoots__mk M (forallI Nat (n => if (Neq n 0) (forall M (x9 => forall M (y3 => if (Eqt M ((a19 => pow a19 n) x9) ((a20 => pow a20 n) y3)) (Eqt M x9 y3))))) (n => ifI (Neq n 0) (forall M (x8 => forall M (y2 => if (Eqt M ((a17 => pow a17 n) x8) ((a18 => pow a18 n) y2)) (Eqt M x8 y2)))) (hn => forallI M (x2 => forall M (y1 => if (Eqt M ((a15 => pow a15 n) x2) ((a16 => pow a16 n) y1)) (Eqt M x2 y1))) (x2 => forallI M (y => if (Eqt M ((a13 => pow a13 n) x2) ((a14 => pow a14 n) y)) (Eqt M x2 y)) (y => ifI (Eqt M ((a11 => pow a11 n) x2) ((a12 => pow a12 n) y)) (Eqt M x2 y) (hxy => ifE (Eqt N (f x2) (f y)) (Eqt M x2 y) (forallE M (a21 => if (Eqt N (f x2) (f a21)) (Eqt M x2 a21)) (forallE M (a1 => forall M (a2 => if (Eqt N (f a1) (f a2)) (Eqt M a1 a2))) hf x2) y) (HasUniqueRoots__pow_left_injective N x1 n hn (f x2) (f y) (id (Eqt N ((a => pow a n) (f x2)) ((a3 => pow a3 n) (f y))) (Eq__mp (Eqt N (f ((a4 => pow a4 n) x2)) (f ((a5 => pow a5 n) y))) (Eqt N (pow (f x2) n) (pow (f y) n)) (congr N Prop (x3 => Eqt N (f ((a6 => pow a6 n) x2)) x3) (x4 => Eqt N (pow (f x2) n) x4) (f ((a7 => pow a7 n) y)) (pow (f y) n) (congrArg N (Elem N -> Prop) (f ((a8 => pow a8 n) x2)) (pow (f x2) n) (x6 => x7 => Eqt N x6 x7) (map_pow M N (MonoidHom M N) f x2 n)) (map_pow M N (MonoidHom M N) f y n)) (congrArg M N ((a9 => pow a9 n) x2) ((a10 => pow a10 n) y) f hxy)))))))))).
+  M => N => D => D1 => h => f => hf => HasUniqueRoots__mk M (forallI Nat (n => if (Neq n 0) (forall M (x7 => forall M (y3 => if (Eqt M ((a19 => pow a19 n) x7) ((a20 => pow a20 n) y3)) (Eqt M x7 y3))))) (n => ifI (Neq n 0) (forall M (x6 => forall M (y2 => if (Eqt M ((a17 => pow a17 n) x6) ((a18 => pow a18 n) y2)) (Eqt M x6 y2)))) (hn => forallI M (x => forall M (y1 => if (Eqt M ((a15 => pow a15 n) x) ((a16 => pow a16 n) y1)) (Eqt M x y1))) (x => forallI M (y => if (Eqt M ((a13 => pow a13 n) x) ((a14 => pow a14 n) y)) (Eqt M x y)) (y => ifI (Eqt M ((a11 => pow a11 n) x) ((a12 => pow a12 n) y)) (Eqt M x y) (hxy => ifE (Eqt N (f x) (f y)) (Eqt M x y) (forallE M (a21 => if (Eqt N (f x) (f a21)) (Eqt M x a21)) (forallE M (a1 => forall M (a2 => if (Eqt N (f a1) (f a2)) (Eqt M a1 a2))) hf x) y) (HasUniqueRoots__pow_left_injective N D1 n hn (f x) (f y) (id (Eqt N ((a => pow a n) (f x)) ((a3 => pow a3 n) (f y))) (Eq__mp (Eqt N (f ((a4 => pow a4 n) x)) (f ((a5 => pow a5 n) y))) (Eqt N (pow (f x) n) (pow (f y) n)) (congr N Prop (x1 => Eqt N (f ((a6 => pow a6 n) x)) x1) (x2 => Eqt N (pow (f x) n) x2) (f ((a7 => pow a7 n) y)) (pow (f y) n) (congrArg N (Elem N -> Prop) (f ((a8 => pow a8 n) x)) (pow (f x) n) (x4 => x5 => Eqt N x4 x5) (map_pow M N (MonoidHom M N) f x n)) (map_pow M N (MonoidHom M N) f y n)) (congrArg M N ((a9 => pow a9 n) x) ((a10 => pow a10 n) y) f hxy)))))))))).
 
 (; //LEAN:Function.Injective.hasUniqueDiv ;)
 def Function__Injective__hasUniqueDiv : (M : Set) -> (N : Set) -> (_ : Proof (AddMonoid M)) -> (_ : Proof (AddMonoid N)) -> (_ : Proof (HasUniqueDiv N)) -> (f : Elem (AddMonoidHom M N)) -> (hf : Proof (Function__Injective M N f)) -> Proof (HasUniqueDiv M) :=
-  M => N => x => x1 => h => f => hf => HasUniqueDiv__mk M (forallI Nat (n => if (Neq n 0) (forall M (x9 => forall M (y3 => if (Eqt M ((a19 => HSMul__hSMul Nat M M n a19) x9) ((a20 => HSMul__hSMul Nat M M n a20) y3)) (Eqt M x9 y3))))) (n => ifI (Neq n 0) (forall M (x8 => forall M (y2 => if (Eqt M ((a17 => HSMul__hSMul Nat M M n a17) x8) ((a18 => HSMul__hSMul Nat M M n a18) y2)) (Eqt M x8 y2)))) (hn => forallI M (x2 => forall M (y1 => if (Eqt M ((a15 => HSMul__hSMul Nat M M n a15) x2) ((a16 => HSMul__hSMul Nat M M n a16) y1)) (Eqt M x2 y1))) (x2 => forallI M (y => if (Eqt M ((a13 => HSMul__hSMul Nat M M n a13) x2) ((a14 => HSMul__hSMul Nat M M n a14) y)) (Eqt M x2 y)) (y => ifI (Eqt M ((a11 => HSMul__hSMul Nat M M n a11) x2) ((a12 => HSMul__hSMul Nat M M n a12) y)) (Eqt M x2 y) (hxy => ifE (Eqt N (f x2) (f y)) (Eqt M x2 y) (forallE M (a21 => if (Eqt N (f x2) (f a21)) (Eqt M x2 a21)) (forallE M (a1 => forall M (a2 => if (Eqt N (f a1) (f a2)) (Eqt M a1 a2))) hf x2) y) (HasUniqueDiv__nsmul_right_injective N x1 n hn (f x2) (f y) (id (Eqt N ((a => HSMul__hSMul Nat N N n a) (f x2)) ((a3 => HSMul__hSMul Nat N N n a3) (f y))) (Eq__mp (Eqt N (f ((a4 => HSMul__hSMul Nat M M n a4) x2)) (f ((a5 => HSMul__hSMul Nat M M n a5) y))) (Eqt N (HSMul__hSMul Nat N N n (f x2)) (HSMul__hSMul Nat N N n (f y))) (congr N Prop (x3 => Eqt N (f ((a6 => HSMul__hSMul Nat M M n a6) x2)) x3) (x4 => Eqt N (HSMul__hSMul Nat N N n (f x2)) x4) (f ((a7 => HSMul__hSMul Nat M M n a7) y)) (HSMul__hSMul Nat N N n (f y)) (congrArg N (Elem N -> Prop) (f ((a8 => HSMul__hSMul Nat M M n a8) x2)) (HSMul__hSMul Nat N N n (f x2)) (x6 => x7 => Eqt N x6 x7) (map_nsmul M N (AddMonoidHom M N) f n x2)) (map_nsmul M N (AddMonoidHom M N) f n y)) (congrArg M N ((a9 => HSMul__hSMul Nat M M n a9) x2) ((a10 => HSMul__hSMul Nat M M n a10) y) f hxy)))))))))).
+  M => N => D => D1 => h => f => hf => HasUniqueDiv__mk M (forallI Nat (n => if (Neq n 0) (forall M (x7 => forall M (y3 => if (Eqt M ((a19 => HSMul__hSMul Nat M M n a19) x7) ((a20 => HSMul__hSMul Nat M M n a20) y3)) (Eqt M x7 y3))))) (n => ifI (Neq n 0) (forall M (x6 => forall M (y2 => if (Eqt M ((a17 => HSMul__hSMul Nat M M n a17) x6) ((a18 => HSMul__hSMul Nat M M n a18) y2)) (Eqt M x6 y2)))) (hn => forallI M (x => forall M (y1 => if (Eqt M ((a15 => HSMul__hSMul Nat M M n a15) x) ((a16 => HSMul__hSMul Nat M M n a16) y1)) (Eqt M x y1))) (x => forallI M (y => if (Eqt M ((a13 => HSMul__hSMul Nat M M n a13) x) ((a14 => HSMul__hSMul Nat M M n a14) y)) (Eqt M x y)) (y => ifI (Eqt M ((a11 => HSMul__hSMul Nat M M n a11) x) ((a12 => HSMul__hSMul Nat M M n a12) y)) (Eqt M x y) (hxy => ifE (Eqt N (f x) (f y)) (Eqt M x y) (forallE M (a21 => if (Eqt N (f x) (f a21)) (Eqt M x a21)) (forallE M (a1 => forall M (a2 => if (Eqt N (f a1) (f a2)) (Eqt M a1 a2))) hf x) y) (HasUniqueDiv__nsmul_right_injective N D1 n hn (f x) (f y) (id (Eqt N ((a => HSMul__hSMul Nat N N n a) (f x)) ((a3 => HSMul__hSMul Nat N N n a3) (f y))) (Eq__mp (Eqt N (f ((a4 => HSMul__hSMul Nat M M n a4) x)) (f ((a5 => HSMul__hSMul Nat M M n a5) y))) (Eqt N (HSMul__hSMul Nat N N n (f x)) (HSMul__hSMul Nat N N n (f y))) (congr N Prop (x1 => Eqt N (f ((a6 => HSMul__hSMul Nat M M n a6) x)) x1) (x2 => Eqt N (HSMul__hSMul Nat N N n (f x)) x2) (f ((a7 => HSMul__hSMul Nat M M n a7) y)) (HSMul__hSMul Nat N N n (f y)) (congrArg N (Elem N -> Prop) (f ((a8 => HSMul__hSMul Nat M M n a8) x)) (HSMul__hSMul Nat N N n (f x)) (x4 => x5 => Eqt N x4 x5) (map_nsmul M N (AddMonoidHom M N) f n x)) (map_nsmul M N (AddMonoidHom M N) f n y)) (congrArg M N ((a9 => HSMul__hSMul Nat M M n a9) x) ((a10 => HSMul__hSMul Nat M M n a10) y) f hxy)))))))))).
 
 (; //LEAN:ZeroHom.coe_mk ;)
 def ZeroHom__coe_mk : (M : Set) -> (N : Set) -> (f : (Elem M -> Elem N)) -> (h1 : Proof (Eqt N (f 0) 0)) -> Proof (Eqt (Elem M -> Elem N) (ZeroHom__mk M N f h1) f) :=
@@ -378,11 +378,11 @@ def OneHom__toFun_eq_coe : (M : Set) -> (N : Set) -> (f : Elem (OneHom M N)) -> 
   M => N => f => rfl (Elem M -> Elem N) (OneHom__toFun M N f).
 
 (; //LEAN:MulHom.coe_mk ;)
-def MulHom__coe_mk : (M : Set) -> (N : Set) -> (f : (Elem M -> Elem N)) -> (hmul : Proof (forall M (x2 => forall M (y => Eqt N (f (times x2 y)) (times (f x2) (f y)))))) -> Proof (Eqt (Elem M -> Elem N) (MulHom__mk M N f hmul) f) :=
+def MulHom__coe_mk : (M : Set) -> (N : Set) -> (f : (Elem M -> Elem N)) -> (hmul : Proof (forall M (x => forall M (y => Eqt N (f (times x y)) (times (f x) (f y)))))) -> Proof (Eqt (Elem M -> Elem N) (MulHom__mk M N f hmul) f) :=
   M => N => f => hmul => rfl (Elem M -> Elem N) (MulHom__mk M N f hmul).
 
 (; //LEAN:AddHom.coe_mk ;)
-def AddHom__coe_mk : (M : Set) -> (N : Set) -> (f : (Elem M -> Elem N)) -> (hadd : Proof (forall M (x2 => forall M (y => Eqt N (f (plus x2 y)) (plus (f x2) (f y)))))) -> Proof (Eqt (Elem M -> Elem N) (AddHom__mk M N f hadd) f) :=
+def AddHom__coe_mk : (M : Set) -> (N : Set) -> (f : (Elem M -> Elem N)) -> (hadd : Proof (forall M (x => forall M (y => Eqt N (f (plus x y)) (plus (f x) (f y)))))) -> Proof (Eqt (Elem M -> Elem N) (AddHom__mk M N f hadd) f) :=
   M => N => f => hadd => rfl (Elem M -> Elem N) (AddHom__mk M N f hadd).
 
 (; //LEAN:MulHom.toFun_eq_coe ;)
@@ -394,78 +394,78 @@ def AddHom__toFun_eq_coe : (M : Set) -> (N : Set) -> (f : Elem (AddHom M N)) -> 
   M => N => f => rfl (Elem M -> Elem N) (AddHom__toFun M N f).
 
 (; //LEAN:MonoidHom.coe_mk ;)
-def MonoidHom__coe_mk : (M : Set) -> (N : Set) -> (_ : Proof (MulOne M)) -> (_ : Proof (MulOne N)) -> (f : Elem (OneHom M N)) -> (hmul : Proof (forall M (x2 => forall M (y => Eqt N (OneHom__toFun M N f (times x2 y)) (times (OneHom__toFun M N f x2) (OneHom__toFun M N f y)))))) -> Proof (Eqt (Elem M -> Elem N) (MonoidHom__mk M N f hmul) f) :=
-  M => N => x => x1 => f => hmul => rfl (Elem M -> Elem N) (MonoidHom__mk M N f hmul).
+def MonoidHom__coe_mk : (M : Set) -> (N : Set) -> (_ : Proof (MulOne M)) -> (_ : Proof (MulOne N)) -> (f : Elem (OneHom M N)) -> (hmul : Proof (forall M (x => forall M (y => Eqt N (OneHom__toFun M N f (times x y)) (times (OneHom__toFun M N f x) (OneHom__toFun M N f y)))))) -> Proof (Eqt (Elem M -> Elem N) (MonoidHom__mk M N f hmul) f) :=
+  M => N => D => D1 => f => hmul => rfl (Elem M -> Elem N) (MonoidHom__mk M N f hmul).
 
 (; //LEAN:AddMonoidHom.coe_mk ;)
-def AddMonoidHom__coe_mk : (M : Set) -> (N : Set) -> (_ : Proof (AddZero M)) -> (_ : Proof (AddZero N)) -> (f : Elem (ZeroHom M N)) -> (hadd : Proof (forall M (x2 => forall M (y => Eqt N (ZeroHom__toFun M N f (plus x2 y)) (plus (ZeroHom__toFun M N f x2) (ZeroHom__toFun M N f y)))))) -> Proof (Eqt (Elem M -> Elem N) (AddMonoidHom__mk M N f hadd) f) :=
-  M => N => x => x1 => f => hadd => rfl (Elem M -> Elem N) (AddMonoidHom__mk M N f hadd).
+def AddMonoidHom__coe_mk : (M : Set) -> (N : Set) -> (_ : Proof (AddZero M)) -> (_ : Proof (AddZero N)) -> (f : Elem (ZeroHom M N)) -> (hadd : Proof (forall M (x => forall M (y => Eqt N (ZeroHom__toFun M N f (plus x y)) (plus (ZeroHom__toFun M N f x) (ZeroHom__toFun M N f y)))))) -> Proof (Eqt (Elem M -> Elem N) (AddMonoidHom__mk M N f hadd) f) :=
+  M => N => D => D1 => f => hadd => rfl (Elem M -> Elem N) (AddMonoidHom__mk M N f hadd).
 
 (; //LEAN:MonoidHom.toOneHom_coe ;)
 def MonoidHom__toOneHom_coe : (M : Set) -> (N : Set) -> (_ : Proof (MulOne M)) -> (_ : Proof (MulOne N)) -> (f : Elem (MonoidHom M N)) -> Proof (Eqt (Elem M -> Elem N) (MonoidHom__toOneHom M N f) f) :=
-  M => N => x => x1 => f => rfl (Elem M -> Elem N) (MonoidHom__toOneHom M N f).
+  M => N => D => D1 => f => rfl (Elem M -> Elem N) (MonoidHom__toOneHom M N f).
 
 (; //LEAN:AddMonoidHom.toZeroHom_coe ;)
 def AddMonoidHom__toZeroHom_coe : (M : Set) -> (N : Set) -> (_ : Proof (AddZero M)) -> (_ : Proof (AddZero N)) -> (f : Elem (AddMonoidHom M N)) -> Proof (Eqt (Elem M -> Elem N) (AddMonoidHom__toZeroHom M N f) f) :=
-  M => N => x => x1 => f => rfl (Elem M -> Elem N) (AddMonoidHom__toZeroHom M N f).
+  M => N => D => D1 => f => rfl (Elem M -> Elem N) (AddMonoidHom__toZeroHom M N f).
 
 (; //LEAN:AddMonoidHom.toAddHom_coe ;)
 def AddMonoidHom__toAddHom_coe : (M : Set) -> (N : Set) -> (_ : Proof (AddZero M)) -> (_ : Proof (AddZero N)) -> (f : Elem (AddMonoidHom M N)) -> Proof (Eqt (Elem M -> Elem N) (AddHom__toFun M N (AddMonoidHom__toAddHom M N f)) f) :=
-  M => N => x => x1 => f => rfl (Elem M -> Elem N) (AddHom__toFun M N (AddMonoidHom__toAddHom M N f)).
+  M => N => D => D1 => f => rfl (Elem M -> Elem N) (AddHom__toFun M N (AddMonoidHom__toAddHom M N f)).
 
 (; //LEAN:MonoidHom.toMulHom_coe ;)
 def MonoidHom__toMulHom_coe : (M : Set) -> (N : Set) -> (_ : Proof (MulOne M)) -> (_ : Proof (MulOne N)) -> (f : Elem (MonoidHom M N)) -> Proof (Eqt (Elem M -> Elem N) (MulHom__toFun M N (MonoidHom__toMulHom M N f)) f) :=
-  M => N => x => x1 => f => rfl (Elem M -> Elem N) (MulHom__toFun M N (MonoidHom__toMulHom M N f)).
+  M => N => D => D1 => f => rfl (Elem M -> Elem N) (MulHom__toFun M N (MonoidHom__toMulHom M N f)).
 
 (; //LEAN:AddMonoidHom.toFun_eq_coe ;)
 def AddMonoidHom__toFun_eq_coe : (M : Set) -> (N : Set) -> (_ : Proof (AddZero M)) -> (_ : Proof (AddZero N)) -> (f : Elem (AddMonoidHom M N)) -> Proof (Eqt (Elem M -> Elem N) (ZeroHom__toFun M N (AddMonoidHom__toZeroHom M N f)) f) :=
-  M => N => x => x1 => f => rfl (Elem M -> Elem N) (ZeroHom__toFun M N (AddMonoidHom__toZeroHom M N f)).
+  M => N => D => D1 => f => rfl (Elem M -> Elem N) (ZeroHom__toFun M N (AddMonoidHom__toZeroHom M N f)).
 
 (; //LEAN:MonoidHom.toFun_eq_coe ;)
 def MonoidHom__toFun_eq_coe : (M : Set) -> (N : Set) -> (_ : Proof (MulOne M)) -> (_ : Proof (MulOne N)) -> (f : Elem (MonoidHom M N)) -> Proof (Eqt (Elem M -> Elem N) (OneHom__toFun M N (MonoidHom__toOneHom M N f)) f) :=
-  M => N => x => x1 => f => rfl (Elem M -> Elem N) (OneHom__toFun M N (MonoidHom__toOneHom M N f)).
+  M => N => D => D1 => f => rfl (Elem M -> Elem N) (OneHom__toFun M N (MonoidHom__toOneHom M N f)).
 
 (; //LEAN:ZeroHom.ext ;)
-def ZeroHom__ext : (M : Set) -> (N : Set) -> (f : Elem (ZeroHom M N)) -> (g : Elem (ZeroHom M N)) -> (h : Proof (forall M (x2 => Eqt N (f x2) (g x2)))) -> Proof (Eqt (ZeroHom M N) f g) :=
-  M => N => f => g => h => DFunLike__ext (ZeroHom M N) M (x2 => N) f g h.
+def ZeroHom__ext : (M : Set) -> (N : Set) -> (f : Elem (ZeroHom M N)) -> (g : Elem (ZeroHom M N)) -> (h : Proof (forall M (x => Eqt N (f x) (g x)))) -> Proof (Eqt (ZeroHom M N) f g) :=
+  M => N => f => g => h => DFunLike__ext (ZeroHom M N) M (x => N) f g h.
 
 (; //LEAN:ZeroHom.ext_iff ;)
-ZeroHom__ext_iff : (M : Set) -> (N : Set) -> (f : Elem (ZeroHom M N)) -> (g : Elem (ZeroHom M N)) -> Proof (iff (Eqt (ZeroHom M N) f g) (forall M (x2 => Eqt N (f x2) (g x2)))).
+ZeroHom__ext_iff : (M : Set) -> (N : Set) -> (f : Elem (ZeroHom M N)) -> (g : Elem (ZeroHom M N)) -> Proof (iff (Eqt (ZeroHom M N) f g) (forall M (x => Eqt N (f x) (g x)))).
 
 (; //LEAN:OneHom.ext_iff ;)
-OneHom__ext_iff : (M : Set) -> (N : Set) -> (f : Elem (OneHom M N)) -> (g : Elem (OneHom M N)) -> Proof (iff (Eqt (OneHom M N) f g) (forall M (x2 => Eqt N (f x2) (g x2)))).
+OneHom__ext_iff : (M : Set) -> (N : Set) -> (f : Elem (OneHom M N)) -> (g : Elem (OneHom M N)) -> Proof (iff (Eqt (OneHom M N) f g) (forall M (x => Eqt N (f x) (g x)))).
 
 (; //LEAN:OneHom.ext ;)
-def OneHom__ext : (M : Set) -> (N : Set) -> (f : Elem (OneHom M N)) -> (g : Elem (OneHom M N)) -> (h : Proof (forall M (x2 => Eqt N (f x2) (g x2)))) -> Proof (Eqt (OneHom M N) f g) :=
-  M => N => f => g => h => DFunLike__ext (OneHom M N) M (x2 => N) f g h.
+def OneHom__ext : (M : Set) -> (N : Set) -> (f : Elem (OneHom M N)) -> (g : Elem (OneHom M N)) -> (h : Proof (forall M (x => Eqt N (f x) (g x)))) -> Proof (Eqt (OneHom M N) f g) :=
+  M => N => f => g => h => DFunLike__ext (OneHom M N) M (x => N) f g h.
 
 (; //LEAN:AddHom.ext ;)
-def AddHom__ext : (M : Set) -> (N : Set) -> (f : Elem (AddHom M N)) -> (g : Elem (AddHom M N)) -> (h : Proof (forall M (x2 => Eqt N (f x2) (g x2)))) -> Proof (Eqt (AddHom M N) f g) :=
-  M => N => f => g => h => DFunLike__ext (AddHom M N) M (x2 => N) f g h.
+def AddHom__ext : (M : Set) -> (N : Set) -> (f : Elem (AddHom M N)) -> (g : Elem (AddHom M N)) -> (h : Proof (forall M (x => Eqt N (f x) (g x)))) -> Proof (Eqt (AddHom M N) f g) :=
+  M => N => f => g => h => DFunLike__ext (AddHom M N) M (x => N) f g h.
 
 (; //LEAN:MulHom.ext_iff ;)
-MulHom__ext_iff : (M : Set) -> (N : Set) -> (f : Elem (MulHom M N)) -> (g : Elem (MulHom M N)) -> Proof (iff (Eqt (MulHom M N) f g) (forall M (x2 => Eqt N (f x2) (g x2)))).
+MulHom__ext_iff : (M : Set) -> (N : Set) -> (f : Elem (MulHom M N)) -> (g : Elem (MulHom M N)) -> Proof (iff (Eqt (MulHom M N) f g) (forall M (x => Eqt N (f x) (g x)))).
 
 (; //LEAN:AddHom.ext_iff ;)
-AddHom__ext_iff : (M : Set) -> (N : Set) -> (f : Elem (AddHom M N)) -> (g : Elem (AddHom M N)) -> Proof (iff (Eqt (AddHom M N) f g) (forall M (x2 => Eqt N (f x2) (g x2)))).
+AddHom__ext_iff : (M : Set) -> (N : Set) -> (f : Elem (AddHom M N)) -> (g : Elem (AddHom M N)) -> Proof (iff (Eqt (AddHom M N) f g) (forall M (x => Eqt N (f x) (g x)))).
 
 (; //LEAN:MulHom.ext ;)
-def MulHom__ext : (M : Set) -> (N : Set) -> (f : Elem (MulHom M N)) -> (g : Elem (MulHom M N)) -> (h : Proof (forall M (x2 => Eqt N (f x2) (g x2)))) -> Proof (Eqt (MulHom M N) f g) :=
-  M => N => f => g => h => DFunLike__ext (MulHom M N) M (x2 => N) f g h.
+def MulHom__ext : (M : Set) -> (N : Set) -> (f : Elem (MulHom M N)) -> (g : Elem (MulHom M N)) -> (h : Proof (forall M (x => Eqt N (f x) (g x)))) -> Proof (Eqt (MulHom M N) f g) :=
+  M => N => f => g => h => DFunLike__ext (MulHom M N) M (x => N) f g h.
 
 (; //LEAN:AddMonoidHom.ext_iff ;)
-AddMonoidHom__ext_iff : (M : Set) -> (N : Set) -> (_ : Proof (AddZero M)) -> (_ : Proof (AddZero N)) -> (f : Elem (AddMonoidHom M N)) -> (g : Elem (AddMonoidHom M N)) -> Proof (iff (Eqt (AddMonoidHom M N) f g) (forall M (x2 => Eqt N (f x2) (g x2)))).
+AddMonoidHom__ext_iff : (M : Set) -> (N : Set) -> (_ : Proof (AddZero M)) -> (_ : Proof (AddZero N)) -> (f : Elem (AddMonoidHom M N)) -> (g : Elem (AddMonoidHom M N)) -> Proof (iff (Eqt (AddMonoidHom M N) f g) (forall M (x => Eqt N (f x) (g x)))).
 
 (; //LEAN:AddMonoidHom.ext ;)
-def AddMonoidHom__ext : (M : Set) -> (N : Set) -> (_ : Proof (AddZero M)) -> (_ : Proof (AddZero N)) -> (f : Elem (AddMonoidHom M N)) -> (g : Elem (AddMonoidHom M N)) -> (h : Proof (forall M (x2 => Eqt N (f x2) (g x2)))) -> Proof (Eqt (AddMonoidHom M N) f g) :=
-  M => N => x => x1 => f => g => h => DFunLike__ext (AddMonoidHom M N) M (x2 => N) f g h.
+def AddMonoidHom__ext : (M : Set) -> (N : Set) -> (_ : Proof (AddZero M)) -> (_ : Proof (AddZero N)) -> (f : Elem (AddMonoidHom M N)) -> (g : Elem (AddMonoidHom M N)) -> (h : Proof (forall M (x => Eqt N (f x) (g x)))) -> Proof (Eqt (AddMonoidHom M N) f g) :=
+  M => N => D => D1 => f => g => h => DFunLike__ext (AddMonoidHom M N) M (x => N) f g h.
 
 (; //LEAN:MonoidHom.ext_iff ;)
-MonoidHom__ext_iff : (M : Set) -> (N : Set) -> (_ : Proof (MulOne M)) -> (_ : Proof (MulOne N)) -> (f : Elem (MonoidHom M N)) -> (g : Elem (MonoidHom M N)) -> Proof (iff (Eqt (MonoidHom M N) f g) (forall M (x2 => Eqt N (f x2) (g x2)))).
+MonoidHom__ext_iff : (M : Set) -> (N : Set) -> (_ : Proof (MulOne M)) -> (_ : Proof (MulOne N)) -> (f : Elem (MonoidHom M N)) -> (g : Elem (MonoidHom M N)) -> Proof (iff (Eqt (MonoidHom M N) f g) (forall M (x => Eqt N (f x) (g x)))).
 
 (; //LEAN:MonoidHom.ext ;)
-def MonoidHom__ext : (M : Set) -> (N : Set) -> (_ : Proof (MulOne M)) -> (_ : Proof (MulOne N)) -> (f : Elem (MonoidHom M N)) -> (g : Elem (MonoidHom M N)) -> (h : Proof (forall M (x2 => Eqt N (f x2) (g x2)))) -> Proof (Eqt (MonoidHom M N) f g) :=
-  M => N => x => x1 => f => g => h => DFunLike__ext (MonoidHom M N) M (x2 => N) f g h.
+def MonoidHom__ext : (M : Set) -> (N : Set) -> (_ : Proof (MulOne M)) -> (_ : Proof (MulOne N)) -> (f : Elem (MonoidHom M N)) -> (g : Elem (MonoidHom M N)) -> (h : Proof (forall M (x => Eqt N (f x) (g x)))) -> Proof (Eqt (MonoidHom M N) f g) :=
+  M => N => D => D1 => f => g => h => DFunLike__ext (MonoidHom M N) M (x => N) f g h.
 
 (; //LEAN:MonoidHom.mk' ;)
 def MonoidHom__mk' : (M : Set) -> (G : Set) -> (f : (Elem M -> Elem G)) -> (map_mul : Proof (forall M (a => forall M (b => Eqt G (f (times a b)) (times (f a) (f b)))))) -> Elem (MonoidHom M G) :=
@@ -483,27 +483,27 @@ MonoidHom__mk'_apply : (M : Set) -> (G : Set) -> (_ : Proof (Group G)) -> (_ : P
 
 (; //LEAN:OneHom.mk_coe ;)
 def OneHom__mk_coe : (M : Set) -> (N : Set) -> (f : Elem (OneHom M N)) -> (h1 : Proof (Eqt N (f 1) 1)) -> Proof (Eqt (OneHom M N) (OneHom__mk M N f h1) f) :=
-  M => N => f => h1 => OneHom__ext M N (OneHom__mk M N f h1) f (forallI M (x2 => Eqt N (OneHom__mk__app f h1 x2) (OneHom__mk__app f h1 x2)) (x2 => rfl N (OneHom__mk__app f h1 x2))).
+  M => N => f => h1 => OneHom__ext M N (OneHom__mk M N f h1) f (forallI M (x => Eqt N (OneHom__mk__app f h1 x) (OneHom__mk__app f h1 x)) (x => rfl N (OneHom__mk__app f h1 x))).
 
 (; //LEAN:ZeroHom.mk_coe ;)
 def ZeroHom__mk_coe : (M : Set) -> (N : Set) -> (f : Elem (ZeroHom M N)) -> (h1 : Proof (Eqt N (f 0) 0)) -> Proof (Eqt (ZeroHom M N) (ZeroHom__mk M N f h1) f) :=
-  M => N => f => h1 => ZeroHom__ext M N (ZeroHom__mk M N f h1) f (forallI M (x2 => Eqt N (ZeroHom__mk__app f h1 x2) (ZeroHom__mk__app f h1 x2)) (x2 => rfl N (ZeroHom__mk__app f h1 x2))).
+  M => N => f => h1 => ZeroHom__ext M N (ZeroHom__mk M N f h1) f (forallI M (x => Eqt N (ZeroHom__mk__app f h1 x) (ZeroHom__mk__app f h1 x)) (x => rfl N (ZeroHom__mk__app f h1 x))).
 
 (; //LEAN:MulHom.mk_coe ;)
-def MulHom__mk_coe : (M : Set) -> (N : Set) -> (f : Elem (MulHom M N)) -> (hmul : Proof (forall M (x2 => forall M (y => Eqt N (f (times x2 y)) (times (f x2) (f y)))))) -> Proof (Eqt (MulHom M N) (MulHom__mk M N f hmul) f) :=
-  M => N => f => hmul => MulHom__ext M N (MulHom__mk M N f hmul) f (forallI M (x2 => Eqt N (MulHom__mk__app f hmul x2) (MulHom__mk__app f hmul x2)) (x2 => rfl N (MulHom__mk__app f hmul x2))).
+def MulHom__mk_coe : (M : Set) -> (N : Set) -> (f : Elem (MulHom M N)) -> (hmul : Proof (forall M (x => forall M (y => Eqt N (f (times x y)) (times (f x) (f y)))))) -> Proof (Eqt (MulHom M N) (MulHom__mk M N f hmul) f) :=
+  M => N => f => hmul => MulHom__ext M N (MulHom__mk M N f hmul) f (forallI M (x => Eqt N (MulHom__mk__app f hmul x) (MulHom__mk__app f hmul x)) (x => rfl N (MulHom__mk__app f hmul x))).
 
 (; //LEAN:AddHom.mk_coe ;)
-def AddHom__mk_coe : (M : Set) -> (N : Set) -> (f : Elem (AddHom M N)) -> (hadd : Proof (forall M (x2 => forall M (y => Eqt N (f (plus x2 y)) (plus (f x2) (f y)))))) -> Proof (Eqt (AddHom M N) (AddHom__mk M N f hadd) f) :=
-  M => N => f => hadd => AddHom__ext M N (AddHom__mk M N f hadd) f (forallI M (x2 => Eqt N (AddHom__mk__app f hadd x2) (AddHom__mk__app f hadd x2)) (x2 => rfl N (AddHom__mk__app f hadd x2))).
+def AddHom__mk_coe : (M : Set) -> (N : Set) -> (f : Elem (AddHom M N)) -> (hadd : Proof (forall M (x => forall M (y => Eqt N (f (plus x y)) (plus (f x) (f y)))))) -> Proof (Eqt (AddHom M N) (AddHom__mk M N f hadd) f) :=
+  M => N => f => hadd => AddHom__ext M N (AddHom__mk M N f hadd) f (forallI M (x => Eqt N (AddHom__mk__app f hadd x) (AddHom__mk__app f hadd x)) (x => rfl N (AddHom__mk__app f hadd x))).
 
 (; //LEAN:MonoidHom.mk_coe ;)
-def MonoidHom__mk_coe : (M : Set) -> (N : Set) -> (_ : Proof (MulOne M)) -> (_ : Proof (MulOne N)) -> (f : Elem (MonoidHom M N)) -> (hmul : Proof (forall M (x2 => forall M (y => Eqt N (OneHom__toFun M N (OneHomClass__toOneHom M N (MonoidHom M N) f) (times x2 y)) (times (OneHom__toFun M N (OneHomClass__toOneHom M N (MonoidHom M N) f) x2) (OneHom__toFun M N (OneHomClass__toOneHom M N (MonoidHom M N) f) y)))))) -> Proof (Eqt (MonoidHom M N) (MonoidHom__mk M N (OneHomClass__toOneHom M N (MonoidHom M N) f) hmul) f) :=
-  M => N => x => x1 => f => hmul => MonoidHom__ext M N (MonoidHom__mk M N (OneHomClass__toOneHom M N (MonoidHom M N) f) hmul) f (forallI M (x2 => Eqt N (MonoidHom__mk__app (OneHomClass__toOneHom M N (MonoidHom M N) f) hmul x2) (MonoidHom__mk__app (OneHomClass__toOneHom M N (MonoidHom M N) f) hmul x2)) (x2 => rfl N (MonoidHom__mk__app (OneHomClass__toOneHom M N (MonoidHom M N) f) hmul x2))).
+def MonoidHom__mk_coe : (M : Set) -> (N : Set) -> (_ : Proof (MulOne M)) -> (_ : Proof (MulOne N)) -> (f : Elem (MonoidHom M N)) -> (hmul : Proof (forall M (x => forall M (y => Eqt N (OneHom__toFun M N (OneHomClass__toOneHom M N (MonoidHom M N) f) (times x y)) (times (OneHom__toFun M N (OneHomClass__toOneHom M N (MonoidHom M N) f) x) (OneHom__toFun M N (OneHomClass__toOneHom M N (MonoidHom M N) f) y)))))) -> Proof (Eqt (MonoidHom M N) (MonoidHom__mk M N (OneHomClass__toOneHom M N (MonoidHom M N) f) hmul) f) :=
+  M => N => D => D1 => f => hmul => MonoidHom__ext M N (MonoidHom__mk M N (OneHomClass__toOneHom M N (MonoidHom M N) f) hmul) f (forallI M (x => Eqt N (MonoidHom__mk__app (OneHomClass__toOneHom M N (MonoidHom M N) f) hmul x) (MonoidHom__mk__app (OneHomClass__toOneHom M N (MonoidHom M N) f) hmul x)) (x => rfl N (MonoidHom__mk__app (OneHomClass__toOneHom M N (MonoidHom M N) f) hmul x))).
 
 (; //LEAN:AddMonoidHom.mk_coe ;)
-def AddMonoidHom__mk_coe : (M : Set) -> (N : Set) -> (_ : Proof (AddZero M)) -> (_ : Proof (AddZero N)) -> (f : Elem (AddMonoidHom M N)) -> (hadd : Proof (forall M (x2 => forall M (y => Eqt N (ZeroHom__toFun M N (ZeroHomClass__toZeroHom M N (AddMonoidHom M N) f) (plus x2 y)) (plus (ZeroHom__toFun M N (ZeroHomClass__toZeroHom M N (AddMonoidHom M N) f) x2) (ZeroHom__toFun M N (ZeroHomClass__toZeroHom M N (AddMonoidHom M N) f) y)))))) -> Proof (Eqt (AddMonoidHom M N) (AddMonoidHom__mk M N (ZeroHomClass__toZeroHom M N (AddMonoidHom M N) f) hadd) f) :=
-  M => N => x => x1 => f => hadd => AddMonoidHom__ext M N (AddMonoidHom__mk M N (ZeroHomClass__toZeroHom M N (AddMonoidHom M N) f) hadd) f (forallI M (x2 => Eqt N (AddMonoidHom__mk__app (ZeroHomClass__toZeroHom M N (AddMonoidHom M N) f) hadd x2) (AddMonoidHom__mk__app (ZeroHomClass__toZeroHom M N (AddMonoidHom M N) f) hadd x2)) (x2 => rfl N (AddMonoidHom__mk__app (ZeroHomClass__toZeroHom M N (AddMonoidHom M N) f) hadd x2))).
+def AddMonoidHom__mk_coe : (M : Set) -> (N : Set) -> (_ : Proof (AddZero M)) -> (_ : Proof (AddZero N)) -> (f : Elem (AddMonoidHom M N)) -> (hadd : Proof (forall M (x => forall M (y => Eqt N (ZeroHom__toFun M N (ZeroHomClass__toZeroHom M N (AddMonoidHom M N) f) (plus x y)) (plus (ZeroHom__toFun M N (ZeroHomClass__toZeroHom M N (AddMonoidHom M N) f) x) (ZeroHom__toFun M N (ZeroHomClass__toZeroHom M N (AddMonoidHom M N) f) y)))))) -> Proof (Eqt (AddMonoidHom M N) (AddMonoidHom__mk M N (ZeroHomClass__toZeroHom M N (AddMonoidHom M N) f) hadd) f) :=
+  M => N => D => D1 => f => hadd => AddMonoidHom__ext M N (AddMonoidHom__mk M N (ZeroHomClass__toZeroHom M N (AddMonoidHom M N) f) hadd) f (forallI M (x => Eqt N (AddMonoidHom__mk__app (ZeroHomClass__toZeroHom M N (AddMonoidHom M N) f) hadd x) (AddMonoidHom__mk__app (ZeroHomClass__toZeroHom M N (AddMonoidHom M N) f) hadd x)) (x => rfl N (AddMonoidHom__mk__app (ZeroHomClass__toZeroHom M N (AddMonoidHom M N) f) hadd x))).
 
 (; //LEAN:OneHom.copy ;)
 def OneHom__copy : (M : Set) -> (N : Set) -> (f : Elem (OneHom M N)) -> (f' : (Elem M -> Elem N)) -> (h : Proof (Eqt (Elem M -> Elem N) f' f)) -> Elem (OneHom M N) :=
@@ -587,11 +587,11 @@ def ZeroHom__map_zero : (M : Set) -> (N : Set) -> (f : Elem (ZeroHom M N)) -> Pr
 
 (; //LEAN:MonoidHom.map_one ;)
 def MonoidHom__map_one : (M : Set) -> (N : Set) -> (_ : Proof (MulOne M)) -> (_ : Proof (MulOne N)) -> (f : Elem (MonoidHom M N)) -> Proof (Eqt N (f 1) 1) :=
-  M => N => x => x1 => f => OneHom__map_one' M N (MonoidHom__toOneHom M N f).
+  M => N => D => D1 => f => OneHom__map_one' M N (MonoidHom__toOneHom M N f).
 
 (; //LEAN:AddMonoidHom.map_zero ;)
 def AddMonoidHom__map_zero : (M : Set) -> (N : Set) -> (_ : Proof (AddZero M)) -> (_ : Proof (AddZero N)) -> (f : Elem (AddMonoidHom M N)) -> Proof (Eqt N (f 0) 0) :=
-  M => N => x => x1 => f => ZeroHom__map_zero' M N (AddMonoidHom__toZeroHom M N f).
+  M => N => D => D1 => f => ZeroHom__map_zero' M N (AddMonoidHom__toZeroHom M N f).
 
 (; //LEAN:AddHom.map_add ;)
 def AddHom__map_add : (M : Set) -> (N : Set) -> (f : Elem (AddHom M N)) -> (a : Elem M) -> (b : Elem M) -> Proof (Eqt N (f (plus a b)) (plus (f a) (f b))) :=
@@ -603,76 +603,76 @@ def MulHom__map_mul : (M : Set) -> (N : Set) -> (f : Elem (MulHom M N)) -> (a : 
 
 (; //LEAN:MonoidHom.map_mul ;)
 def MonoidHom__map_mul : (M : Set) -> (N : Set) -> (_ : Proof (MulOne M)) -> (_ : Proof (MulOne N)) -> (f : Elem (MonoidHom M N)) -> (a : Elem M) -> (b : Elem M) -> Proof (Eqt N (f (times a b)) (times (f a) (f b))) :=
-  M => N => x => x1 => f => a => b => MonoidHom__map_mul' M N f a b.
+  M => N => D => D1 => f => a => b => MonoidHom__map_mul' M N f a b.
 
 (; //LEAN:AddMonoidHom.map_add ;)
 def AddMonoidHom__map_add : (M : Set) -> (N : Set) -> (_ : Proof (AddZero M)) -> (_ : Proof (AddZero N)) -> (f : Elem (AddMonoidHom M N)) -> (a : Elem M) -> (b : Elem M) -> Proof (Eqt N (f (plus a b)) (plus (f a) (f b))) :=
-  M => N => x => x1 => f => a => b => AddMonoidHom__map_add' M N f a b.
+  M => N => D => D1 => f => a => b => AddMonoidHom__map_add' M N f a b.
 
 (; //LEAN:MonoidHom.map_exists_right_inv ;)
-def MonoidHom__map_exists_right_inv : (M : Set) -> (N : Set) -> (F : Set) -> (_ : Proof (MulOne M)) -> (_ : Proof (MulOne N)) -> (f : Elem F) -> (x3 : Elem M) -> (hx : Proof (exists M (y1 => Eqt M (times x3 y1) 1))) -> Proof (exists N (y => Eqt N (times (f x3) y) 1)) :=
-  M => N => F => x => x1 => f => x3 => hx => existsE M (y => Eqt M (times x3 y) 1) (exists N (y1 => Eqt N (times (f x3) y1) 1)) hx (y2 => hy => existsI N (y3 => Eqt N (times (f x3) y3) 1) (f y2) (map_mul_eq_one M N F f x3 y2 hy)).
+def MonoidHom__map_exists_right_inv : (M : Set) -> (N : Set) -> (F : Set) -> (_ : Proof (MulOne M)) -> (_ : Proof (MulOne N)) -> (f : Elem F) -> (x : Elem M) -> (hx : Proof (exists M (y1 => Eqt M (times x y1) 1))) -> Proof (exists N (y => Eqt N (times (f x) y) 1)) :=
+  M => N => F => D => D1 => f => x => hx => existsE M (y => Eqt M (times x y) 1) (exists N (y1 => Eqt N (times (f x) y1) 1)) hx (y2 => hy => existsI N (y3 => Eqt N (times (f x) y3) 1) (f y2) (map_mul_eq_one M N F f x y2 hy)).
 
 (; //LEAN:AddMonoidHom.map_exists_right_neg ;)
-def AddMonoidHom__map_exists_right_neg : (M : Set) -> (N : Set) -> (F : Set) -> (_ : Proof (AddZero M)) -> (_ : Proof (AddZero N)) -> (f : Elem F) -> (x3 : Elem M) -> (hx : Proof (exists M (y1 => Eqt M (plus x3 y1) 0))) -> Proof (exists N (y => Eqt N (plus (f x3) y) 0)) :=
-  M => N => F => x => x1 => f => x3 => hx => existsE M (y => Eqt M (plus x3 y) 0) (exists N (y1 => Eqt N (plus (f x3) y1) 0)) hx (y2 => hy => existsI N (y3 => Eqt N (plus (f x3) y3) 0) (f y2) (map_add_eq_zero M N F f x3 y2 hy)).
+def AddMonoidHom__map_exists_right_neg : (M : Set) -> (N : Set) -> (F : Set) -> (_ : Proof (AddZero M)) -> (_ : Proof (AddZero N)) -> (f : Elem F) -> (x : Elem M) -> (hx : Proof (exists M (y1 => Eqt M (plus x y1) 0))) -> Proof (exists N (y => Eqt N (plus (f x) y) 0)) :=
+  M => N => F => D => D1 => f => x => hx => existsE M (y => Eqt M (plus x y) 0) (exists N (y1 => Eqt N (plus (f x) y1) 0)) hx (y2 => hy => existsI N (y3 => Eqt N (plus (f x) y3) 0) (f y2) (map_add_eq_zero M N F f x y2 hy)).
 
 (; //LEAN:MonoidHom.map_exists_left_inv ;)
-def MonoidHom__map_exists_left_inv : (M : Set) -> (N : Set) -> (F : Set) -> (_ : Proof (MulOne M)) -> (_ : Proof (MulOne N)) -> (f : Elem F) -> (x3 : Elem M) -> (hx : Proof (exists M (y1 => Eqt M (times y1 x3) 1))) -> Proof (exists N (y => Eqt N (times y (f x3)) 1)) :=
-  M => N => F => x => x1 => f => x3 => hx => existsE M (y => Eqt M (times y x3) 1) (exists N (y1 => Eqt N (times y1 (f x3)) 1)) hx (y2 => hy => existsI N (y3 => Eqt N (times y3 (f x3)) 1) (f y2) (map_mul_eq_one M N F f y2 x3 hy)).
+def MonoidHom__map_exists_left_inv : (M : Set) -> (N : Set) -> (F : Set) -> (_ : Proof (MulOne M)) -> (_ : Proof (MulOne N)) -> (f : Elem F) -> (x : Elem M) -> (hx : Proof (exists M (y1 => Eqt M (times y1 x) 1))) -> Proof (exists N (y => Eqt N (times y (f x)) 1)) :=
+  M => N => F => D => D1 => f => x => hx => existsE M (y => Eqt M (times y x) 1) (exists N (y1 => Eqt N (times y1 (f x)) 1)) hx (y2 => hy => existsI N (y3 => Eqt N (times y3 (f x)) 1) (f y2) (map_mul_eq_one M N F f y2 x hy)).
 
 (; //LEAN:AddMonoidHom.map_exists_left_neg ;)
-def AddMonoidHom__map_exists_left_neg : (M : Set) -> (N : Set) -> (F : Set) -> (_ : Proof (AddZero M)) -> (_ : Proof (AddZero N)) -> (f : Elem F) -> (x3 : Elem M) -> (hx : Proof (exists M (y1 => Eqt M (plus y1 x3) 0))) -> Proof (exists N (y => Eqt N (plus y (f x3)) 0)) :=
-  M => N => F => x => x1 => f => x3 => hx => existsE M (y => Eqt M (plus y x3) 0) (exists N (y1 => Eqt N (plus y1 (f x3)) 0)) hx (y2 => hy => existsI N (y3 => Eqt N (plus y3 (f x3)) 0) (f y2) (map_add_eq_zero M N F f y2 x3 hy)).
+def AddMonoidHom__map_exists_left_neg : (M : Set) -> (N : Set) -> (F : Set) -> (_ : Proof (AddZero M)) -> (_ : Proof (AddZero N)) -> (f : Elem F) -> (x : Elem M) -> (hx : Proof (exists M (y1 => Eqt M (plus y1 x) 0))) -> Proof (exists N (y => Eqt N (plus y (f x)) 0)) :=
+  M => N => F => D => D1 => f => x => hx => existsE M (y => Eqt M (plus y x) 0) (exists N (y1 => Eqt N (plus y1 (f x)) 0)) hx (y2 => hy => existsI N (y3 => Eqt N (plus y3 (f x)) 0) (f y2) (map_add_eq_zero M N F f y2 x hy)).
 
 (; //LEAN:IsDedekindFiniteMonoid.of_injective ;)
 IsDedekindFiniteMonoid__of_injective : (M : Set) -> (N : Set) -> (F : Set) -> (_ : Proof (MulOne M)) -> (_ : Proof (MulOne N)) -> (f : Elem F) -> (hf : Proof (Function__Injective M N f)) -> (_ : Proof (IsDedekindFiniteMonoid N)) -> Proof (IsDedekindFiniteMonoid M).
 
 (; //LEAN:IsDedekindFiniteAddMonoid.of_injective ;)
 def IsDedekindFiniteAddMonoid__of_injective : (M : Set) -> (N : Set) -> (F : Set) -> (_ : Proof (AddZero M)) -> (_ : Proof (AddZero N)) -> (f : Elem F) -> (hf : Proof (Function__Injective M N f)) -> (_ : Proof (IsDedekindFiniteAddMonoid N)) -> Proof (IsDedekindFiniteAddMonoid M) :=
-  M => N => F => x => x1 => f => hf => h1 => IsDedekindFiniteAddMonoid__mk M (forallI M (x3 => forall M (x15 => if (Eqt M (plus x3 x15) 0) (Eqt M (plus x15 x3) 0))) (x3 => forallI M (x4 => if (Eqt M (plus x3 x4) 0) (Eqt M (plus x4 x3) 0)) (x4 => ifI (Eqt M (plus x3 x4) 0) (Eqt M (plus x4 x3) 0) (eq => ifE (Eqt N (f (plus x4 x3)) (f 0)) (Eqt M (plus x4 x3) 0) (forallE M (a21 => if (Eqt N (f (plus x4 x3)) (f a21)) (Eqt M (plus x4 x3) a21)) (forallE M (a1 => forall M (a2 => if (Eqt N (f a1) (f a2)) (Eqt M a1 a2))) hf (plus x4 x3)) 0) (Eq__mpr (Eqt N (f (plus x4 x3)) (f 0)) (Eqt N (plus (f x3) (f x4)) 0) (id (Eqt Prop (Eqt N (f (plus x4 x3)) (f 0)) (Eqt N (plus (f x3) (f x4)) 0)) (Eq__trans Prop (Eqt N (f (plus x4 x3)) (f 0)) (Eqt N (plus (f x4) (f x3)) 0) (Eqt N (plus (f x3) (f x4)) 0) (congr N Prop (x5 => Eqt N (f (plus x4 x3)) x5) (x6 => Eqt N (plus (f x4) (f x3)) x6) (f 0) 0 (congrArg N (Elem N -> Prop) (f (plus x4 x3)) (plus (f x4) (f x3)) (x8 => x9 => Eqt N x8 x9) (map_add M N F f x4 x3)) (map_zero M N F f)) (propext (Eqt N (plus (f x4) (f x3)) 0) (Eqt N (plus (f x3) (f x4)) 0) (add_eq_zero_comm N (f x4) (f x3))))) (Eq__mp (Eqt N (f (plus x3 x4)) (f 0)) (Eqt N (plus (f x3) (f x4)) 0) (congr N Prop (x10 => Eqt N (f (plus x3 x4)) x10) (x11 => Eqt N (plus (f x3) (f x4)) x11) (f 0) 0 (congrArg N (Elem N -> Prop) (f (plus x3 x4)) (plus (f x3) (f x4)) (x13 => x14 => Eqt N x13 x14) (map_add M N F f x3 x4)) (map_zero M N F f)) (congr_arg M N (plus x3 x4) 0 f eq))))))).
+  M => N => F => D => D1 => f => hf => h1 => IsDedekindFiniteAddMonoid__mk M (forallI M (x => forall M (x12 => if (Eqt M (plus x x12) 0) (Eqt M (plus x12 x) 0))) (x => forallI M (x1 => if (Eqt M (plus x x1) 0) (Eqt M (plus x1 x) 0)) (x1 => ifI (Eqt M (plus x x1) 0) (Eqt M (plus x1 x) 0) (eq => ifE (Eqt N (f (plus x1 x)) (f 0)) (Eqt M (plus x1 x) 0) (forallE M (a21 => if (Eqt N (f (plus x1 x)) (f a21)) (Eqt M (plus x1 x) a21)) (forallE M (a1 => forall M (a2 => if (Eqt N (f a1) (f a2)) (Eqt M a1 a2))) hf (plus x1 x)) 0) (Eq__mpr (Eqt N (f (plus x1 x)) (f 0)) (Eqt N (plus (f x) (f x1)) 0) (id (Eqt Prop (Eqt N (f (plus x1 x)) (f 0)) (Eqt N (plus (f x) (f x1)) 0)) (Eq__trans Prop (Eqt N (f (plus x1 x)) (f 0)) (Eqt N (plus (f x1) (f x)) 0) (Eqt N (plus (f x) (f x1)) 0) (congr N Prop (x2 => Eqt N (f (plus x1 x)) x2) (x3 => Eqt N (plus (f x1) (f x)) x3) (f 0) 0 (congrArg N (Elem N -> Prop) (f (plus x1 x)) (plus (f x1) (f x)) (x5 => x6 => Eqt N x5 x6) (map_add M N F f x1 x)) (map_zero M N F f)) (propext (Eqt N (plus (f x1) (f x)) 0) (Eqt N (plus (f x) (f x1)) 0) (add_eq_zero_comm N (f x1) (f x))))) (Eq__mp (Eqt N (f (plus x x1)) (f 0)) (Eqt N (plus (f x) (f x1)) 0) (congr N Prop (x7 => Eqt N (f (plus x x1)) x7) (x8 => Eqt N (plus (f x) (f x1)) x8) (f 0) 0 (congrArg N (Elem N -> Prop) (f (plus x x1)) (plus (f x) (f x1)) (x10 => x11 => Eqt N x10 x11) (map_add M N F f x x1)) (map_zero M N F f)) (congr_arg M N (plus x x1) 0 f eq))))))).
 
 (; //LEAN:OneHom.id ;)
 def OneHom__id : (M : Set) -> Elem (OneHom M M) :=
-  M => OneHom__mk M M (x1 => x1) (OneHom__id___proof_1 M).
+  M => OneHom__mk M M (x => x) (OneHom__id___proof_1 M).
 
 (; //LEAN:ZeroHom.id ;)
 def ZeroHom__id : (M : Set) -> Elem (ZeroHom M M) :=
-  M => ZeroHom__mk M M (x1 => x1) (ZeroHom__id___proof_1 M).
+  M => ZeroHom__mk M M (x => x) (ZeroHom__id___proof_1 M).
 
 (; //LEAN:OneHom.id_apply ;)
-OneHom__id_apply : (M : Set) -> (x1 : Elem M) -> Proof (Eqt M (OneHom__id__app M x1) x1).
+OneHom__id_apply : (M : Set) -> (x : Elem M) -> Proof (Eqt M (OneHom__id__app M x) x).
 
 (; //LEAN:ZeroHom.id_apply ;)
-ZeroHom__id_apply : (M : Set) -> (x1 : Elem M) -> Proof (Eqt M (ZeroHom__id__app M x1) x1).
+ZeroHom__id_apply : (M : Set) -> (x : Elem M) -> Proof (Eqt M (ZeroHom__id__app M x) x).
 
 (; //LEAN:MulHom.id ;)
 def MulHom__id : (M : Set) -> Elem (MulHom M M) :=
-  M => MulHom__mk M M (x1 => x1) (MulHom__id___proof_1 M).
+  M => MulHom__mk M M (x => x) (MulHom__id___proof_1 M).
 
 (; //LEAN:MulHom.id_apply ;)
-MulHom__id_apply : (M : Set) -> (x1 : Elem M) -> Proof (Eqt M (MulHom__id__app M x1) x1).
+MulHom__id_apply : (M : Set) -> (x : Elem M) -> Proof (Eqt M (MulHom__id__app M x) x).
 
 (; //LEAN:AddHom.id_apply ;)
-AddHom__id_apply : (M : Set) -> (x1 : Elem M) -> Proof (Eqt M (AddHom__id__app M x1) x1).
+AddHom__id_apply : (M : Set) -> (x : Elem M) -> Proof (Eqt M (AddHom__id__app M x) x).
 
 (; //LEAN:AddHom.id ;)
 def AddHom__id : (M : Set) -> Elem (AddHom M M) :=
-  M => AddHom__mk M M (x1 => x1) (AddHom__id___proof_1 M).
+  M => AddHom__mk M M (x => x) (AddHom__id___proof_1 M).
 
 (; //LEAN:MonoidHom.id ;)
 def MonoidHom__id : (M : Set) -> Elem (MonoidHom M M) :=
-  M => MonoidHom__mk M M (OneHom__mk M M (x1 => x1) (MonoidHom__id___proof_1 M)) (MonoidHom__id___proof_2 M).
+  M => MonoidHom__mk M M (OneHom__mk M M (x => x) (MonoidHom__id___proof_1 M)) (MonoidHom__id___proof_2 M).
 
 (; //LEAN:AddMonoidHom.id_apply ;)
-AddMonoidHom__id_apply : (M : Set) -> (_ : Proof (AddZero M)) -> (x1 : Elem M) -> Proof (Eqt M (AddMonoidHom__id__app M x1) x1).
+AddMonoidHom__id_apply : (M : Set) -> (_ : Proof (AddZero M)) -> (x : Elem M) -> Proof (Eqt M (AddMonoidHom__id__app M x) x).
 
 (; //LEAN:MonoidHom.id_apply ;)
-MonoidHom__id_apply : (M : Set) -> (_ : Proof (MulOne M)) -> (x1 : Elem M) -> Proof (Eqt M (MonoidHom__id__app M x1) x1).
+MonoidHom__id_apply : (M : Set) -> (_ : Proof (MulOne M)) -> (x : Elem M) -> Proof (Eqt M (MonoidHom__id__app M x) x).
 
 (; //LEAN:AddMonoidHom.id ;)
 def AddMonoidHom__id : (M : Set) -> Elem (AddMonoidHom M M) :=
-  M => AddMonoidHom__mk M M (ZeroHom__mk M M (x1 => x1) (AddMonoidHom__id___proof_1 M)) (AddMonoidHom__id___proof_2 M).
+  M => AddMonoidHom__mk M M (ZeroHom__mk M M (x => x) (AddMonoidHom__id___proof_1 M)) (AddMonoidHom__id___proof_2 M).
 
 (; //LEAN:ZeroHom.coe_id ;)
 def ZeroHom__coe_id : (M : Set) -> Proof (Eqt (Elem M -> Elem M) (ZeroHom__id M) (id M)) :=
@@ -692,35 +692,35 @@ def MulHom__coe_id : (M : Set) -> Proof (Eqt (Elem M -> Elem M) (MulHom__id M) (
 
 (; //LEAN:MonoidHom.coe_id ;)
 def MonoidHom__coe_id : (M : Set) -> (_ : Proof (MulOne M)) -> Proof (Eqt (Elem M -> Elem M) (MonoidHom__id M) (id M)) :=
-  M => x => rfl (Elem M -> Elem M) (MonoidHom__id M).
+  M => D => rfl (Elem M -> Elem M) (MonoidHom__id M).
 
 (; //LEAN:AddMonoidHom.coe_id ;)
 def AddMonoidHom__coe_id : (M : Set) -> (_ : Proof (AddZero M)) -> Proof (Eqt (Elem M -> Elem M) (AddMonoidHom__id M) (id M)) :=
-  M => x => rfl (Elem M -> Elem M) (AddMonoidHom__id M).
+  M => D => rfl (Elem M -> Elem M) (AddMonoidHom__id M).
 
 (; //LEAN:OneHom.comp ;)
 def OneHom__comp : (M : Set) -> (N : Set) -> (P : Set) -> (hnp : Elem (OneHom N P)) -> (hmn : Elem (OneHom M N)) -> Elem (OneHom M P) :=
-  M => N => P => hnp => hmn => OneHom__mk M P (x3 => hnp (hmn x3)) (OneHom__comp___proof_1 M N P hnp hmn).
+  M => N => P => hnp => hmn => OneHom__mk M P (x => hnp (hmn x)) (OneHom__comp___proof_1 M N P hnp hmn).
 
 (; //LEAN:ZeroHom.comp ;)
 def ZeroHom__comp : (M : Set) -> (N : Set) -> (P : Set) -> (hnp : Elem (ZeroHom N P)) -> (hmn : Elem (ZeroHom M N)) -> Elem (ZeroHom M P) :=
-  M => N => P => hnp => hmn => ZeroHom__mk M P (x3 => hnp (hmn x3)) (ZeroHom__comp___proof_1 M N P hnp hmn).
+  M => N => P => hnp => hmn => ZeroHom__mk M P (x => hnp (hmn x)) (ZeroHom__comp___proof_1 M N P hnp hmn).
 
 (; //LEAN:MulHom.comp ;)
 def MulHom__comp : (M : Set) -> (N : Set) -> (P : Set) -> (hnp : Elem (MulHom N P)) -> (hmn : Elem (MulHom M N)) -> Elem (MulHom M P) :=
-  M => N => P => hnp => hmn => MulHom__mk M P (x3 => hnp (hmn x3)) (x4 => y => MulHom__comp___proof_1 M N P hnp hmn x4 y).
+  M => N => P => hnp => hmn => MulHom__mk M P (x => hnp (hmn x)) (x1 => y => MulHom__comp___proof_1 M N P hnp hmn x1 y).
 
 (; //LEAN:AddHom.comp ;)
 def AddHom__comp : (M : Set) -> (N : Set) -> (P : Set) -> (hnp : Elem (AddHom N P)) -> (hmn : Elem (AddHom M N)) -> Elem (AddHom M P) :=
-  M => N => P => hnp => hmn => AddHom__mk M P (x3 => hnp (hmn x3)) (x4 => y => AddHom__comp___proof_1 M N P hnp hmn x4 y).
+  M => N => P => hnp => hmn => AddHom__mk M P (x => hnp (hmn x)) (x1 => y => AddHom__comp___proof_1 M N P hnp hmn x1 y).
 
 (; //LEAN:MonoidHom.comp ;)
 def MonoidHom__comp : (M : Set) -> (N : Set) -> (P : Set) -> (hnp : Elem (MonoidHom N P)) -> (hmn : Elem (MonoidHom M N)) -> Elem (MonoidHom M P) :=
-  M => N => P => hnp => hmn => MonoidHom__mk M P (OneHom__mk M P (x3 => hnp (hmn x3)) (MonoidHom__comp___proof_1 M N P hnp hmn)) (MonoidHom__comp___proof_2 M N P hnp hmn).
+  M => N => P => hnp => hmn => MonoidHom__mk M P (OneHom__mk M P (x => hnp (hmn x)) (MonoidHom__comp___proof_1 M N P hnp hmn)) (MonoidHom__comp___proof_2 M N P hnp hmn).
 
 (; //LEAN:AddMonoidHom.comp ;)
 def AddMonoidHom__comp : (M : Set) -> (N : Set) -> (P : Set) -> (hnp : Elem (AddMonoidHom N P)) -> (hmn : Elem (AddMonoidHom M N)) -> Elem (AddMonoidHom M P) :=
-  M => N => P => hnp => hmn => AddMonoidHom__mk M P (ZeroHom__mk M P (x3 => hnp (hmn x3)) (AddMonoidHom__comp___proof_1 M N P hnp hmn)) (AddMonoidHom__comp___proof_2 M N P hnp hmn).
+  M => N => P => hnp => hmn => AddMonoidHom__mk M P (ZeroHom__mk M P (x => hnp (hmn x)) (AddMonoidHom__comp___proof_1 M N P hnp hmn)) (AddMonoidHom__comp___proof_2 M N P hnp hmn).
 
 (; //LEAN:ZeroHom.coe_comp ;)
 def ZeroHom__coe_comp : (M : Set) -> (N : Set) -> (P : Set) -> (g : Elem (ZeroHom N P)) -> (f : Elem (ZeroHom M N)) -> Proof (Eqt (Elem M -> Elem P) (ZeroHom__comp M N P g f) (Function__comp M N P g f)) :=
@@ -740,35 +740,35 @@ def AddHom__coe_comp : (M : Set) -> (N : Set) -> (P : Set) -> (g : Elem (AddHom 
 
 (; //LEAN:AddMonoidHom.coe_comp ;)
 def AddMonoidHom__coe_comp : (M : Set) -> (N : Set) -> (P : Set) -> (_ : Proof (AddZero M)) -> (_ : Proof (AddZero N)) -> (_ : Proof (AddZero P)) -> (g : Elem (AddMonoidHom N P)) -> (f : Elem (AddMonoidHom M N)) -> Proof (Eqt (Elem M -> Elem P) (AddMonoidHom__comp M N P g f) (Function__comp M N P g f)) :=
-  M => N => P => x => x1 => x2 => g => f => rfl (Elem M -> Elem P) (AddMonoidHom__comp M N P g f).
+  M => N => P => D => D1 => D2 => g => f => rfl (Elem M -> Elem P) (AddMonoidHom__comp M N P g f).
 
 (; //LEAN:MonoidHom.coe_comp ;)
 def MonoidHom__coe_comp : (M : Set) -> (N : Set) -> (P : Set) -> (_ : Proof (MulOne M)) -> (_ : Proof (MulOne N)) -> (_ : Proof (MulOne P)) -> (g : Elem (MonoidHom N P)) -> (f : Elem (MonoidHom M N)) -> Proof (Eqt (Elem M -> Elem P) (MonoidHom__comp M N P g f) (Function__comp M N P g f)) :=
-  M => N => P => x => x1 => x2 => g => f => rfl (Elem M -> Elem P) (MonoidHom__comp M N P g f).
+  M => N => P => D => D1 => D2 => g => f => rfl (Elem M -> Elem P) (MonoidHom__comp M N P g f).
 
 (; //LEAN:OneHom.comp_apply ;)
-def OneHom__comp_apply : (M : Set) -> (N : Set) -> (P : Set) -> (g : Elem (OneHom N P)) -> (f : Elem (OneHom M N)) -> (x3 : Elem M) -> Proof (Eqt P (OneHom__comp__app g f x3) (g (f x3))) :=
-  M => N => P => g => f => x3 => rfl P (OneHom__comp__app g f x3).
+def OneHom__comp_apply : (M : Set) -> (N : Set) -> (P : Set) -> (g : Elem (OneHom N P)) -> (f : Elem (OneHom M N)) -> (x : Elem M) -> Proof (Eqt P (OneHom__comp__app g f x) (g (f x))) :=
+  M => N => P => g => f => x => rfl P (OneHom__comp__app g f x).
 
 (; //LEAN:ZeroHom.comp_apply ;)
-def ZeroHom__comp_apply : (M : Set) -> (N : Set) -> (P : Set) -> (g : Elem (ZeroHom N P)) -> (f : Elem (ZeroHom M N)) -> (x3 : Elem M) -> Proof (Eqt P (ZeroHom__comp__app g f x3) (g (f x3))) :=
-  M => N => P => g => f => x3 => rfl P (ZeroHom__comp__app g f x3).
+def ZeroHom__comp_apply : (M : Set) -> (N : Set) -> (P : Set) -> (g : Elem (ZeroHom N P)) -> (f : Elem (ZeroHom M N)) -> (x : Elem M) -> Proof (Eqt P (ZeroHom__comp__app g f x) (g (f x))) :=
+  M => N => P => g => f => x => rfl P (ZeroHom__comp__app g f x).
 
 (; //LEAN:MulHom.comp_apply ;)
-def MulHom__comp_apply : (M : Set) -> (N : Set) -> (P : Set) -> (g : Elem (MulHom N P)) -> (f : Elem (MulHom M N)) -> (x3 : Elem M) -> Proof (Eqt P (MulHom__comp__app g f x3) (g (f x3))) :=
-  M => N => P => g => f => x3 => rfl P (MulHom__comp__app g f x3).
+def MulHom__comp_apply : (M : Set) -> (N : Set) -> (P : Set) -> (g : Elem (MulHom N P)) -> (f : Elem (MulHom M N)) -> (x : Elem M) -> Proof (Eqt P (MulHom__comp__app g f x) (g (f x))) :=
+  M => N => P => g => f => x => rfl P (MulHom__comp__app g f x).
 
 (; //LEAN:AddHom.comp_apply ;)
-def AddHom__comp_apply : (M : Set) -> (N : Set) -> (P : Set) -> (g : Elem (AddHom N P)) -> (f : Elem (AddHom M N)) -> (x3 : Elem M) -> Proof (Eqt P (AddHom__comp__app g f x3) (g (f x3))) :=
-  M => N => P => g => f => x3 => rfl P (AddHom__comp__app g f x3).
+def AddHom__comp_apply : (M : Set) -> (N : Set) -> (P : Set) -> (g : Elem (AddHom N P)) -> (f : Elem (AddHom M N)) -> (x : Elem M) -> Proof (Eqt P (AddHom__comp__app g f x) (g (f x))) :=
+  M => N => P => g => f => x => rfl P (AddHom__comp__app g f x).
 
 (; //LEAN:AddMonoidHom.comp_apply ;)
-def AddMonoidHom__comp_apply : (M : Set) -> (N : Set) -> (P : Set) -> (_ : Proof (AddZero M)) -> (_ : Proof (AddZero N)) -> (_ : Proof (AddZero P)) -> (g : Elem (AddMonoidHom N P)) -> (f : Elem (AddMonoidHom M N)) -> (x3 : Elem M) -> Proof (Eqt P (AddMonoidHom__comp__app g f x3) (g (f x3))) :=
-  M => N => P => x => x1 => x2 => g => f => x3 => rfl P (AddMonoidHom__comp__app g f x3).
+def AddMonoidHom__comp_apply : (M : Set) -> (N : Set) -> (P : Set) -> (_ : Proof (AddZero M)) -> (_ : Proof (AddZero N)) -> (_ : Proof (AddZero P)) -> (g : Elem (AddMonoidHom N P)) -> (f : Elem (AddMonoidHom M N)) -> (x : Elem M) -> Proof (Eqt P (AddMonoidHom__comp__app g f x) (g (f x))) :=
+  M => N => P => D => D1 => D2 => g => f => x => rfl P (AddMonoidHom__comp__app g f x).
 
 (; //LEAN:MonoidHom.comp_apply ;)
-def MonoidHom__comp_apply : (M : Set) -> (N : Set) -> (P : Set) -> (_ : Proof (MulOne M)) -> (_ : Proof (MulOne N)) -> (_ : Proof (MulOne P)) -> (g : Elem (MonoidHom N P)) -> (f : Elem (MonoidHom M N)) -> (x3 : Elem M) -> Proof (Eqt P (MonoidHom__comp__app g f x3) (g (f x3))) :=
-  M => N => P => x => x1 => x2 => g => f => x3 => rfl P (MonoidHom__comp__app g f x3).
+def MonoidHom__comp_apply : (M : Set) -> (N : Set) -> (P : Set) -> (_ : Proof (MulOne M)) -> (_ : Proof (MulOne N)) -> (_ : Proof (MulOne P)) -> (g : Elem (MonoidHom N P)) -> (f : Elem (MonoidHom M N)) -> (x : Elem M) -> Proof (Eqt P (MonoidHom__comp__app g f x) (g (f x))) :=
+  M => N => P => D => D1 => D2 => g => f => x => rfl P (MonoidHom__comp__app g f x).
 
 (; //LEAN:OneHom.comp_assoc ;)
 def OneHom__comp_assoc : (M : Set) -> (N : Set) -> (P : Set) -> (Q : Set) -> (f : Elem (OneHom M N)) -> (g : Elem (OneHom N P)) -> (h : Elem (OneHom P Q)) -> Proof (Eqt (OneHom M Q) (OneHom__comp M N Q (OneHom__comp N P Q h g) f) (OneHom__comp M P Q h (OneHom__comp M N P g f))) :=
@@ -788,11 +788,11 @@ def MulHom__comp_assoc : (M : Set) -> (N : Set) -> (P : Set) -> (Q : Set) -> (f 
 
 (; //LEAN:MonoidHom.comp_assoc ;)
 def MonoidHom__comp_assoc : (M : Set) -> (N : Set) -> (P : Set) -> (Q : Set) -> (_ : Proof (MulOne M)) -> (_ : Proof (MulOne N)) -> (_ : Proof (MulOne P)) -> (_ : Proof (MulOne Q)) -> (f : Elem (MonoidHom M N)) -> (g : Elem (MonoidHom N P)) -> (h : Elem (MonoidHom P Q)) -> Proof (Eqt (MonoidHom M Q) (MonoidHom__comp M N Q (MonoidHom__comp N P Q h g) f) (MonoidHom__comp M P Q h (MonoidHom__comp M N P g f))) :=
-  M => N => P => Q => x => x1 => x2 => x3 => f => g => h => rfl (MonoidHom M Q) (MonoidHom__comp M N Q (MonoidHom__comp N P Q h g) f).
+  M => N => P => Q => D => D1 => D2 => D3 => f => g => h => rfl (MonoidHom M Q) (MonoidHom__comp M N Q (MonoidHom__comp N P Q h g) f).
 
 (; //LEAN:AddMonoidHom.comp_assoc ;)
 def AddMonoidHom__comp_assoc : (M : Set) -> (N : Set) -> (P : Set) -> (Q : Set) -> (_ : Proof (AddZero M)) -> (_ : Proof (AddZero N)) -> (_ : Proof (AddZero P)) -> (_ : Proof (AddZero Q)) -> (f : Elem (AddMonoidHom M N)) -> (g : Elem (AddMonoidHom N P)) -> (h : Elem (AddMonoidHom P Q)) -> Proof (Eqt (AddMonoidHom M Q) (AddMonoidHom__comp M N Q (AddMonoidHom__comp N P Q h g) f) (AddMonoidHom__comp M P Q h (AddMonoidHom__comp M N P g f))) :=
-  M => N => P => Q => x => x1 => x2 => x3 => f => g => h => rfl (AddMonoidHom M Q) (AddMonoidHom__comp M N Q (AddMonoidHom__comp N P Q h g) f).
+  M => N => P => Q => D => D1 => D2 => D3 => f => g => h => rfl (AddMonoidHom M Q) (AddMonoidHom__comp M N Q (AddMonoidHom__comp N P Q h g) f).
 
 (; //LEAN:ZeroHom.cancel_right ;)
 ZeroHom__cancel_right : (M : Set) -> (N : Set) -> (P : Set) -> (g1 : Elem (ZeroHom N P)) -> (g2 : Elem (ZeroHom N P)) -> (f : Elem (ZeroHom M N)) -> (hf : Proof (Function__Surjective M N f)) -> Proof (iff (Eqt (ZeroHom M P) (ZeroHom__comp M N P g1 f) (ZeroHom__comp M N P g2 f)) (Eqt (ZeroHom N P) g1 g2)).
@@ -832,107 +832,107 @@ AddMonoidHom__cancel_left : (M : Set) -> (N : Set) -> (P : Set) -> (_ : Proof (A
 
 (; //LEAN:AddMonoidHom.toZeroHom_injective ;)
 def AddMonoidHom__toZeroHom_injective : (M : Set) -> (N : Set) -> (_ : Proof (AddZero M)) -> (_ : Proof (AddZero N)) -> Proof (Function__Injective (AddMonoidHom M N) (ZeroHom M N) (AddMonoidHom__toZeroHom M N)) :=
-  M => N => x => x1 => Function__Injective__of_comp (ZeroHom M N) (Elem M -> Elem N) (AddMonoidHom M N) (DFunLike__coe (ZeroHom M N) M (x2 => N)) (AddMonoidHom__toZeroHom M N) (DFunLike__coe_injective (AddMonoidHom M N) M (x3 => N)).
+  M => N => D => D1 => Function__Injective__of_comp (ZeroHom M N) (Elem M -> Elem N) (AddMonoidHom M N) (DFunLike__coe (ZeroHom M N) M (x => N)) (AddMonoidHom__toZeroHom M N) (DFunLike__coe_injective (AddMonoidHom M N) M (x1 => N)).
 
 (; //LEAN:MonoidHom.toOneHom_injective ;)
 def MonoidHom__toOneHom_injective : (M : Set) -> (N : Set) -> (_ : Proof (MulOne M)) -> (_ : Proof (MulOne N)) -> Proof (Function__Injective (MonoidHom M N) (OneHom M N) (MonoidHom__toOneHom M N)) :=
-  M => N => x => x1 => Function__Injective__of_comp (OneHom M N) (Elem M -> Elem N) (MonoidHom M N) (DFunLike__coe (OneHom M N) M (x2 => N)) (MonoidHom__toOneHom M N) (DFunLike__coe_injective (MonoidHom M N) M (x3 => N)).
+  M => N => D => D1 => Function__Injective__of_comp (OneHom M N) (Elem M -> Elem N) (MonoidHom M N) (DFunLike__coe (OneHom M N) M (x => N)) (MonoidHom__toOneHom M N) (DFunLike__coe_injective (MonoidHom M N) M (x1 => N)).
 
 (; //LEAN:MonoidHom.toMulHom_injective ;)
 def MonoidHom__toMulHom_injective : (M : Set) -> (N : Set) -> (_ : Proof (MulOne M)) -> (_ : Proof (MulOne N)) -> Proof (Function__Injective (MonoidHom M N) (MulHom M N) (MonoidHom__toMulHom M N)) :=
-  M => N => x => x1 => Function__Injective__of_comp (MulHom M N) (Elem M -> Elem N) (MonoidHom M N) (DFunLike__coe (MulHom M N) M (x2 => N)) (MonoidHom__toMulHom M N) (DFunLike__coe_injective (MonoidHom M N) M (x3 => N)).
+  M => N => D => D1 => Function__Injective__of_comp (MulHom M N) (Elem M -> Elem N) (MonoidHom M N) (DFunLike__coe (MulHom M N) M (x => N)) (MonoidHom__toMulHom M N) (DFunLike__coe_injective (MonoidHom M N) M (x1 => N)).
 
 (; //LEAN:AddMonoidHom.toAddHom_injective ;)
 def AddMonoidHom__toAddHom_injective : (M : Set) -> (N : Set) -> (_ : Proof (AddZero M)) -> (_ : Proof (AddZero N)) -> Proof (Function__Injective (AddMonoidHom M N) (AddHom M N) (AddMonoidHom__toAddHom M N)) :=
-  M => N => x => x1 => Function__Injective__of_comp (AddHom M N) (Elem M -> Elem N) (AddMonoidHom M N) (DFunLike__coe (AddHom M N) M (x2 => N)) (AddMonoidHom__toAddHom M N) (DFunLike__coe_injective (AddMonoidHom M N) M (x3 => N)).
+  M => N => D => D1 => Function__Injective__of_comp (AddHom M N) (Elem M -> Elem N) (AddMonoidHom M N) (DFunLike__coe (AddHom M N) M (x => N)) (AddMonoidHom__toAddHom M N) (DFunLike__coe_injective (AddMonoidHom M N) M (x1 => N)).
 
 (; //LEAN:ZeroHom.comp_id ;)
 def ZeroHom__comp_id : (M : Set) -> (N : Set) -> (f : Elem (ZeroHom M N)) -> Proof (Eqt (ZeroHom M N) (ZeroHom__comp M M N f (ZeroHom__id M)) f) :=
-  M => N => f => ZeroHom__ext M N (ZeroHom__comp M M N f (ZeroHom__id M)) f (forallI M (x2 => Eqt N (ZeroHom__comp__app f (ZeroHom__id M) x2) (ZeroHom__comp__app f (ZeroHom__id M) x2)) (x2 => rfl N (ZeroHom__comp__app f (ZeroHom__id M) x2))).
+  M => N => f => ZeroHom__ext M N (ZeroHom__comp M M N f (ZeroHom__id M)) f (forallI M (x => Eqt N (ZeroHom__comp__app f (ZeroHom__id M) x) (ZeroHom__comp__app f (ZeroHom__id M) x)) (x => rfl N (ZeroHom__comp__app f (ZeroHom__id M) x))).
 
 (; //LEAN:OneHom.comp_id ;)
 def OneHom__comp_id : (M : Set) -> (N : Set) -> (f : Elem (OneHom M N)) -> Proof (Eqt (OneHom M N) (OneHom__comp M M N f (OneHom__id M)) f) :=
-  M => N => f => OneHom__ext M N (OneHom__comp M M N f (OneHom__id M)) f (forallI M (x2 => Eqt N (OneHom__comp__app f (OneHom__id M) x2) (OneHom__comp__app f (OneHom__id M) x2)) (x2 => rfl N (OneHom__comp__app f (OneHom__id M) x2))).
+  M => N => f => OneHom__ext M N (OneHom__comp M M N f (OneHom__id M)) f (forallI M (x => Eqt N (OneHom__comp__app f (OneHom__id M) x) (OneHom__comp__app f (OneHom__id M) x)) (x => rfl N (OneHom__comp__app f (OneHom__id M) x))).
 
 (; //LEAN:MulHom.comp_id ;)
 def MulHom__comp_id : (M : Set) -> (N : Set) -> (f : Elem (MulHom M N)) -> Proof (Eqt (MulHom M N) (MulHom__comp M M N f (MulHom__id M)) f) :=
-  M => N => f => MulHom__ext M N (MulHom__comp M M N f (MulHom__id M)) f (forallI M (x2 => Eqt N (MulHom__comp__app f (MulHom__id M) x2) (MulHom__comp__app f (MulHom__id M) x2)) (x2 => rfl N (MulHom__comp__app f (MulHom__id M) x2))).
+  M => N => f => MulHom__ext M N (MulHom__comp M M N f (MulHom__id M)) f (forallI M (x => Eqt N (MulHom__comp__app f (MulHom__id M) x) (MulHom__comp__app f (MulHom__id M) x)) (x => rfl N (MulHom__comp__app f (MulHom__id M) x))).
 
 (; //LEAN:AddHom.comp_id ;)
 def AddHom__comp_id : (M : Set) -> (N : Set) -> (f : Elem (AddHom M N)) -> Proof (Eqt (AddHom M N) (AddHom__comp M M N f (AddHom__id M)) f) :=
-  M => N => f => AddHom__ext M N (AddHom__comp M M N f (AddHom__id M)) f (forallI M (x2 => Eqt N (AddHom__comp__app f (AddHom__id M) x2) (AddHom__comp__app f (AddHom__id M) x2)) (x2 => rfl N (AddHom__comp__app f (AddHom__id M) x2))).
+  M => N => f => AddHom__ext M N (AddHom__comp M M N f (AddHom__id M)) f (forallI M (x => Eqt N (AddHom__comp__app f (AddHom__id M) x) (AddHom__comp__app f (AddHom__id M) x)) (x => rfl N (AddHom__comp__app f (AddHom__id M) x))).
 
 (; //LEAN:AddMonoidHom.comp_id ;)
 def AddMonoidHom__comp_id : (M : Set) -> (N : Set) -> (_ : Proof (AddZero M)) -> (_ : Proof (AddZero N)) -> (f : Elem (AddMonoidHom M N)) -> Proof (Eqt (AddMonoidHom M N) (AddMonoidHom__comp M M N f (AddMonoidHom__id M)) f) :=
-  M => N => x => x1 => f => AddMonoidHom__ext M N (AddMonoidHom__comp M M N f (AddMonoidHom__id M)) f (forallI M (x2 => Eqt N (AddMonoidHom__comp__app f (AddMonoidHom__id M) x2) (AddMonoidHom__comp__app f (AddMonoidHom__id M) x2)) (x2 => rfl N (AddMonoidHom__comp__app f (AddMonoidHom__id M) x2))).
+  M => N => D => D1 => f => AddMonoidHom__ext M N (AddMonoidHom__comp M M N f (AddMonoidHom__id M)) f (forallI M (x => Eqt N (AddMonoidHom__comp__app f (AddMonoidHom__id M) x) (AddMonoidHom__comp__app f (AddMonoidHom__id M) x)) (x => rfl N (AddMonoidHom__comp__app f (AddMonoidHom__id M) x))).
 
 (; //LEAN:MonoidHom.comp_id ;)
 def MonoidHom__comp_id : (M : Set) -> (N : Set) -> (_ : Proof (MulOne M)) -> (_ : Proof (MulOne N)) -> (f : Elem (MonoidHom M N)) -> Proof (Eqt (MonoidHom M N) (MonoidHom__comp M M N f (MonoidHom__id M)) f) :=
-  M => N => x => x1 => f => MonoidHom__ext M N (MonoidHom__comp M M N f (MonoidHom__id M)) f (forallI M (x2 => Eqt N (MonoidHom__comp__app f (MonoidHom__id M) x2) (MonoidHom__comp__app f (MonoidHom__id M) x2)) (x2 => rfl N (MonoidHom__comp__app f (MonoidHom__id M) x2))).
+  M => N => D => D1 => f => MonoidHom__ext M N (MonoidHom__comp M M N f (MonoidHom__id M)) f (forallI M (x => Eqt N (MonoidHom__comp__app f (MonoidHom__id M) x) (MonoidHom__comp__app f (MonoidHom__id M) x)) (x => rfl N (MonoidHom__comp__app f (MonoidHom__id M) x))).
 
 (; //LEAN:OneHom.id_comp ;)
 def OneHom__id_comp : (M : Set) -> (N : Set) -> (f : Elem (OneHom M N)) -> Proof (Eqt (OneHom M N) (OneHom__comp M N N (OneHom__id N) f) f) :=
-  M => N => f => OneHom__ext M N (OneHom__comp M N N (OneHom__id N) f) f (forallI M (x2 => Eqt N (OneHom__comp__app (OneHom__id N) f x2) (OneHom__comp__app (OneHom__id N) f x2)) (x2 => rfl N (OneHom__comp__app (OneHom__id N) f x2))).
+  M => N => f => OneHom__ext M N (OneHom__comp M N N (OneHom__id N) f) f (forallI M (x => Eqt N (OneHom__comp__app (OneHom__id N) f x) (OneHom__comp__app (OneHom__id N) f x)) (x => rfl N (OneHom__comp__app (OneHom__id N) f x))).
 
 (; //LEAN:ZeroHom.id_comp ;)
 def ZeroHom__id_comp : (M : Set) -> (N : Set) -> (f : Elem (ZeroHom M N)) -> Proof (Eqt (ZeroHom M N) (ZeroHom__comp M N N (ZeroHom__id N) f) f) :=
-  M => N => f => ZeroHom__ext M N (ZeroHom__comp M N N (ZeroHom__id N) f) f (forallI M (x2 => Eqt N (ZeroHom__comp__app (ZeroHom__id N) f x2) (ZeroHom__comp__app (ZeroHom__id N) f x2)) (x2 => rfl N (ZeroHom__comp__app (ZeroHom__id N) f x2))).
+  M => N => f => ZeroHom__ext M N (ZeroHom__comp M N N (ZeroHom__id N) f) f (forallI M (x => Eqt N (ZeroHom__comp__app (ZeroHom__id N) f x) (ZeroHom__comp__app (ZeroHom__id N) f x)) (x => rfl N (ZeroHom__comp__app (ZeroHom__id N) f x))).
 
 (; //LEAN:MulHom.id_comp ;)
 def MulHom__id_comp : (M : Set) -> (N : Set) -> (f : Elem (MulHom M N)) -> Proof (Eqt (MulHom M N) (MulHom__comp M N N (MulHom__id N) f) f) :=
-  M => N => f => MulHom__ext M N (MulHom__comp M N N (MulHom__id N) f) f (forallI M (x2 => Eqt N (MulHom__comp__app (MulHom__id N) f x2) (MulHom__comp__app (MulHom__id N) f x2)) (x2 => rfl N (MulHom__comp__app (MulHom__id N) f x2))).
+  M => N => f => MulHom__ext M N (MulHom__comp M N N (MulHom__id N) f) f (forallI M (x => Eqt N (MulHom__comp__app (MulHom__id N) f x) (MulHom__comp__app (MulHom__id N) f x)) (x => rfl N (MulHom__comp__app (MulHom__id N) f x))).
 
 (; //LEAN:AddHom.id_comp ;)
 def AddHom__id_comp : (M : Set) -> (N : Set) -> (f : Elem (AddHom M N)) -> Proof (Eqt (AddHom M N) (AddHom__comp M N N (AddHom__id N) f) f) :=
-  M => N => f => AddHom__ext M N (AddHom__comp M N N (AddHom__id N) f) f (forallI M (x2 => Eqt N (AddHom__comp__app (AddHom__id N) f x2) (AddHom__comp__app (AddHom__id N) f x2)) (x2 => rfl N (AddHom__comp__app (AddHom__id N) f x2))).
+  M => N => f => AddHom__ext M N (AddHom__comp M N N (AddHom__id N) f) f (forallI M (x => Eqt N (AddHom__comp__app (AddHom__id N) f x) (AddHom__comp__app (AddHom__id N) f x)) (x => rfl N (AddHom__comp__app (AddHom__id N) f x))).
 
 (; //LEAN:MonoidHom.id_comp ;)
 def MonoidHom__id_comp : (M : Set) -> (N : Set) -> (_ : Proof (MulOne M)) -> (_ : Proof (MulOne N)) -> (f : Elem (MonoidHom M N)) -> Proof (Eqt (MonoidHom M N) (MonoidHom__comp M N N (MonoidHom__id N) f) f) :=
-  M => N => x => x1 => f => rfl (MonoidHom M N) (MonoidHom__comp M N N (MonoidHom__id N) f).
+  M => N => D => D1 => f => rfl (MonoidHom M N) (MonoidHom__comp M N N (MonoidHom__id N) f).
 
 (; //LEAN:AddMonoidHom.id_comp ;)
 def AddMonoidHom__id_comp : (M : Set) -> (N : Set) -> (_ : Proof (AddZero M)) -> (_ : Proof (AddZero N)) -> (f : Elem (AddMonoidHom M N)) -> Proof (Eqt (AddMonoidHom M N) (AddMonoidHom__comp M N N (AddMonoidHom__id N) f) f) :=
-  M => N => x => x1 => f => rfl (AddMonoidHom M N) (AddMonoidHom__comp M N N (AddMonoidHom__id N) f).
+  M => N => D => D1 => f => rfl (AddMonoidHom M N) (AddMonoidHom__comp M N N (AddMonoidHom__id N) f).
 
 (; //LEAN:MonoidHom.map_pow ;)
 def MonoidHom__map_pow : (M : Set) -> (N : Set) -> (_ : Proof (Monoid M)) -> (_ : Proof (Monoid N)) -> (f : Elem (MonoidHom M N)) -> (a : Elem M) -> (n : Elem Nat) -> Proof (Eqt N (f (pow a n)) (pow (f a) n)) :=
-  M => N => x => x1 => f => a => n => map_pow M N (MonoidHom M N) f a n.
+  M => N => D => D1 => f => a => n => map_pow M N (MonoidHom M N) f a n.
 
 (; //LEAN:AddMonoidHom.map_nsmul ;)
 def AddMonoidHom__map_nsmul : (M : Set) -> (N : Set) -> (_ : Proof (AddMonoid M)) -> (_ : Proof (AddMonoid N)) -> (f : Elem (AddMonoidHom M N)) -> (n : Elem Nat) -> (a : Elem M) -> Proof (Eqt N (f (HSMul__hSMul Nat M M n a)) (HSMul__hSMul Nat N N n (f a))) :=
-  M => N => x => x1 => f => n => a => map_nsmul M N (AddMonoidHom M N) f n a.
+  M => N => D => D1 => f => n => a => map_nsmul M N (AddMonoidHom M N) f n a.
 
 (; //LEAN:MonoidHom.map_zpow' ;)
-def MonoidHom__map_zpow' : (M : Set) -> (N : Set) -> (_ : Proof (DivInvMonoid M)) -> (_ : Proof (DivInvMonoid N)) -> (f : Elem (MonoidHom M N)) -> (hf : Proof (forall M (x2 => Eqt N (f (Inv__inv M x2)) (Inv__inv N (f x2))))) -> (a : Elem M) -> (n : Elem Int) -> Proof (Eqt N (f (pow a n)) (pow (f a) n)) :=
-  M => N => x => x1 => f => hf => a => n => map_zpow' M N (MonoidHom M N) f hf a n.
+def MonoidHom__map_zpow' : (M : Set) -> (N : Set) -> (_ : Proof (DivInvMonoid M)) -> (_ : Proof (DivInvMonoid N)) -> (f : Elem (MonoidHom M N)) -> (hf : Proof (forall M (x => Eqt N (f (Inv__inv M x)) (Inv__inv N (f x))))) -> (a : Elem M) -> (n : Elem Int) -> Proof (Eqt N (f (pow a n)) (pow (f a) n)) :=
+  M => N => D => D1 => f => hf => a => n => map_zpow' M N (MonoidHom M N) f hf a n.
 
 (; //LEAN:AddMonoidHom.map_zsmul' ;)
-def AddMonoidHom__map_zsmul' : (M : Set) -> (N : Set) -> (_ : Proof (SubNegMonoid M)) -> (_ : Proof (SubNegMonoid N)) -> (f : Elem (AddMonoidHom M N)) -> (hf : Proof (forall M (x2 => Eqt N (f (Neg__neg M x2)) (Neg__neg N (f x2))))) -> (n : Elem Int) -> (a : Elem M) -> Proof (Eqt N (f (HSMul__hSMul Int M M n a)) (HSMul__hSMul Int N N n (f a))) :=
-  M => N => x => x1 => f => hf => n => a => map_zsmul' M N (AddMonoidHom M N) f hf a n.
+def AddMonoidHom__map_zsmul' : (M : Set) -> (N : Set) -> (_ : Proof (SubNegMonoid M)) -> (_ : Proof (SubNegMonoid N)) -> (f : Elem (AddMonoidHom M N)) -> (hf : Proof (forall M (x => Eqt N (f (Neg__neg M x)) (Neg__neg N (f x))))) -> (n : Elem Int) -> (a : Elem M) -> Proof (Eqt N (f (HSMul__hSMul Int M M n a)) (HSMul__hSMul Int N N n (f a))) :=
+  M => N => D => D1 => f => hf => n => a => map_zsmul' M N (AddMonoidHom M N) f hf a n.
 
 (; //LEAN:OneHom.inverse ;)
 def OneHom__inverse : (M : Set) -> (N : Set) -> (f : Elem (OneHom M N)) -> (g : (Elem N -> Elem M)) -> (h1 : Proof (Function__LeftInverse M N g f)) -> Elem (OneHom N M) :=
   M => N => f => g => h1 => OneHom__mk N M g (OneHom__inverse___proof_1 M N f g h1).
 
 (; //LEAN:ZeroHom.inverse_apply ;)
-ZeroHom__inverse_apply : (M : Set) -> (N : Set) -> (f : Elem (ZeroHom M N)) -> (g : (Elem N -> Elem M)) -> (h1 : Proof (Function__LeftInverse M N g f)) -> (x2 : Elem N) -> Proof (Eqt M (ZeroHom__inverse__app f g h1 x2) (g x2)).
+ZeroHom__inverse_apply : (M : Set) -> (N : Set) -> (f : Elem (ZeroHom M N)) -> (g : (Elem N -> Elem M)) -> (h1 : Proof (Function__LeftInverse M N g f)) -> (x : Elem N) -> Proof (Eqt M (ZeroHom__inverse__app f g h1 x) (g x)).
 
 (; //LEAN:ZeroHom.inverse ;)
 def ZeroHom__inverse : (M : Set) -> (N : Set) -> (f : Elem (ZeroHom M N)) -> (g : (Elem N -> Elem M)) -> (h1 : Proof (Function__LeftInverse M N g f)) -> Elem (ZeroHom N M) :=
   M => N => f => g => h1 => ZeroHom__mk N M g (ZeroHom__inverse___proof_1 M N f g h1).
 
 (; //LEAN:OneHom.inverse_apply ;)
-OneHom__inverse_apply : (M : Set) -> (N : Set) -> (f : Elem (OneHom M N)) -> (g : (Elem N -> Elem M)) -> (h1 : Proof (Function__LeftInverse M N g f)) -> (x2 : Elem N) -> Proof (Eqt M (OneHom__inverse__app f g h1 x2) (g x2)).
+OneHom__inverse_apply : (M : Set) -> (N : Set) -> (f : Elem (OneHom M N)) -> (g : (Elem N -> Elem M)) -> (h1 : Proof (Function__LeftInverse M N g f)) -> (x : Elem N) -> Proof (Eqt M (OneHom__inverse__app f g h1 x) (g x)).
 
 (; //LEAN:MulHom.inverse ;)
 def MulHom__inverse : (M : Set) -> (N : Set) -> (f : Elem (MulHom M N)) -> (g : (Elem N -> Elem M)) -> (h1 : Proof (Function__LeftInverse M N g f)) -> (h2 : Proof (Function__RightInverse M N g f)) -> Elem (MulHom N M) :=
   M => N => f => g => h1 => h2 => MulHom__mk N M g (MulHom__inverse___proof_3 M N f g h1 h2).
 
 (; //LEAN:MulHom.inverse_apply ;)
-MulHom__inverse_apply : (M : Set) -> (N : Set) -> (f : Elem (MulHom M N)) -> (g : (Elem N -> Elem M)) -> (h1 : Proof (Function__LeftInverse M N g f)) -> (h2 : Proof (Function__RightInverse M N g f)) -> (x2 : Elem N) -> Proof (Eqt M (MulHom__inverse__app f g h1 h2 x2) (g x2)).
+MulHom__inverse_apply : (M : Set) -> (N : Set) -> (f : Elem (MulHom M N)) -> (g : (Elem N -> Elem M)) -> (h1 : Proof (Function__LeftInverse M N g f)) -> (h2 : Proof (Function__RightInverse M N g f)) -> (x : Elem N) -> Proof (Eqt M (MulHom__inverse__app f g h1 h2 x) (g x)).
 
 (; //LEAN:AddHom.inverse_apply ;)
-AddHom__inverse_apply : (M : Set) -> (N : Set) -> (f : Elem (AddHom M N)) -> (g : (Elem N -> Elem M)) -> (h1 : Proof (Function__LeftInverse M N g f)) -> (h2 : Proof (Function__RightInverse M N g f)) -> (x2 : Elem N) -> Proof (Eqt M (AddHom__inverse__app f g h1 h2 x2) (g x2)).
+AddHom__inverse_apply : (M : Set) -> (N : Set) -> (f : Elem (AddHom M N)) -> (g : (Elem N -> Elem M)) -> (h1 : Proof (Function__LeftInverse M N g f)) -> (h2 : Proof (Function__RightInverse M N g f)) -> (x : Elem N) -> Proof (Eqt M (AddHom__inverse__app f g h1 h2 x) (g x)).
 
 (; //LEAN:AddHom.inverse ;)
 def AddHom__inverse : (M : Set) -> (N : Set) -> (f : Elem (AddHom M N)) -> (g : (Elem N -> Elem M)) -> (h1 : Proof (Function__LeftInverse M N g f)) -> (h2 : Proof (Function__RightInverse M N g f)) -> Elem (AddHom N M) :=
@@ -953,10 +953,10 @@ def AddMonoidHom__inverse : (A : Set) -> (B : Set) -> (f : Elem (AddMonoidHom A 
   A => B => f => g => h1 => h2 => AddMonoidHom__mk B A (ZeroHom__mk B A g (AddMonoidHom__inverse___proof_3 A B f g h1)) (AddMonoidHom__inverse___proof_4 A B f g h1 h2).
 
 (; //LEAN:MonoidHom.inverse_apply ;)
-MonoidHom__inverse_apply : (A : Set) -> (B : Set) -> (_ : Proof (Monoid A)) -> (_ : Proof (Monoid B)) -> (f : Elem (MonoidHom A B)) -> (g : (Elem B -> Elem A)) -> (h1 : Proof (Function__LeftInverse A B g f)) -> (h2 : Proof (Function__RightInverse A B g f)) -> (x2 : Elem B) -> Proof (Eqt A (MonoidHom__inverse__app f g h1 h2 x2) (g x2)).
+MonoidHom__inverse_apply : (A : Set) -> (B : Set) -> (_ : Proof (Monoid A)) -> (_ : Proof (Monoid B)) -> (f : Elem (MonoidHom A B)) -> (g : (Elem B -> Elem A)) -> (h1 : Proof (Function__LeftInverse A B g f)) -> (h2 : Proof (Function__RightInverse A B g f)) -> (x : Elem B) -> Proof (Eqt A (MonoidHom__inverse__app f g h1 h2 x) (g x)).
 
 (; //LEAN:AddMonoidHom.inverse_apply ;)
-AddMonoidHom__inverse_apply : (A : Set) -> (B : Set) -> (_ : Proof (AddMonoid A)) -> (_ : Proof (AddMonoid B)) -> (f : Elem (AddMonoidHom A B)) -> (g : (Elem B -> Elem A)) -> (h1 : Proof (Function__LeftInverse A B g f)) -> (h2 : Proof (Function__RightInverse A B g f)) -> (x2 : Elem B) -> Proof (Eqt A (AddMonoidHom__inverse__app f g h1 h2 x2) (g x2)).
+AddMonoidHom__inverse_apply : (A : Set) -> (B : Set) -> (_ : Proof (AddMonoid A)) -> (_ : Proof (AddMonoid B)) -> (f : Elem (AddMonoidHom A B)) -> (g : (Elem B -> Elem A)) -> (h1 : Proof (Function__LeftInverse A B g f)) -> (h2 : Proof (Function__RightInverse A B g f)) -> (x : Elem B) -> Proof (Eqt A (AddMonoidHom__inverse__app f g h1 h2 x) (g x)).
 
 (; //LEAN:Monoid.End ;)
 def Monoid__End : (M : Set) -> Set :=
@@ -967,50 +967,50 @@ def AddMonoid__End : (M : Set) -> Set :=
   M => AddMonoidHom M M.
 
 (; //LEAN:Monoid.End.ext_iff ;)
-Monoid__End__ext_iff : (M : Set) -> (_ : Proof (MulOne M)) -> (f : Elem (Monoid__End M)) -> (g : Elem (Monoid__End M)) -> Proof (iff (Eqt (Monoid__End M) f g) (forall M (x1 => Eqt M (f x1) (g x1)))).
+Monoid__End__ext_iff : (M : Set) -> (_ : Proof (MulOne M)) -> (f : Elem (Monoid__End M)) -> (g : Elem (Monoid__End M)) -> Proof (iff (Eqt (Monoid__End M) f g) (forall M (x => Eqt M (f x) (g x)))).
 
 (; //LEAN:Monoid.End.ext ;)
-def Monoid__End__ext : (M : Set) -> (_ : Proof (MulOne M)) -> (f : Elem (Monoid__End M)) -> (g : Elem (Monoid__End M)) -> (h : Proof (forall M (x1 => Eqt M (f x1) (g x1)))) -> Proof (Eqt (Monoid__End M) f g) :=
-  M => x => f => g => h => DFunLike__ext (Monoid__End M) M (x1 => M) f g h.
+def Monoid__End__ext : (M : Set) -> (_ : Proof (MulOne M)) -> (f : Elem (Monoid__End M)) -> (g : Elem (Monoid__End M)) -> (h : Proof (forall M (x => Eqt M (f x) (g x)))) -> Proof (Eqt (Monoid__End M) f g) :=
+  M => D => f => g => h => DFunLike__ext (Monoid__End M) M (x => M) f g h.
 
 (; //LEAN:AddMonoid.End.ext ;)
-def AddMonoid__End__ext : (M : Set) -> (_ : Proof (AddZero M)) -> (f : Elem (AddMonoid__End M)) -> (g : Elem (AddMonoid__End M)) -> (h : Proof (forall M (x1 => Eqt M (f x1) (g x1)))) -> Proof (Eqt (AddMonoid__End M) f g) :=
-  M => x => f => g => h => DFunLike__ext (AddMonoid__End M) M (x1 => M) f g h.
+def AddMonoid__End__ext : (M : Set) -> (_ : Proof (AddZero M)) -> (f : Elem (AddMonoid__End M)) -> (g : Elem (AddMonoid__End M)) -> (h : Proof (forall M (x => Eqt M (f x) (g x)))) -> Proof (Eqt (AddMonoid__End M) f g) :=
+  M => D => f => g => h => DFunLike__ext (AddMonoid__End M) M (x => M) f g h.
 
 (; //LEAN:AddMonoid.End.ext_iff ;)
-AddMonoid__End__ext_iff : (M : Set) -> (_ : Proof (AddZero M)) -> (f : Elem (AddMonoid__End M)) -> (g : Elem (AddMonoid__End M)) -> Proof (iff (Eqt (AddMonoid__End M) f g) (forall M (x1 => Eqt M (f x1) (g x1)))).
+AddMonoid__End__ext_iff : (M : Set) -> (_ : Proof (AddZero M)) -> (f : Elem (AddMonoid__End M)) -> (g : Elem (AddMonoid__End M)) -> Proof (iff (Eqt (AddMonoid__End M) f g) (forall M (x => Eqt M (f x) (g x)))).
 
 (; //LEAN:AddMonoid.End.coe_pow ;)
 def AddMonoid__End__coe_pow : (M : Set) -> (_ : Proof (AddZero M)) -> (f : Elem (AddMonoid__End M)) -> (n : Elem Nat) -> Proof (Eqt (Elem M -> Elem M) (pow f n) (Nat__iterate__part1 f n)) :=
-  M => x => f => n => rfl (Elem M -> Elem M) (pow f n).
+  M => D => f => n => rfl (Elem M -> Elem M) (pow f n).
 
 (; //LEAN:Monoid.End.coe_pow ;)
 def Monoid__End__coe_pow : (M : Set) -> (_ : Proof (MulOne M)) -> (f : Elem (Monoid__End M)) -> (n : Elem Nat) -> Proof (Eqt (Elem M -> Elem M) (pow f n) (Nat__iterate__part1 f n)) :=
-  M => x => f => n => rfl (Elem M -> Elem M) (pow f n).
+  M => D => f => n => rfl (Elem M -> Elem M) (pow f n).
 
 (; //LEAN:AddMonoid.End.coe_one ;)
 def AddMonoid__End__coe_one : (M : Set) -> (_ : Proof (AddZero M)) -> Proof (Eqt (Elem M -> Elem M) 1 (id M)) :=
-  M => x => rfl (Elem M -> Elem M) 1.
+  M => D => rfl (Elem M -> Elem M) 1.
 
 (; //LEAN:Monoid.End.coe_one ;)
 def Monoid__End__coe_one : (M : Set) -> (_ : Proof (MulOne M)) -> Proof (Eqt (Elem M -> Elem M) 1 (id M)) :=
-  M => x => rfl (Elem M -> Elem M) 1.
+  M => D => rfl (Elem M -> Elem M) 1.
 
 (; //LEAN:Monoid.End.coe_mul ;)
 def Monoid__End__coe_mul : (M : Set) -> (_ : Proof (MulOne M)) -> (f : Elem (Monoid__End M)) -> (g : Elem (Monoid__End M)) -> Proof (Eqt (Elem M -> Elem M) (times f g) (Function__comp M M M f g)) :=
-  M => x => f => g => rfl (Elem M -> Elem M) (times f g).
+  M => D => f => g => rfl (Elem M -> Elem M) (times f g).
 
 (; //LEAN:AddMonoid.End.coe_mul ;)
 def AddMonoid__End__coe_mul : (M : Set) -> (_ : Proof (AddZero M)) -> (f : Elem (AddMonoid__End M)) -> (g : Elem (AddMonoid__End M)) -> Proof (Eqt (Elem M -> Elem M) (times f g) (Function__comp M M M f g)) :=
-  M => x => f => g => rfl (Elem M -> Elem M) (times f g).
+  M => D => f => g => rfl (Elem M -> Elem M) (times f g).
 
 (; //LEAN:MonoidHom.one_apply ;)
-def MonoidHom__one_apply : (M : Set) -> (N : Set) -> (_ : Proof (MulOne M)) -> (_ : Proof (MulOneClass N)) -> (x2 : Elem M) -> Proof (Eqt N (OfNat__ofNat__app 1 x2) 1) :=
-  M => N => x => x1 => x2 => rfl N (OfNat__ofNat__app 1 x2).
+def MonoidHom__one_apply : (M : Set) -> (N : Set) -> (_ : Proof (MulOne M)) -> (_ : Proof (MulOneClass N)) -> (x : Elem M) -> Proof (Eqt N (OfNat__ofNat__app 1 x) 1) :=
+  M => N => D => D1 => x => rfl N (OfNat__ofNat__app 1 x).
 
 (; //LEAN:AddMonoidHom.zero_apply ;)
-def AddMonoidHom__zero_apply : (M : Set) -> (N : Set) -> (_ : Proof (AddZero M)) -> (_ : Proof (AddZeroClass N)) -> (x2 : Elem M) -> Proof (Eqt N (OfNat__ofNat__app 0 x2) 0) :=
-  M => N => x => x1 => x2 => rfl N (OfNat__ofNat__app 0 x2).
+def AddMonoidHom__zero_apply : (M : Set) -> (N : Set) -> (_ : Proof (AddZero M)) -> (_ : Proof (AddZeroClass N)) -> (x : Elem M) -> Proof (Eqt N (OfNat__ofNat__app 0 x) 0) :=
+  M => N => D => D1 => x => rfl N (OfNat__ofNat__app 0 x).
 
 (; //LEAN:OneHom.one_comp ;)
 def OneHom__one_comp : (M : Set) -> (N : Set) -> (P : Set) -> (f : Elem (OneHom M N)) -> Proof (Eqt (OneHom M P) (OneHom__comp M N P 1 f) 1) :=
@@ -1028,11 +1028,11 @@ OneHom__comp_one : (M : Set) -> (N : Set) -> (P : Set) -> (f : Elem (OneHom N P)
 
 (; //LEAN:MonoidHom.one_comp ;)
 def MonoidHom__one_comp : (M : Set) -> (N : Set) -> (P : Set) -> (_ : Proof (MulOne M)) -> (_ : Proof (MulOne N)) -> (_ : Proof (MulOneClass P)) -> (f : Elem (MonoidHom M N)) -> Proof (Eqt (MonoidHom M P) (MonoidHom__comp M N P 1 f) 1) :=
-  M => N => P => x => x1 => x2 => f => rfl (MonoidHom M P) (MonoidHom__comp M N P 1 f).
+  M => N => P => D => D1 => D2 => f => rfl (MonoidHom M P) (MonoidHom__comp M N P 1 f).
 
 (; //LEAN:AddMonoidHom.zero_comp ;)
 def AddMonoidHom__zero_comp : (M : Set) -> (N : Set) -> (P : Set) -> (_ : Proof (AddZero M)) -> (_ : Proof (AddZero N)) -> (_ : Proof (AddZeroClass P)) -> (f : Elem (AddMonoidHom M N)) -> Proof (Eqt (AddMonoidHom M P) (AddMonoidHom__comp M N P 0 f) 0) :=
-  M => N => P => x => x1 => x2 => f => rfl (AddMonoidHom M P) (AddMonoidHom__comp M N P 0 f).
+  M => N => P => D => D1 => D2 => f => rfl (AddMonoidHom M P) (AddMonoidHom__comp M N P 0 f).
 
 (; //LEAN:AddMonoidHom.comp_zero ;)
 AddMonoidHom__comp_zero : (M : Set) -> (N : Set) -> (P : Set) -> (_ : Proof (AddZero M)) -> (_ : Proof (AddZeroClass N)) -> (_ : Proof (AddZeroClass P)) -> (f : Elem (AddMonoidHom N P)) -> Proof (Eqt (AddMonoidHom M P) (AddMonoidHom__comp M N P f 0) 0).
@@ -1042,27 +1042,27 @@ MonoidHom__comp_one : (M : Set) -> (N : Set) -> (P : Set) -> (_ : Proof (MulOne 
 
 (; //LEAN:MonoidHom.map_inv ;)
 def MonoidHom__map_inv : (X : Set) -> (Y : Set) -> (_ : Proof (Group X)) -> (_ : Proof (DivisionMonoid Y)) -> (f : Elem (MonoidHom X Y)) -> (a : Elem X) -> Proof (Eqt Y (f (Inv__inv X a)) (Inv__inv Y (f a))) :=
-  X => Y => x => x1 => f => a => map_inv X Y (MonoidHom X Y) f a.
+  X => Y => D => D1 => f => a => map_inv X Y (MonoidHom X Y) f a.
 
 (; //LEAN:AddMonoidHom.map_neg ;)
 def AddMonoidHom__map_neg : (X : Set) -> (Y : Set) -> (_ : Proof (AddGroup X)) -> (_ : Proof (SubtractionMonoid Y)) -> (f : Elem (AddMonoidHom X Y)) -> (a : Elem X) -> Proof (Eqt Y (f (Neg__neg X a)) (Neg__neg Y (f a))) :=
-  X => Y => x => x1 => f => a => map_neg X Y (AddMonoidHom X Y) f a.
+  X => Y => D => D1 => f => a => map_neg X Y (AddMonoidHom X Y) f a.
 
 (; //LEAN:MonoidHom.map_zpow ;)
 def MonoidHom__map_zpow : (X : Set) -> (Y : Set) -> (_ : Proof (Group X)) -> (_ : Proof (DivisionMonoid Y)) -> (f : Elem (MonoidHom X Y)) -> (g : Elem X) -> (n : Elem Int) -> Proof (Eqt Y (f (pow g n)) (pow (f g) n)) :=
-  X => Y => x => x1 => f => g => n => map_zpow X Y (MonoidHom X Y) f g n.
+  X => Y => D => D1 => f => g => n => map_zpow X Y (MonoidHom X Y) f g n.
 
 (; //LEAN:AddMonoidHom.map_zsmul ;)
 def AddMonoidHom__map_zsmul : (X : Set) -> (Y : Set) -> (_ : Proof (AddGroup X)) -> (_ : Proof (SubtractionMonoid Y)) -> (f : Elem (AddMonoidHom X Y)) -> (n : Elem Int) -> (g : Elem X) -> Proof (Eqt Y (f (HSMul__hSMul Int X X n g)) (HSMul__hSMul Int Y Y n (f g))) :=
-  X => Y => x => x1 => f => n => g => map_zsmul X Y (AddMonoidHom X Y) f n g.
+  X => Y => D => D1 => f => n => g => map_zsmul X Y (AddMonoidHom X Y) f n g.
 
 (; //LEAN:MonoidHom.map_div ;)
 def MonoidHom__map_div : (X : Set) -> (Y : Set) -> (_ : Proof (Group X)) -> (_ : Proof (DivisionMonoid Y)) -> (f : Elem (MonoidHom X Y)) -> (g : Elem X) -> (h : Elem X) -> Proof (Eqt Y (f (div g h)) (div (f g) (f h))) :=
-  X => Y => x => x1 => f => g => h => map_div X Y (MonoidHom X Y) f g h.
+  X => Y => D => D1 => f => g => h => map_div X Y (MonoidHom X Y) f g h.
 
 (; //LEAN:AddMonoidHom.map_sub ;)
 def AddMonoidHom__map_sub : (X : Set) -> (Y : Set) -> (_ : Proof (AddGroup X)) -> (_ : Proof (SubtractionMonoid Y)) -> (f : Elem (AddMonoidHom X Y)) -> (g : Elem X) -> (h : Elem X) -> Proof (Eqt Y (f (minus g h)) (minus (f g) (f h))) :=
-  X => Y => x => x1 => f => g => h => map_sub X Y (AddMonoidHom X Y) f g h.
+  X => Y => D => D1 => f => g => h => map_sub X Y (AddMonoidHom X Y) f g h.
 
 (; //LEAN:MonoidHom.map_mul_inv ;)
 MonoidHom__map_mul_inv : (X : Set) -> (Y : Set) -> (_ : Proof (Group X)) -> (_ : Proof (DivisionMonoid Y)) -> (f : Elem (MonoidHom X Y)) -> (g : Elem X) -> (h : Elem X) -> Proof (Eqt Y (f (times g (Inv__inv X h))) (times (f g) (Inv__inv Y (f h)))).
@@ -1071,12 +1071,12 @@ MonoidHom__map_mul_inv : (X : Set) -> (Y : Set) -> (_ : Proof (Group X)) -> (_ :
 AddMonoidHom__map_add_neg : (X : Set) -> (Y : Set) -> (_ : Proof (AddGroup X)) -> (_ : Proof (SubtractionMonoid Y)) -> (f : Elem (AddMonoidHom X Y)) -> (g : Elem X) -> (h : Elem X) -> Proof (Eqt Y (f (plus g (Neg__neg X h))) (plus (f g) (Neg__neg Y (f h)))).
 
 (; //LEAN:iterate_map_mul ;)
-def iterate_map_mul : (M : Set) -> (F : Set) -> (f : Elem F) -> (n : Elem Nat) -> (x2 : Elem M) -> (y : Elem M) -> Proof (Eqt M (Nat__iterate M f n (times x2 y)) (times (Nat__iterate M f n x2) (Nat__iterate M f n y))) :=
-  M => F => f => n => x2 => y => Function__Semiconj_u2082___iterate M f (x3 => x4 => times x3 x4) (map_mul M M F f) n x2 y.
+def iterate_map_mul : (M : Set) -> (F : Set) -> (f : Elem F) -> (n : Elem Nat) -> (x : Elem M) -> (y : Elem M) -> Proof (Eqt M (Nat__iterate M f n (times x y)) (times (Nat__iterate M f n x) (Nat__iterate M f n y))) :=
+  M => F => f => n => x => y => Function__Semiconj_u2082___iterate M f (x1 => x2 => times x1 x2) (map_mul M M F f) n x y.
 
 (; //LEAN:iterate_map_add ;)
-def iterate_map_add : (M : Set) -> (F : Set) -> (f : Elem F) -> (n : Elem Nat) -> (x2 : Elem M) -> (y : Elem M) -> Proof (Eqt M (Nat__iterate M f n (plus x2 y)) (plus (Nat__iterate M f n x2) (Nat__iterate M f n y))) :=
-  M => F => f => n => x2 => y => Function__Semiconj_u2082___iterate M f (x3 => x4 => plus x3 x4) (map_add M M F f) n x2 y.
+def iterate_map_add : (M : Set) -> (F : Set) -> (f : Elem F) -> (n : Elem Nat) -> (x : Elem M) -> (y : Elem M) -> Proof (Eqt M (Nat__iterate M f n (plus x y)) (plus (Nat__iterate M f n x) (Nat__iterate M f n y))) :=
+  M => F => f => n => x => y => Function__Semiconj_u2082___iterate M f (x1 => x2 => plus x1 x2) (map_add M M F f) n x y.
 
 (; //LEAN:iterate_map_one ;)
 def iterate_map_one : (M : Set) -> (F : Set) -> (f : Elem F) -> (n : Elem Nat) -> Proof (Eqt M (Nat__iterate M f n 1) 1) :=
@@ -1087,34 +1087,34 @@ def iterate_map_zero : (M : Set) -> (F : Set) -> (f : Elem F) -> (n : Elem Nat) 
   M => F => f => n => Function__iterate_fixed M f 0 (map_zero M M F f) n.
 
 (; //LEAN:iterate_map_neg ;)
-def iterate_map_neg : (M : Set) -> (F : Set) -> (_ : Proof (AddGroup M)) -> (f : Elem F) -> (n : Elem Nat) -> (x2 : Elem M) -> Proof (Eqt M (Nat__iterate M f n (Neg__neg M x2)) (Neg__neg M (Nat__iterate M f n x2))) :=
-  M => F => x => f => n => x2 => Function__Commute__iterate_left M f Neg__neg__part1 (map_neg M M F f) n x2.
+def iterate_map_neg : (M : Set) -> (F : Set) -> (_ : Proof (AddGroup M)) -> (f : Elem F) -> (n : Elem Nat) -> (x : Elem M) -> Proof (Eqt M (Nat__iterate M f n (Neg__neg M x)) (Neg__neg M (Nat__iterate M f n x))) :=
+  M => F => D => f => n => x => Function__Commute__iterate_left M f Neg__neg__part1 (map_neg M M F f) n x.
 
 (; //LEAN:iterate_map_inv ;)
-def iterate_map_inv : (M : Set) -> (F : Set) -> (_ : Proof (Group M)) -> (f : Elem F) -> (n : Elem Nat) -> (x2 : Elem M) -> Proof (Eqt M (Nat__iterate M f n (Inv__inv M x2)) (Inv__inv M (Nat__iterate M f n x2))) :=
-  M => F => x => f => n => x2 => Function__Commute__iterate_left M f Inv__inv__part1 (map_inv M M F f) n x2.
+def iterate_map_inv : (M : Set) -> (F : Set) -> (_ : Proof (Group M)) -> (f : Elem F) -> (n : Elem Nat) -> (x : Elem M) -> Proof (Eqt M (Nat__iterate M f n (Inv__inv M x)) (Inv__inv M (Nat__iterate M f n x))) :=
+  M => F => D => f => n => x => Function__Commute__iterate_left M f Inv__inv__part1 (map_inv M M F f) n x.
 
 (; //LEAN:iterate_map_div ;)
-def iterate_map_div : (M : Set) -> (F : Set) -> (_ : Proof (Group M)) -> (f : Elem F) -> (n : Elem Nat) -> (x2 : Elem M) -> (y : Elem M) -> Proof (Eqt M (Nat__iterate M f n (div x2 y)) (div (Nat__iterate M f n x2) (Nat__iterate M f n y))) :=
-  M => F => x => f => n => x2 => y => Function__Semiconj_u2082___iterate M f (x3 => x4 => div x3 x4) (map_div M M F f) n x2 y.
+def iterate_map_div : (M : Set) -> (F : Set) -> (_ : Proof (Group M)) -> (f : Elem F) -> (n : Elem Nat) -> (x : Elem M) -> (y : Elem M) -> Proof (Eqt M (Nat__iterate M f n (div x y)) (div (Nat__iterate M f n x) (Nat__iterate M f n y))) :=
+  M => F => D => f => n => x => y => Function__Semiconj_u2082___iterate M f (x1 => x2 => div x1 x2) (map_div M M F f) n x y.
 
 (; //LEAN:iterate_map_sub ;)
-def iterate_map_sub : (M : Set) -> (F : Set) -> (_ : Proof (AddGroup M)) -> (f : Elem F) -> (n : Elem Nat) -> (x2 : Elem M) -> (y : Elem M) -> Proof (Eqt M (Nat__iterate M f n (minus x2 y)) (minus (Nat__iterate M f n x2) (Nat__iterate M f n y))) :=
-  M => F => x => f => n => x2 => y => Function__Semiconj_u2082___iterate M f (x3 => x4 => minus x3 x4) (map_sub M M F f) n x2 y.
+def iterate_map_sub : (M : Set) -> (F : Set) -> (_ : Proof (AddGroup M)) -> (f : Elem F) -> (n : Elem Nat) -> (x : Elem M) -> (y : Elem M) -> Proof (Eqt M (Nat__iterate M f n (minus x y)) (minus (Nat__iterate M f n x) (Nat__iterate M f n y))) :=
+  M => F => D => f => n => x => y => Function__Semiconj_u2082___iterate M f (x1 => x2 => minus x1 x2) (map_sub M M F f) n x y.
 
 (; //LEAN:iterate_map_nsmul ;)
-def iterate_map_nsmul : (M : Set) -> (F : Set) -> (_ : Proof (AddMonoid M)) -> (f : Elem F) -> (n : Elem Nat) -> (x2 : Elem M) -> (k : Elem Nat) -> Proof (Eqt M (Nat__iterate M f n (HSMul__hSMul Nat M M k x2)) (HSMul__hSMul Nat M M k (Nat__iterate M f n x2))) :=
-  M => F => x => f => n => x2 => k => Function__Commute__iterate_left M f (x3 => HSMul__hSMul Nat M M k x3) (forallI M (x4 => Eqt M (f (HSMul__hSMul Nat M M k x4)) (HSMul__hSMul Nat M M k (f x4))) (x4 => map_nsmul M M F f k x4)) n x2.
+def iterate_map_nsmul : (M : Set) -> (F : Set) -> (_ : Proof (AddMonoid M)) -> (f : Elem F) -> (n : Elem Nat) -> (x : Elem M) -> (k : Elem Nat) -> Proof (Eqt M (Nat__iterate M f n (HSMul__hSMul Nat M M k x)) (HSMul__hSMul Nat M M k (Nat__iterate M f n x))) :=
+  M => F => D => f => n => x => k => Function__Commute__iterate_left M f (x1 => HSMul__hSMul Nat M M k x1) (forallI M (x2 => Eqt M (f (HSMul__hSMul Nat M M k x2)) (HSMul__hSMul Nat M M k (f x2))) (x2 => map_nsmul M M F f k x2)) n x.
 
 (; //LEAN:iterate_map_pow ;)
-def iterate_map_pow : (M : Set) -> (F : Set) -> (_ : Proof (Monoid M)) -> (f : Elem F) -> (n : Elem Nat) -> (x2 : Elem M) -> (k : Elem Nat) -> Proof (Eqt M (Nat__iterate M f n (pow x2 k)) (pow (Nat__iterate M f n x2) k)) :=
-  M => F => x => f => n => x2 => k => Function__Commute__iterate_left M f (x3 => pow x3 k) (forallI M (x4 => Eqt M (f (pow x4 k)) (pow (f x4) k)) (x4 => map_pow M M F f x4 k)) n x2.
+def iterate_map_pow : (M : Set) -> (F : Set) -> (_ : Proof (Monoid M)) -> (f : Elem F) -> (n : Elem Nat) -> (x : Elem M) -> (k : Elem Nat) -> Proof (Eqt M (Nat__iterate M f n (pow x k)) (pow (Nat__iterate M f n x) k)) :=
+  M => F => D => f => n => x => k => Function__Commute__iterate_left M f (x1 => pow x1 k) (forallI M (x2 => Eqt M (f (pow x2 k)) (pow (f x2) k)) (x2 => map_pow M M F f x2 k)) n x.
 
 (; //LEAN:iterate_map_zpow ;)
-def iterate_map_zpow : (M : Set) -> (F : Set) -> (_ : Proof (Group M)) -> (f : Elem F) -> (n : Elem Nat) -> (x2 : Elem M) -> (k : Elem Int) -> Proof (Eqt M (Nat__iterate M f n (pow x2 k)) (pow (Nat__iterate M f n x2) k)) :=
-  M => F => x => f => n => x2 => k => Function__Commute__iterate_left M f (x3 => pow x3 k) (forallI M (x4 => Eqt M (f (pow x4 k)) (pow (f x4) k)) (x4 => map_zpow M M F f x4 k)) n x2.
+def iterate_map_zpow : (M : Set) -> (F : Set) -> (_ : Proof (Group M)) -> (f : Elem F) -> (n : Elem Nat) -> (x : Elem M) -> (k : Elem Int) -> Proof (Eqt M (Nat__iterate M f n (pow x k)) (pow (Nat__iterate M f n x) k)) :=
+  M => F => D => f => n => x => k => Function__Commute__iterate_left M f (x1 => pow x1 k) (forallI M (x2 => Eqt M (f (pow x2 k)) (pow (f x2) k)) (x2 => map_zpow M M F f x2 k)) n x.
 
 (; //LEAN:iterate_map_zsmul ;)
-def iterate_map_zsmul : (M : Set) -> (F : Set) -> (_ : Proof (AddGroup M)) -> (f : Elem F) -> (n : Elem Nat) -> (x2 : Elem M) -> (k : Elem Int) -> Proof (Eqt M (Nat__iterate M f n (HSMul__hSMul Int M M k x2)) (HSMul__hSMul Int M M k (Nat__iterate M f n x2))) :=
-  M => F => x => f => n => x2 => k => Function__Commute__iterate_left M f (x3 => HSMul__hSMul Int M M k x3) (forallI M (x4 => Eqt M (f (HSMul__hSMul Int M M k x4)) (HSMul__hSMul Int M M k (f x4))) (x4 => map_zsmul M M F f k x4)) n x2.
+def iterate_map_zsmul : (M : Set) -> (F : Set) -> (_ : Proof (AddGroup M)) -> (f : Elem F) -> (n : Elem Nat) -> (x : Elem M) -> (k : Elem Int) -> Proof (Eqt M (Nat__iterate M f n (HSMul__hSMul Int M M k x)) (HSMul__hSMul Int M M k (Nat__iterate M f n x))) :=
+  M => F => D => f => n => x => k => Function__Commute__iterate_left M f (x1 => HSMul__hSMul Int M M k x1) (forallI M (x2 => Eqt M (f (HSMul__hSMul Int M M k x2)) (HSMul__hSMul Int M M k (f x2))) (x2 => map_zsmul M M F f k x2)) n x.
 

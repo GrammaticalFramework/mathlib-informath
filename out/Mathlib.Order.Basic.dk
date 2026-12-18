@@ -8,11 +8,11 @@ LE__ext_iff : (X : Set) -> (x : Elem (LE__on X)) -> (y : Elem (LE__on X)) -> Pro
 
 (; //LEAN:LE.le.ge ;)
 def LE__le__ge : (X : Set) -> (_ : Proof (LE X)) -> (a : Elem X) -> (b : Elem X) -> (h : Proof (Leq a b)) -> Proof (Geq b a) :=
-  X => x => a => b => h => h.
+  X => D => a => b => h => h.
 
 (; //LEAN:GE.ge.le ;)
 def GE__ge__le : (X : Set) -> (_ : Proof (LE X)) -> (a : Elem X) -> (b : Elem X) -> (h : Proof (Geq a b)) -> Proof (Leq b a) :=
-  X => x => a => b => h => h.
+  X => D => a => b => h => h.
 
 (; //LEAN:LE.le.trans_eq' ;)
 def LE__le__trans_eq' : (X : Set) -> (a : Elem X) -> (b : Elem X) -> (c : Elem X) -> (_ : Proof (LE X)) -> (h1 : Proof (Leq b a)) -> (h2 : Proof (Eqt X b c)) -> Proof (Leq c a) :=
@@ -32,11 +32,11 @@ def Eq__trans_le : (X : Set) -> (a : Elem X) -> (b : Elem X) -> (c : Elem X) -> 
 
 (; //LEAN:LT.lt.gt ;)
 def LT__lt__gt : (X : Set) -> (_ : Proof (LT X)) -> (a : Elem X) -> (b : Elem X) -> (h : Proof (Lt a b)) -> Proof (Gt b a) :=
-  X => x => a => b => h => h.
+  X => D => a => b => h => h.
 
 (; //LEAN:GT.gt.lt ;)
 def GT__gt__lt : (X : Set) -> (_ : Proof (LT X)) -> (a : Elem X) -> (b : Elem X) -> (h : Proof (Gt a b)) -> Proof (Lt b a) :=
-  X => x => a => b => h => h.
+  X => D => a => b => h => h.
 
 (; //LEAN:LT.lt.trans_eq ;)
 def LT__lt__trans_eq : (X : Set) -> (a : Elem X) -> (b : Elem X) -> (c : Elem X) -> (_ : Proof (LT X)) -> (h1 : Proof (Lt a b)) -> (h2 : Proof (Eqt X b c)) -> Proof (Lt a c) :=
@@ -68,8 +68,8 @@ not_lt_iff_not_le_or_ge : (X : Set) -> (_ : Proof (Preorder X)) -> (a : Elem X) 
 not_lt_iff_le_imp_ge : (X : Set) -> (_ : Proof (Preorder X)) -> (a : Elem X) -> (b : Elem X) -> Proof (iff (not (Lt a b)) (if (Leq a b) (Leq b a))).
 
 (; //LEAN:lt_self_iff_false ;)
-def lt_self_iff_false : (X : Set) -> (_ : Proof (Preorder X)) -> (x1 : Elem X) -> Proof (iff (Lt x1 x1) false) :=
-  X => x => x1 => iffI (Lt x1 x1) false (lt_irrefl X x1) (falseE (Lt x1 x1)).
+def lt_self_iff_false : (X : Set) -> (_ : Proof (Preorder X)) -> (x : Elem X) -> Proof (iff (Lt x x) false) :=
+  X => D => x => iffI (Lt x x) false (lt_irrefl X x) (falseE (Lt x x)).
 
 (; //LEAN:ge_trans' ;)
 def ge_trans' : (X : Set) -> (_ : Proof (Preorder X)) -> (a : Elem X) -> (b : Elem X) -> (c : Elem X) -> (h : Proof (Leq a b)) -> (h1 : Proof (Leq b c)) -> Proof (Leq a c) :=
@@ -153,64 +153,64 @@ def Eq__le : (X : Set) -> (_ : Proof (Preorder X)) -> (a : Elem X) -> (b : Elem 
 
 (; //LEAN:LT.lt.false ;)
 def LT__lt__false : (X : Set) -> (_ : Proof (Preorder X)) -> (a : Elem X) -> (h : Proof (Lt a a)) -> Proof false :=
-  X => x => a => lt_irrefl X a.
+  X => D => a => lt_irrefl X a.
 
 (; //LEAN:Eq.not_lt ;)
 def Eq__not_lt : (X : Set) -> (_ : Proof (Preorder X)) -> (a : Elem X) -> (b : Elem X) -> (hab : Proof (Eqt X a b)) -> Proof (not (Lt a b)) :=
-  X => x => a => b => hab => ifI (Lt a b) false (h' => LT__lt__ne X a b h' hab).
+  X => D => a => b => hab => ifI (Lt a b) false (h' => LT__lt__ne X a b h' hab).
 
 (; //LEAN:Eq.not_gt ;)
 def Eq__not_gt : (X : Set) -> (_ : Proof (Preorder X)) -> (a : Elem X) -> (b : Elem X) -> (hab : Proof (Eqt X a b)) -> Proof (not (Lt b a)) :=
-  X => x => a => b => hab => ifI (Lt b a) false (h' => LT__lt__ne' X a b h' hab).
+  X => D => a => b => hab => ifI (Lt b a) false (h' => LT__lt__ne' X a b h' hab).
 
 (; //LEAN:ne_of_not_ge ;)
 ne_of_not_ge : (X : Set) -> (_ : Proof (Preorder X)) -> (a : Elem X) -> (b : Elem X) -> (h : Proof (not (Leq b a))) -> Proof (Neq a b).
 
 (; //LEAN:ne_of_not_le ;)
 def ne_of_not_le : (X : Set) -> (_ : Proof (Preorder X)) -> (a : Elem X) -> (b : Elem X) -> (h : Proof (not (Leq a b))) -> Proof (Neq a b) :=
-  X => x => a => b => h => ifI (Eqt X a b) false (hab => ifE (Leq a b) false h (le_of_eq X a b hab)).
+  X => D => a => b => h => ifI (Eqt X a b) false (hab => ifE (Leq a b) false h (le_of_eq X a b hab)).
 
 (; //LEAN:le_of_subsingleton ;)
 def le_of_subsingleton : (X : Set) -> (_ : Proof (Preorder X)) -> (a : Elem X) -> (b : Elem X) -> (_ : Proof (Subsingleton X)) -> Proof (Leq a b) :=
-  X => x => a => b => h => Eq__le X a b (Subsingleton__elim X a b).
+  X => D => a => b => h => Eq__le X a b (Subsingleton__elim X a b).
 
 (; //LEAN:not_lt_of_subsingleton ;)
 def not_lt_of_subsingleton : (X : Set) -> (_ : Proof (Preorder X)) -> (a : Elem X) -> (b : Elem X) -> (_ : Proof (Subsingleton X)) -> Proof (not (Lt a b)) :=
-  X => x => a => b => h => Eq__not_lt X a b (Subsingleton__elim X a b).
+  X => D => a => b => h => Eq__not_lt X a b (Subsingleton__elim X a b).
 
 (; //LEAN:le_of_forall_le ;)
 def le_of_forall_le : (X : Set) -> (_ : Proof (Preorder X)) -> (a : Elem X) -> (b : Elem X) -> (H : Proof (forall X (c => if (Leq c a) (Leq c b)))) -> Proof (Leq a b) :=
-  X => x => a => b => H => ifE (Leq a a) (Leq a b) (forallE X (c => if (Leq c a) (Leq c b)) H a) (le_rfl X a).
+  X => D => a => b => H => ifE (Leq a a) (Leq a b) (forallE X (c => if (Leq c a) (Leq c b)) H a) (le_rfl X a).
 
 (; //LEAN:le_of_forall_ge ;)
 le_of_forall_ge : (X : Set) -> (_ : Proof (Preorder X)) -> (a : Elem X) -> (b : Elem X) -> (H : Proof (forall X (c => if (Leq a c) (Leq b c)))) -> Proof (Leq b a).
 
 (; //LEAN:forall_le_iff_le ;)
 def forall_le_iff_le : (X : Set) -> (_ : Proof (Preorder X)) -> (a : Elem X) -> (b : Elem X) -> Proof (iff (forall X (c => if (Leq c a) (Leq c b))) (Leq a b)) :=
-  X => x => a => b => iffI (forall X (c => if (Leq c a) (Leq c b))) (Leq a b) (le_of_forall_le X a b) (h1 => forallI X (x1 => if (Leq x1 a) (Leq x1 b)) (x1 => ifI (Leq x1 a) (Leq x1 b) (hca => le_trans X x1 a b hca h1))).
+  X => D => a => b => iffI (forall X (c => if (Leq c a) (Leq c b))) (Leq a b) (le_of_forall_le X a b) (h1 => forallI X (x => if (Leq x a) (Leq x b)) (x => ifI (Leq x a) (Leq x b) (hca => le_trans X x a b hca h1))).
 
 (; //LEAN:forall_ge_iff_le ;)
 forall_ge_iff_le : (X : Set) -> (_ : Proof (Preorder X)) -> (a : Elem X) -> (b : Elem X) -> Proof (iff (forall X (c => if (Leq a c) (Leq b c))) (Leq b a)).
 
 (; //LEAN:le_imp_le_of_le_of_le ;)
 def le_imp_le_of_le_of_le : (X : Set) -> (_ : Proof (Preorder X)) -> (a : Elem X) -> (b : Elem X) -> (c : Elem X) -> (d : Elem X) -> (h1 : Proof (Leq c a)) -> (h2 : Proof (Leq b d)) -> (h : Proof (Leq a b)) -> Proof (Leq c d) :=
-  X => x => a => b => c => d => h1 => h2 => h => LE__le__trans X c b d (LE__le__trans X c a b h1 h) h2.
+  X => D => a => b => c => d => h1 => h2 => h => LE__le__trans X c b d (LE__le__trans X c a b h1 h) h2.
 
 (; //LEAN:lt_imp_lt_of_le_of_le ;)
 def lt_imp_lt_of_le_of_le : (X : Set) -> (_ : Proof (Preorder X)) -> (a : Elem X) -> (b : Elem X) -> (c : Elem X) -> (d : Elem X) -> (h1 : Proof (Leq c a)) -> (h2 : Proof (Leq b d)) -> (h : Proof (Lt a b)) -> Proof (Lt c d) :=
-  X => x => a => b => c => d => h1 => h2 => h => LT__lt__trans_le X c b d (LE__le__trans_lt X c a b h1 h) h2.
+  X => D => a => b => c => d => h1 => h2 => h => LT__lt__trans_le X c b d (LE__le__trans_lt X c a b h1 h) h2.
 
 (; //LEAN:ge_imp_ge_of_le_of_le ;)
 def ge_imp_ge_of_le_of_le : (X : Set) -> (_ : Proof (Preorder X)) -> (a : Elem X) -> (b : Elem X) -> (c : Elem X) -> (d : Elem X) -> (h1 : Proof (Leq a c)) -> (h2 : Proof (Leq d b)) -> (h : Proof (Geq a b)) -> Proof (Geq c d) :=
-  X => x => a => b => c => d => h1 => h2 => h => LE__le__trans X d a c (LE__le__trans X d b a h2 h) h1.
+  X => D => a => b => c => d => h1 => h2 => h => LE__le__trans X d a c (LE__le__trans X d b a h2 h) h1.
 
 (; //LEAN:gt_imp_gt_of_le_of_le ;)
 def gt_imp_gt_of_le_of_le : (X : Set) -> (_ : Proof (Preorder X)) -> (a : Elem X) -> (b : Elem X) -> (c : Elem X) -> (d : Elem X) -> (h1 : Proof (Leq a c)) -> (h2 : Proof (Leq d b)) -> (h : Proof (Gt a b)) -> Proof (Gt c d) :=
-  X => x => a => b => c => d => h1 => h2 => h => LT__lt__trans_le X d a c (LE__le__trans_lt X d b a h2 h) h1.
+  X => D => a => b => c => d => h1 => h2 => h => LT__lt__trans_le X d a c (LE__le__trans_lt X d b a h2 h) h1.
 
 (; //LEAN:ge_imp_gt_of_lt ;)
 def ge_imp_gt_of_lt : (X : Set) -> (_ : Proof (Preorder X)) -> (a : Elem X) -> (b : Elem X) -> (c : Elem X) -> (h : Proof (Lt a b)) -> (h1 : Proof (Geq a c)) -> Proof (Gt b c) :=
-  X => x => a => b => c => h => lt_of_lt_of_le' X b a c h.
+  X => D => a => b => c => h => lt_of_lt_of_le' X b a c h.
 
 (; //LEAN:ge_imp_gt_of_lt' ;)
 ge_imp_gt_of_lt' : (X : Set) -> (_ : Proof (Preorder X)) -> (a : Elem X) -> (b : Elem X) -> (c : Elem X) -> (h : Proof (Lt b a)) -> (h1 : Proof (Geq c a)) -> Proof (Gt c b).
@@ -223,7 +223,7 @@ Ne__lt_of_le' : (X : Set) -> (_ : Proof (PartialOrder X)) -> (a : Elem X) -> (b 
 
 (; //LEAN:Ne.lt_of_le ;)
 def Ne__lt_of_le : (X : Set) -> (_ : Proof (PartialOrder X)) -> (a : Elem X) -> (b : Elem X) -> (h : Proof (Neq a b)) -> (h1 : Proof (Leq a b)) -> Proof (Lt a b) :=
-  X => x => a => b => flip (Leq a b) (Neq a b) (Lt a b) (lt_of_le_of_ne X a b).
+  X => D => a => b => flip (Leq a b) (Neq a b) (Lt a b) (lt_of_le_of_ne X a b).
 
 (; //LEAN:LE.le.antisymm ;)
 def LE__le__antisymm : (X : Set) -> (_ : Proof (PartialOrder X)) -> (a : Elem X) -> (b : Elem X) -> (h : Proof (Leq a b)) -> (h1 : Proof (Leq b a)) -> Proof (Eqt X a b) :=
@@ -243,7 +243,7 @@ def LE__le__lt_of_ne : (X : Set) -> (_ : Proof (PartialOrder X)) -> (a : Elem X)
 
 (; //LEAN:LE.le.lt_iff_ne ;)
 def LE__le__lt_iff_ne : (X : Set) -> (_ : Proof (PartialOrder X)) -> (a : Elem X) -> (b : Elem X) -> (h : Proof (Leq a b)) -> Proof (iff (Lt a b) (Neq a b)) :=
-  X => x => a => b => h => iffI (Lt a b) (Neq a b) (ne_of_lt X a b) (LE__le__lt_of_ne X a b h).
+  X => D => a => b => h => iffI (Lt a b) (Neq a b) (ne_of_lt X a b) (LE__le__lt_of_ne X a b h).
 
 (; //LEAN:LE.le.lt_iff_ne' ;)
 LE__le__lt_iff_ne' : (X : Set) -> (_ : Proof (PartialOrder X)) -> (a : Elem X) -> (b : Elem X) -> (h : Proof (Leq b a)) -> Proof (iff (Lt b a) (Neq a b)).
@@ -253,32 +253,32 @@ LE__le__not_lt_iff_eq' : (X : Set) -> (_ : Proof (PartialOrder X)) -> (a : Elem 
 
 (; //LEAN:LE.le.not_lt_iff_eq ;)
 def LE__le__not_lt_iff_eq : (X : Set) -> (_ : Proof (PartialOrder X)) -> (a : Elem X) -> (b : Elem X) -> (h : Proof (Leq a b)) -> Proof (iff (not (Lt a b)) (Eqt X a b)) :=
-  X => x => a => b => h => Iff__not_left (Lt a b) (Eqt X a b) (LE__le__lt_iff_ne X a b h).
+  X => D => a => b => h => Iff__not_left (Lt a b) (Eqt X a b) (LE__le__lt_iff_ne X a b h).
 
 (; //LEAN:LE.le.ge_iff_eq' ;)
 LE__le__ge_iff_eq' : (X : Set) -> (_ : Proof (PartialOrder X)) -> (a : Elem X) -> (b : Elem X) -> (h : Proof (Leq b a)) -> Proof (iff (Leq a b) (Eqt X a b)).
 
 (; //LEAN:LE.le.ge_iff_eq ;)
 def LE__le__ge_iff_eq : (X : Set) -> (_ : Proof (PartialOrder X)) -> (a : Elem X) -> (b : Elem X) -> (h : Proof (Leq a b)) -> Proof (iff (Leq b a) (Eqt X a b)) :=
-  X => x => a => b => h => iffI (Leq b a) (Eqt X a b) (LE__le__antisymm X a b h) (Eq__ge X a b).
+  X => D => a => b => h => iffI (Leq b a) (Eqt X a b) (LE__le__antisymm X a b h) (Eq__ge X a b).
 
 (; //LEAN:le_imp_eq_iff_le_imp_ge' ;)
 le_imp_eq_iff_le_imp_ge' : (X : Set) -> (_ : Proof (PartialOrder X)) -> (a : Elem X) -> (b : Elem X) -> Proof (iff (if (Leq b a) (Eqt X a b)) (if (Leq b a) (Leq a b))).
 
 (; //LEAN:le_imp_eq_iff_le_imp_ge ;)
 def le_imp_eq_iff_le_imp_ge : (X : Set) -> (_ : Proof (PartialOrder X)) -> (a : Elem X) -> (b : Elem X) -> Proof (iff (if (Leq a b) (Eqt X a b)) (if (Leq a b) (Leq b a))) :=
-  X => x => a => b => iffI (if (Leq a b) (Eqt X a b)) (if (Leq a b) (Leq b a)) (h2 => ifI (Leq a b) (Leq b a) (hab => Eq__ge X a b (ifE (Leq a b) (Eqt X a b) h2 hab))) (h3 => ifI (Leq a b) (Eqt X a b) (hab1 => LE__le__antisymm X a b hab1 (ifE (Leq a b) (Leq b a) h3 hab1))).
+  X => D => a => b => iffI (if (Leq a b) (Eqt X a b)) (if (Leq a b) (Leq b a)) (h2 => ifI (Leq a b) (Leq b a) (hab => Eq__ge X a b (ifE (Leq a b) (Eqt X a b) h2 hab))) (h3 => ifI (Leq a b) (Eqt X a b) (hab1 => LE__le__antisymm X a b hab1 (ifE (Leq a b) (Leq b a) h3 hab1))).
 
 (; //LEAN:Decidable.le_iff_eq_or_lt ;)
 def Decidable__le_iff_eq_or_lt : (X : Set) -> (_ : Proof (PartialOrder X)) -> (a : Elem X) -> (b : Elem X) -> Proof (iff (Leq a b) (or (Eqt X a b) (Lt a b))) :=
-  X => x => a => b => Iff__trans (Leq a b) (or (Lt a b) (Eqt X a b)) (or (Eqt X a b) (Lt a b)) (Decidable__le_iff_lt_or_eq X a b) (or_comm (Lt a b) (Eqt X a b)).
+  X => D => a => b => Iff__trans (Leq a b) (or (Lt a b) (Eqt X a b)) (or (Eqt X a b) (Lt a b)) (Decidable__le_iff_lt_or_eq X a b) (or_comm (Lt a b) (Eqt X a b)).
 
 (; //LEAN:Decidable.le_iff_eq_or_lt' ;)
 Decidable__le_iff_eq_or_lt' : (X : Set) -> (_ : Proof (PartialOrder X)) -> (a : Elem X) -> (b : Elem X) -> Proof (iff (Leq b a) (or (Eqt X a b) (Lt b a))).
 
 (; //LEAN:le_iff_eq_or_lt ;)
 def le_iff_eq_or_lt : (X : Set) -> (_ : Proof (PartialOrder X)) -> (a : Elem X) -> (b : Elem X) -> Proof (iff (Leq a b) (or (Eqt X a b) (Lt a b))) :=
-  X => x => a => b => Iff__trans (Leq a b) (or (Lt a b) (Eqt X a b)) (or (Eqt X a b) (Lt a b)) (le_iff_lt_or_eq X a b) (or_comm (Lt a b) (Eqt X a b)).
+  X => D => a => b => Iff__trans (Leq a b) (or (Lt a b) (Eqt X a b)) (or (Eqt X a b) (Lt a b)) (le_iff_lt_or_eq X a b) (or_comm (Lt a b) (Eqt X a b)).
 
 (; //LEAN:le_iff_eq_or_lt' ;)
 le_iff_eq_or_lt' : (X : Set) -> (_ : Proof (PartialOrder X)) -> (a : Elem X) -> (b : Elem X) -> Proof (iff (Leq b a) (or (Eqt X a b) (Lt b a))).
@@ -288,7 +288,7 @@ lt_iff_le_and_ne' : (X : Set) -> (_ : Proof (PartialOrder X)) -> (a : Elem X) ->
 
 (; //LEAN:lt_iff_le_and_ne ;)
 def lt_iff_le_and_ne : (X : Set) -> (_ : Proof (PartialOrder X)) -> (a : Elem X) -> (b : Elem X) -> Proof (iff (Lt a b) (and (Leq a b) (Neq a b))) :=
-  X => x => a => b => iffI (Lt a b) (and (Leq a b) (Neq a b)) (h => andI (Leq a b) (Neq a b) (le_of_lt X a b h) (ne_of_lt X a b h)) (h1 => LE__le__lt_of_ne X a b (andEl (Leq a b) (Neq a b) h1) (andEr (Leq a b) (Neq a b) h1)).
+  X => D => a => b => iffI (Lt a b) (and (Leq a b) (Neq a b)) (h => andI (Leq a b) (Neq a b) (le_of_lt X a b h) (ne_of_lt X a b h)) (h1 => LE__le__lt_of_ne X a b (andEl (Leq a b) (Neq a b) h1) (andEr (Leq a b) (Neq a b) h1)).
 
 (; //LEAN:Decidable.eq_iff_le_not_lt ;)
 Decidable__eq_iff_le_not_lt : (X : Set) -> (_ : Proof (PartialOrder X)) -> (a : Elem X) -> (b : Elem X) -> Proof (iff (Eqt X a b) (and (Leq a b) (not (Lt a b)))).
@@ -298,14 +298,14 @@ Decidable__eq_iff_ge_not_gt : (X : Set) -> (_ : Proof (PartialOrder X)) -> (a : 
 
 (; //LEAN:eq_iff_le_not_lt ;)
 def eq_iff_le_not_lt : (X : Set) -> (_ : Proof (PartialOrder X)) -> (a : Elem X) -> (b : Elem X) -> Proof (iff (Eqt X a b) (and (Leq a b) (not (Lt a b)))) :=
-  X => x => a => b => Decidable__eq_iff_le_not_lt X a b.
+  X => D => a => b => Decidable__eq_iff_le_not_lt X a b.
 
 (; //LEAN:eq_iff_ge_not_gt ;)
 eq_iff_ge_not_gt : (X : Set) -> (_ : Proof (PartialOrder X)) -> (a : Elem X) -> (b : Elem X) -> Proof (iff (Eqt X a b) (and (Leq b a) (not (Lt b a)))).
 
 (; //LEAN:Decidable.eq_or_lt_of_le ;)
 def Decidable__eq_or_lt_of_le : (X : Set) -> (_ : Proof (PartialOrder X)) -> (a : Elem X) -> (b : Elem X) -> (h : Proof (Leq a b)) -> Proof (or (Eqt X a b) (Lt a b)) :=
-  X => x => a => b => h => Or__symm (Lt a b) (Eqt X a b) (Decidable__lt_or_eq_of_le X a b h).
+  X => D => a => b => h => Or__symm (Lt a b) (Eqt X a b) (Decidable__lt_or_eq_of_le X a b h).
 
 (; //LEAN:Decidable.eq_or_lt_of_le' ;)
 Decidable__eq_or_lt_of_le' : (X : Set) -> (_ : Proof (PartialOrder X)) -> (a : Elem X) -> (b : Elem X) -> (h : Proof (Leq b a)) -> Proof (or (Eqt X a b) (Lt b a)).
@@ -315,7 +315,7 @@ eq_or_lt_of_le' : (X : Set) -> (_ : Proof (PartialOrder X)) -> (a : Elem X) -> (
 
 (; //LEAN:eq_or_lt_of_le ;)
 def eq_or_lt_of_le : (X : Set) -> (_ : Proof (PartialOrder X)) -> (a : Elem X) -> (b : Elem X) -> (h : Proof (Leq a b)) -> Proof (or (Eqt X a b) (Lt a b)) :=
-  X => x => a => b => h => Or__symm (Lt a b) (Eqt X a b) (lt_or_eq_of_le X a b h).
+  X => D => a => b => h => Or__symm (Lt a b) (Eqt X a b) (lt_or_eq_of_le X a b h).
 
 (; //LEAN:LE.le.lt_or_eq_dec ;)
 def LE__le__lt_or_eq_dec : (X : Set) -> (_ : Proof (PartialOrder X)) -> (a : Elem X) -> (b : Elem X) -> (hab : Proof (Leq a b)) -> Proof (or (Lt a b) (Eqt X a b)) :=
@@ -351,7 +351,7 @@ def LE__le__eq_or_lt : (X : Set) -> (_ : Proof (PartialOrder X)) -> (a : Elem X)
 
 (; //LEAN:eq_of_le_of_not_lt ;)
 def eq_of_le_of_not_lt : (X : Set) -> (_ : Proof (PartialOrder X)) -> (a : Elem X) -> (b : Elem X) -> (h1 : Proof (Leq a b)) -> (h2 : Proof (not (Lt a b))) -> Proof (Eqt X a b) :=
-  X => x => a => b => h1 => h2 => Or__resolve_right (Eqt X a b) (Lt a b) (LE__le__eq_or_lt X a b h1) h2.
+  X => D => a => b => h1 => h2 => Or__resolve_right (Eqt X a b) (Lt a b) (LE__le__eq_or_lt X a b h1) h2.
 
 (; //LEAN:eq_of_le_of_not_lt' ;)
 eq_of_le_of_not_lt' : (X : Set) -> (_ : Proof (PartialOrder X)) -> (a : Elem X) -> (b : Elem X) -> (h1 : Proof (Leq b a)) -> (h2 : Proof (not (Lt b a))) -> Proof (Eqt X a b).
@@ -369,11 +369,11 @@ Ne__ge_iff_gt : (X : Set) -> (_ : Proof (PartialOrder X)) -> (a : Elem X) -> (b 
 
 (; //LEAN:Ne.le_iff_lt ;)
 def Ne__le_iff_lt : (X : Set) -> (_ : Proof (PartialOrder X)) -> (a : Elem X) -> (b : Elem X) -> (h : Proof (Neq a b)) -> Proof (iff (Leq a b) (Lt a b)) :=
-  X => x => a => b => h => iffI (Leq a b) (Lt a b) (h' => lt_of_le_of_ne X a b h' h) (h1 => LT__lt__le X a b h1).
+  X => D => a => b => h => iffI (Leq a b) (Lt a b) (h' => lt_of_le_of_ne X a b h' h) (h1 => LT__lt__le X a b h1).
 
 (; //LEAN:Ne.not_le_or_not_ge ;)
 def Ne__not_le_or_not_ge : (X : Set) -> (_ : Proof (PartialOrder X)) -> (a : Elem X) -> (b : Elem X) -> (h : Proof (Neq a b)) -> Proof (or (not (Leq a b)) (not (Leq b a))) :=
-  X => x => a => b => h => iffEl (not (and (Leq a b) (Leq b a))) (or (not (Leq a b)) (not (Leq b a))) (not_and_or (Leq a b) (Leq b a)) (iffEl (not (Eqt X a b)) (not (and (Leq a b) (Leq b a))) (Iff__not (Eqt X a b) (and (Leq a b) (Leq b a)) (le_antisymm_iff X a b)) h).
+  X => D => a => b => h => iffEl (not (and (Leq a b) (Leq b a))) (or (not (Leq a b)) (not (Leq b a))) (not_and_or (Leq a b) (Leq b a)) (iffEl (not (Eqt X a b)) (not (and (Leq a b) (Leq b a))) (Iff__not (Eqt X a b) (and (Leq a b) (Leq b a)) (le_antisymm_iff X a b)) h).
 
 (; //LEAN:Ne.not_ge_or_not_le ;)
 Ne__not_ge_or_not_le : (X : Set) -> (_ : Proof (PartialOrder X)) -> (a : Elem X) -> (b : Elem X) -> (h : Proof (Neq a b)) -> Proof (or (not (Leq b a)) (not (Leq a b))).
@@ -383,33 +383,33 @@ Decidable__ne_iff_gt_iff_ge : (X : Set) -> (_ : Proof (PartialOrder X)) -> (a : 
 
 (; //LEAN:Decidable.ne_iff_lt_iff_le ;)
 def Decidable__ne_iff_lt_iff_le : (X : Set) -> (_ : Proof (PartialOrder X)) -> (a : Elem X) -> (b : Elem X) -> Proof (iff (iff (Neq a b) (Lt a b)) (Leq a b)) :=
-  X => x => a => b => iffI (iff (Neq a b) (Lt a b)) (Leq a b) (h => Decidable__byCases (Eqt X a b) (Leq a b) (le_of_eq X a b) (Function__comp (not (Eqt X a b)) (Lt a b) (Leq a b) (le_of_lt X a b) (iffEl (Neq a b) (Lt a b) h))) (h1 => iffI (Neq a b) (Lt a b) (lt_of_le_of_ne X a b h1) (ne_of_lt X a b)).
+  X => D => a => b => iffI (iff (Neq a b) (Lt a b)) (Leq a b) (h => Decidable__byCases (Eqt X a b) (Leq a b) (le_of_eq X a b) (Function__comp (not (Eqt X a b)) (Lt a b) (Leq a b) (le_of_lt X a b) (iffEl (Neq a b) (Lt a b) h))) (h1 => iffI (Neq a b) (Lt a b) (lt_of_le_of_ne X a b h1) (ne_of_lt X a b)).
 
 (; //LEAN:ne_iff_gt_iff_ge ;)
 ne_iff_gt_iff_ge : (X : Set) -> (_ : Proof (PartialOrder X)) -> (a : Elem X) -> (b : Elem X) -> Proof (iff (iff (Neq a b) (Lt b a)) (Leq b a)).
 
 (; //LEAN:ne_iff_lt_iff_le ;)
 def ne_iff_lt_iff_le : (X : Set) -> (_ : Proof (PartialOrder X)) -> (a : Elem X) -> (b : Elem X) -> Proof (iff (iff (Neq a b) (Lt a b)) (Leq a b)) :=
-  X => x => a => b => Decidable__ne_iff_lt_iff_le X a b.
+  X => D => a => b => Decidable__ne_iff_lt_iff_le X a b.
 
 (; //LEAN:commutative_of_le ;)
 def commutative_of_le : (X : Set) -> (Y : Set) -> (_ : Proof (PartialOrder X)) -> (f : (Elem Y -> (Elem Y -> Elem X))) -> (comm : Proof (forall Y (a1 => forall Y (b1 => Leq (f a1 b1) (f b1 a1))))) -> (a : Elem Y) -> (b : Elem Y) -> Proof (Eqt X (f a b) (f b a)) :=
-  X => Y => x => f => comm => a => b => LE__le__antisymm X (f a b) (f b a) (forallE Y (b2 => Leq (f a b2) (f b2 a)) (forallE Y (a1 => forall Y (b1 => Leq (f a1 b1) (f b1 a1))) comm a) b) (forallE Y (b4 => Leq (f b b4) (f b4 b)) (forallE Y (a2 => forall Y (b3 => Leq (f a2 b3) (f b3 a2))) comm b) a).
+  X => Y => D => f => comm => a => b => LE__le__antisymm X (f a b) (f b a) (forallE Y (b2 => Leq (f a b2) (f b2 a)) (forallE Y (a1 => forall Y (b1 => Leq (f a1 b1) (f b1 a1))) comm a) b) (forallE Y (b4 => Leq (f b b4) (f b4 b)) (forallE Y (a2 => forall Y (b3 => Leq (f a2 b3) (f b3 a2))) comm b) a).
 
 (; //LEAN:associative_of_commutative_of_le ;)
 def associative_of_commutative_of_le : (X : Set) -> (_ : Proof (PartialOrder X)) -> (f : (Elem X -> (Elem X -> Elem X))) -> (comm : Proof (Std__Commutative X f)) -> (assoc : Proof (forall X (a => forall X (b => forall X (c => Leq (f (f a b) c) (f a (f b c))))))) -> Proof (Std__Associative X f) :=
-  X => x => f => comm => assoc => Std__Associative__mk X f (forallI X (a => forall X (b5 => forall X (c8 => Eqt X (f (f a b5) c8) (f a (f b5 c8))))) (a => forallI X (b => forall X (c7 => Eqt X (f (f a b) c7) (f a (f b c7)))) (b => forallI X (c => Eqt X (f (f a b) c) (f a (f b c))) (c => le_antisymm X (f (f a b) c) (f a (f b c)) (forallE X (c3 => Leq (f (f a b) c3) (f a (f b c3))) (forallE X (b2 => forall X (c2 => Leq (f (f a b2) c2) (f a (f b2 c2)))) (forallE X (a1 => forall X (b1 => forall X (c1 => Leq (f (f a1 b1) c1) (f a1 (f b1 c1))))) assoc a) b) c) (Eq__mpr (Leq (f a (f b c)) (f (f a b) c)) (Leq (f (f b c) a) (f (f a b) c)) (id (Eqt Prop (Leq (f a (f b c)) (f (f a b) c)) (Leq (f (f b c) a) (f (f a b) c))) (congrArg X Prop (f a (f b c)) (f (f b c) a) (a2 => Leq a2 (f (f a b) c)) (Std__Commutative__comm X f a (f b c)))) (Eq__mpr (Leq (f (f b c) a) (f (f a b) c)) (Leq (f (f c b) a) (f (f a b) c)) (id (Eqt Prop (Leq (f (f b c) a) (f (f a b) c)) (Leq (f (f c b) a) (f (f a b) c))) (congrArg X Prop (f b c) (f c b) (a3 => Leq (f a3 a) (f (f a b) c)) (Std__Commutative__comm X f b c))) (Eq__mpr (Leq (f (f c b) a) (f (f a b) c)) (Leq (f (f c b) a) (f c (f a b))) (id (Eqt Prop (Leq (f (f c b) a) (f (f a b) c)) (Leq (f (f c b) a) (f c (f a b)))) (congrArg X Prop (f (f a b) c) (f c (f a b)) (a4 => Leq (f (f c b) a) a4) (Std__Commutative__comm X f (f a b) c))) (Eq__mpr (Leq (f (f c b) a) (f c (f a b))) (Leq (f (f c b) a) (f c (f b a))) (id (Eqt Prop (Leq (f (f c b) a) (f c (f a b))) (Leq (f (f c b) a) (f c (f b a)))) (congrArg X Prop (f a b) (f b a) (a5 => Leq (f (f c b) a) (f c a5)) (Std__Commutative__comm X f a b))) (forallE X (c6 => Leq (f (f c b) c6) (f c (f b c6))) (forallE X (b4 => forall X (c5 => Leq (f (f c b4) c5) (f c (f b4 c5)))) (forallE X (a6 => forall X (b3 => forall X (c4 => Leq (f (f a6 b3) c4) (f a6 (f b3 c4))))) assoc c) b) a))))))))).
+  X => D => f => comm => assoc => Std__Associative__mk X f (forallI X (a => forall X (b5 => forall X (c8 => Eqt X (f (f a b5) c8) (f a (f b5 c8))))) (a => forallI X (b => forall X (c7 => Eqt X (f (f a b) c7) (f a (f b c7)))) (b => forallI X (c => Eqt X (f (f a b) c) (f a (f b c))) (c => le_antisymm X (f (f a b) c) (f a (f b c)) (forallE X (c3 => Leq (f (f a b) c3) (f a (f b c3))) (forallE X (b2 => forall X (c2 => Leq (f (f a b2) c2) (f a (f b2 c2)))) (forallE X (a1 => forall X (b1 => forall X (c1 => Leq (f (f a1 b1) c1) (f a1 (f b1 c1))))) assoc a) b) c) (Eq__mpr (Leq (f a (f b c)) (f (f a b) c)) (Leq (f (f b c) a) (f (f a b) c)) (id (Eqt Prop (Leq (f a (f b c)) (f (f a b) c)) (Leq (f (f b c) a) (f (f a b) c))) (congrArg X Prop (f a (f b c)) (f (f b c) a) (a2 => Leq a2 (f (f a b) c)) (Std__Commutative__comm X f a (f b c)))) (Eq__mpr (Leq (f (f b c) a) (f (f a b) c)) (Leq (f (f c b) a) (f (f a b) c)) (id (Eqt Prop (Leq (f (f b c) a) (f (f a b) c)) (Leq (f (f c b) a) (f (f a b) c))) (congrArg X Prop (f b c) (f c b) (a3 => Leq (f a3 a) (f (f a b) c)) (Std__Commutative__comm X f b c))) (Eq__mpr (Leq (f (f c b) a) (f (f a b) c)) (Leq (f (f c b) a) (f c (f a b))) (id (Eqt Prop (Leq (f (f c b) a) (f (f a b) c)) (Leq (f (f c b) a) (f c (f a b)))) (congrArg X Prop (f (f a b) c) (f c (f a b)) (a4 => Leq (f (f c b) a) a4) (Std__Commutative__comm X f (f a b) c))) (Eq__mpr (Leq (f (f c b) a) (f c (f a b))) (Leq (f (f c b) a) (f c (f b a))) (id (Eqt Prop (Leq (f (f c b) a) (f c (f a b))) (Leq (f (f c b) a) (f c (f b a)))) (congrArg X Prop (f a b) (f b a) (a5 => Leq (f (f c b) a) (f c a5)) (Std__Commutative__comm X f a b))) (forallE X (c6 => Leq (f (f c b) c6) (f c (f b c6))) (forallE X (b4 => forall X (c5 => Leq (f (f c b4) c5) (f c (f b4 c5)))) (forallE X (a6 => forall X (b3 => forall X (c4 => Leq (f (f a6 b3) c4) (f a6 (f b3 c4))))) assoc c) b) a))))))))).
 
 (; //LEAN:LE.le.lt_or_ge ;)
 LE__le__lt_or_ge : (X : Set) -> (_ : Proof (LinearOrder X)) -> (a : Elem X) -> (b : Elem X) -> (h : Proof (Leq b a)) -> (c : Elem X) -> Proof (or (Lt c a) (Leq b c)).
 
 (; //LEAN:LE.le.gt_or_le ;)
 def LE__le__gt_or_le : (X : Set) -> (_ : Proof (LinearOrder X)) -> (a : Elem X) -> (b : Elem X) -> (h : Proof (Leq a b)) -> (c : Elem X) -> Proof (or (Lt a c) (Leq c b)) :=
-  X => x => a => b => h => c => Or__imp (Lt a c) (Lt a c) (Leq c a) (Leq c b) (id (Lt a c)) (LE__le__trans' X b a c h) (lt_or_ge X a c).
+  X => D => a => b => h => c => Or__imp (Lt a c) (Lt a c) (Leq c a) (Leq c b) (id (Lt a c)) (LE__le__trans' X b a c h) (lt_or_ge X a c).
 
 (; //LEAN:LE.le.ge_or_lt ;)
 def LE__le__ge_or_lt : (X : Set) -> (_ : Proof (LinearOrder X)) -> (a : Elem X) -> (b : Elem X) -> (h : Proof (Leq a b)) -> (c : Elem X) -> Proof (or (Leq a c) (Lt c b)) :=
-  X => x => a => b => h => c => Or__imp (Leq a c) (Leq a c) (Lt c a) (Lt c b) (id (Leq a c)) (LE__le__trans_lt' X b a c h) (le_or_gt X a c).
+  X => D => a => b => h => c => Or__imp (Leq a c) (Leq a c) (Lt c a) (Lt c b) (id (Leq a c)) (LE__le__trans_lt' X b a c h) (le_or_gt X a c).
 
 (; //LEAN:LE.le.le_or_gt ;)
 LE__le__le_or_gt : (X : Set) -> (_ : Proof (LinearOrder X)) -> (a : Elem X) -> (b : Elem X) -> (h : Proof (Leq b a)) -> (c : Elem X) -> Proof (or (Leq c a) (Lt b c)).
@@ -419,25 +419,25 @@ LE__le__le_or_ge : (X : Set) -> (_ : Proof (LinearOrder X)) -> (a : Elem X) -> (
 
 (; //LEAN:LE.le.ge_or_le ;)
 def LE__le__ge_or_le : (X : Set) -> (_ : Proof (LinearOrder X)) -> (a : Elem X) -> (b : Elem X) -> (h : Proof (Leq a b)) -> (c : Elem X) -> Proof (or (Leq a c) (Leq c b)) :=
-  X => x => a => b => h => c => Or__imp (Lt a c) (Leq a c) (Leq c b) (Leq c b) (le_of_lt X a c) (id (Leq c b)) (LE__le__gt_or_le X a b h c).
+  X => D => a => b => h => c => Or__imp (Lt a c) (Leq a c) (Leq c b) (Leq c b) (le_of_lt X a c) (id (Leq c b)) (LE__le__gt_or_le X a b h c).
 
 (; //LEAN:LT.lt.lt_or_gt ;)
 LT__lt__lt_or_gt : (X : Set) -> (_ : Proof (LinearOrder X)) -> (a : Elem X) -> (b : Elem X) -> (h : Proof (Lt b a)) -> (c : Elem X) -> Proof (or (Lt c a) (Lt b c)).
 
 (; //LEAN:LT.lt.gt_or_lt ;)
 def LT__lt__gt_or_lt : (X : Set) -> (_ : Proof (LinearOrder X)) -> (a : Elem X) -> (b : Elem X) -> (h : Proof (Lt a b)) -> (c : Elem X) -> Proof (or (Lt a c) (Lt c b)) :=
-  X => x => a => b => h => c => Or__imp (Leq b c) (Lt a c) (Lt c b) (Lt c b) (LT__lt__trans_le X a b c h) (id (Lt c b)) (le_or_gt X b c).
+  X => D => a => b => h => c => Or__imp (Leq b c) (Lt a c) (Lt c b) (Lt c b) (LT__lt__trans_le X a b c h) (id (Lt c b)) (le_or_gt X b c).
 
 (; //LEAN:Ne.gt_or_lt ;)
 Ne__gt_or_lt : (X : Set) -> (_ : Proof (LinearOrder X)) -> (a : Elem X) -> (b : Elem X) -> (h : Proof (Neq a b)) -> Proof (or (Lt b a) (Lt a b)).
 
 (; //LEAN:Ne.lt_or_gt ;)
 def Ne__lt_or_gt : (X : Set) -> (_ : Proof (LinearOrder X)) -> (a : Elem X) -> (b : Elem X) -> (h : Proof (Neq a b)) -> Proof (or (Lt a b) (Lt b a)) :=
-  X => x => a => b => h => lt_or_gt_of_ne X a b h.
+  X => D => a => b => h => lt_or_gt_of_ne X a b h.
 
 (; //LEAN:lt_or_lt_iff_ne ;)
 def lt_or_lt_iff_ne : (X : Set) -> (_ : Proof (LinearOrder X)) -> (a : Elem X) -> (b : Elem X) -> Proof (iff (or (Lt a b) (Lt b a)) (Neq a b)) :=
-  X => x => a => b => Iff__symm (Neq a b) (or (Lt a b) (Lt b a)) (ne_iff_lt_or_gt X a b).
+  X => D => a => b => Iff__symm (Neq a b) (or (Lt a b) (Lt b a)) (ne_iff_lt_or_gt X a b).
 
 (; //LEAN:lt_or_gt_iff_ne' ;)
 lt_or_gt_iff_ne' : (X : Set) -> (_ : Proof (LinearOrder X)) -> (a : Elem X) -> (b : Elem X) -> Proof (iff (or (Lt b a) (Lt a b)) (Neq a b)).
@@ -447,7 +447,7 @@ not_lt_iff_eq_or_lt' : (X : Set) -> (_ : Proof (LinearOrder X)) -> (a : Elem X) 
 
 (; //LEAN:not_lt_iff_eq_or_lt ;)
 def not_lt_iff_eq_or_lt : (X : Set) -> (_ : Proof (LinearOrder X)) -> (a : Elem X) -> (b : Elem X) -> Proof (iff (not (Lt a b)) (or (Eqt X a b) (Lt b a))) :=
-  X => x => a => b => Iff__trans (not (Lt a b)) (Leq b a) (or (Eqt X a b) (Lt b a)) (not_lt X a b) (Iff__trans (Leq b a) (or (Eqt X b a) (Lt b a)) (or (Eqt X a b) (Lt b a)) (Decidable__le_iff_eq_or_lt X b a) (or_congr (Eqt X b a) (Eqt X a b) (Lt b a) (Lt b a) (eq_comm X b a) (Iff__rfl (Lt b a)))).
+  X => D => a => b => Iff__trans (not (Lt a b)) (Leq b a) (or (Eqt X a b) (Lt b a)) (not_lt X a b) (Iff__trans (Leq b a) (or (Eqt X b a) (Lt b a)) (or (Eqt X a b) (Lt b a)) (Decidable__le_iff_eq_or_lt X b a) (or_congr (Eqt X b a) (Eqt X a b) (Lt b a) (Lt b a) (eq_comm X b a) (Iff__rfl (Lt b a)))).
 
 (; //LEAN:exists_ge_of_linear ;)
 exists_ge_of_linear : (X : Set) -> (_ : Proof (LinearOrder X)) -> (a : Elem X) -> (b : Elem X) -> Proof (exists X (c => and (Leq a c) (Leq b c))).
@@ -463,7 +463,7 @@ exists_forall_le_and : (X : Set) -> (_ : Proof (LinearOrder X)) -> (p : (Elem X 
 
 (; //LEAN:le_of_forall_lt ;)
 def le_of_forall_lt : (X : Set) -> (_ : Proof (LinearOrder X)) -> (a : Elem X) -> (b : Elem X) -> (H : Proof (forall X (c => if (Lt c a) (Lt c b)))) -> Proof (Leq a b) :=
-  X => x => a => b => H => le_of_not_gt X a b (ifI (Lt b a) false (h => lt_irrefl X b (ifE (Lt b a) (Lt b b) (forallE X (c => if (Lt c a) (Lt c b)) H b) h))).
+  X => D => a => b => H => le_of_not_gt X a b (ifI (Lt b a) false (h => lt_irrefl X b (ifE (Lt b a) (Lt b b) (forallE X (c => if (Lt c a) (Lt c b)) H b) h))).
 
 (; //LEAN:le_of_forall_gt ;)
 le_of_forall_gt : (X : Set) -> (_ : Proof (LinearOrder X)) -> (a : Elem X) -> (b : Elem X) -> (H : Proof (forall X (c => if (Lt a c) (Lt b c)))) -> Proof (Leq b a).
@@ -473,45 +473,45 @@ forall_gt_iff_le : (X : Set) -> (_ : Proof (LinearOrder X)) -> (a : Elem X) -> (
 
 (; //LEAN:forall_lt_iff_le ;)
 def forall_lt_iff_le : (X : Set) -> (_ : Proof (LinearOrder X)) -> (a : Elem X) -> (b : Elem X) -> Proof (iff (forall X (c => if (Lt c a) (Lt c b))) (Leq a b)) :=
-  X => x => a => b => iffI (forall X (c => if (Lt c a) (Lt c b))) (Leq a b) (le_of_forall_lt X a b) (h1 => forallI X (x1 => if (Lt x1 a) (Lt x1 b)) (x1 => ifI (Lt x1 a) (Lt x1 b) (hca => lt_of_lt_of_le X x1 a b hca h1))).
+  X => D => a => b => iffI (forall X (c => if (Lt c a) (Lt c b))) (Leq a b) (le_of_forall_lt X a b) (h1 => forallI X (x => if (Lt x a) (Lt x b)) (x => ifI (Lt x a) (Lt x b) (hca => lt_of_lt_of_le X x a b hca h1))).
 
 (; //LEAN:le_of_forall_lt_imp_ne ;)
 def le_of_forall_lt_imp_ne : (X : Set) -> (_ : Proof (LinearOrder X)) -> (a : Elem X) -> (b : Elem X) -> (H : Proof (forall X (c => if (Lt c a) (Neq c b)))) -> Proof (Leq a b) :=
-  X => x => a => b => H => le_of_not_gt X a b (ifI (Lt b a) false (hb => ifE (Eqt X b b) false (ifE (Lt b a) (Neq b b) (forallE X (c => if (Lt c a) (Neq c b)) H b) hb) (rfl X b))).
+  X => D => a => b => H => le_of_not_gt X a b (ifI (Lt b a) false (hb => ifE (Eqt X b b) false (ifE (Lt b a) (Neq b b) (forallE X (c => if (Lt c a) (Neq c b)) H b) hb) (rfl X b))).
 
 (; //LEAN:le_of_forall_gt_imp_ne ;)
 le_of_forall_gt_imp_ne : (X : Set) -> (_ : Proof (LinearOrder X)) -> (a : Elem X) -> (b : Elem X) -> (H : Proof (forall X (c => if (Lt a c) (Neq c b)))) -> Proof (Leq b a).
 
 (; //LEAN:lt_of_forall_le_imp_ne ;)
 def lt_of_forall_le_imp_ne : (X : Set) -> (_ : Proof (LinearOrder X)) -> (a : Elem X) -> (b : Elem X) -> (H : Proof (forall X (c => if (Leq c a) (Neq c b)))) -> Proof (Lt a b) :=
-  X => x => a => b => H => lt_of_not_ge X a b (ifI (Leq b a) false (hb => ifE (Eqt X b b) false (ifE (Leq b a) (Neq b b) (forallE X (c => if (Leq c a) (Neq c b)) H b) hb) (rfl X b))).
+  X => D => a => b => H => lt_of_not_ge X a b (ifI (Leq b a) false (hb => ifE (Eqt X b b) false (ifE (Leq b a) (Neq b b) (forallE X (c => if (Leq c a) (Neq c b)) H b) hb) (rfl X b))).
 
 (; //LEAN:lt_of_forall_ge_imp_ne ;)
 lt_of_forall_ge_imp_ne : (X : Set) -> (_ : Proof (LinearOrder X)) -> (a : Elem X) -> (b : Elem X) -> (H : Proof (forall X (c => if (Leq a c) (Neq c b)))) -> Proof (Lt b a).
 
 (; //LEAN:forall_lt_imp_ne_iff_le ;)
 def forall_lt_imp_ne_iff_le : (X : Set) -> (_ : Proof (LinearOrder X)) -> (a : Elem X) -> (b : Elem X) -> Proof (iff (forall X (c => if (Lt c a) (Neq c b))) (Leq a b)) :=
-  X => x => a => b => iffI (forall X (c => if (Lt c a) (Neq c b))) (Leq a b) (le_of_forall_lt_imp_ne X a b) (ha => forallI X (x1 => if (Lt x1 a) (Neq x1 b)) (x1 => ifI (Lt x1 a) (Neq x1 b) (hc => LT__lt__ne X x1 b (LT__lt__trans_le X x1 a b hc ha)))).
+  X => D => a => b => iffI (forall X (c => if (Lt c a) (Neq c b))) (Leq a b) (le_of_forall_lt_imp_ne X a b) (ha => forallI X (x => if (Lt x a) (Neq x b)) (x => ifI (Lt x a) (Neq x b) (hc => LT__lt__ne X x b (LT__lt__trans_le X x a b hc ha)))).
 
 (; //LEAN:forall_gt_imp_ne_iff_le ;)
 forall_gt_imp_ne_iff_le : (X : Set) -> (_ : Proof (LinearOrder X)) -> (a : Elem X) -> (b : Elem X) -> Proof (iff (forall X (c => if (Lt a c) (Neq c b))) (Leq b a)).
 
 (; //LEAN:forall_le_imp_ne_iff_lt ;)
 def forall_le_imp_ne_iff_lt : (X : Set) -> (_ : Proof (LinearOrder X)) -> (a : Elem X) -> (b : Elem X) -> Proof (iff (forall X (c => if (Leq c a) (Neq c b))) (Lt a b)) :=
-  X => x => a => b => iffI (forall X (c => if (Leq c a) (Neq c b))) (Lt a b) (lt_of_forall_le_imp_ne X a b) (ha => forallI X (x1 => if (Leq x1 a) (Neq x1 b)) (x1 => ifI (Leq x1 a) (Neq x1 b) (hc => LT__lt__ne X x1 b (LE__le__trans_lt X x1 a b hc ha)))).
+  X => D => a => b => iffI (forall X (c => if (Leq c a) (Neq c b))) (Lt a b) (lt_of_forall_le_imp_ne X a b) (ha => forallI X (x => if (Leq x a) (Neq x b)) (x => ifI (Leq x a) (Neq x b) (hc => LT__lt__ne X x b (LE__le__trans_lt X x a b hc ha)))).
 
 (; //LEAN:forall_ge_imp_ne_iff_lt ;)
 forall_ge_imp_ne_iff_lt : (X : Set) -> (_ : Proof (LinearOrder X)) -> (a : Elem X) -> (b : Elem X) -> Proof (iff (forall X (c => if (Leq a c) (Neq c b))) (Lt b a)).
 
 (; //LEAN:eq_of_forall_lt_iff ;)
 def eq_of_forall_lt_iff : (X : Set) -> (_ : Proof (LinearOrder X)) -> (a : Elem X) -> (b : Elem X) -> (h : Proof (forall X (c => iff (Lt c a) (Lt c b)))) -> Proof (Eqt X a b) :=
-  X => x => a => b => h => LE__le__antisymm X a b (le_of_forall_lt X a b (forallI X (x1 => if (Lt x1 a) (Lt x1 b)) (x1 => iffEl (Lt x1 a) (Lt x1 b) (forallE X (c => iff (Lt c a) (Lt c b)) h x1)))) (le_of_forall_lt X b a (forallI X (x2 => if (Lt x2 b) (Lt x2 a)) (x2 => iffEr (Lt x2 a) (Lt x2 b) (forallE X (c1 => iff (Lt c1 a) (Lt c1 b)) h x2)))).
+  X => D => a => b => h => LE__le__antisymm X a b (le_of_forall_lt X a b (forallI X (x => if (Lt x a) (Lt x b)) (x => iffEl (Lt x a) (Lt x b) (forallE X (c => iff (Lt c a) (Lt c b)) h x)))) (le_of_forall_lt X b a (forallI X (x1 => if (Lt x1 b) (Lt x1 a)) (x1 => iffEr (Lt x1 a) (Lt x1 b) (forallE X (c1 => iff (Lt c1 a) (Lt c1 b)) h x1)))).
 
 (; //LEAN:eq_of_forall_gt_iff ;)
 eq_of_forall_gt_iff : (X : Set) -> (_ : Proof (LinearOrder X)) -> (a : Elem X) -> (b : Elem X) -> (h : Proof (forall X (c => iff (Lt a c) (Lt b c)))) -> Proof (Eqt X a b).
 
 (; //LEAN:eq_iff_eq_of_lt_iff_lt_of_gt_iff_gt ;)
-eq_iff_eq_of_lt_iff_lt_of_gt_iff_gt : (X : Set) -> (_ : Proof (LinearOrder X)) -> (x1 : Elem X) -> (y : Elem X) -> (x' : Elem X) -> (y' : Elem X) -> (ltc : Proof (iff (Lt x1 y) (Lt x' y'))) -> (gtc : Proof (iff (Lt y x1) (Lt y' x'))) -> Proof (iff (Eqt X x1 y) (Eqt X x' y')).
+eq_iff_eq_of_lt_iff_lt_of_gt_iff_gt : (X : Set) -> (_ : Proof (LinearOrder X)) -> (x : Elem X) -> (y : Elem X) -> (x' : Elem X) -> (y' : Elem X) -> (ltc : Proof (iff (Lt x y) (Lt x' y'))) -> (gtc : Proof (iff (Lt y x) (Lt y' x'))) -> Proof (iff (Eqt X x y) (Eqt X x' y')).
 
 (; //LEAN:min_rec ;)
 min_rec : (X : Set) -> (_ : Proof (LinearOrder X)) -> (a : Elem X) -> (b : Elem X) -> (p : (Elem X -> Prop)) -> (ha : Proof (if (Leq a b) (p a))) -> (hb : Proof (if (Leq b a) (p b))) -> Proof (p (Min__min X a b)).
@@ -524,7 +524,7 @@ max_rec' : (X : Set) -> (_ : Proof (LinearOrder X)) -> (a : Elem X) -> (b : Elem
 
 (; //LEAN:min_rec' ;)
 def min_rec' : (X : Set) -> (_ : Proof (LinearOrder X)) -> (a : Elem X) -> (b : Elem X) -> (p : (Elem X -> Prop)) -> (ha : Proof (p a)) -> (hb : Proof (p b)) -> Proof (p (Min__min X a b)) :=
-  X => x => a => b => p => ha => hb => min_rec X a b p (ifI (Leq a b) (p a) (h => ha)) (ifI (Leq b a) (p b) (h1 => hb)).
+  X => D => a => b => p => ha => hb => min_rec X a b p (ifI (Leq a b) (p a) (h => ha)) (ifI (Leq b a) (p b) (h1 => hb)).
 
 (; //LEAN:min_def_lt ;)
 min_def_lt : (X : Set) -> (_ : Proof (LinearOrder X)) -> (a : Elem X) -> (b : Elem X) -> Proof (Eqt X (Min__min X a b) (ite X (Lt a b) a b)).
@@ -540,27 +540,27 @@ max_def_lt : (X : Set) -> (_ : Proof (LinearOrder X)) -> (a : Elem X) -> (b : El
 
 (; //LEAN:lt_imp_lt_of_le_imp_le ;)
 def lt_imp_lt_of_le_imp_le : (X : Set) -> (Y : Set) -> (_ : Proof (LinearOrder X)) -> (_ : Proof (Preorder Y)) -> (a : Elem X) -> (b : Elem X) -> (c : Elem Y) -> (d : Elem Y) -> (H : Proof (if (Leq a b) (Leq c d))) -> (h : Proof (Lt d c)) -> Proof (Lt b a) :=
-  X => Y => x => x1 => a => b => c => d => H => h => lt_of_not_ge X b a (ifI (Leq a b) false (h' => LE__le__not_gt Y c d (ifE (Leq a b) (Leq c d) H h') h)).
+  X => Y => D => D1 => a => b => c => d => H => h => lt_of_not_ge X b a (ifI (Leq a b) false (h' => LE__le__not_gt Y c d (ifE (Leq a b) (Leq c d) H h') h)).
 
 (; //LEAN:le_imp_le_iff_lt_imp_lt ;)
 def le_imp_le_iff_lt_imp_lt : (X : Set) -> (Y : Set) -> (_ : Proof (LinearOrder X)) -> (_ : Proof (LinearOrder Y)) -> (a : Elem X) -> (b : Elem X) -> (c : Elem Y) -> (d : Elem Y) -> Proof (iff (if (Leq a b) (Leq c d)) (if (Lt d c) (Lt b a))) :=
-  X => Y => x => x1 => a => b => c => d => iffI (if (Leq a b) (Leq c d)) (if (Lt d c) (Lt b a)) (lt_imp_lt_of_le_imp_le X Y a b c d) (le_imp_le_of_lt_imp_lt X Y a b c d).
+  X => Y => D => D1 => a => b => c => d => iffI (if (Leq a b) (Leq c d)) (if (Lt d c) (Lt b a)) (lt_imp_lt_of_le_imp_le X Y a b c d) (le_imp_le_of_lt_imp_lt X Y a b c d).
 
 (; //LEAN:lt_iff_lt_of_le_iff_le' ;)
 def lt_iff_lt_of_le_iff_le' : (X : Set) -> (Y : Set) -> (_ : Proof (Preorder X)) -> (_ : Proof (Preorder Y)) -> (a : Elem X) -> (b : Elem X) -> (c : Elem Y) -> (d : Elem Y) -> (H : Proof (iff (Leq a b) (Leq c d))) -> (H' : Proof (iff (Leq b a) (Leq d c))) -> Proof (iff (Lt b a) (Lt d c)) :=
-  X => Y => x => x1 => a => b => c => d => H => H' => Iff__trans (Lt b a) (and (Leq b a) (not (Leq a b))) (Lt d c) (lt_iff_le_not_ge X b a) (Iff__trans (and (Leq b a) (not (Leq a b))) (and (Leq d c) (not (Leq c d))) (Lt d c) (and_congr (Leq b a) (Leq d c) (not (Leq a b)) (not (Leq c d)) H' (not_congr (Leq a b) (Leq c d) H)) (Iff__symm (Lt d c) (and (Leq d c) (not (Leq c d))) (lt_iff_le_not_ge Y d c))).
+  X => Y => D => D1 => a => b => c => d => H => H' => Iff__trans (Lt b a) (and (Leq b a) (not (Leq a b))) (Lt d c) (lt_iff_le_not_ge X b a) (Iff__trans (and (Leq b a) (not (Leq a b))) (and (Leq d c) (not (Leq c d))) (Lt d c) (and_congr (Leq b a) (Leq d c) (not (Leq a b)) (not (Leq c d)) H' (not_congr (Leq a b) (Leq c d) H)) (Iff__symm (Lt d c) (and (Leq d c) (not (Leq c d))) (lt_iff_le_not_ge Y d c))).
 
 (; //LEAN:lt_iff_lt_of_le_iff_le ;)
 def lt_iff_lt_of_le_iff_le : (X : Set) -> (Y : Set) -> (_ : Proof (LinearOrder X)) -> (_ : Proof (LinearOrder Y)) -> (a : Elem X) -> (b : Elem X) -> (c : Elem Y) -> (d : Elem Y) -> (H : Proof (iff (Leq a b) (Leq c d))) -> Proof (iff (Lt b a) (Lt d c)) :=
-  X => Y => x => x1 => a => b => c => d => H => Iff__trans (Lt b a) (not (Leq a b)) (Lt d c) (Iff__symm (not (Leq a b)) (Lt b a) (not_le X a b)) (Iff__trans (not (Leq a b)) (not (Leq c d)) (Lt d c) (not_congr (Leq a b) (Leq c d) H) (not_le Y c d)).
+  X => Y => D => D1 => a => b => c => d => H => Iff__trans (Lt b a) (not (Leq a b)) (Lt d c) (Iff__symm (not (Leq a b)) (Lt b a) (not_le X a b)) (Iff__trans (not (Leq a b)) (not (Leq c d)) (Lt d c) (not_congr (Leq a b) (Leq c d) H) (not_le Y c d)).
 
 (; //LEAN:le_iff_le_iff_lt_iff_lt ;)
 def le_iff_le_iff_lt_iff_lt : (X : Set) -> (Y : Set) -> (_ : Proof (LinearOrder X)) -> (_ : Proof (LinearOrder Y)) -> (a : Elem X) -> (b : Elem X) -> (c : Elem Y) -> (d : Elem Y) -> Proof (iff (iff (Leq a b) (Leq c d)) (iff (Lt b a) (Lt d c))) :=
-  X => Y => x => x1 => a => b => c => d => iffI (iff (Leq a b) (Leq c d)) (iff (Lt b a) (Lt d c)) (lt_iff_lt_of_le_iff_le X Y a b c d) (H => Iff__trans (Leq a b) (not (Lt b a)) (Leq c d) (Iff__symm (not (Lt b a)) (Leq a b) (not_lt X b a)) (Iff__trans (not (Lt b a)) (not (Lt d c)) (Leq c d) (not_congr (Lt b a) (Lt d c) H) (not_lt Y d c))).
+  X => Y => D => D1 => a => b => c => d => iffI (iff (Leq a b) (Leq c d)) (iff (Lt b a) (Lt d c)) (lt_iff_lt_of_le_iff_le X Y a b c d) (H => Iff__trans (Leq a b) (not (Lt b a)) (Leq c d) (Iff__symm (not (Lt b a)) (Leq a b) (not_lt X b a)) (Iff__trans (not (Lt b a)) (not (Lt d c)) (Leq c d) (not_congr (Lt b a) (Lt d c) H) (not_lt Y d c))).
 
 (; //LEAN:rel_imp_eq_of_rel_imp_le ;)
 def rel_imp_eq_of_rel_imp_le : (X : Set) -> (Y : Set) -> (_ : Proof (PartialOrder Y)) -> (r : (Elem X -> (Elem X -> Prop))) -> (_ : Proof (Std__Symm X r)) -> (f : (Elem X -> Elem Y)) -> (h1 : Proof (forall X (a1 => forall X (b1 => if (r a1 b1) (Leq (f a1) (f b1)))))) -> (a : Elem X) -> (b : Elem X) -> (h2 : Proof (r a b)) -> Proof (Eqt Y (f a) (f b)) :=
-  X => Y => x => r => h => f => h1 => a => b => h2 => le_antisymm Y (f a) (f b) (ifE (r a b) (Leq (f a) (f b)) (forallE X (b2 => if (r a b2) (Leq (f a) (f b2))) (forallE X (a1 => forall X (b1 => if (r a1 b1) (Leq (f a1) (f b1)))) h1 a) b) h2) (ifE (r b a) (Leq (f b) (f a)) (forallE X (b4 => if (r b b4) (Leq (f b) (f b4))) (forallE X (a2 => forall X (b3 => if (r a2 b3) (Leq (f a2) (f b3)))) h1 b) a) (symm X r a b h2)).
+  X => Y => D => r => h => f => h1 => a => b => h2 => le_antisymm Y (f a) (f b) (ifE (r a b) (Leq (f a) (f b)) (forallE X (b2 => if (r a b2) (Leq (f a) (f b2))) (forallE X (a1 => forall X (b1 => if (r a1 b1) (Leq (f a1) (f b1)))) h1 a) b) h2) (ifE (r b a) (Leq (f b) (f a)) (forallE X (b4 => if (r b b4) (Leq (f b) (f b4))) (forallE X (a2 => forall X (b3 => if (r a2 b3) (Leq (f a2) (f b3)))) h1 b) a) (symm X r a b h2)).
 
 (; //LEAN:Preorder.toLE_injective_iff ;)
 Preorder__toLE_injective_iff : (X : Set) -> (a1 : Elem (Preorder__on X)) -> (a2 : Elem (Preorder__on X)) -> Proof (iff (Eqt (Preorder__on X) a1 a2) (Eqt (LE__on X) (Preorder__toLE__in X a1) (Preorder__toLE__in X a2))).
@@ -597,37 +597,37 @@ def LinearOrder__ext_lt : (X : Set) -> (A : Elem (LinearOrder__on X)) -> (B : El
   X => A => B => H => LinearOrder__toPartialOrder_injective X A B (PartialOrder__ext_lt X (LinearOrder__toPartialOrder X) (LinearOrder__toPartialOrder X) H).
 
 (; //LEAN:Pi.compl_def ;)
-def Pi__compl_def : (I : Set) -> ({|pi|} : (Elem I -> Set)) -> (_ : Proof ((i4 : Elem I) -> Proof (Compl ({|pi|} i4)))) -> (x1 : ((i3 : Elem I) -> Elem ({|pi|} i3))) -> Proof (Eqt ((i : Elem I) -> Elem ({|pi|} i)) (Compl__compl ((i1 : Elem I) -> Elem ({|pi|} i1)) x1) (i2 => Compl__compl ({|pi|} i2) (x1 i2))) :=
-  I => {|pi|} => x => x1 => rfl ((i : Elem I) -> Elem ({|pi|} i)) (Compl__compl ((i1 : Elem I) -> Elem ({|pi|} i1)) x1).
+def Pi__compl_def : (I : Set) -> ({|pi|} : (Elem I -> Set)) -> (_ : Proof ((i4 : Elem I) -> Proof (Compl ({|pi|} i4)))) -> (x : ((i3 : Elem I) -> Elem ({|pi|} i3))) -> Proof (Eqt ((i : Elem I) -> Elem ({|pi|} i)) (Compl__compl ((i1 : Elem I) -> Elem ({|pi|} i1)) x) (i2 => Compl__compl ({|pi|} i2) (x i2))) :=
+  I => {|pi|} => D => x => rfl ((i : Elem I) -> Elem ({|pi|} i)) (Compl__compl ((i1 : Elem I) -> Elem ({|pi|} i1)) x).
 
 (; //LEAN:Pi.hnot_def ;)
-Pi__hnot_def : (I : Set) -> ({|pi|} : (Elem I -> Set)) -> (_ : Proof ((i4 : Elem I) -> Proof (HNot ({|pi|} i4)))) -> (x1 : ((i3 : Elem I) -> Elem ({|pi|} i3))) -> Proof (Eqt ((i : Elem I) -> Elem ({|pi|} i)) (HNot__hnot ((i1 : Elem I) -> Elem ({|pi|} i1)) x1) (i2 => HNot__hnot ({|pi|} i2) (x1 i2))).
+Pi__hnot_def : (I : Set) -> ({|pi|} : (Elem I -> Set)) -> (_ : Proof ((i4 : Elem I) -> Proof (HNot ({|pi|} i4)))) -> (x : ((i3 : Elem I) -> Elem ({|pi|} i3))) -> Proof (Eqt ((i : Elem I) -> Elem ({|pi|} i)) (HNot__hnot ((i1 : Elem I) -> Elem ({|pi|} i1)) x) (i2 => HNot__hnot ({|pi|} i2) (x i2))).
 
 (; //LEAN:Pi.hnot_apply ;)
-Pi__hnot_apply : (I : Set) -> ({|pi|} : (Elem I -> Set)) -> (_ : Proof ((i3 : Elem I) -> Proof (HNot ({|pi|} i3)))) -> (x1 : ((i2 : Elem I) -> Elem ({|pi|} i2))) -> (i : Elem I) -> Proof (Eqt ({|pi|} i) (HNot__hnot ((i1 : Elem I) -> Elem ({|pi|} i1)) x1 i) (HNot__hnot ({|pi|} i) (x1 i))).
+Pi__hnot_apply : (I : Set) -> ({|pi|} : (Elem I -> Set)) -> (_ : Proof ((i3 : Elem I) -> Proof (HNot ({|pi|} i3)))) -> (x : ((i2 : Elem I) -> Elem ({|pi|} i2))) -> (i : Elem I) -> Proof (Eqt ({|pi|} i) (HNot__hnot ((i1 : Elem I) -> Elem ({|pi|} i1)) x i) (HNot__hnot ({|pi|} i) (x i))).
 
 (; //LEAN:Pi.compl_apply ;)
-def Pi__compl_apply : (I : Set) -> ({|pi|} : (Elem I -> Set)) -> (_ : Proof ((i3 : Elem I) -> Proof (Compl ({|pi|} i3)))) -> (x1 : ((i2 : Elem I) -> Elem ({|pi|} i2))) -> (i : Elem I) -> Proof (Eqt ({|pi|} i) (Compl__compl__app1 x1 i) (Compl__compl ({|pi|} i) (x1 i))) :=
-  I => {|pi|} => x => x1 => i => rfl ({|pi|} i) (Compl__compl__app1 x1 i).
+def Pi__compl_apply : (I : Set) -> ({|pi|} : (Elem I -> Set)) -> (_ : Proof ((i3 : Elem I) -> Proof (Compl ({|pi|} i3)))) -> (x : ((i2 : Elem I) -> Elem ({|pi|} i2))) -> (i : Elem I) -> Proof (Eqt ({|pi|} i) (Compl__compl__app1 x i) (Compl__compl ({|pi|} i) (x i))) :=
+  I => {|pi|} => D => x => i => rfl ({|pi|} i) (Compl__compl__app1 x i).
 
 (; //LEAN:compl_lt ;)
-compl_lt : (X : Set) -> (_ : Proof (LinearOrder X)) -> Proof (Eqt (Elem X -> (Elem X -> Prop)) (Compl__compl (Elem X -> (Elem X -> Prop)) (x5 => x6 => Lt x5 x6)) (x7 => x8 => Geq x7 x8)).
+compl_lt : (X : Set) -> (_ : Proof (LinearOrder X)) -> Proof (Eqt (Elem X -> (Elem X -> Prop)) (Compl__compl (Elem X -> (Elem X -> Prop)) (x4 => x5 => Lt x4 x5)) (x6 => x7 => Geq x6 x7)).
 
 (; //LEAN:compl_le ;)
-compl_le : (X : Set) -> (_ : Proof (LinearOrder X)) -> Proof (Eqt (Elem X -> (Elem X -> Prop)) (Compl__compl (Elem X -> (Elem X -> Prop)) (x5 => x6 => Leq x5 x6)) (x7 => x8 => Gt x7 x8)).
+compl_le : (X : Set) -> (_ : Proof (LinearOrder X)) -> Proof (Eqt (Elem X -> (Elem X -> Prop)) (Compl__compl (Elem X -> (Elem X -> Prop)) (x4 => x5 => Leq x4 x5)) (x6 => x7 => Gt x6 x7)).
 
 (; //LEAN:compl_gt ;)
-compl_gt : (X : Set) -> (_ : Proof (LinearOrder X)) -> Proof (Eqt (Elem X -> (Elem X -> Prop)) (Compl__compl (Elem X -> (Elem X -> Prop)) (x5 => x6 => Gt x5 x6)) (x7 => x8 => Leq x7 x8)).
+compl_gt : (X : Set) -> (_ : Proof (LinearOrder X)) -> Proof (Eqt (Elem X -> (Elem X -> Prop)) (Compl__compl (Elem X -> (Elem X -> Prop)) (x4 => x5 => Gt x4 x5)) (x6 => x7 => Leq x6 x7)).
 
 (; //LEAN:compl_ge ;)
-compl_ge : (X : Set) -> (_ : Proof (LinearOrder X)) -> Proof (Eqt (Elem X -> (Elem X -> Prop)) (Compl__compl (Elem X -> (Elem X -> Prop)) (x5 => x6 => Geq x5 x6)) (x7 => x8 => Lt x7 x8)).
+compl_ge : (X : Set) -> (_ : Proof (LinearOrder X)) -> Proof (Eqt (Elem X -> (Elem X -> Prop)) (Compl__compl (Elem X -> (Elem X -> Prop)) (x4 => x5 => Geq x4 x5)) (x6 => x7 => Lt x6 x7)).
 
 (; //LEAN:Pi.lt_def ;)
-Pi__lt_def : (I : Set) -> ({|pi|} : (Elem I -> Set)) -> (_ : Proof ((i3 : Elem I) -> Proof (Preorder ({|pi|} i3)))) -> (x1 : ((i2 : Elem I) -> Elem ({|pi|} i2))) -> (y : ((i1 : Elem I) -> Elem ({|pi|} i1))) -> Proof (iff (Lt x1 y) (and (Leq x1 y) (exists I (i => Lt (x1 i) (y i))))).
+Pi__lt_def : (I : Set) -> ({|pi|} : (Elem I -> Set)) -> (_ : Proof ((i3 : Elem I) -> Proof (Preorder ({|pi|} i3)))) -> (x : ((i2 : Elem I) -> Elem ({|pi|} i2))) -> (y : ((i1 : Elem I) -> Elem ({|pi|} i1))) -> Proof (iff (Lt x y) (and (Leq x y) (exists I (i => Lt (x i) (y i))))).
 
 (; //LEAN:Sum.elim_le_elim_iff ;)
 def Sum__elim_le_elim_iff : (Y : Set) -> (X : Set) -> (X1 : Set) -> (_ : Proof (LE Y)) -> (u1 : (Elem X -> Elem Y)) -> (v1 : (Elem X -> Elem Y)) -> (u2 : (Elem X1 -> Elem Y)) -> (v2 : (Elem X1 -> Elem Y)) -> Proof (iff (Leq (Sum__elim X X1 Y u1 u2) (Sum__elim X X1 Y v1 v2)) (and (Leq u1 v1) (Leq u2 v2))) :=
-  Y => X => X1 => x => u1 => v1 => u2 => v2 => Sum__forall X X1 (i => Leq (Sum__elim X X1 Y u1 u2 i) (Sum__elim X X1 Y v1 v2 i)).
+  Y => X => X1 => D => u1 => v1 => u2 => v2 => Sum__forall X X1 (i => Leq (Sum__elim X X1 Y u1 u2 i) (Sum__elim X X1 Y v1 v2 i)).
 
 (; //LEAN:Sum.const_le_elim_iff ;)
 Sum__const_le_elim_iff : (Y : Set) -> (X : Set) -> (X1 : Set) -> (_ : Proof (LE Y)) -> (b : Elem Y) -> (v1 : (Elem X -> Elem Y)) -> (v2 : (Elem X1 -> Elem Y)) -> Proof (iff (Leq (Function__const Y (Sum X X1) b) (Sum__elim X X1 Y v1 v2)) (and (Leq (Function__const Y X b) v1) (Leq (Function__const Y X1 b) v2))).
@@ -641,14 +641,14 @@ def StrongLT : (I : Set) -> ({|pi|} : (Elem I -> Set)) -> (a : ((i1 : Elem I) ->
 
 (; //LEAN:le_of_strongLT ;)
 def le_of_strongLT : (I : Set) -> ({|pi|} : (Elem I -> Set)) -> (_ : Proof ((i2 : Elem I) -> Proof (Preorder ({|pi|} i2)))) -> (a : ((i1 : Elem I) -> Elem ({|pi|} i1))) -> (b : ((i : Elem I) -> Elem ({|pi|} i))) -> (h : Proof (StrongLT I {|pi|} a b)) -> Proof (Leq a b) :=
-  I => {|pi|} => x => a => b => h => forallI I (x1 => Leq (a x1) (b x1)) (x1 => LT__lt__le ({|pi|} x1) (a x1) (b x1) (forallE I (i => Lt (a i) (b i)) h x1)).
+  I => {|pi|} => D => a => b => h => forallI I (x => Leq (a x) (b x)) (x => LT__lt__le ({|pi|} x) (a x) (b x) (forallE I (i => Lt (a i) (b i)) h x)).
 
 (; //LEAN:lt_of_strongLT ;)
 lt_of_strongLT : (I : Set) -> ({|pi|} : (Elem I -> Set)) -> (_ : Proof ((i2 : Elem I) -> Proof (Preorder ({|pi|} i2)))) -> (a : ((i1 : Elem I) -> Elem ({|pi|} i1))) -> (b : ((i : Elem I) -> Elem ({|pi|} i))) -> (h1 : Proof (StrongLT I {|pi|} a b)) -> Proof (Lt a b).
 
 (; //LEAN:strongLT_of_strongLT_of_le ;)
 def strongLT_of_strongLT_of_le : (I : Set) -> ({|pi|} : (Elem I -> Set)) -> (_ : Proof ((i3 : Elem I) -> Proof (Preorder ({|pi|} i3)))) -> (a : ((i2 : Elem I) -> Elem ({|pi|} i2))) -> (b : ((i1 : Elem I) -> Elem ({|pi|} i1))) -> (c : ((i : Elem I) -> Elem ({|pi|} i))) -> (hab : Proof (StrongLT I {|pi|} a b)) -> (hbc : Proof (Leq b c)) -> Proof (StrongLT I {|pi|} a c) :=
-  I => {|pi|} => x => a => b => c => hab => hbc => forallI I (x1 => Lt (a x1) (c x1)) (x1 => LT__lt__trans_le ({|pi|} x1) (a x1) (b x1) (c x1) (forallE I (i => Lt (a i) (b i)) hab x1) (forallE I (i1 => Leq (b i1) (c i1)) hbc x1)).
+  I => {|pi|} => D => a => b => c => hab => hbc => forallI I (x => Lt (a x) (c x)) (x => LT__lt__trans_le ({|pi|} x) (a x) (b x) (c x) (forallE I (i => Lt (a i) (b i)) hab x) (forallE I (i1 => Leq (b i1) (c i1)) hbc x)).
 
 (; //LEAN:strongLT_of_le_of_strongLT ;)
 strongLT_of_le_of_strongLT : (I : Set) -> ({|pi|} : (Elem I -> Set)) -> (_ : Proof ((i3 : Elem I) -> Proof (Preorder ({|pi|} i3)))) -> (a : ((i2 : Elem I) -> Elem ({|pi|} i2))) -> (b : ((i1 : Elem I) -> Elem ({|pi|} i1))) -> (c : ((i : Elem I) -> Elem ({|pi|} i))) -> (hbc : Proof (Leq c b)) -> (hab : Proof (StrongLT I {|pi|} b a)) -> Proof (StrongLT I {|pi|} c a).
@@ -669,47 +669,47 @@ def StrongLT__trans_le : (I : Set) -> ({|pi|} : (Elem I -> Set)) -> (_ : Proof (
   strongLT_of_strongLT_of_le.
 
 (; //LEAN:le_update_iff ;)
-def le_update_iff : (I : Set) -> ({|pi|} : (Elem I -> Set)) -> (_ : Proof ((i3 : Elem I) -> Proof (Preorder ({|pi|} i3)))) -> (x2 : ((i2 : Elem I) -> Elem ({|pi|} i2))) -> (y : ((i1 : Elem I) -> Elem ({|pi|} i1))) -> (i : Elem I) -> (a : Elem ({|pi|} i)) -> Proof (iff (Leq x2 (Function__update I {|pi|} y i a)) (and (Leq (x2 i) a) (forall I (j => if (Neq j i) (Leq (x2 j) (y j)))))) :=
-  I => {|pi|} => x1 => x2 => y => i => a => Function__forall_update_iff I {|pi|} y i a (j => z => Leq (x2 j) z).
+def le_update_iff : (I : Set) -> ({|pi|} : (Elem I -> Set)) -> (_ : Proof ((i3 : Elem I) -> Proof (Preorder ({|pi|} i3)))) -> (x : ((i2 : Elem I) -> Elem ({|pi|} i2))) -> (y : ((i1 : Elem I) -> Elem ({|pi|} i1))) -> (i : Elem I) -> (a : Elem ({|pi|} i)) -> Proof (iff (Leq x (Function__update I {|pi|} y i a)) (and (Leq (x i) a) (forall I (j => if (Neq j i) (Leq (x j) (y j)))))) :=
+  I => {|pi|} => D1 => x => y => i => a => Function__forall_update_iff I {|pi|} y i a (j => z => Leq (x j) z).
 
 (; //LEAN:update_le_iff ;)
-update_le_iff : (I : Set) -> ({|pi|} : (Elem I -> Set)) -> (_ : Proof ((i3 : Elem I) -> Proof (Preorder ({|pi|} i3)))) -> (x2 : ((i2 : Elem I) -> Elem ({|pi|} i2))) -> (y : ((i1 : Elem I) -> Elem ({|pi|} i1))) -> (i : Elem I) -> (a : Elem ({|pi|} i)) -> Proof (iff (Leq (Function__update I {|pi|} y i a) x2) (and (Leq a (x2 i)) (forall I (j => if (Neq j i) (Leq (y j) (x2 j)))))).
+update_le_iff : (I : Set) -> ({|pi|} : (Elem I -> Set)) -> (_ : Proof ((i3 : Elem I) -> Proof (Preorder ({|pi|} i3)))) -> (x : ((i2 : Elem I) -> Elem ({|pi|} i2))) -> (y : ((i1 : Elem I) -> Elem ({|pi|} i1))) -> (i : Elem I) -> (a : Elem ({|pi|} i)) -> Proof (iff (Leq (Function__update I {|pi|} y i a) x) (and (Leq a (x i)) (forall I (j => if (Neq j i) (Leq (y j) (x j)))))).
 
 (; //LEAN:update_le_update_iff ;)
-update_le_update_iff : (I : Set) -> ({|pi|} : (Elem I -> Set)) -> (_ : Proof ((i3 : Elem I) -> Proof (Preorder ({|pi|} i3)))) -> (x2 : ((i2 : Elem I) -> Elem ({|pi|} i2))) -> (y : ((i1 : Elem I) -> Elem ({|pi|} i1))) -> (i : Elem I) -> (a : Elem ({|pi|} i)) -> (b : Elem ({|pi|} i)) -> Proof (iff (Leq (Function__update I {|pi|} x2 i a) (Function__update I {|pi|} y i b)) (and (Leq a b) (forall I (j => if (Neq j i) (Leq (x2 j) (y j)))))).
+update_le_update_iff : (I : Set) -> ({|pi|} : (Elem I -> Set)) -> (_ : Proof ((i3 : Elem I) -> Proof (Preorder ({|pi|} i3)))) -> (x : ((i2 : Elem I) -> Elem ({|pi|} i2))) -> (y : ((i1 : Elem I) -> Elem ({|pi|} i1))) -> (i : Elem I) -> (a : Elem ({|pi|} i)) -> (b : Elem ({|pi|} i)) -> Proof (iff (Leq (Function__update I {|pi|} x i a) (Function__update I {|pi|} y i b)) (and (Leq a b) (forall I (j => if (Neq j i) (Leq (x j) (y j)))))).
 
 (; //LEAN:update_le_update_iff' ;)
-update_le_update_iff' : (I : Set) -> ({|pi|} : (Elem I -> Set)) -> (_ : Proof ((i2 : Elem I) -> Proof (Preorder ({|pi|} i2)))) -> (x2 : ((i1 : Elem I) -> Elem ({|pi|} i1))) -> (i : Elem I) -> (a : Elem ({|pi|} i)) -> (b : Elem ({|pi|} i)) -> Proof (iff (Leq (Function__update I {|pi|} x2 i a) (Function__update I {|pi|} x2 i b)) (Leq a b)).
+update_le_update_iff' : (I : Set) -> ({|pi|} : (Elem I -> Set)) -> (_ : Proof ((i2 : Elem I) -> Proof (Preorder ({|pi|} i2)))) -> (x : ((i1 : Elem I) -> Elem ({|pi|} i1))) -> (i : Elem I) -> (a : Elem ({|pi|} i)) -> (b : Elem ({|pi|} i)) -> Proof (iff (Leq (Function__update I {|pi|} x i a) (Function__update I {|pi|} x i b)) (Leq a b)).
 
 (; //LEAN:update_lt_update_iff ;)
-def update_lt_update_iff : (I : Set) -> ({|pi|} : (Elem I -> Set)) -> (_ : Proof ((i2 : Elem I) -> Proof (Preorder ({|pi|} i2)))) -> (x2 : ((i1 : Elem I) -> Elem ({|pi|} i1))) -> (i : Elem I) -> (a : Elem ({|pi|} i)) -> (b : Elem ({|pi|} i)) -> Proof (iff (Lt (Function__update I {|pi|} x2 i a) (Function__update I {|pi|} x2 i b)) (Lt a b)) :=
-  I => {|pi|} => x1 => x2 => i => a => b => lt_iff_lt_of_le_iff_le' ((a1 : Elem I) -> Elem ({|pi|} a1)) ({|pi|} i) (Function__update I {|pi|} x2 i b) (Function__update I {|pi|} x2 i a) b a (update_le_update_iff' I {|pi|} x2 i b a) (update_le_update_iff' I {|pi|} x2 i a b).
+def update_lt_update_iff : (I : Set) -> ({|pi|} : (Elem I -> Set)) -> (_ : Proof ((i2 : Elem I) -> Proof (Preorder ({|pi|} i2)))) -> (x : ((i1 : Elem I) -> Elem ({|pi|} i1))) -> (i : Elem I) -> (a : Elem ({|pi|} i)) -> (b : Elem ({|pi|} i)) -> Proof (iff (Lt (Function__update I {|pi|} x i a) (Function__update I {|pi|} x i b)) (Lt a b)) :=
+  I => {|pi|} => D1 => x => i => a => b => lt_iff_lt_of_le_iff_le' ((a1 : Elem I) -> Elem ({|pi|} a1)) ({|pi|} i) (Function__update I {|pi|} x i b) (Function__update I {|pi|} x i a) b a (update_le_update_iff' I {|pi|} x i b a) (update_le_update_iff' I {|pi|} x i a b).
 
 (; //LEAN:update_le_self_iff ;)
-update_le_self_iff : (I : Set) -> ({|pi|} : (Elem I -> Set)) -> (_ : Proof ((i2 : Elem I) -> Proof (Preorder ({|pi|} i2)))) -> (x2 : ((i1 : Elem I) -> Elem ({|pi|} i1))) -> (i : Elem I) -> (a : Elem ({|pi|} i)) -> Proof (iff (Leq (Function__update I {|pi|} x2 i a) x2) (Leq a (x2 i))).
+update_le_self_iff : (I : Set) -> ({|pi|} : (Elem I -> Set)) -> (_ : Proof ((i2 : Elem I) -> Proof (Preorder ({|pi|} i2)))) -> (x : ((i1 : Elem I) -> Elem ({|pi|} i1))) -> (i : Elem I) -> (a : Elem ({|pi|} i)) -> Proof (iff (Leq (Function__update I {|pi|} x i a) x) (Leq a (x i))).
 
 (; //LEAN:le_update_self_iff ;)
-le_update_self_iff : (I : Set) -> ({|pi|} : (Elem I -> Set)) -> (_ : Proof ((i2 : Elem I) -> Proof (Preorder ({|pi|} i2)))) -> (x2 : ((i1 : Elem I) -> Elem ({|pi|} i1))) -> (i : Elem I) -> (a : Elem ({|pi|} i)) -> Proof (iff (Leq x2 (Function__update I {|pi|} x2 i a)) (Leq (x2 i) a)).
+le_update_self_iff : (I : Set) -> ({|pi|} : (Elem I -> Set)) -> (_ : Proof ((i2 : Elem I) -> Proof (Preorder ({|pi|} i2)))) -> (x : ((i1 : Elem I) -> Elem ({|pi|} i1))) -> (i : Elem I) -> (a : Elem ({|pi|} i)) -> Proof (iff (Leq x (Function__update I {|pi|} x i a)) (Leq (x i) a)).
 
 (; //LEAN:update_lt_self_iff ;)
-update_lt_self_iff : (I : Set) -> ({|pi|} : (Elem I -> Set)) -> (_ : Proof ((i2 : Elem I) -> Proof (Preorder ({|pi|} i2)))) -> (x2 : ((i1 : Elem I) -> Elem ({|pi|} i1))) -> (i : Elem I) -> (a : Elem ({|pi|} i)) -> Proof (iff (Lt (Function__update I {|pi|} x2 i a) x2) (Lt a (x2 i))).
+update_lt_self_iff : (I : Set) -> ({|pi|} : (Elem I -> Set)) -> (_ : Proof ((i2 : Elem I) -> Proof (Preorder ({|pi|} i2)))) -> (x : ((i1 : Elem I) -> Elem ({|pi|} i1))) -> (i : Elem I) -> (a : Elem ({|pi|} i)) -> Proof (iff (Lt (Function__update I {|pi|} x i a) x) (Lt a (x i))).
 
 (; //LEAN:lt_update_self_iff ;)
-lt_update_self_iff : (I : Set) -> ({|pi|} : (Elem I -> Set)) -> (_ : Proof ((i2 : Elem I) -> Proof (Preorder ({|pi|} i2)))) -> (x2 : ((i1 : Elem I) -> Elem ({|pi|} i1))) -> (i : Elem I) -> (a : Elem ({|pi|} i)) -> Proof (iff (Lt x2 (Function__update I {|pi|} x2 i a)) (Lt (x2 i) a)).
+lt_update_self_iff : (I : Set) -> ({|pi|} : (Elem I -> Set)) -> (_ : Proof ((i2 : Elem I) -> Proof (Preorder ({|pi|} i2)))) -> (x : ((i1 : Elem I) -> Elem ({|pi|} i1))) -> (i : Elem I) -> (a : Elem ({|pi|} i)) -> Proof (iff (Lt x (Function__update I {|pi|} x i a)) (Lt (x i) a)).
 
 (; //LEAN:Pi.himp_def ;)
-Pi__himp_def : (I : Set) -> ({|pi|} : (Elem I -> Set)) -> (_ : Proof ((i5 : Elem I) -> Proof (HImp ({|pi|} i5)))) -> (x1 : ((i4 : Elem I) -> Elem ({|pi|} i4))) -> (y : ((i3 : Elem I) -> Elem ({|pi|} i3))) -> Proof (Eqt ((i : Elem I) -> Elem ({|pi|} i)) (HImp__himp ((i1 : Elem I) -> Elem ({|pi|} i1)) y x1) (i2 => HImp__himp ({|pi|} i2) (y i2) (x1 i2))).
+Pi__himp_def : (I : Set) -> ({|pi|} : (Elem I -> Set)) -> (_ : Proof ((i5 : Elem I) -> Proof (HImp ({|pi|} i5)))) -> (x : ((i4 : Elem I) -> Elem ({|pi|} i4))) -> (y : ((i3 : Elem I) -> Elem ({|pi|} i3))) -> Proof (Eqt ((i : Elem I) -> Elem ({|pi|} i)) (HImp__himp ((i1 : Elem I) -> Elem ({|pi|} i1)) y x) (i2 => HImp__himp ({|pi|} i2) (y i2) (x i2))).
 
 (; //LEAN:Pi.sdiff_def ;)
-def Pi__sdiff_def : (I : Set) -> ({|pi|} : (Elem I -> Set)) -> (_ : Proof ((i5 : Elem I) -> Proof (SDiff ({|pi|} i5)))) -> (x1 : ((i4 : Elem I) -> Elem ({|pi|} i4))) -> (y : ((i3 : Elem I) -> Elem ({|pi|} i3))) -> Proof (Eqt ((i : Elem I) -> Elem ({|pi|} i)) (SDiff__sdiff ((i1 : Elem I) -> Elem ({|pi|} i1)) x1 y) (i2 => SDiff__sdiff ({|pi|} i2) (x1 i2) (y i2))) :=
-  I => {|pi|} => x => x1 => y => rfl ((i : Elem I) -> Elem ({|pi|} i)) (SDiff__sdiff ((i1 : Elem I) -> Elem ({|pi|} i1)) x1 y).
+def Pi__sdiff_def : (I : Set) -> ({|pi|} : (Elem I -> Set)) -> (_ : Proof ((i5 : Elem I) -> Proof (SDiff ({|pi|} i5)))) -> (x : ((i4 : Elem I) -> Elem ({|pi|} i4))) -> (y : ((i3 : Elem I) -> Elem ({|pi|} i3))) -> Proof (Eqt ((i : Elem I) -> Elem ({|pi|} i)) (SDiff__sdiff ((i1 : Elem I) -> Elem ({|pi|} i1)) x y) (i2 => SDiff__sdiff ({|pi|} i2) (x i2) (y i2))) :=
+  I => {|pi|} => D => x => y => rfl ((i : Elem I) -> Elem ({|pi|} i)) (SDiff__sdiff ((i1 : Elem I) -> Elem ({|pi|} i1)) x y).
 
 (; //LEAN:Pi.himp_apply ;)
-Pi__himp_apply : (I : Set) -> ({|pi|} : (Elem I -> Set)) -> (_ : Proof ((i4 : Elem I) -> Proof (HImp ({|pi|} i4)))) -> (x1 : ((i3 : Elem I) -> Elem ({|pi|} i3))) -> (y : ((i2 : Elem I) -> Elem ({|pi|} i2))) -> (i : Elem I) -> Proof (Eqt ({|pi|} i) (HImp__himp ((i1 : Elem I) -> Elem ({|pi|} i1)) y x1 i) (HImp__himp ({|pi|} i) (y i) (x1 i))).
+Pi__himp_apply : (I : Set) -> ({|pi|} : (Elem I -> Set)) -> (_ : Proof ((i4 : Elem I) -> Proof (HImp ({|pi|} i4)))) -> (x : ((i3 : Elem I) -> Elem ({|pi|} i3))) -> (y : ((i2 : Elem I) -> Elem ({|pi|} i2))) -> (i : Elem I) -> Proof (Eqt ({|pi|} i) (HImp__himp ((i1 : Elem I) -> Elem ({|pi|} i1)) y x i) (HImp__himp ({|pi|} i) (y i) (x i))).
 
 (; //LEAN:Pi.sdiff_apply ;)
-def Pi__sdiff_apply : (I : Set) -> ({|pi|} : (Elem I -> Set)) -> (_ : Proof ((i5 : Elem I) -> Proof (SDiff ({|pi|} i5)))) -> (x1 : ((i4 : Elem I) -> Elem ({|pi|} i4))) -> (y : ((i3 : Elem I) -> Elem ({|pi|} i3))) -> (i : Elem I) -> Proof (Eqt ({|pi|} i) (SDiff__sdiff__app1 x1 y i) (SDiff__sdiff ({|pi|} i) (x1 i) (y i))) :=
-  I => {|pi|} => x => x1 => y => i => rfl ({|pi|} i) (SDiff__sdiff__app1 x1 y i).
+def Pi__sdiff_apply : (I : Set) -> ({|pi|} : (Elem I -> Set)) -> (_ : Proof ((i5 : Elem I) -> Proof (SDiff ({|pi|} i5)))) -> (x : ((i4 : Elem I) -> Elem ({|pi|} i4))) -> (y : ((i3 : Elem I) -> Elem ({|pi|} i3))) -> (i : Elem I) -> Proof (Eqt ({|pi|} i) (SDiff__sdiff__app1 x y i) (SDiff__sdiff ({|pi|} i) (x i) (y i))) :=
+  I => {|pi|} => D => x => y => i => rfl ({|pi|} i) (SDiff__sdiff__app1 x y i).
 
 (; //LEAN:Function.const_le_const ;)
 Function__const_le_const : (X : Set) -> (Y : Set) -> (_ : Proof (Preorder X)) -> (a : Elem X) -> (b : Elem X) -> Proof (iff (Leq (Function__const X Y a) (Function__const X Y b)) (Leq a b)).
@@ -718,16 +718,16 @@ Function__const_le_const : (X : Set) -> (Y : Set) -> (_ : Proof (Preorder X)) ->
 Function__const_lt_const : (X : Set) -> (Y : Set) -> (_ : Proof (Preorder X)) -> (a : Elem X) -> (b : Elem X) -> Proof (iff (Lt (Function__const X Y a) (Function__const X Y b)) (Lt a b)).
 
 (; //LEAN:Function.Injective.preorder ;)
-def Function__Injective__preorder : (X : Set) -> (Y : Set) -> (f : (Elem X -> Elem Y)) -> (le : Proof (forall X (x4 => forall X (y1 => iff (Leq (f x4) (f y1)) (Leq x4 y1))))) -> (lt : Proof (forall X (x3 => forall X (y => iff (Lt (f x3) (f y)) (Lt x3 y))))) -> Elem (Preorder__on X) :=
-  X => Y => f => le => lt => Preorder__mk X (Function__Injective__preorder___proof_2 X Y f le) (Function__Injective__preorder___proof_3 X Y f le) (x3 => x4 => Function__Injective__preorder___proof_1 X Y f le lt x3 x4).
+def Function__Injective__preorder : (X : Set) -> (Y : Set) -> (f : (Elem X -> Elem Y)) -> (le : Proof (forall X (x1 => forall X (y1 => iff (Leq (f x1) (f y1)) (Leq x1 y1))))) -> (lt : Proof (forall X (x => forall X (y => iff (Lt (f x) (f y)) (Lt x y))))) -> Elem (Preorder__on X) :=
+  X => Y => f => le => lt => Preorder__mk X (Function__Injective__preorder___proof_2 X Y f le) (Function__Injective__preorder___proof_3 X Y f le) (x => x1 => Function__Injective__preorder___proof_1 X Y f le lt x x1).
 
 (; //LEAN:Function.Injective.partialOrder ;)
-def Function__Injective__partialOrder : (X : Set) -> (Y : Set) -> (f : (Elem X -> Elem Y)) -> (hf : Proof (Function__Injective X Y f)) -> (le : Proof (forall X (x4 => forall X (y1 => iff (Leq (f x4) (f y1)) (Leq x4 y1))))) -> (lt : Proof (forall X (x3 => forall X (y => iff (Lt (f x3) (f y)) (Lt x3 y))))) -> Elem (PartialOrder__on X) :=
+def Function__Injective__partialOrder : (X : Set) -> (Y : Set) -> (f : (Elem X -> Elem Y)) -> (hf : Proof (Function__Injective X Y f)) -> (le : Proof (forall X (x1 => forall X (y1 => iff (Leq (f x1) (f y1)) (Leq x1 y1))))) -> (lt : Proof (forall X (x => forall X (y => iff (Lt (f x) (f y)) (Lt x y))))) -> Elem (PartialOrder__on X) :=
   X => Y => f => hf => le => lt => PartialOrder__mk X (Function__Injective__partialOrder___proof_1 X Y f hf le lt).
 
 (; //LEAN:Function.Injective.linearOrder ;)
-def Function__Injective__linearOrder : (X : Set) -> (Y : Set) -> (f : (Elem X -> Elem Y)) -> (hf : Proof (Function__Injective X Y f)) -> (le : Proof (forall X (x13 => forall X (y4 => iff (Leq (f x13) (f y4)) (Leq x13 y4))))) -> (lt : Proof (forall X (x12 => forall X (y3 => iff (Lt (f x12) (f y3)) (Lt x12 y3))))) -> (min : Proof (forall X (x11 => forall X (y2 => Eqt Y (f (Min__min X x11 y2)) (Min__min Y (f x11) (f y2)))))) -> (max : Proof (forall X (x10 => forall X (y1 => Eqt Y (f (Max__max X x10 y1)) (Max__max Y (f x10) (f y1)))))) -> (compare : Proof (forall X (x9 => forall X (y => Eqt Ordering (Ord__compare Y (f x9) (f y)) (Ord__compare X x9 y))))) -> Elem (LinearOrder__on X) :=
-  X => Y => f => hf => le => lt => min => max => compare => LinearOrder__mk X (x9 => x10 => Function__Injective__linearOrder___proof_2 X Y f hf le lt x9 x10) x7 x6 x8 (x11 => x12 => Function__Injective__linearOrder___proof_4 X Y f hf le lt min x11 x12) (x13 => x14 => Function__Injective__linearOrder___proof_6 X Y f hf le lt max x13 x14) (x15 => x16 => Function__Injective__linearOrder___proof_7 X Y f hf le lt compare x15 x16).
+def Function__Injective__linearOrder : (X : Set) -> (Y : Set) -> (f : (Elem X -> Elem Y)) -> (hf : Proof (Function__Injective X Y f)) -> (le : Proof (forall X (x4 => forall X (y4 => iff (Leq (f x4) (f y4)) (Leq x4 y4))))) -> (lt : Proof (forall X (x3 => forall X (y3 => iff (Lt (f x3) (f y3)) (Lt x3 y3))))) -> (min : Proof (forall X (x2 => forall X (y2 => Eqt Y (f (Min__min X x2 y2)) (Min__min Y (f x2) (f y2)))))) -> (max : Proof (forall X (x1 => forall X (y1 => Eqt Y (f (Max__max X x1 y1)) (Max__max Y (f x1) (f y1)))))) -> (compare : Proof (forall X (x => forall X (y => Eqt Ordering (Ord__compare Y (f x) (f y)) (Ord__compare X x y))))) -> Elem (LinearOrder__on X) :=
+  X => Y => f => hf => le => lt => min => max => compare => LinearOrder__mk X (x => x1 => Function__Injective__linearOrder___proof_2 X Y f hf le lt x x1) D7 D6 D8 (x2 => x3 => Function__Injective__linearOrder___proof_4 X Y f hf le lt min x2 x3) (x4 => x5 => Function__Injective__linearOrder___proof_6 X Y f hf le lt max x4 x5) (x6 => x7 => Function__Injective__linearOrder___proof_7 X Y f hf le lt compare x6 x7).
 
 (; //LEAN:Preorder.lift ;)
 def Preorder__lift : (X : Set) -> (Y : Set) -> (f : (Elem X -> Elem Y)) -> Elem (Preorder__on X) :=
@@ -738,10 +738,10 @@ def PartialOrder__lift : (X : Set) -> (Y : Set) -> (f : (Elem X -> Elem Y)) -> (
   X => Y => f => inj => Function__Injective__partialOrder X Y f inj (PartialOrder__lift___proof_1 X Y f) (PartialOrder__lift___proof_2 X Y f).
 
 (; //LEAN:compare_of_injective_eq_compareOfLessAndEq ;)
-compare_of_injective_eq_compareOfLessAndEq : (X : Set) -> (Y : Set) -> (a : Elem X) -> (b : Elem X) -> (x : Elem (LinearOrder__on Y)) -> (f : (Elem X -> Elem Y)) -> (inj : Proof (Function__Injective X Y f)) -> Proof (Eqt Ordering (Ord__compare Y (f a) (f b)) (compareOfLessAndEq__in_4 X a b (PartialOrder__lift X Y f inj))).
+compare_of_injective_eq_compareOfLessAndEq : (X : Set) -> (Y : Set) -> (a : Elem X) -> (b : Elem X) -> (D : Elem (LinearOrder__on Y)) -> (f : (Elem X -> Elem Y)) -> (inj : Proof (Function__Injective X Y f)) -> Proof (Eqt Ordering (Ord__compare Y (f a) (f b)) (compareOfLessAndEq__in_4 X a b (PartialOrder__lift X Y f inj))).
 
 (; //LEAN:LinearOrder.lift ;)
-def LinearOrder__lift : (X : Set) -> (Y : Set) -> (f : (Elem X -> Elem Y)) -> (inj : Proof (Function__Injective X Y f)) -> (hsup : Proof (forall X (x4 => forall X (y1 => Eqt Y (f (Max__max X x4 y1)) (Max__max Y (f x4) (f y1)))))) -> (hinf : Proof (forall X (x3 => forall X (y => Eqt Y (f (Min__min X x3 y)) (Min__min Y (f x3) (f y)))))) -> Elem (LinearOrder__on X) :=
+def LinearOrder__lift : (X : Set) -> (Y : Set) -> (f : (Elem X -> Elem Y)) -> (inj : Proof (Function__Injective X Y f)) -> (hsup : Proof (forall X (x1 => forall X (y1 => Eqt Y (f (Max__max X x1 y1)) (Max__max Y (f x1) (f y1)))))) -> (hinf : Proof (forall X (x => forall X (y => Eqt Y (f (Min__min X x y)) (Min__min Y (f x) (f y)))))) -> Elem (LinearOrder__on X) :=
   X => Y => f => inj => hsup => hinf => Function__Injective__linearOrder X Y f inj (LinearOrder__lift___proof_1 X Y f) (LinearOrder__lift___proof_2 X Y f) hinf hsup (LinearOrder__lift___proof_3 X Y f).
 
 (; //LEAN:LinearOrder.lift' ;)
@@ -749,7 +749,7 @@ def LinearOrder__lift' : (X : Set) -> (Y : Set) -> (f : (Elem X -> Elem Y)) -> (
   X => Y => f => inj => LinearOrder__lift X Y f inj (LinearOrder__lift'___proof_1 X Y f) (LinearOrder__lift'___proof_2 X Y f).
 
 (; //LEAN:LinearOrder.liftWithOrd ;)
-def LinearOrder__liftWithOrd : (X : Set) -> (Y : Set) -> (f : (Elem X -> Elem Y)) -> (inj : Proof (Function__Injective X Y f)) -> (hsup : Proof (forall X (x5 => forall X (y1 => Eqt Y (f (Max__max X x5 y1)) (Max__max Y (f x5) (f y1)))))) -> (hinf : Proof (forall X (x4 => forall X (y => Eqt Y (f (Min__min X x4 y)) (Min__min Y (f x4) (f y)))))) -> (compare_f : Proof (forall X (a => forall X (b => Eqt Ordering (Ord__compare X a b) (Ord__compare Y (f a) (f b)))))) -> Elem (LinearOrder__on X) :=
+def LinearOrder__liftWithOrd : (X : Set) -> (Y : Set) -> (f : (Elem X -> Elem Y)) -> (inj : Proof (Function__Injective X Y f)) -> (hsup : Proof (forall X (x1 => forall X (y1 => Eqt Y (f (Max__max X x1 y1)) (Max__max Y (f x1) (f y1)))))) -> (hinf : Proof (forall X (x => forall X (y => Eqt Y (f (Min__min X x y)) (Min__min Y (f x) (f y)))))) -> (compare_f : Proof (forall X (a => forall X (b => Eqt Ordering (Ord__compare X a b) (Ord__compare Y (f a) (f b)))))) -> Elem (LinearOrder__on X) :=
   X => Y => f => inj => hsup => hinf => compare_f => Function__Injective__linearOrder X Y f inj (LinearOrder__lift___proof_1 X Y f) (LinearOrder__lift___proof_2 X Y f) hinf hsup (LinearOrder__liftWithOrd___proof_1 X Y f compare_f).
 
 (; //LEAN:LinearOrder.liftWithOrd' ;)
@@ -757,82 +757,82 @@ def LinearOrder__liftWithOrd' : (X : Set) -> (Y : Set) -> (f : (Elem X -> Elem Y
   X => Y => f => inj => compare_f => LinearOrder__liftWithOrd X Y f inj (LinearOrder__lift'___proof_1 X Y f) (LinearOrder__lift'___proof_2 X Y f) compare_f.
 
 (; //LEAN:Subtype.mk_le_mk ;)
-def Subtype__mk_le_mk : (X : Set) -> (_ : Proof (LE X)) -> (p : (Elem X -> Prop)) -> (x1 : Elem X) -> (y : Elem X) -> (hx : Proof (p x1)) -> (hy : Proof (p y)) -> Proof (iff (Leq (Subtype__mk X p x1 hx) (Subtype__mk X p y hy)) (Leq x1 y)) :=
-  X => x => p => x1 => y => hx => hy => Iff__rfl (Leq (Subtype__mk X p x1 hx) (Subtype__mk X p y hy)).
+def Subtype__mk_le_mk : (X : Set) -> (_ : Proof (LE X)) -> (p : (Elem X -> Prop)) -> (x : Elem X) -> (y : Elem X) -> (hx : Proof (p x)) -> (hy : Proof (p y)) -> Proof (iff (Leq (Subtype__mk X p x hx) (Subtype__mk X p y hy)) (Leq x y)) :=
+  X => D => p => x => y => hx => hy => Iff__rfl (Leq (Subtype__mk X p x hx) (Subtype__mk X p y hy)).
 
 (; //LEAN:Subtype.mk_lt_mk ;)
-def Subtype__mk_lt_mk : (X : Set) -> (_ : Proof (LT X)) -> (p : (Elem X -> Prop)) -> (x1 : Elem X) -> (y : Elem X) -> (hx : Proof (p x1)) -> (hy : Proof (p y)) -> Proof (iff (Lt (Subtype__mk X p x1 hx) (Subtype__mk X p y hy)) (Lt x1 y)) :=
-  X => x => p => x1 => y => hx => hy => Iff__rfl (Lt (Subtype__mk X p x1 hx) (Subtype__mk X p y hy)).
+def Subtype__mk_lt_mk : (X : Set) -> (_ : Proof (LT X)) -> (p : (Elem X -> Prop)) -> (x : Elem X) -> (y : Elem X) -> (hx : Proof (p x)) -> (hy : Proof (p y)) -> Proof (iff (Lt (Subtype__mk X p x hx) (Subtype__mk X p y hy)) (Lt x y)) :=
+  X => D => p => x => y => hx => hy => Iff__rfl (Lt (Subtype__mk X p x hx) (Subtype__mk X p y hy)).
 
 (; //LEAN:Subtype.coe_le_coe ;)
-def Subtype__coe_le_coe : (X : Set) -> (_ : Proof (LE X)) -> (p : (Elem X -> Prop)) -> (x1 : Elem (Subtype X (x3 => p x3))) -> (y : Elem (Subtype X (x2 => p x2))) -> Proof (iff (Leq (Subtype__val X p x1) (Subtype__val X p y)) (Leq x1 y)) :=
-  X => x => p => x1 => y => Iff__rfl (Leq (Subtype__val X p x1) (Subtype__val X p y)).
+def Subtype__coe_le_coe : (X : Set) -> (_ : Proof (LE X)) -> (p : (Elem X -> Prop)) -> (x : Elem (Subtype X (x2 => p x2))) -> (y : Elem (Subtype X (x1 => p x1))) -> Proof (iff (Leq (Subtype__val X p x) (Subtype__val X p y)) (Leq x y)) :=
+  X => D => p => x => y => Iff__rfl (Leq (Subtype__val X p x) (Subtype__val X p y)).
 
 (; //LEAN:Subtype.coe_lt_coe ;)
-def Subtype__coe_lt_coe : (X : Set) -> (_ : Proof (LT X)) -> (p : (Elem X -> Prop)) -> (x1 : Elem (Subtype X (x3 => p x3))) -> (y : Elem (Subtype X (x2 => p x2))) -> Proof (iff (Lt (Subtype__val X p x1) (Subtype__val X p y)) (Lt x1 y)) :=
-  X => x => p => x1 => y => Iff__rfl (Lt (Subtype__val X p x1) (Subtype__val X p y)).
+def Subtype__coe_lt_coe : (X : Set) -> (_ : Proof (LT X)) -> (p : (Elem X -> Prop)) -> (x : Elem (Subtype X (x2 => p x2))) -> (y : Elem (Subtype X (x1 => p x1))) -> Proof (iff (Lt (Subtype__val X p x) (Subtype__val X p y)) (Lt x y)) :=
+  X => D => p => x => y => Iff__rfl (Lt (Subtype__val X p x) (Subtype__val X p y)).
 
 (; //LEAN:Prod.le_def ;)
-def Prod__le_def : (X : Set) -> (Y : Set) -> (_ : Proof (LE X)) -> (_ : Proof (LE Y)) -> (x2 : Elem (Prod X Y)) -> (y : Elem (Prod X Y)) -> Proof (iff (Leq x2 y) (and (Leq (Prod__fst X Y x2) (Prod__fst X Y y)) (Leq (Prod__snd X Y x2) (Prod__snd X Y y)))) :=
-  X => Y => x => x1 => x2 => y => Iff__rfl (Leq x2 y).
+def Prod__le_def : (X : Set) -> (Y : Set) -> (_ : Proof (LE X)) -> (_ : Proof (LE Y)) -> (x : Elem (Prod X Y)) -> (y : Elem (Prod X Y)) -> Proof (iff (Leq x y) (and (Leq (Prod__fst X Y x) (Prod__fst X Y y)) (Leq (Prod__snd X Y x) (Prod__snd X Y y)))) :=
+  X => Y => D => D1 => x => y => Iff__rfl (Leq x y).
 
 (; //LEAN:Prod.mk_le_mk ;)
 def Prod__mk_le_mk : (X : Set) -> (Y : Set) -> (_ : Proof (LE X)) -> (_ : Proof (LE Y)) -> (a1 : Elem X) -> (a2 : Elem X) -> (b1 : Elem Y) -> (b2 : Elem Y) -> Proof (iff (Leq (Prod__mk X Y a1 b1) (Prod__mk X Y a2 b2)) (and (Leq a1 a2) (Leq b1 b2))) :=
-  X => Y => x => x1 => a1 => a2 => b1 => b2 => Iff__rfl (Leq (Prod__mk X Y a1 b1) (Prod__mk X Y a2 b2)).
+  X => Y => D => D1 => a1 => a2 => b1 => b2 => Iff__rfl (Leq (Prod__mk X Y a1 b1) (Prod__mk X Y a2 b2)).
 
 (; //LEAN:Prod.GCongr.mk_le_mk ;)
 def Prod__GCongr__mk_le_mk : (X : Set) -> (Y : Set) -> (_ : Proof (LE X)) -> (_ : Proof (LE Y)) -> (a1 : Elem X) -> (a2 : Elem X) -> (b1 : Elem Y) -> (b2 : Elem Y) -> (ha : Proof (Leq a1 a2)) -> (hb : Proof (Leq b1 b2)) -> Proof (Leq (Prod__mk X Y a1 b1) (Prod__mk X Y a2 b2)) :=
-  X => Y => x => x1 => a1 => a2 => b1 => b2 => ha => hb => andI (Leq (Prod__fst X Y (Prod__mk X Y a1 b1)) (Prod__fst X Y (Prod__mk X Y a2 b2))) (Leq (Prod__snd X Y (Prod__mk X Y a1 b1)) (Prod__snd X Y (Prod__mk X Y a2 b2))) ha hb.
+  X => Y => D => D1 => a1 => a2 => b1 => b2 => ha => hb => andI (Leq (Prod__fst X Y (Prod__mk X Y a1 b1)) (Prod__fst X Y (Prod__mk X Y a2 b2))) (Leq (Prod__snd X Y (Prod__mk X Y a1 b1)) (Prod__snd X Y (Prod__mk X Y a2 b2))) ha hb.
 
 (; //LEAN:Prod.swap_le_swap ;)
-def Prod__swap_le_swap : (X : Set) -> (Y : Set) -> (_ : Proof (LE X)) -> (_ : Proof (LE Y)) -> (x2 : Elem (Prod X Y)) -> (y : Elem (Prod X Y)) -> Proof (iff (Leq (Prod__swap X Y x2) (Prod__swap X Y y)) (Leq x2 y)) :=
-  X => Y => x => x1 => x2 => y => and_comm (Leq (Prod__fst Y X (Prod__swap X Y x2)) (Prod__fst Y X (Prod__swap X Y y))) (Leq (Prod__snd Y X (Prod__swap X Y x2)) (Prod__snd Y X (Prod__swap X Y y))).
+def Prod__swap_le_swap : (X : Set) -> (Y : Set) -> (_ : Proof (LE X)) -> (_ : Proof (LE Y)) -> (x : Elem (Prod X Y)) -> (y : Elem (Prod X Y)) -> Proof (iff (Leq (Prod__swap X Y x) (Prod__swap X Y y)) (Leq x y)) :=
+  X => Y => D => D1 => x => y => and_comm (Leq (Prod__fst Y X (Prod__swap X Y x)) (Prod__fst Y X (Prod__swap X Y y))) (Leq (Prod__snd Y X (Prod__swap X Y x)) (Prod__snd Y X (Prod__swap X Y y))).
 
 (; //LEAN:Prod.mk_le_swap ;)
-Prod__mk_le_swap : (X : Set) -> (Y : Set) -> (_ : Proof (LE X)) -> (_ : Proof (LE Y)) -> (x2 : Elem (Prod X Y)) -> (a : Elem X) -> (b : Elem Y) -> Proof (iff (Leq (Prod__mk Y X b a) (Prod__swap X Y x2)) (Leq (Prod__mk X Y a b) x2)).
+Prod__mk_le_swap : (X : Set) -> (Y : Set) -> (_ : Proof (LE X)) -> (_ : Proof (LE Y)) -> (x : Elem (Prod X Y)) -> (a : Elem X) -> (b : Elem Y) -> Proof (iff (Leq (Prod__mk Y X b a) (Prod__swap X Y x)) (Leq (Prod__mk X Y a b) x)).
 
 (; //LEAN:Prod.swap_le_mk ;)
-def Prod__swap_le_mk : (X : Set) -> (Y : Set) -> (_ : Proof (LE X)) -> (_ : Proof (LE Y)) -> (x2 : Elem (Prod X Y)) -> (a : Elem X) -> (b : Elem Y) -> Proof (iff (Leq (Prod__swap X Y x2) (Prod__mk Y X b a)) (Leq x2 (Prod__mk X Y a b))) :=
-  X => Y => x => x1 => x2 => a => b => and_comm (Leq (Prod__fst Y X (Prod__swap X Y x2)) (Prod__fst Y X (Prod__mk Y X b a))) (Leq (Prod__snd Y X (Prod__swap X Y x2)) (Prod__snd Y X (Prod__mk Y X b a))).
+def Prod__swap_le_mk : (X : Set) -> (Y : Set) -> (_ : Proof (LE X)) -> (_ : Proof (LE Y)) -> (x : Elem (Prod X Y)) -> (a : Elem X) -> (b : Elem Y) -> Proof (iff (Leq (Prod__swap X Y x) (Prod__mk Y X b a)) (Leq x (Prod__mk X Y a b))) :=
+  X => Y => D => D1 => x => a => b => and_comm (Leq (Prod__fst Y X (Prod__swap X Y x)) (Prod__fst Y X (Prod__mk Y X b a))) (Leq (Prod__snd Y X (Prod__swap X Y x)) (Prod__snd Y X (Prod__mk Y X b a))).
 
 (; //LEAN:Prod.swap_lt_swap ;)
-def Prod__swap_lt_swap : (X : Set) -> (Y : Set) -> (_ : Proof (Preorder X)) -> (_ : Proof (Preorder Y)) -> (x2 : Elem (Prod X Y)) -> (y : Elem (Prod X Y)) -> Proof (iff (Lt (Prod__swap X Y x2) (Prod__swap X Y y)) (Lt x2 y)) :=
-  X => Y => x => x1 => x2 => y => and_congr (Leq (Prod__swap X Y x2) (Prod__swap X Y y)) (Leq x2 y) (not (Leq (Prod__swap X Y y) (Prod__swap X Y x2))) (not (Leq y x2)) (Prod__swap_le_swap X Y x2 y) (not_congr (Leq (Prod__swap X Y y) (Prod__swap X Y x2)) (Leq y x2) (Prod__swap_le_swap X Y y x2)).
+def Prod__swap_lt_swap : (X : Set) -> (Y : Set) -> (_ : Proof (Preorder X)) -> (_ : Proof (Preorder Y)) -> (x : Elem (Prod X Y)) -> (y : Elem (Prod X Y)) -> Proof (iff (Lt (Prod__swap X Y x) (Prod__swap X Y y)) (Lt x y)) :=
+  X => Y => D => D1 => x => y => and_congr (Leq (Prod__swap X Y x) (Prod__swap X Y y)) (Leq x y) (not (Leq (Prod__swap X Y y) (Prod__swap X Y x))) (not (Leq y x)) (Prod__swap_le_swap X Y x y) (not_congr (Leq (Prod__swap X Y y) (Prod__swap X Y x)) (Leq y x) (Prod__swap_le_swap X Y y x)).
 
 (; //LEAN:Prod.mk_lt_swap ;)
-Prod__mk_lt_swap : (X : Set) -> (Y : Set) -> (_ : Proof (Preorder X)) -> (_ : Proof (Preorder Y)) -> (a : Elem X) -> (b : Elem Y) -> (x2 : Elem (Prod X Y)) -> Proof (iff (Lt (Prod__mk Y X b a) (Prod__swap X Y x2)) (Lt (Prod__mk X Y a b) x2)).
+Prod__mk_lt_swap : (X : Set) -> (Y : Set) -> (_ : Proof (Preorder X)) -> (_ : Proof (Preorder Y)) -> (a : Elem X) -> (b : Elem Y) -> (x : Elem (Prod X Y)) -> Proof (iff (Lt (Prod__mk Y X b a) (Prod__swap X Y x)) (Lt (Prod__mk X Y a b) x)).
 
 (; //LEAN:Prod.swap_lt_mk ;)
-Prod__swap_lt_mk : (X : Set) -> (Y : Set) -> (_ : Proof (Preorder X)) -> (_ : Proof (Preorder Y)) -> (a : Elem X) -> (b : Elem Y) -> (x2 : Elem (Prod X Y)) -> Proof (iff (Lt (Prod__swap X Y x2) (Prod__mk Y X b a)) (Lt x2 (Prod__mk X Y a b))).
+Prod__swap_lt_mk : (X : Set) -> (Y : Set) -> (_ : Proof (Preorder X)) -> (_ : Proof (Preorder Y)) -> (a : Elem X) -> (b : Elem Y) -> (x : Elem (Prod X Y)) -> Proof (iff (Lt (Prod__swap X Y x) (Prod__mk Y X b a)) (Lt x (Prod__mk X Y a b))).
 
 (; //LEAN:Prod.mk_le_mk_iff_left ;)
 def Prod__mk_le_mk_iff_left : (X : Set) -> (Y : Set) -> (_ : Proof (Preorder X)) -> (_ : Proof (Preorder Y)) -> (a1 : Elem X) -> (a2 : Elem X) -> (b : Elem Y) -> Proof (iff (Leq (Prod__mk X Y a1 b) (Prod__mk X Y a2 b)) (Leq a1 a2)) :=
-  X => Y => x => x1 => a1 => a2 => b => and_iff_left (Leq (Prod__snd X Y (Prod__mk X Y a1 b)) (Prod__snd X Y (Prod__mk X Y a2 b))) (Leq (Prod__fst X Y (Prod__mk X Y a1 b)) (Prod__fst X Y (Prod__mk X Y a2 b))) (le_rfl Y (Prod__snd X Y (Prod__mk X Y a1 b))).
+  X => Y => D => D1 => a1 => a2 => b => and_iff_left (Leq (Prod__snd X Y (Prod__mk X Y a1 b)) (Prod__snd X Y (Prod__mk X Y a2 b))) (Leq (Prod__fst X Y (Prod__mk X Y a1 b)) (Prod__fst X Y (Prod__mk X Y a2 b))) (le_rfl Y (Prod__snd X Y (Prod__mk X Y a1 b))).
 
 (; //LEAN:Prod.mk_le_mk_iff_right ;)
 def Prod__mk_le_mk_iff_right : (X : Set) -> (Y : Set) -> (_ : Proof (Preorder X)) -> (_ : Proof (Preorder Y)) -> (a : Elem X) -> (b1 : Elem Y) -> (b2 : Elem Y) -> Proof (iff (Leq (Prod__mk X Y a b1) (Prod__mk X Y a b2)) (Leq b1 b2)) :=
-  X => Y => x => x1 => a => b1 => b2 => and_iff_right (Leq (Prod__fst X Y (Prod__mk X Y a b1)) (Prod__fst X Y (Prod__mk X Y a b2))) (Leq (Prod__snd X Y (Prod__mk X Y a b1)) (Prod__snd X Y (Prod__mk X Y a b2))) (le_rfl X (Prod__fst X Y (Prod__mk X Y a b1))).
+  X => Y => D => D1 => a => b1 => b2 => and_iff_right (Leq (Prod__fst X Y (Prod__mk X Y a b1)) (Prod__fst X Y (Prod__mk X Y a b2))) (Leq (Prod__snd X Y (Prod__mk X Y a b1)) (Prod__snd X Y (Prod__mk X Y a b2))) (le_rfl X (Prod__fst X Y (Prod__mk X Y a b1))).
 
 (; //LEAN:Prod.mk_lt_mk_iff_left ;)
 def Prod__mk_lt_mk_iff_left : (X : Set) -> (Y : Set) -> (_ : Proof (Preorder X)) -> (_ : Proof (Preorder Y)) -> (a1 : Elem X) -> (a2 : Elem X) -> (b : Elem Y) -> Proof (iff (Lt (Prod__mk X Y a1 b) (Prod__mk X Y a2 b)) (Lt a1 a2)) :=
-  X => Y => x => x1 => a1 => a2 => b => lt_iff_lt_of_le_iff_le' (Prod X Y) X (Prod__mk X Y a2 b) (Prod__mk X Y a1 b) a2 a1 (Prod__mk_le_mk_iff_left X Y a2 a1 b) (Prod__mk_le_mk_iff_left X Y a1 a2 b).
+  X => Y => D => D1 => a1 => a2 => b => lt_iff_lt_of_le_iff_le' (Prod X Y) X (Prod__mk X Y a2 b) (Prod__mk X Y a1 b) a2 a1 (Prod__mk_le_mk_iff_left X Y a2 a1 b) (Prod__mk_le_mk_iff_left X Y a1 a2 b).
 
 (; //LEAN:Prod.mk_lt_mk_iff_right ;)
 def Prod__mk_lt_mk_iff_right : (X : Set) -> (Y : Set) -> (_ : Proof (Preorder X)) -> (_ : Proof (Preorder Y)) -> (a : Elem X) -> (b1 : Elem Y) -> (b2 : Elem Y) -> Proof (iff (Lt (Prod__mk X Y a b1) (Prod__mk X Y a b2)) (Lt b1 b2)) :=
-  X => Y => x => x1 => a => b1 => b2 => lt_iff_lt_of_le_iff_le' (Prod X Y) Y (Prod__mk X Y a b2) (Prod__mk X Y a b1) b2 b1 (Prod__mk_le_mk_iff_right X Y a b2 b1) (Prod__mk_le_mk_iff_right X Y a b1 b2).
+  X => Y => D => D1 => a => b1 => b2 => lt_iff_lt_of_le_iff_le' (Prod X Y) Y (Prod__mk X Y a b2) (Prod__mk X Y a b1) b2 b1 (Prod__mk_le_mk_iff_right X Y a b2 b1) (Prod__mk_le_mk_iff_right X Y a b1 b2).
 
 (; //LEAN:Prod.lt_iff ;)
-Prod__lt_iff : (X : Set) -> (Y : Set) -> (_ : Proof (Preorder X)) -> (_ : Proof (Preorder Y)) -> (x2 : Elem (Prod X Y)) -> (y : Elem (Prod X Y)) -> Proof (iff (Lt x2 y) (or (and (Lt (Prod__fst X Y x2) (Prod__fst X Y y)) (Leq (Prod__snd X Y x2) (Prod__snd X Y y))) (and (Leq (Prod__fst X Y x2) (Prod__fst X Y y)) (Lt (Prod__snd X Y x2) (Prod__snd X Y y))))).
+Prod__lt_iff : (X : Set) -> (Y : Set) -> (_ : Proof (Preorder X)) -> (_ : Proof (Preorder Y)) -> (x : Elem (Prod X Y)) -> (y : Elem (Prod X Y)) -> Proof (iff (Lt x y) (or (and (Lt (Prod__fst X Y x) (Prod__fst X Y y)) (Leq (Prod__snd X Y x) (Prod__snd X Y y))) (and (Leq (Prod__fst X Y x) (Prod__fst X Y y)) (Lt (Prod__snd X Y x) (Prod__snd X Y y))))).
 
 (; //LEAN:Prod.mk_lt_mk ;)
 def Prod__mk_lt_mk : (X : Set) -> (Y : Set) -> (_ : Proof (Preorder X)) -> (_ : Proof (Preorder Y)) -> (a1 : Elem X) -> (a2 : Elem X) -> (b1 : Elem Y) -> (b2 : Elem Y) -> Proof (iff (Lt (Prod__mk X Y a1 b1) (Prod__mk X Y a2 b2)) (or (and (Lt a1 a2) (Leq b1 b2)) (and (Leq a1 a2) (Lt b1 b2)))) :=
-  X => Y => x => x1 => a1 => a2 => b1 => b2 => Prod__lt_iff X Y (Prod__mk X Y a1 b1) (Prod__mk X Y a2 b2).
+  X => Y => D => D1 => a1 => a2 => b1 => b2 => Prod__lt_iff X Y (Prod__mk X Y a1 b1) (Prod__mk X Y a2 b2).
 
 (; //LEAN:Prod.lt_of_lt_of_le ;)
-Prod__lt_of_lt_of_le : (X : Set) -> (Y : Set) -> (_ : Proof (Preorder X)) -> (_ : Proof (Preorder Y)) -> (x2 : Elem (Prod X Y)) -> (y : Elem (Prod X Y)) -> (h1 : Proof (Lt (Prod__fst X Y x2) (Prod__fst X Y y))) -> (h2 : Proof (Leq (Prod__snd X Y x2) (Prod__snd X Y y))) -> Proof (Lt x2 y).
+Prod__lt_of_lt_of_le : (X : Set) -> (Y : Set) -> (_ : Proof (Preorder X)) -> (_ : Proof (Preorder Y)) -> (x : Elem (Prod X Y)) -> (y : Elem (Prod X Y)) -> (h1 : Proof (Lt (Prod__fst X Y x) (Prod__fst X Y y))) -> (h2 : Proof (Leq (Prod__snd X Y x) (Prod__snd X Y y))) -> Proof (Lt x y).
 
 (; //LEAN:Prod.lt_of_le_of_lt ;)
-Prod__lt_of_le_of_lt : (X : Set) -> (Y : Set) -> (_ : Proof (Preorder X)) -> (_ : Proof (Preorder Y)) -> (x2 : Elem (Prod X Y)) -> (y : Elem (Prod X Y)) -> (h1 : Proof (Leq (Prod__fst X Y x2) (Prod__fst X Y y))) -> (h2 : Proof (Lt (Prod__snd X Y x2) (Prod__snd X Y y))) -> Proof (Lt x2 y).
+Prod__lt_of_le_of_lt : (X : Set) -> (Y : Set) -> (_ : Proof (Preorder X)) -> (_ : Proof (Preorder Y)) -> (x : Elem (Prod X Y)) -> (y : Elem (Prod X Y)) -> (h1 : Proof (Leq (Prod__fst X Y x) (Prod__fst X Y y))) -> (h2 : Proof (Lt (Prod__snd X Y x) (Prod__snd X Y y))) -> Proof (Lt x y).
 
 (; //LEAN:Prod.mk_lt_mk_of_lt_of_le ;)
 Prod__mk_lt_mk_of_lt_of_le : (X : Set) -> (Y : Set) -> (_ : Proof (Preorder X)) -> (_ : Proof (Preorder Y)) -> (a1 : Elem X) -> (a2 : Elem X) -> (b1 : Elem Y) -> (b2 : Elem Y) -> (h1 : Proof (Lt a1 a2)) -> (h2 : Proof (Leq b1 b2)) -> Proof (Lt (Prod__mk X Y a1 b1) (Prod__mk X Y a2 b2)).
@@ -847,49 +847,49 @@ DenselyOrdered : (X : Set) -> Prop.
 DenselyOrdered__mk : (X : Set) -> (_ : Proof (LT X)) -> (dense : Proof (forall X (a1 => forall X (a2 => if (Lt a1 a2) (exists X (a => and (Lt a1 a) (Lt a a2))))))) -> Proof (DenselyOrdered X).
 
 (; //LEAN:DenselyOrdered.dense ;)
-DenselyOrdered__dense : (X : Set) -> (x : Proof (LT X)) -> (_ : Proof (DenselyOrdered X)) -> (a1 : Elem X) -> (a2 : Elem X) -> (h : Proof (Lt a1 a2)) -> Proof (exists X (a => and (Lt a1 a) (Lt a a2))).
+DenselyOrdered__dense : (X : Set) -> (D : Proof (LT X)) -> (_ : Proof (DenselyOrdered X)) -> (a1 : Elem X) -> (a2 : Elem X) -> (h : Proof (Lt a1 a2)) -> Proof (exists X (a => and (Lt a1 a) (Lt a a2))).
 
 (; //LEAN:exists_between' ;)
 exists_between' : (X : Set) -> (_ : Proof (LT X)) -> (_ : Proof (DenselyOrdered X)) -> (a1 : Elem X) -> (a2 : Elem X) -> (h1 : Proof (Lt a2 a1)) -> Proof (exists X (a => and (Lt a a1) (Lt a2 a))).
 
 (; //LEAN:exists_between ;)
 def exists_between : (X : Set) -> (_ : Proof (LT X)) -> (_ : Proof (DenselyOrdered X)) -> (a1 : Elem X) -> (a2 : Elem X) -> (h1 : Proof (Lt a1 a2)) -> Proof (exists X (a => and (Lt a1 a) (Lt a a2))) :=
-  X => x => h => a1 => a2 => DenselyOrdered__dense X x a1 a2.
+  X => D => h => a1 => a2 => DenselyOrdered__dense X D a1 a2.
 
 (; //LEAN:Subsingleton.instDenselyOrdered ;)
 def Subsingleton__instDenselyOrdered : (X : Set) -> (_ : Proof (Subsingleton X)) -> (_ : Proof (LT X)) -> Proof (DenselyOrdered X) :=
-  X => h => x => DenselyOrdered__mk X (forallI X (x1 => forall X (x3 => if (Lt x1 x3) (exists X (a3 => and (Lt x1 a3) (Lt a3 x3))))) (x1 => forallI X (x2 => if (Lt x1 x2) (exists X (a2 => and (Lt x1 a2) (Lt a2 x2)))) (x2 => ifI (Lt x1 x2) (exists X (a1 => and (Lt x1 a1) (Lt a1 x2))) (h1 => existsI X (a => and (Lt x1 a) (Lt a x2)) x1 (andI (Lt x1 x1) (Lt x1 x2) (LT__lt__trans_eq X x1 x2 x1 h1 (Subsingleton__elim X x2 x1)) h1))))).
+  X => h => D => DenselyOrdered__mk X (forallI X (x => forall X (x2 => if (Lt x x2) (exists X (a3 => and (Lt x a3) (Lt a3 x2))))) (x => forallI X (x1 => if (Lt x x1) (exists X (a2 => and (Lt x a2) (Lt a2 x1)))) (x1 => ifI (Lt x x1) (exists X (a1 => and (Lt x a1) (Lt a1 x1))) (h1 => existsI X (a => and (Lt x a) (Lt a x1)) x (andI (Lt x x) (Lt x x1) (LT__lt__trans_eq X x x1 x h1 (Subsingleton__elim X x1 x)) h1))))).
 
 (; //LEAN:le_of_forall_lt_imp_le_of_dense ;)
 le_of_forall_lt_imp_le_of_dense : (X : Set) -> (_ : Proof (LinearOrder X)) -> (_ : Proof (DenselyOrdered X)) -> (a1 : Elem X) -> (a2 : Elem X) -> (h1 : Proof (forall X (a => if (Lt a a2) (Leq a a1)))) -> Proof (Leq a2 a1).
 
 (; //LEAN:le_of_forall_gt_imp_ge_of_dense ;)
 def le_of_forall_gt_imp_ge_of_dense : (X : Set) -> (_ : Proof (LinearOrder X)) -> (_ : Proof (DenselyOrdered X)) -> (a1 : Elem X) -> (a2 : Elem X) -> (h1 : Proof (forall X (a => if (Lt a2 a) (Leq a1 a)))) -> Proof (Leq a1 a2) :=
-  X => x => h => a1 => a2 => h1 => le_of_not_gt X a1 a2 (ifI (Lt a2 a1) false (ha => existsE X (a => and (Lt a2 a) (Lt a a1)) false (exists_between X a2 a1 ha) (a3 => ha1 => ifI (Lt a3 a1) false (ha2 => lt_irrefl X a3 (lt_of_lt_of_le X a3 a1 a3 ha2 (ifE (Lt a2 a3) (Leq a1 a3) (forallE X (a4 => if (Lt a2 a4) (Leq a1 a4)) h1 a3) ha1)))))).
+  X => D => h => a1 => a2 => h1 => le_of_not_gt X a1 a2 (ifI (Lt a2 a1) false (ha => existsE X (a => and (Lt a2 a) (Lt a a1)) false (exists_between X a2 a1 ha) (a3 => ha1 => ifI (Lt a3 a1) false (ha2 => lt_irrefl X a3 (lt_of_lt_of_le X a3 a1 a3 ha2 (ifE (Lt a2 a3) (Leq a1 a3) (forallE X (a4 => if (Lt a2 a4) (Leq a1 a4)) h1 a3) ha1)))))).
 
 (; //LEAN:forall_gt_imp_ge_iff_le_of_dense ;)
 def forall_gt_imp_ge_iff_le_of_dense : (X : Set) -> (_ : Proof (LinearOrder X)) -> (_ : Proof (DenselyOrdered X)) -> (a1 : Elem X) -> (a2 : Elem X) -> Proof (iff (forall X (a => if (Lt a2 a) (Leq a1 a))) (Leq a1 a2)) :=
-  X => x => h => a1 => a2 => iffI (forall X (a => if (Lt a2 a) (Leq a1 a))) (Leq a1 a2) (le_of_forall_gt_imp_ge_of_dense X a1 a2) (ha => forallI X (a3 => if (Lt a2 a3) (Leq a1 a3)) (a3 => ifI (Lt a2 a3) (Leq a1 a3) (ha2 => LE__le__trans X a1 a2 a3 ha (LT__lt__le X a2 a3 ha2)))).
+  X => D => h => a1 => a2 => iffI (forall X (a => if (Lt a2 a) (Leq a1 a))) (Leq a1 a2) (le_of_forall_gt_imp_ge_of_dense X a1 a2) (ha => forallI X (a3 => if (Lt a2 a3) (Leq a1 a3)) (a3 => ifI (Lt a2 a3) (Leq a1 a3) (ha2 => LE__le__trans X a1 a2 a3 ha (LT__lt__le X a2 a3 ha2)))).
 
 (; //LEAN:forall_lt_imp_le_iff_le_of_dense ;)
 forall_lt_imp_le_iff_le_of_dense : (X : Set) -> (_ : Proof (LinearOrder X)) -> (_ : Proof (DenselyOrdered X)) -> (a1 : Elem X) -> (a2 : Elem X) -> Proof (iff (forall X (a => if (Lt a a2) (Leq a a1))) (Leq a2 a1)).
 
 (; //LEAN:eq_of_le_of_forall_lt_imp_le_of_dense ;)
 def eq_of_le_of_forall_lt_imp_le_of_dense : (X : Set) -> (_ : Proof (LinearOrder X)) -> (_ : Proof (DenselyOrdered X)) -> (a1 : Elem X) -> (a2 : Elem X) -> (h1 : Proof (Leq a2 a1)) -> (h2 : Proof (forall X (a => if (Lt a2 a) (Leq a1 a)))) -> Proof (Eqt X a1 a2) :=
-  X => x => h => a1 => a2 => h1 => h2 => le_antisymm X a1 a2 (le_of_forall_gt_imp_ge_of_dense X a1 a2 h2) h1.
+  X => D => h => a1 => a2 => h1 => h2 => le_antisymm X a1 a2 (le_of_forall_gt_imp_ge_of_dense X a1 a2 h2) h1.
 
 (; //LEAN:eq_of_le_of_forall_gt_imp_ge_of_dense ;)
 eq_of_le_of_forall_gt_imp_ge_of_dense : (X : Set) -> (_ : Proof (LinearOrder X)) -> (_ : Proof (DenselyOrdered X)) -> (a1 : Elem X) -> (a2 : Elem X) -> (h1 : Proof (Leq a1 a2)) -> (h2 : Proof (forall X (a => if (Lt a a2) (Leq a a1)))) -> Proof (Eqt X a1 a2).
 
 (; //LEAN:dense_or_discrete ;)
 def dense_or_discrete : (X : Set) -> (_ : Proof (LinearOrder X)) -> (a1 : Elem X) -> (a2 : Elem X) -> Proof (or (exists X (a => and (Lt a1 a) (Lt a a2))) (and (forall X (a3 => if (Lt a1 a3) (Leq a2 a3))) (forall X (a4 => if (Lt a4 a2) (Leq a4 a1))))) :=
-  X => x => a1 => a2 => iffEr (or (exists X (a => and (Lt a1 a) (Lt a a2))) (and (forall X (a3 => if (Lt a1 a3) (Leq a2 a3))) (forall X (a4 => if (Lt a4 a2) (Leq a4 a1))))) (if (not (exists X (a7 => and (Lt a1 a7) (Lt a7 a2)))) (and (forall X (a5 => if (Lt a1 a5) (Leq a2 a5))) (forall X (a6 => if (Lt a6 a2) (Leq a6 a1))))) (Classical__or_iff_not_imp_left (exists X (a8 => and (Lt a1 a8) (Lt a8 a2))) (and (forall X (a9 => if (Lt a1 a9) (Leq a2 a9))) (forall X (a10 => if (Lt a10 a2) (Leq a10 a1))))) (h7 => andI (forall X (a11 => if (Lt a1 a11) (Leq a2 a11))) (forall X (a12 => if (Lt a12 a2) (Leq a12 a1))) (a13 => ifI (Lt a1 a13) (Leq a2 a13) (ha1 => le_of_not_gt X a2 a13 (ifI (Lt a13 a2) false (ha2 => ifE (exists X (a14 => and (Lt a1 a14) (Lt a14 a2))) false h7 (existsI X (a15 => and (Lt a1 a15) (Lt a15 a2)) a13 (andI (Lt a1 a13) (Lt a13 a2) ha1 ha2)))))) (a16 => ifI (Lt a16 a2) (Leq a16 a1) (ha21 => le_of_not_gt X a16 a1 (ifI (Lt a1 a16) false (ha11 => ifE (exists X (a17 => and (Lt a1 a17) (Lt a17 a2))) false h7 (existsI X (a18 => and (Lt a1 a18) (Lt a18 a2)) a16 (andI (Lt a1 a16) (Lt a16 a2) ha11 ha21))))))).
+  X => D => a1 => a2 => iffEr (or (exists X (a => and (Lt a1 a) (Lt a a2))) (and (forall X (a3 => if (Lt a1 a3) (Leq a2 a3))) (forall X (a4 => if (Lt a4 a2) (Leq a4 a1))))) (if (not (exists X (a7 => and (Lt a1 a7) (Lt a7 a2)))) (and (forall X (a5 => if (Lt a1 a5) (Leq a2 a5))) (forall X (a6 => if (Lt a6 a2) (Leq a6 a1))))) (Classical__or_iff_not_imp_left (exists X (a8 => and (Lt a1 a8) (Lt a8 a2))) (and (forall X (a9 => if (Lt a1 a9) (Leq a2 a9))) (forall X (a10 => if (Lt a10 a2) (Leq a10 a1))))) (h7 => andI (forall X (a11 => if (Lt a1 a11) (Leq a2 a11))) (forall X (a12 => if (Lt a12 a2) (Leq a12 a1))) (a13 => ifI (Lt a1 a13) (Leq a2 a13) (ha1 => le_of_not_gt X a2 a13 (ifI (Lt a13 a2) false (ha2 => ifE (exists X (a14 => and (Lt a1 a14) (Lt a14 a2))) false h7 (existsI X (a15 => and (Lt a1 a15) (Lt a15 a2)) a13 (andI (Lt a1 a13) (Lt a13 a2) ha1 ha2)))))) (a16 => ifI (Lt a16 a2) (Leq a16 a1) (ha21 => le_of_not_gt X a16 a1 (ifI (Lt a1 a16) false (ha11 => ifE (exists X (a17 => and (Lt a1 a17) (Lt a17 a2))) false h7 (existsI X (a18 => and (Lt a1 a18) (Lt a18 a2)) a16 (andI (Lt a1 a16) (Lt a16 a2) ha11 ha21))))))).
 
 (; //LEAN:dense_or_discrete' ;)
 dense_or_discrete' : (X : Set) -> (_ : Proof (LinearOrder X)) -> (a1 : Elem X) -> (a2 : Elem X) -> Proof (or (exists X (a => and (Lt a a1) (Lt a2 a))) (and (forall X (a3 => if (Lt a3 a1) (Leq a3 a2))) (forall X (a4 => if (Lt a2 a4) (Leq a1 a4))))).
 
 (; //LEAN:eq_or_eq_or_eq_of_forall_not_lt_lt ;)
-eq_or_eq_or_eq_of_forall_not_lt_lt : (X : Set) -> (_ : Proof (LinearOrder X)) -> (h : Proof (forall X (x2 => forall X (y1 => forall X (z1 => if (Lt x2 y1) (if (Lt y1 z1) false)))))) -> (x1 : Elem X) -> (y : Elem X) -> (z : Elem X) -> Proof (or (Eqt X x1 y) (or (Eqt X y z) (Eqt X x1 z))).
+eq_or_eq_or_eq_of_forall_not_lt_lt : (X : Set) -> (_ : Proof (LinearOrder X)) -> (h : Proof (forall X (x1 => forall X (y1 => forall X (z1 => if (Lt x1 y1) (if (Lt y1 z1) false)))))) -> (x : Elem X) -> (y : Elem X) -> (z : Elem X) -> Proof (or (Eqt X x y) (or (Eqt X y z) (Eqt X x z))).
 
 (; //LEAN:LinearOrder.ofSubsingleton ;)
 def LinearOrder__ofSubsingleton : (X : Set) -> Elem (LinearOrder__on X) :=

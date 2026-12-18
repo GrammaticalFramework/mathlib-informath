@@ -1,16 +1,16 @@
 (; constants used by Mathlib.Data.Finset.Basic, declared with their translated types ;)
 
 (; a constant applied as a function: DFunLike.coe ;)
-Equiv__Finset__disjUnionEquiv__app : (a1 : Elem (Finset X)) -> (a2 : Elem (Finset X)) -> (a3 : Proof (Disjoint (Finset X) s t)) -> (a4 : Elem (Sum (Subtype X (x2 => Membership__mem X (Finset X) s x2)) (Subtype X (x3 => Membership__mem X (Finset X) t x3)))) -> Elem (Subtype X (x4 => Membership__mem X (Finset X) (Finset__disjUnion X s t h) x4)).
+Equiv__Finset__disjUnionEquiv__app : (a1 : Elem (Finset X)) -> (a2 : Elem (Finset X)) -> (a3 : Proof (Disjoint (Finset X) s t)) -> (a4 : Elem (Sum (Subtype X (x1 => Membership__mem X (Finset X) s x1)) (Subtype X (x2 => Membership__mem X (Finset X) t x2)))) -> Elem (Subtype X (x3 => Membership__mem X (Finset X) (Finset__disjUnion X s t h) x3)).
 
 (; a constant applied as a function: DFunLike.coe ;)
-Equiv__Finset__union__app : (a1 : Elem (Finset I)) -> (a2 : Elem (Finset I)) -> (a3 : Proof (Disjoint (Finset I) s t)) -> (a4 : Elem (Sum (Subtype I (x2 => Membership__mem I (Finset I) s x2)) (Subtype I (x3 => Membership__mem I (Finset I) t x3)))) -> Elem (Subtype I (x4 => Membership__mem I (Finset I) (Union__union (Finset I) s t) x4)).
+Equiv__Finset__union__app : (a1 : Elem (Finset I)) -> (a2 : Elem (Finset I)) -> (a3 : Proof (Disjoint (Finset I) s t)) -> (a4 : Elem (Sum (Subtype I (x1 => Membership__mem I (Finset I) s x1)) (Subtype I (x2 => Membership__mem I (Finset I) t x2)))) -> Elem (Subtype I (x3 => Membership__mem I (Finset I) (Union__union (Finset I) s t) x3)).
 
 (; a constant applied as a function: DFunLike.coe ;)
-Equiv__piFinsetUnion__app : (a1 : (Elem I -> Set)) -> (a2 : Proof (Disjoint (Finset I) s t)) -> (a3 : Elem (Prod ((i1 : Elem (Subtype I (x5 => Membership__mem I (Finset I) s x5))) -> Elem (alpha (Subtype__val I (x4 => Membership__mem I (Finset I) s x4) i1))) ((i2 : Elem (Subtype I (x7 => Membership__mem I (Finset I) t x7))) -> Elem (alpha (Subtype__val I (x6 => Membership__mem I (Finset I) t x6) i2))))) -> (a4 : Elem (Subtype I (x8 => Membership__mem I (Finset I) (Union__union (Finset I) s t) x8))) -> Elem (alpha (Subtype__val I (x9 => Membership__mem I (Finset I) (Union__union (Finset I) s t) x9) (Subtype__mk I (x10 => Membership__mem I (Finset I) (Union__union (Finset I) s t) x10) i hi'))).
+Equiv__piFinsetUnion__app : (a1 : (Elem I -> Set)) -> (a2 : Proof (Disjoint (Finset I) s t)) -> (a3 : Elem (Prod ((i1 : Elem (Subtype I (x4 => Membership__mem I (Finset I) s x4))) -> Elem (alpha (Subtype__val I (x3 => Membership__mem I (Finset I) s x3) i1))) ((i2 : Elem (Subtype I (x6 => Membership__mem I (Finset I) t x6))) -> Elem (alpha (Subtype__val I (x5 => Membership__mem I (Finset I) t x5) i2))))) -> (a4 : Elem (Subtype I (x7 => Membership__mem I (Finset I) (Union__union (Finset I) s t) x7))) -> Elem (alpha (Subtype__val I (x8 => Membership__mem I (Finset I) (Union__union (Finset I) s t) x8) (Subtype__mk I (x9 => Membership__mem I (Finset I) (Union__union (Finset I) s t) x9) i hi'))).
 
 (; a constant applied as a function: DFunLike.coe ;)
-Equiv__symm__app : (a1 : Elem (Equiv (Sum (Subtype X (x3 => Membership__mem X (Finset X) s x3)) (Subtype X (x4 => Membership__mem X (Finset X) t x4))) (Subtype X (x5 => Membership__mem X (Finset X) (Finset__disjUnion X s t h) x5)))) -> (a2 : Elem (Subtype X (x6 => Membership__mem X (Finset X) (Finset__disjUnion X s t h) x6))) -> Elem (Sum (Subtype X (x7 => Membership__mem X (Finset X) s x7)) (Subtype X (x8 => Membership__mem X (Finset X) t x8))).
+Equiv__symm__app : (a1 : Elem (Equiv (Sum (Subtype X (x2 => Membership__mem X (Finset X) s x2)) (Subtype X (x3 => Membership__mem X (Finset X) t x3))) (Subtype X (x4 => Membership__mem X (Finset X) (Finset__disjUnion X s t h) x4)))) -> (a2 : Elem (Subtype X (x5 => Membership__mem X (Finset X) (Finset__disjUnion X s t h) x5))) -> Elem (Sum (Subtype X (x6 => Membership__mem X (Finset X) s x6)) (Subtype X (x7 => Membership__mem X (Finset X) t x7))).
 
 (; a constant with an instance argument that the statement gives ;)
 Insert__insert__part1 : (a1 : Elem X) -> (Elem (Finset X) -> Elem (Finset X)).
@@ -148,7 +148,7 @@ Finset__cons : (X : Set) -> (a : Elem X) -> (s : Elem (Finset X)) -> (h : Proof 
 Finset__disjUnion : (X : Set) -> (s : Elem (Finset X)) -> (t : Elem (Finset X)) -> (h : Proof (Disjoint (Finset X) s t)) -> Elem (Finset X).
 
 (; //LEAN:Finset.disjoint_filter_filter ;)
-Finset__disjoint_filter_filter : (X : Set) -> (s : Elem (Finset X)) -> (t : Elem (Finset X)) -> (p : (Elem X -> Prop)) -> (q : (Elem X -> Prop)) -> (h : Proof (Disjoint (Finset X) s t)) -> Proof (Disjoint (Finset X) (Finset__filter X (x2 => p x2) s) (Finset__filter X (x3 => q x3) t)).
+Finset__disjoint_filter_filter : (X : Set) -> (s : Elem (Finset X)) -> (t : Elem (Finset X)) -> (p : (Elem X -> Prop)) -> (q : (Elem X -> Prop)) -> (h : Proof (Disjoint (Finset X) s t)) -> Proof (Disjoint (Finset X) (Finset__filter X (x => p x) s) (Finset__filter X (x1 => q x1) t)).
 
 (; //LEAN:Finset.disjoint_left ;)
 Finset__disjoint_left : (X : Set) -> (s : Elem (Finset X)) -> (t : Elem (Finset X)) -> Proof (iff (Disjoint (Finset X) s t) (forall X (a => if (Membership__mem X (Finset X) s a) (not (Membership__mem X (Finset X) t a))))).
@@ -193,11 +193,11 @@ Finset__ext : (X : Set) -> (s1 : Elem (Finset X)) -> (s2 : Elem (Finset X)) -> (
 Finset__filter : (X : Set) -> (p : (Elem X -> Prop)) -> (s : Elem (Finset X)) -> Elem (Finset X).
 
 (; //LEAN:Finset.filter_congr ;)
-Finset__filter_congr : (X : Set) -> (p : (Elem X -> Prop)) -> (q : (Elem X -> Prop)) -> (s : Elem (Finset X)) -> (H : Proof (forall X (x4 => if (Membership__mem X (Finset X) s x4) (iff (p x4) (q x4))))) -> Proof (Eqt (Finset X) (Finset__filter X (x2 => p x2) s) (Finset__filter X (x3 => q x3) s)).
+Finset__filter_congr : (X : Set) -> (p : (Elem X -> Prop)) -> (q : (Elem X -> Prop)) -> (s : Elem (Finset X)) -> (H : Proof (forall X (x2 => if (Membership__mem X (Finset X) s x2) (iff (p x2) (q x2))))) -> Proof (Eqt (Finset X) (Finset__filter X (x => p x) s) (Finset__filter X (x1 => q x1) s)).
 
 (; doc: If all elements of a `Finset` satisfy the predicate `p`, `s.filter p` is `s`. ;)
 (; //LEAN:Finset.filter_true_of_mem ;)
-Finset__filter_true_of_mem : (X : Set) -> (p : (Elem X -> Prop)) -> (s : Elem (Finset X)) -> (h : Proof (forall X (x2 => if (Membership__mem X (Finset X) s x2) (p x2)))) -> Proof (Eqt (Finset X) (Finset__filter X (x1 => p x1) s) s).
+Finset__filter_true_of_mem : (X : Set) -> (p : (Elem X -> Prop)) -> (s : Elem (Finset X)) -> (h : Proof (forall X (x1 => if (Membership__mem X (Finset X) s x1) (p x1)))) -> Proof (Eqt (Finset X) (Finset__filter X (x => p x) s) s).
 
 (; //LEAN:Finset.inter_subset_right ;)
 Finset__inter_subset_right : (X : Set) -> (s1 : Elem (Finset X)) -> (s2 : Elem (Finset X)) -> Proof (Set__Subset X (Inter__inter (Finset X) s1 s2) s2).
@@ -218,7 +218,7 @@ Finset__mem_insert_self : (X : Set) -> (a : Elem X) -> (s : Elem (Finset X)) -> 
 Finset__mem_inter___simp_1 : (X : Set) -> (a : Elem X) -> (s1 : Elem (Finset X)) -> (s2 : Elem (Finset X)) -> Proof (Eqt Prop (Membership__mem X (Finset X) (Inter__inter (Finset X) s1 s2) a) (and (Membership__mem X (Finset X) s1 a) (Membership__mem X (Finset X) s2 a))).
 
 (; //LEAN:Finset.mem_of_mem_filter ;)
-Finset__mem_of_mem_filter : (X : Set) -> (p : (Elem X -> Prop)) -> (s : Elem (Finset X)) -> (x1 : Elem X) -> (h : Proof (Membership__mem X (Finset X) (Finset__filter X (x2 => p x2) s) x1)) -> Proof (Membership__mem X (Finset X) s x1).
+Finset__mem_of_mem_filter : (X : Set) -> (p : (Elem X -> Prop)) -> (s : Elem (Finset X)) -> (x : Elem X) -> (h : Proof (Membership__mem X (Finset X) (Finset__filter X (x1 => p x1) s) x)) -> Proof (Membership__mem X (Finset X) s x).
 
 (; //LEAN:Finset.mem_sdiff ;)
 Finset__mem_sdiff : (X : Set) -> (s : Elem (Finset X)) -> (t : Elem (Finset X)) -> (a : Elem X) -> Proof (iff (Membership__mem X (Finset X) (SDiff__sdiff (Finset X) s t) a) (and (Membership__mem X (Finset X) s a) (not (Membership__mem X (Finset X) t a)))).
@@ -247,7 +247,7 @@ Finset__subset_insert : (X : Set) -> (a : Elem X) -> (s : Elem (Finset X)) -> Pr
 
 (; doc: `· \ s` is injective on finsets containing `s`. ;)
 (; //LEAN:Finset.superset_injOn_sdiff ;)
-Finset__superset_injOn_sdiff : (X : Set) -> (s : Elem (Finset X)) -> Proof (Set__InjOn (Finset X) (Finset X) (x1 => SDiff__sdiff (Finset X) x1 s) (Set__ofPred (Finset X) (t => Set__Subset X s t))).
+Finset__superset_injOn_sdiff : (X : Set) -> (s : Elem (Finset X)) -> Proof (Set__InjOn (Finset X) (Finset X) (x => SDiff__sdiff (Finset X) x s) (Set__ofPred (Finset X) (t => Set__Subset X s t))).
 
 (; doc: Produce a list of the elements in the finite set using choice. ;)
 (; //LEAN:Finset.toList ;)

@@ -42,7 +42,7 @@ Max__max : (X : Set) -> (x : Elem X) -> (x1 : Elem X) -> Elem X.
 Min__min : (X : Set) -> (x : Elem X) -> (x1 : Elem X) -> Elem X.
 
 (; //LEAN:Std.le_refl._simp_1 ;)
-Std__le_refl___simp_1 : (X : Set) -> (_ : Proof (LE X)) -> (_ : Proof (Std__Refl X (x1 => x2 => Leq x1 x2))) -> (a : Elem X) -> Proof (Eqt Prop (Leq a a) True).
+Std__le_refl___simp_1 : (X : Set) -> (_ : Proof (LE X)) -> (_ : Proof (Std__Refl X (x => x1 => Leq x x1))) -> (a : Elem X) -> Proof (Eqt Prop (Leq a a) True).
 
 (; doc: Compose two proofs by transitivity, generalized over the relations involved. ;)
 (; //LEAN:Trans.trans ;)

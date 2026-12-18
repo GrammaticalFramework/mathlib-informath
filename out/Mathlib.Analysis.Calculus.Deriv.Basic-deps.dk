@@ -14,11 +14,11 @@ fderiv__app : (a1 : Set) -> (a2 : (Elem X -> Elem X)) -> (a3 : Elem X) -> (a4 : 
 
 (; doc: A point `x` is an accumulation point of a filter `F` if `𝓝[≠] x ⊓ F ≠ ⊥`. See also `ClusterPt`. ;)
 (; //LEAN:AccPt ;)
-AccPt : (X : Set) -> (x1 : Elem X) -> (F : Elem (Filter X)) -> Prop.
+AccPt : (X : Set) -> (x : Elem X) -> (F : Elem (Filter X)) -> Prop.
 
 (; doc: **Alias** of the reverse direction of `uniqueDiffWithinAt_iff_accPt`.  ---  In one dimension, a point is a point of unique differentiability of a set iff it is an accumulation point of the set.  ;)
 (; //LEAN:AccPt.uniqueDiffWithinAt ;)
-AccPt__uniqueDiffWithinAt : (X : Set) -> (_ : Proof (NormedDivisionRing X)) -> (s : Elem (powerset X)) -> (x1 : Elem X) -> (h : Proof (AccPt X x1 (Filter__principal X s))) -> Proof (UniqueDiffWithinAt X X s x1).
+AccPt__uniqueDiffWithinAt : (X : Set) -> (_ : Proof (NormedDivisionRing X)) -> (s : Elem (powerset X)) -> (x : Elem X) -> (h : Proof (AccPt X x (Filter__principal X s))) -> Proof (UniqueDiffWithinAt X X s x).
 
 (; doc: An additive commutative group is an additive group with commutative `(+)`.  [Wikidata Q181296](https://www.wikidata.org/wiki/Q181296) ;)
 (; //LEAN:AddCommGroup ;)
@@ -50,10 +50,10 @@ ContinuousAdd : (M : Set) -> Prop.
 
 (; doc: A function between topological spaces is continuous at a point `x₀` if `f x` tends to `f x₀` when `x` tends to `x₀`. ;)
 (; //LEAN:ContinuousAt ;)
-ContinuousAt : (X : Set) -> (Y : Set) -> (f : (Elem X -> Elem Y)) -> (x2 : Elem X) -> Prop.
+ContinuousAt : (X : Set) -> (Y : Set) -> (f : (Elem X -> Elem Y)) -> (x : Elem X) -> Prop.
 
 (; //LEAN:ContinuousAt.continuousWithinAt ;)
-ContinuousAt__continuousWithinAt : (X : Set) -> (Y : Set) -> (_ : Proof (TopologicalSpace X)) -> (_ : Proof (TopologicalSpace Y)) -> (f : (Elem X -> Elem Y)) -> (s : Elem (powerset X)) -> (x2 : Elem X) -> (h : Proof (ContinuousAt X Y f x2)) -> Proof (ContinuousWithinAt X Y f s x2).
+ContinuousAt__continuousWithinAt : (X : Set) -> (Y : Set) -> (_ : Proof (TopologicalSpace X)) -> (_ : Proof (TopologicalSpace Y)) -> (f : (Elem X -> Elem Y)) -> (s : Elem (powerset X)) -> (x : Elem X) -> (h : Proof (ContinuousAt X Y f x)) -> Proof (ContinuousWithinAt X Y f s x).
 
 (; doc: Continuous linear maps between modules. We only put the type classes that are necessary for the definition, although in applications `M` and `M₂` will be topological modules over the topological ring `R`. ;)
 (; //LEAN:ContinuousLinearMap ;)
@@ -68,10 +68,10 @@ ContinuousLinearMap__mk : (R : Set) -> (S : Set) -> ({|sigma|} : Elem (RingHom R
 
 (; doc: Given an element `x` of a topological space `M` over a semiring `R`, the natural continuous linear map from `R` to `M` by taking multiples of `x`. ;)
 (; //LEAN:ContinuousLinearMap.toSpanSingleton ;)
-ContinuousLinearMap__toSpanSingleton : (X : Set) -> (X1 : Set) -> (x5 : Elem X1) -> Elem (ContinuousLinearMap X X (RingHom__id X) X X1).
+ContinuousLinearMap__toSpanSingleton : (X : Set) -> (X1 : Set) -> (x : Elem X1) -> Elem (ContinuousLinearMap X X (RingHom__id X) X X1).
 
 (; //LEAN:ContinuousLinearMap.toSpanSingleton.congr_simp ;)
-ContinuousLinearMap__toSpanSingleton__congr_simp : (X : Set) -> (_ : Proof (Semiring X)) -> (X1 : Set) -> (_ : Proof (TopologicalSpace X1)) -> (_ : Proof (AddCommMonoid X1)) -> (_ : Proof (Module X X1)) -> (_ : Proof (TopologicalSpace X)) -> (x5 : Elem X1) -> (x6 : Elem X1) -> (e_x : Proof (Eqt X1 x5 x6)) -> Proof (Eqt (ContinuousLinearMap X X (RingHom__id X) X X1) (ContinuousLinearMap__toSpanSingleton X X1 x5) (ContinuousLinearMap__toSpanSingleton X X1 x6)).
+ContinuousLinearMap__toSpanSingleton__congr_simp : (X : Set) -> (_ : Proof (Semiring X)) -> (X1 : Set) -> (_ : Proof (TopologicalSpace X1)) -> (_ : Proof (AddCommMonoid X1)) -> (_ : Proof (Module X X1)) -> (_ : Proof (TopologicalSpace X)) -> (x : Elem X1) -> (x1 : Elem X1) -> (e_x : Proof (Eqt X1 x x1)) -> Proof (Eqt (ContinuousLinearMap X X (RingHom__id X) X X1) (ContinuousLinearMap__toSpanSingleton X X1 x) (ContinuousLinearMap__toSpanSingleton X X1 x1)).
 
 (; //LEAN:ContinuousLinearMap.toSpanSingleton_inj ;)
 ContinuousLinearMap__toSpanSingleton_inj : (X : Set) -> (_ : Proof (Semiring X)) -> (X1 : Set) -> (_ : Proof (TopologicalSpace X1)) -> (_ : Proof (AddCommMonoid X1)) -> (_ : Proof (Module X X1)) -> (_ : Proof (TopologicalSpace X)) -> (f : Elem X1) -> (f' : Elem X1) -> Proof (iff (Eqt (ContinuousLinearMap X X (RingHom__id X) X X1) (ContinuousLinearMap__toSpanSingleton X X1 f) (ContinuousLinearMap__toSpanSingleton X X1 f')) (Eqt X1 f f')).
@@ -82,7 +82,7 @@ ContinuousOn : (X : Set) -> (Y : Set) -> (f : (Elem X -> Elem Y)) -> (s : Elem (
 
 (; doc: A function between topological spaces is continuous at a point `x₀` within a subset `s` if `f x` tends to `f x₀` when `x` tends to `x₀` while staying within `s`. ;)
 (; //LEAN:ContinuousWithinAt ;)
-ContinuousWithinAt : (X : Set) -> (Y : Set) -> (f : (Elem X -> Elem Y)) -> (s : Elem (powerset X)) -> (x2 : Elem X) -> Prop.
+ContinuousWithinAt : (X : Set) -> (Y : Set) -> (f : (Elem X -> Elem Y)) -> (s : Elem (powerset X)) -> (x : Elem X) -> Prop.
 
 (; doc: The coercion from `F` to a function. ;)
 (; //LEAN:DFunLike.coe ;)
@@ -90,24 +90,24 @@ DFunLike__coe : (F : Set) -> (X : Set) -> (beta : (Elem X -> Set)) -> (x : Elem 
 
 (; doc: A function `f` is differentiable at a point `x` if it admits a derivative there (possibly non-unique). ;)
 (; //LEAN:DifferentiableAt ;)
-DifferentiableAt : (X : Set) -> (E : Set) -> (F : Set) -> (f : (Elem E -> Elem F)) -> (x7 : Elem E) -> Prop.
+DifferentiableAt : (X : Set) -> (E : Set) -> (F : Set) -> (f : (Elem E -> Elem F)) -> (x : Elem E) -> Prop.
 
 (; //LEAN:DifferentiableAt.hasFDerivAt ;)
-DifferentiableAt__hasFDerivAt : (X : Set) -> (_ : Proof (NontriviallyNormedField X)) -> (E : Set) -> (_ : Proof (AddCommGroup E)) -> (_ : Proof (Module X E)) -> (_ : Proof (TopologicalSpace E)) -> (F : Set) -> (_ : Proof (AddCommGroup F)) -> (_ : Proof (Module X F)) -> (_ : Proof (TopologicalSpace F)) -> (f : (Elem E -> Elem F)) -> (x7 : Elem E) -> (h : Proof (DifferentiableAt X E F f x7)) -> Proof (HasFDerivAt X E F f (fderiv X E F f x7) x7).
+DifferentiableAt__hasFDerivAt : (X : Set) -> (_ : Proof (NontriviallyNormedField X)) -> (E : Set) -> (_ : Proof (AddCommGroup E)) -> (_ : Proof (Module X E)) -> (_ : Proof (TopologicalSpace E)) -> (F : Set) -> (_ : Proof (AddCommGroup F)) -> (_ : Proof (Module X F)) -> (_ : Proof (TopologicalSpace F)) -> (f : (Elem E -> Elem F)) -> (x : Elem E) -> (h : Proof (DifferentiableAt X E F f x)) -> Proof (HasFDerivAt X E F f (fderiv X E F f x) x).
 
 (; doc: `DifferentiableOn 𝕜 f s` means that `f` is differentiable within `s` at any point of `s`. ;)
 (; //LEAN:DifferentiableOn ;)
 DifferentiableOn : (X : Set) -> (E : Set) -> (F : Set) -> (f : (Elem E -> Elem F)) -> (s : Elem (powerset E)) -> Prop.
 
 (; //LEAN:DifferentiableOn.hasFDerivAt ;)
-DifferentiableOn__hasFDerivAt : (X : Set) -> (_ : Proof (NontriviallyNormedField X)) -> (E : Set) -> (_ : Proof (AddCommGroup E)) -> (_ : Proof (Module X E)) -> (_ : Proof (TopologicalSpace E)) -> (F : Set) -> (_ : Proof (AddCommGroup F)) -> (_ : Proof (Module X F)) -> (_ : Proof (TopologicalSpace F)) -> (f : (Elem E -> Elem F)) -> (x7 : Elem E) -> (s : Elem (powerset E)) -> (h : Proof (DifferentiableOn X E F f s)) -> (hs : Proof (Membership__mem (powerset E) (Filter E) (nhds E x7) s)) -> Proof (HasFDerivAt X E F f (fderiv X E F f x7) x7).
+DifferentiableOn__hasFDerivAt : (X : Set) -> (_ : Proof (NontriviallyNormedField X)) -> (E : Set) -> (_ : Proof (AddCommGroup E)) -> (_ : Proof (Module X E)) -> (_ : Proof (TopologicalSpace E)) -> (F : Set) -> (_ : Proof (AddCommGroup F)) -> (_ : Proof (Module X F)) -> (_ : Proof (TopologicalSpace F)) -> (f : (Elem E -> Elem F)) -> (x : Elem E) -> (s : Elem (powerset E)) -> (h : Proof (DifferentiableOn X E F f s)) -> (hs : Proof (Membership__mem (powerset E) (Filter E) (nhds E x) s)) -> Proof (HasFDerivAt X E F f (fderiv X E F f x) x).
 
 (; doc: A function `f` is differentiable at a point `x` within a set `s` if it admits a derivative there (possibly non-unique). ;)
 (; //LEAN:DifferentiableWithinAt ;)
-DifferentiableWithinAt : (X : Set) -> (E : Set) -> (F : Set) -> (f : (Elem E -> Elem F)) -> (s : Elem (powerset E)) -> (x7 : Elem E) -> Prop.
+DifferentiableWithinAt : (X : Set) -> (E : Set) -> (F : Set) -> (f : (Elem E -> Elem F)) -> (s : Elem (powerset E)) -> (x : Elem E) -> Prop.
 
 (; //LEAN:DifferentiableWithinAt.hasFDerivWithinAt ;)
-DifferentiableWithinAt__hasFDerivWithinAt : (X : Set) -> (_ : Proof (NontriviallyNormedField X)) -> (E : Set) -> (_ : Proof (AddCommGroup E)) -> (_ : Proof (Module X E)) -> (_ : Proof (TopologicalSpace E)) -> (F : Set) -> (_ : Proof (AddCommGroup F)) -> (_ : Proof (Module X F)) -> (_ : Proof (TopologicalSpace F)) -> (f : (Elem E -> Elem F)) -> (x7 : Elem E) -> (s : Elem (powerset E)) -> (h : Proof (DifferentiableWithinAt X E F f s x7)) -> Proof (HasFDerivWithinAt X E F f (fderivWithin X E F f s x7) s x7).
+DifferentiableWithinAt__hasFDerivWithinAt : (X : Set) -> (_ : Proof (NontriviallyNormedField X)) -> (E : Set) -> (_ : Proof (AddCommGroup E)) -> (_ : Proof (Module X E)) -> (_ : Proof (TopologicalSpace E)) -> (F : Set) -> (_ : Proof (AddCommGroup F)) -> (_ : Proof (Module X F)) -> (_ : Proof (TopologicalSpace F)) -> (f : (Elem E -> Elem F)) -> (x : Elem E) -> (s : Elem (powerset E)) -> (h : Proof (DifferentiableWithinAt X E F f s x)) -> Proof (HasFDerivWithinAt X E F f (fderivWithin X E F f s x) s x).
 
 (; doc: `Eq.refl a : a = a` is reflexivity, the unique constructor of the equality type. See also `rfl`, which is usually used instead. ;)
 (; //LEAN:Eq.refl ;)
@@ -134,10 +134,10 @@ Filter__Eventually__mono : (X : Set) -> (p : (Elem X -> Prop)) -> (q : (Elem X -
 
 (; doc: If a predicate is true in a neighborhood of `x`, then it is true for `x`. ;)
 (; //LEAN:Filter.Eventually.self_of_nhds ;)
-Filter__Eventually__self_of_nhds : (X : Set) -> (_ : Proof (TopologicalSpace X)) -> (x1 : Elem X) -> (p : (Elem X -> Prop)) -> (h : Proof (Filter__Eventually X (y => p y) (nhds X x1))) -> Proof (p x1).
+Filter__Eventually__self_of_nhds : (X : Set) -> (_ : Proof (TopologicalSpace X)) -> (x : Elem X) -> (p : (Elem X -> Prop)) -> (h : Proof (Filter__Eventually X (y => p y) (nhds X x))) -> Proof (p x).
 
 (; //LEAN:Filter.Eventually.self_of_nhdsWithin ;)
-Filter__Eventually__self_of_nhdsWithin : (X : Set) -> (_ : Proof (TopologicalSpace X)) -> (p : (Elem X -> Prop)) -> (s : Elem (powerset X)) -> (x1 : Elem X) -> (h : Proof (Filter__Eventually X (y => p y) (nhdsWithin X x1 s))) -> (hx : Proof (Membership__mem X (powerset X) s x1)) -> Proof (p x1).
+Filter__Eventually__self_of_nhdsWithin : (X : Set) -> (_ : Proof (TopologicalSpace X)) -> (p : (Elem X -> Prop)) -> (s : Elem (powerset X)) -> (x : Elem X) -> (h : Proof (Filter__Eventually X (y => p y) (nhdsWithin X x s))) -> (hx : Proof (Membership__mem X (powerset X) s x)) -> Proof (p x).
 
 (; doc: Two functions `f` and `g` are *eventually equal* along a filter `l` if the set of `x` such that `f x = g x` belongs to `l`. ;)
 (; //LEAN:Filter.EventuallyEq ;)
@@ -148,19 +148,19 @@ Filter__EventuallyEq__eq_of_nhdsWithin : (X : Set) -> (Y : Set) -> (_ : Proof (T
 
 (; doc: If two functions are equal in a neighbourhood of `x`, then for `y` sufficiently close to `x` these functions are equal in a neighbourhood of `y`. ;)
 (; //LEAN:Filter.EventuallyEq.eventuallyEq_nhds ;)
-Filter__EventuallyEq__eventuallyEq_nhds : (X : Set) -> (_ : Proof (TopologicalSpace X)) -> (X1 : Set) -> (x1 : Elem X) -> (f : (Elem X -> Elem X1)) -> (g : (Elem X -> Elem X1)) -> (h : Proof (Filter__EventuallyEq X X1 (nhds X x1) f g)) -> Proof (Filter__Eventually X (y => Filter__EventuallyEq X X1 (nhds X y) f g) (nhds X x1)).
+Filter__EventuallyEq__eventuallyEq_nhds : (X : Set) -> (_ : Proof (TopologicalSpace X)) -> (X1 : Set) -> (x : Elem X) -> (f : (Elem X -> Elem X1)) -> (g : (Elem X -> Elem X1)) -> (h : Proof (Filter__EventuallyEq X X1 (nhds X x) f g)) -> Proof (Filter__Eventually X (y => Filter__EventuallyEq X X1 (nhds X y) f g) (nhds X x)).
 
 (; //LEAN:Filter.EventuallyEq.filter_mono ;)
 Filter__EventuallyEq__filter_mono : (X : Set) -> (Y : Set) -> (l : Elem (Filter X)) -> (l' : Elem (Filter X)) -> (f : (Elem X -> Elem Y)) -> (g : (Elem X -> Elem Y)) -> (h1 : Proof (Filter__EventuallyEq X Y l f g)) -> (h2 : Proof (Leq l' l)) -> Proof (Filter__EventuallyEq X Y l' f g).
 
 (; //LEAN:Filter.EventuallyEq.hasFDerivAtFilter_iff ;)
-Filter__EventuallyEq__hasFDerivAtFilter_iff : (X : Set) -> (_ : Proof (NontriviallyNormedField X)) -> (E : Set) -> (_ : Proof (AddCommGroup E)) -> (_ : Proof (Module X E)) -> (_ : Proof (TopologicalSpace E)) -> (F : Set) -> (_ : Proof (AddCommGroup F)) -> (_ : Proof (Module X F)) -> (_ : Proof (TopologicalSpace F)) -> (f0 : (Elem E -> Elem F)) -> (f1 : (Elem E -> Elem F)) -> (f0' : Elem (ContinuousLinearMap X X (RingHom__id X) E F)) -> (f1' : Elem (ContinuousLinearMap X X (RingHom__id X) E F)) -> (L : Elem (Filter (Prod E E))) -> (h0 : Proof (Filter__EventuallyEq (Prod E E) (Prod F F) L (Prod__map E F E F f0 f0) (Prod__map E F E F f1 f1))) -> (h1 : Proof (forall E (x7 => Eqt F (f0' x7) (f1' x7)))) -> Proof (iff (HasFDerivAtFilter X E F f0 f0' L) (HasFDerivAtFilter X E F f1 f1' L)).
+Filter__EventuallyEq__hasFDerivAtFilter_iff : (X : Set) -> (_ : Proof (NontriviallyNormedField X)) -> (E : Set) -> (_ : Proof (AddCommGroup E)) -> (_ : Proof (Module X E)) -> (_ : Proof (TopologicalSpace E)) -> (F : Set) -> (_ : Proof (AddCommGroup F)) -> (_ : Proof (Module X F)) -> (_ : Proof (TopologicalSpace F)) -> (f0 : (Elem E -> Elem F)) -> (f1 : (Elem E -> Elem F)) -> (f0' : Elem (ContinuousLinearMap X X (RingHom__id X) E F)) -> (f1' : Elem (ContinuousLinearMap X X (RingHom__id X) E F)) -> (L : Elem (Filter (Prod E E))) -> (h0 : Proof (Filter__EventuallyEq (Prod E E) (Prod F F) L (Prod__map E F E F f0 f0) (Prod__map E F E F f1 f1))) -> (h1 : Proof (forall E (x => Eqt F (f0' x) (f1' x)))) -> Proof (iff (HasFDerivAtFilter X E F f0 f0' L) (HasFDerivAtFilter X E F f1 f1' L)).
 
 (; //LEAN:Filter.EventuallyEq.prodMap ;)
 Filter__EventuallyEq__prodMap : (X : Set) -> (Y : Set) -> (Z : Set) -> (W : Set) -> (la : Elem (Filter X)) -> (fa : (Elem X -> Elem Z)) -> (ga : (Elem X -> Elem Z)) -> (ha : Proof (Filter__EventuallyEq X Z la fa ga)) -> (lb : Elem (Filter Y)) -> (fb : (Elem Y -> Elem W)) -> (gb : (Elem Y -> Elem W)) -> (hb : Proof (Filter__EventuallyEq Y W lb fb gb)) -> Proof (Filter__EventuallyEq (Prod X Y) (Prod Z W) (SProd__sprod (Filter X) (Filter Y) (Filter (Prod X Y)) la lb) (Prod__map X Z Y W fa fb) (Prod__map X Z Y W ga gb)).
 
 (; //LEAN:Filter.EventuallyEq.prodMap_nhds ;)
-Filter__EventuallyEq__prodMap_nhds : (X : Set) -> (Y : Set) -> (_ : Proof (TopologicalSpace X)) -> (_ : Proof (TopologicalSpace Y)) -> (X1 : Set) -> (Y1 : Set) -> (f1 : (Elem X -> Elem X1)) -> (f2 : (Elem X -> Elem X1)) -> (g1 : (Elem Y -> Elem Y1)) -> (g2 : (Elem Y -> Elem Y1)) -> (x2 : Elem X) -> (y : Elem Y) -> (hf : Proof (Filter__EventuallyEq X X1 (nhds X x2) f1 f2)) -> (hg : Proof (Filter__EventuallyEq Y Y1 (nhds Y y) g1 g2)) -> Proof (Filter__EventuallyEq (Prod X Y) (Prod X1 Y1) (nhds (Prod X Y) (Prod__mk X Y x2 y)) (Prod__map X X1 Y Y1 f1 g1) (Prod__map X X1 Y Y1 f2 g2)).
+Filter__EventuallyEq__prodMap_nhds : (X : Set) -> (Y : Set) -> (_ : Proof (TopologicalSpace X)) -> (_ : Proof (TopologicalSpace Y)) -> (X1 : Set) -> (Y1 : Set) -> (f1 : (Elem X -> Elem X1)) -> (f2 : (Elem X -> Elem X1)) -> (g1 : (Elem Y -> Elem Y1)) -> (g2 : (Elem Y -> Elem Y1)) -> (x : Elem X) -> (y : Elem Y) -> (hf : Proof (Filter__EventuallyEq X X1 (nhds X x) f1 f2)) -> (hg : Proof (Filter__EventuallyEq Y Y1 (nhds Y y) g1 g2)) -> Proof (Filter__EventuallyEq (Prod X Y) (Prod X1 Y1) (nhds (Prod X Y) (Prod__mk X Y x y)) (Prod__map X X1 Y Y1 f1 g1) (Prod__map X X1 Y Y1 f2 g2)).
 
 (; //LEAN:Filter.EventuallyEq.symm ;)
 Filter__EventuallyEq__symm : (X : Set) -> (Y : Set) -> (f : (Elem X -> Elem Y)) -> (g : (Elem X -> Elem Y)) -> (l : Elem (Filter X)) -> (H : Proof (Filter__EventuallyEq X Y l f g)) -> Proof (Filter__EventuallyEq X Y l g f).
@@ -199,25 +199,25 @@ HSMul__hSMul : (X : Set) -> (Y : Set) -> (Z : Set) -> (x : Elem X) -> (x1 : Elem
 
 (; doc: A function `f` has the continuous linear map `f'` as derivative at `x` if `f x' = f x + f' (x' - x) + o (x' - x)` when `x'` tends to `x`. ;)
 (; //LEAN:HasFDerivAt ;)
-HasFDerivAt : (X : Set) -> (E : Set) -> (F : Set) -> (f : (Elem E -> Elem F)) -> (f' : Elem (ContinuousLinearMap X X (RingHom__id X) E F)) -> (x7 : Elem E) -> Prop.
+HasFDerivAt : (X : Set) -> (E : Set) -> (F : Set) -> (f : (Elem E -> Elem F)) -> (f' : Elem (ContinuousLinearMap X X (RingHom__id X) E F)) -> (x : Elem E) -> Prop.
 
 (; //LEAN:HasFDerivAt.congr_fderiv ;)
-HasFDerivAt__congr_fderiv : (X : Set) -> (_ : Proof (NontriviallyNormedField X)) -> (E : Set) -> (_ : Proof (AddCommGroup E)) -> (_ : Proof (Module X E)) -> (_ : Proof (TopologicalSpace E)) -> (F : Set) -> (_ : Proof (AddCommGroup F)) -> (_ : Proof (Module X F)) -> (_ : Proof (TopologicalSpace F)) -> (f : (Elem E -> Elem F)) -> (f' : Elem (ContinuousLinearMap X X (RingHom__id X) E F)) -> (g' : Elem (ContinuousLinearMap X X (RingHom__id X) E F)) -> (x7 : Elem E) -> (h : Proof (HasFDerivAt X E F f f' x7)) -> (h' : Proof (Eqt (ContinuousLinearMap X X (RingHom__id X) E F) f' g')) -> Proof (HasFDerivAt X E F f g' x7).
+HasFDerivAt__congr_fderiv : (X : Set) -> (_ : Proof (NontriviallyNormedField X)) -> (E : Set) -> (_ : Proof (AddCommGroup E)) -> (_ : Proof (Module X E)) -> (_ : Proof (TopologicalSpace E)) -> (F : Set) -> (_ : Proof (AddCommGroup F)) -> (_ : Proof (Module X F)) -> (_ : Proof (TopologicalSpace F)) -> (f : (Elem E -> Elem F)) -> (f' : Elem (ContinuousLinearMap X X (RingHom__id X) E F)) -> (g' : Elem (ContinuousLinearMap X X (RingHom__id X) E F)) -> (x : Elem E) -> (h : Proof (HasFDerivAt X E F f f' x)) -> (h' : Proof (Eqt (ContinuousLinearMap X X (RingHom__id X) E F) f' g')) -> Proof (HasFDerivAt X E F f g' x).
 
 (; //LEAN:HasFDerivAt.differentiableAt ;)
-HasFDerivAt__differentiableAt : (X : Set) -> (_ : Proof (NontriviallyNormedField X)) -> (E : Set) -> (_ : Proof (AddCommGroup E)) -> (_ : Proof (Module X E)) -> (_ : Proof (TopologicalSpace E)) -> (F : Set) -> (_ : Proof (AddCommGroup F)) -> (_ : Proof (Module X F)) -> (_ : Proof (TopologicalSpace F)) -> (f : (Elem E -> Elem F)) -> (f' : Elem (ContinuousLinearMap X X (RingHom__id X) E F)) -> (x7 : Elem E) -> (h : Proof (HasFDerivAt X E F f f' x7)) -> Proof (DifferentiableAt X E F f x7).
+HasFDerivAt__differentiableAt : (X : Set) -> (_ : Proof (NontriviallyNormedField X)) -> (E : Set) -> (_ : Proof (AddCommGroup E)) -> (_ : Proof (Module X E)) -> (_ : Proof (TopologicalSpace E)) -> (F : Set) -> (_ : Proof (AddCommGroup F)) -> (_ : Proof (Module X F)) -> (_ : Proof (TopologicalSpace F)) -> (f : (Elem E -> Elem F)) -> (f' : Elem (ContinuousLinearMap X X (RingHom__id X) E F)) -> (x : Elem E) -> (h : Proof (HasFDerivAt X E F f f' x)) -> Proof (DifferentiableAt X E F f x).
 
 (; //LEAN:HasFDerivAt.hasFDerivAtFilter ;)
-HasFDerivAt__hasFDerivAtFilter : (X : Set) -> (_ : Proof (NontriviallyNormedField X)) -> (E : Set) -> (_ : Proof (AddCommGroup E)) -> (_ : Proof (Module X E)) -> (_ : Proof (TopologicalSpace E)) -> (F : Set) -> (_ : Proof (AddCommGroup F)) -> (_ : Proof (Module X F)) -> (_ : Proof (TopologicalSpace F)) -> (f : (Elem E -> Elem F)) -> (f' : Elem (ContinuousLinearMap X X (RingHom__id X) E F)) -> (x7 : Elem E) -> (L : Elem (Filter (Prod E E))) -> (h : Proof (HasFDerivAt X E F f f' x7)) -> (hL : Proof (Leq L (SProd__sprod (Filter E) (Filter E) (Filter (Prod E E)) (nhds E x7) (Pure__pure (X1 => Filter X1) E x7)))) -> Proof (HasFDerivAtFilter X E F f f' L).
+HasFDerivAt__hasFDerivAtFilter : (X : Set) -> (_ : Proof (NontriviallyNormedField X)) -> (E : Set) -> (_ : Proof (AddCommGroup E)) -> (_ : Proof (Module X E)) -> (_ : Proof (TopologicalSpace E)) -> (F : Set) -> (_ : Proof (AddCommGroup F)) -> (_ : Proof (Module X F)) -> (_ : Proof (TopologicalSpace F)) -> (f : (Elem E -> Elem F)) -> (f' : Elem (ContinuousLinearMap X X (RingHom__id X) E F)) -> (x : Elem E) -> (L : Elem (Filter (Prod E E))) -> (h : Proof (HasFDerivAt X E F f f' x)) -> (hL : Proof (Leq L (SProd__sprod (Filter E) (Filter E) (Filter (Prod E E)) (nhds E x) (Pure__pure (X1 => Filter X1) E x)))) -> Proof (HasFDerivAtFilter X E F f f' L).
 
 (; //LEAN:HasFDerivAt.hasFDerivWithinAt ;)
-HasFDerivAt__hasFDerivWithinAt : (X : Set) -> (_ : Proof (NontriviallyNormedField X)) -> (E : Set) -> (_ : Proof (AddCommGroup E)) -> (_ : Proof (Module X E)) -> (_ : Proof (TopologicalSpace E)) -> (F : Set) -> (_ : Proof (AddCommGroup F)) -> (_ : Proof (Module X F)) -> (_ : Proof (TopologicalSpace F)) -> (f : (Elem E -> Elem F)) -> (f' : Elem (ContinuousLinearMap X X (RingHom__id X) E F)) -> (x7 : Elem E) -> (s : Elem (powerset E)) -> (h : Proof (HasFDerivAt X E F f f' x7)) -> Proof (HasFDerivWithinAt X E F f f' s x7).
+HasFDerivAt__hasFDerivWithinAt : (X : Set) -> (_ : Proof (NontriviallyNormedField X)) -> (E : Set) -> (_ : Proof (AddCommGroup E)) -> (_ : Proof (Module X E)) -> (_ : Proof (TopologicalSpace E)) -> (F : Set) -> (_ : Proof (AddCommGroup F)) -> (_ : Proof (Module X F)) -> (_ : Proof (TopologicalSpace F)) -> (f : (Elem E -> Elem F)) -> (f' : Elem (ContinuousLinearMap X X (RingHom__id X) E F)) -> (x : Elem E) -> (s : Elem (powerset E)) -> (h : Proof (HasFDerivAt X E F f f' x)) -> Proof (HasFDerivWithinAt X E F f f' s x).
 
 (; //LEAN:HasFDerivAt.isBigO_sub ;)
-HasFDerivAt__isBigO_sub : (X : Set) -> (_ : Proof (NontriviallyNormedField X)) -> (E : Set) -> (_ : Proof (NormedAddCommGroup E)) -> (_ : Proof (NormedSpace X E)) -> (F : Set) -> (_ : Proof (NormedAddCommGroup F)) -> (_ : Proof (NormedSpace X F)) -> (f : (Elem E -> Elem F)) -> (f' : Elem (ContinuousLinearMap X X (RingHom__id X) E F)) -> (x0 : Elem E) -> (h : Proof (HasFDerivAt X E F f f' x0)) -> Proof (Asymptotics__IsBigO E F E (nhds E x0) (x5 => minus (f x5) (f x0)) (x6 => minus x6 x0)).
+HasFDerivAt__isBigO_sub : (X : Set) -> (_ : Proof (NontriviallyNormedField X)) -> (E : Set) -> (_ : Proof (NormedAddCommGroup E)) -> (_ : Proof (NormedSpace X E)) -> (F : Set) -> (_ : Proof (NormedAddCommGroup F)) -> (_ : Proof (NormedSpace X F)) -> (f : (Elem E -> Elem F)) -> (f' : Elem (ContinuousLinearMap X X (RingHom__id X) E F)) -> (x0 : Elem E) -> (h : Proof (HasFDerivAt X E F f f' x0)) -> Proof (Asymptotics__IsBigO E F E (nhds E x0) (x => minus (f x) (f x0)) (x1 => minus x1 x0)).
 
 (; //LEAN:HasFDerivAt.unique ;)
-HasFDerivAt__unique : (X : Set) -> (_ : Proof (NontriviallyNormedField X)) -> (E : Set) -> (_ : Proof (AddCommGroup E)) -> (_ : Proof (Module X E)) -> (_ : Proof (TopologicalSpace E)) -> (_ : Proof (ContinuousAdd E)) -> (F : Set) -> (_ : Proof (AddCommGroup F)) -> (_ : Proof (Module X F)) -> (_ : Proof (TopologicalSpace F)) -> (_ : Proof (ContinuousAdd F)) -> (f : (Elem E -> Elem F)) -> (f' : Elem (ContinuousLinearMap X X (RingHom__id X) E F)) -> (f1' : Elem (ContinuousLinearMap X X (RingHom__id X) E F)) -> (x7 : Elem E) -> (_ : Proof (T2Space F)) -> (h0 : Proof (HasFDerivAt X E F f f' x7)) -> (h11 : Proof (HasFDerivAt X E F f f1' x7)) -> Proof (Eqt (ContinuousLinearMap X X (RingHom__id X) E F) f' f1').
+HasFDerivAt__unique : (X : Set) -> (_ : Proof (NontriviallyNormedField X)) -> (E : Set) -> (_ : Proof (AddCommGroup E)) -> (_ : Proof (Module X E)) -> (_ : Proof (TopologicalSpace E)) -> (_ : Proof (ContinuousAdd E)) -> (F : Set) -> (_ : Proof (AddCommGroup F)) -> (_ : Proof (Module X F)) -> (_ : Proof (TopologicalSpace F)) -> (_ : Proof (ContinuousAdd F)) -> (f : (Elem E -> Elem F)) -> (f' : Elem (ContinuousLinearMap X X (RingHom__id X) E F)) -> (f1' : Elem (ContinuousLinearMap X X (RingHom__id X) E F)) -> (x : Elem E) -> (_ : Proof (T2Space F)) -> (h0 : Proof (HasFDerivAt X E F f f' x)) -> (h11 : Proof (HasFDerivAt X E F f f1' x)) -> Proof (Eqt (ContinuousLinearMap X X (RingHom__id X) E F) f' f1').
 
 (; doc: A function `f` has the continuous linear map `f'` as derivative along the filter `L` if `f x₁ = f x₂ + f' (x₁ - x₂) + o (x₁ - x₂)` when `x = (x₁, x₂)` converges along the filter `L`. This definition is designed to be specialized  - for `L = 𝓝 (x, x)` (in `HasStrictFDerivAt`),   giving rise to the derivative in the sense of strict differentiability; - for `L = 𝓝 x ×ˢ pure x` (in `HasFDerivAt`), giving rise to the usual notion of Fréchet derivative; - for `L = 𝓝[s] x ×ˢ pure x` (in `HasFDerivWithinAt`),   giving rise to the notion of Fréchet derivative along the set `s`. ;)
 (; //LEAN:HasFDerivAtFilter ;)
@@ -230,42 +230,42 @@ HasFDerivAtFilter__isBigO_sub : (X : Set) -> (_ : Proof (NontriviallyNormedField
 HasFDerivAtFilter__mono : (X : Set) -> (_ : Proof (NontriviallyNormedField X)) -> (E : Set) -> (_ : Proof (AddCommGroup E)) -> (_ : Proof (Module X E)) -> (_ : Proof (TopologicalSpace E)) -> (F : Set) -> (_ : Proof (AddCommGroup F)) -> (_ : Proof (Module X F)) -> (_ : Proof (TopologicalSpace F)) -> (f : (Elem E -> Elem F)) -> (f' : Elem (ContinuousLinearMap X X (RingHom__id X) E F)) -> (L1 : Elem (Filter (Prod E E))) -> (L2 : Elem (Filter (Prod E E))) -> (h : Proof (HasFDerivAtFilter X E F f f' L2)) -> (hst : Proof (Leq L1 L2)) -> Proof (HasFDerivAtFilter X E F f f' L1).
 
 (; //LEAN:HasFDerivAtFilter.tendsto_nhds ;)
-HasFDerivAtFilter__tendsto_nhds : (X : Set) -> (_ : Proof (NontriviallyNormedField X)) -> (E : Set) -> (_ : Proof (AddCommGroup E)) -> (_ : Proof (Module X E)) -> (_ : Proof (TopologicalSpace E)) -> (F : Set) -> (_ : Proof (AddCommGroup F)) -> (_ : Proof (Module X F)) -> (_ : Proof (TopologicalSpace F)) -> (f : (Elem E -> Elem F)) -> (f' : Elem (ContinuousLinearMap X X (RingHom__id X) E F)) -> (x7 : Elem E) -> (_ : Proof (ContinuousAdd E)) -> (_ : Proof (ContinuousAdd F)) -> (L : Elem (Filter E)) -> (hL : Proof (Leq L (nhds E x7))) -> (h4 : Proof (HasFDerivAtFilter X E F f f' (SProd__sprod (Filter E) (Filter E) (Filter (Prod E E)) L (Pure__pure (X1 => Filter X1) E x7)))) -> Proof (Filter__Tendsto E F f L (nhds F (f x7))).
+HasFDerivAtFilter__tendsto_nhds : (X : Set) -> (_ : Proof (NontriviallyNormedField X)) -> (E : Set) -> (_ : Proof (AddCommGroup E)) -> (_ : Proof (Module X E)) -> (_ : Proof (TopologicalSpace E)) -> (F : Set) -> (_ : Proof (AddCommGroup F)) -> (_ : Proof (Module X F)) -> (_ : Proof (TopologicalSpace F)) -> (f : (Elem E -> Elem F)) -> (f' : Elem (ContinuousLinearMap X X (RingHom__id X) E F)) -> (x : Elem E) -> (_ : Proof (ContinuousAdd E)) -> (_ : Proof (ContinuousAdd F)) -> (L : Elem (Filter E)) -> (hL : Proof (Leq L (nhds E x))) -> (h4 : Proof (HasFDerivAtFilter X E F f f' (SProd__sprod (Filter E) (Filter E) (Filter (Prod E E)) L (Pure__pure (X1 => Filter X1) E x)))) -> Proof (Filter__Tendsto E F f L (nhds F (f x))).
 
 (; doc: A function `f` has the continuous linear map `f'` as derivative at `x` within a set `s` if `f x' = f x + f' (x' - x) + o (x' - x)` when `x'` tends to `x` inside `s`. ;)
 (; //LEAN:HasFDerivWithinAt ;)
-HasFDerivWithinAt : (X : Set) -> (E : Set) -> (F : Set) -> (f : (Elem E -> Elem F)) -> (f' : Elem (ContinuousLinearMap X X (RingHom__id X) E F)) -> (s : Elem (powerset E)) -> (x7 : Elem E) -> Prop.
+HasFDerivWithinAt : (X : Set) -> (E : Set) -> (F : Set) -> (f : (Elem E -> Elem F)) -> (f' : Elem (ContinuousLinearMap X X (RingHom__id X) E F)) -> (s : Elem (powerset E)) -> (x : Elem E) -> Prop.
 
 (; //LEAN:HasFDerivWithinAt.congr_fderiv ;)
-HasFDerivWithinAt__congr_fderiv : (X : Set) -> (_ : Proof (NontriviallyNormedField X)) -> (E : Set) -> (_ : Proof (AddCommGroup E)) -> (_ : Proof (Module X E)) -> (_ : Proof (TopologicalSpace E)) -> (F : Set) -> (_ : Proof (AddCommGroup F)) -> (_ : Proof (Module X F)) -> (_ : Proof (TopologicalSpace F)) -> (f : (Elem E -> Elem F)) -> (f' : Elem (ContinuousLinearMap X X (RingHom__id X) E F)) -> (g' : Elem (ContinuousLinearMap X X (RingHom__id X) E F)) -> (x7 : Elem E) -> (s : Elem (powerset E)) -> (h : Proof (HasFDerivWithinAt X E F f f' s x7)) -> (h' : Proof (Eqt (ContinuousLinearMap X X (RingHom__id X) E F) f' g')) -> Proof (HasFDerivWithinAt X E F f g' s x7).
+HasFDerivWithinAt__congr_fderiv : (X : Set) -> (_ : Proof (NontriviallyNormedField X)) -> (E : Set) -> (_ : Proof (AddCommGroup E)) -> (_ : Proof (Module X E)) -> (_ : Proof (TopologicalSpace E)) -> (F : Set) -> (_ : Proof (AddCommGroup F)) -> (_ : Proof (Module X F)) -> (_ : Proof (TopologicalSpace F)) -> (f : (Elem E -> Elem F)) -> (f' : Elem (ContinuousLinearMap X X (RingHom__id X) E F)) -> (g' : Elem (ContinuousLinearMap X X (RingHom__id X) E F)) -> (x : Elem E) -> (s : Elem (powerset E)) -> (h : Proof (HasFDerivWithinAt X E F f f' s x)) -> (h' : Proof (Eqt (ContinuousLinearMap X X (RingHom__id X) E F) f' g')) -> Proof (HasFDerivWithinAt X E F f g' s x).
 
 (; //LEAN:HasFDerivWithinAt.congr_mono ;)
-HasFDerivWithinAt__congr_mono : (X : Set) -> (_ : Proof (NontriviallyNormedField X)) -> (E : Set) -> (_ : Proof (AddCommGroup E)) -> (_ : Proof (Module X E)) -> (_ : Proof (TopologicalSpace E)) -> (F : Set) -> (_ : Proof (AddCommGroup F)) -> (_ : Proof (Module X F)) -> (_ : Proof (TopologicalSpace F)) -> (f : (Elem E -> Elem F)) -> (f1 : (Elem E -> Elem F)) -> (f' : Elem (ContinuousLinearMap X X (RingHom__id X) E F)) -> (x7 : Elem E) -> (s : Elem (powerset E)) -> (t : Elem (powerset E)) -> (h : Proof (HasFDerivWithinAt X E F f f' s x7)) -> (ht : Proof (Set__EqOn E F f1 f t)) -> (hx : Proof (Eqt F (f1 x7) (f x7))) -> (h1 : Proof (Set__Subset E t s)) -> Proof (HasFDerivWithinAt X E F f1 f' t x7).
+HasFDerivWithinAt__congr_mono : (X : Set) -> (_ : Proof (NontriviallyNormedField X)) -> (E : Set) -> (_ : Proof (AddCommGroup E)) -> (_ : Proof (Module X E)) -> (_ : Proof (TopologicalSpace E)) -> (F : Set) -> (_ : Proof (AddCommGroup F)) -> (_ : Proof (Module X F)) -> (_ : Proof (TopologicalSpace F)) -> (f : (Elem E -> Elem F)) -> (f1 : (Elem E -> Elem F)) -> (f' : Elem (ContinuousLinearMap X X (RingHom__id X) E F)) -> (x : Elem E) -> (s : Elem (powerset E)) -> (t : Elem (powerset E)) -> (h : Proof (HasFDerivWithinAt X E F f f' s x)) -> (ht : Proof (Set__EqOn E F f1 f t)) -> (hx : Proof (Eqt F (f1 x) (f x))) -> (h1 : Proof (Set__Subset E t s)) -> Proof (HasFDerivWithinAt X E F f1 f' t x).
 
 (; //LEAN:HasFDerivWithinAt.differentiableWithinAt ;)
-HasFDerivWithinAt__differentiableWithinAt : (X : Set) -> (_ : Proof (NontriviallyNormedField X)) -> (E : Set) -> (_ : Proof (AddCommGroup E)) -> (_ : Proof (Module X E)) -> (_ : Proof (TopologicalSpace E)) -> (F : Set) -> (_ : Proof (AddCommGroup F)) -> (_ : Proof (Module X F)) -> (_ : Proof (TopologicalSpace F)) -> (f : (Elem E -> Elem F)) -> (f' : Elem (ContinuousLinearMap X X (RingHom__id X) E F)) -> (x7 : Elem E) -> (s : Elem (powerset E)) -> (h : Proof (HasFDerivWithinAt X E F f f' s x7)) -> Proof (DifferentiableWithinAt X E F f s x7).
+HasFDerivWithinAt__differentiableWithinAt : (X : Set) -> (_ : Proof (NontriviallyNormedField X)) -> (E : Set) -> (_ : Proof (AddCommGroup E)) -> (_ : Proof (Module X E)) -> (_ : Proof (TopologicalSpace E)) -> (F : Set) -> (_ : Proof (AddCommGroup F)) -> (_ : Proof (Module X F)) -> (_ : Proof (TopologicalSpace F)) -> (f : (Elem E -> Elem F)) -> (f' : Elem (ContinuousLinearMap X X (RingHom__id X) E F)) -> (x : Elem E) -> (s : Elem (powerset E)) -> (h : Proof (HasFDerivWithinAt X E F f f' s x)) -> Proof (DifferentiableWithinAt X E F f s x).
 
 (; //LEAN:HasFDerivWithinAt.hasFDerivAt ;)
-HasFDerivWithinAt__hasFDerivAt : (X : Set) -> (_ : Proof (NontriviallyNormedField X)) -> (E : Set) -> (_ : Proof (AddCommGroup E)) -> (_ : Proof (Module X E)) -> (_ : Proof (TopologicalSpace E)) -> (F : Set) -> (_ : Proof (AddCommGroup F)) -> (_ : Proof (Module X F)) -> (_ : Proof (TopologicalSpace F)) -> (f : (Elem E -> Elem F)) -> (f' : Elem (ContinuousLinearMap X X (RingHom__id X) E F)) -> (x7 : Elem E) -> (s : Elem (powerset E)) -> (h : Proof (HasFDerivWithinAt X E F f f' s x7)) -> (hs : Proof (Membership__mem (powerset E) (Filter E) (nhds E x7) s)) -> Proof (HasFDerivAt X E F f f' x7).
+HasFDerivWithinAt__hasFDerivAt : (X : Set) -> (_ : Proof (NontriviallyNormedField X)) -> (E : Set) -> (_ : Proof (AddCommGroup E)) -> (_ : Proof (Module X E)) -> (_ : Proof (TopologicalSpace E)) -> (F : Set) -> (_ : Proof (AddCommGroup F)) -> (_ : Proof (Module X F)) -> (_ : Proof (TopologicalSpace F)) -> (f : (Elem E -> Elem F)) -> (f' : Elem (ContinuousLinearMap X X (RingHom__id X) E F)) -> (x : Elem E) -> (s : Elem (powerset E)) -> (h : Proof (HasFDerivWithinAt X E F f f' s x)) -> (hs : Proof (Membership__mem (powerset E) (Filter E) (nhds E x) s)) -> Proof (HasFDerivAt X E F f f' x).
 
 (; //LEAN:HasFDerivWithinAt.mono ;)
-HasFDerivWithinAt__mono : (X : Set) -> (_ : Proof (NontriviallyNormedField X)) -> (E : Set) -> (_ : Proof (AddCommGroup E)) -> (_ : Proof (Module X E)) -> (_ : Proof (TopologicalSpace E)) -> (F : Set) -> (_ : Proof (AddCommGroup F)) -> (_ : Proof (Module X F)) -> (_ : Proof (TopologicalSpace F)) -> (f : (Elem E -> Elem F)) -> (f' : Elem (ContinuousLinearMap X X (RingHom__id X) E F)) -> (x7 : Elem E) -> (s : Elem (powerset E)) -> (t : Elem (powerset E)) -> (h : Proof (HasFDerivWithinAt X E F f f' t x7)) -> (hst : Proof (Set__Subset E s t)) -> Proof (HasFDerivWithinAt X E F f f' s x7).
+HasFDerivWithinAt__mono : (X : Set) -> (_ : Proof (NontriviallyNormedField X)) -> (E : Set) -> (_ : Proof (AddCommGroup E)) -> (_ : Proof (Module X E)) -> (_ : Proof (TopologicalSpace E)) -> (F : Set) -> (_ : Proof (AddCommGroup F)) -> (_ : Proof (Module X F)) -> (_ : Proof (TopologicalSpace F)) -> (f : (Elem E -> Elem F)) -> (f' : Elem (ContinuousLinearMap X X (RingHom__id X) E F)) -> (x : Elem E) -> (s : Elem (powerset E)) -> (t : Elem (powerset E)) -> (h : Proof (HasFDerivWithinAt X E F f f' t x)) -> (hst : Proof (Set__Subset E s t)) -> Proof (HasFDerivWithinAt X E F f f' s x).
 
 (; //LEAN:HasFDerivWithinAt.mono_of_mem_nhdsWithin ;)
-HasFDerivWithinAt__mono_of_mem_nhdsWithin : (X : Set) -> (_ : Proof (NontriviallyNormedField X)) -> (E : Set) -> (_ : Proof (AddCommGroup E)) -> (_ : Proof (Module X E)) -> (_ : Proof (TopologicalSpace E)) -> (F : Set) -> (_ : Proof (AddCommGroup F)) -> (_ : Proof (Module X F)) -> (_ : Proof (TopologicalSpace F)) -> (f : (Elem E -> Elem F)) -> (f' : Elem (ContinuousLinearMap X X (RingHom__id X) E F)) -> (x7 : Elem E) -> (s : Elem (powerset E)) -> (t : Elem (powerset E)) -> (h : Proof (HasFDerivWithinAt X E F f f' t x7)) -> (hst : Proof (Membership__mem (powerset E) (Filter E) (nhdsWithin E x7 s) t)) -> Proof (HasFDerivWithinAt X E F f f' s x7).
+HasFDerivWithinAt__mono_of_mem_nhdsWithin : (X : Set) -> (_ : Proof (NontriviallyNormedField X)) -> (E : Set) -> (_ : Proof (AddCommGroup E)) -> (_ : Proof (Module X E)) -> (_ : Proof (TopologicalSpace E)) -> (F : Set) -> (_ : Proof (AddCommGroup F)) -> (_ : Proof (Module X F)) -> (_ : Proof (TopologicalSpace F)) -> (f : (Elem E -> Elem F)) -> (f' : Elem (ContinuousLinearMap X X (RingHom__id X) E F)) -> (x : Elem E) -> (s : Elem (powerset E)) -> (t : Elem (powerset E)) -> (h : Proof (HasFDerivWithinAt X E F f f' t x)) -> (hst : Proof (Membership__mem (powerset E) (Filter E) (nhdsWithin E x s) t)) -> Proof (HasFDerivWithinAt X E F f f' s x).
 
 (; //LEAN:HasFDerivWithinAt.union ;)
-HasFDerivWithinAt__union : (X : Set) -> (_ : Proof (NontriviallyNormedField X)) -> (E : Set) -> (_ : Proof (AddCommGroup E)) -> (_ : Proof (Module X E)) -> (_ : Proof (TopologicalSpace E)) -> (F : Set) -> (_ : Proof (AddCommGroup F)) -> (_ : Proof (Module X F)) -> (_ : Proof (TopologicalSpace F)) -> (f : (Elem E -> Elem F)) -> (f' : Elem (ContinuousLinearMap X X (RingHom__id X) E F)) -> (x7 : Elem E) -> (s : Elem (powerset E)) -> (t : Elem (powerset E)) -> (hs : Proof (HasFDerivWithinAt X E F f f' s x7)) -> (ht : Proof (HasFDerivWithinAt X E F f f' t x7)) -> Proof (HasFDerivWithinAt X E F f f' (Union__union (powerset E) s t) x7).
+HasFDerivWithinAt__union : (X : Set) -> (_ : Proof (NontriviallyNormedField X)) -> (E : Set) -> (_ : Proof (AddCommGroup E)) -> (_ : Proof (Module X E)) -> (_ : Proof (TopologicalSpace E)) -> (F : Set) -> (_ : Proof (AddCommGroup F)) -> (_ : Proof (Module X F)) -> (_ : Proof (TopologicalSpace F)) -> (f : (Elem E -> Elem F)) -> (f' : Elem (ContinuousLinearMap X X (RingHom__id X) E F)) -> (x : Elem E) -> (s : Elem (powerset E)) -> (t : Elem (powerset E)) -> (hs : Proof (HasFDerivWithinAt X E F f f' s x)) -> (ht : Proof (HasFDerivWithinAt X E F f f' t x)) -> Proof (HasFDerivWithinAt X E F f f' (Union__union (powerset E) s t) x).
 
 (; doc: A function `f` has derivative `f'` at `a` in the sense of *strict differentiability* if `f x - f y - f' (x - y) = o(x - y)` as `x, y → a`. This form of differentiability is required, e.g., by the inverse function theorem. Any `C^1` function on a vector space over `ℝ` is strictly differentiable but this definition works, e.g., for vector spaces over `p`-adic numbers. ;)
 (; //LEAN:HasStrictFDerivAt ;)
-HasStrictFDerivAt : (X : Set) -> (E : Set) -> (F : Set) -> (f : (Elem E -> Elem F)) -> (f' : Elem (ContinuousLinearMap X X (RingHom__id X) E F)) -> (x7 : Elem E) -> Prop.
+HasStrictFDerivAt : (X : Set) -> (E : Set) -> (F : Set) -> (f : (Elem E -> Elem F)) -> (f' : Elem (ContinuousLinearMap X X (RingHom__id X) E F)) -> (x : Elem E) -> Prop.
 
 (; //LEAN:HasStrictFDerivAt.congr_fderiv ;)
-HasStrictFDerivAt__congr_fderiv : (X : Set) -> (_ : Proof (NontriviallyNormedField X)) -> (E : Set) -> (_ : Proof (AddCommGroup E)) -> (_ : Proof (Module X E)) -> (_ : Proof (TopologicalSpace E)) -> (F : Set) -> (_ : Proof (AddCommGroup F)) -> (_ : Proof (Module X F)) -> (_ : Proof (TopologicalSpace F)) -> (f : (Elem E -> Elem F)) -> (f' : Elem (ContinuousLinearMap X X (RingHom__id X) E F)) -> (g' : Elem (ContinuousLinearMap X X (RingHom__id X) E F)) -> (x7 : Elem E) -> (h : Proof (HasStrictFDerivAt X E F f f' x7)) -> (h' : Proof (Eqt (ContinuousLinearMap X X (RingHom__id X) E F) f' g')) -> Proof (HasStrictFDerivAt X E F f g' x7).
+HasStrictFDerivAt__congr_fderiv : (X : Set) -> (_ : Proof (NontriviallyNormedField X)) -> (E : Set) -> (_ : Proof (AddCommGroup E)) -> (_ : Proof (Module X E)) -> (_ : Proof (TopologicalSpace E)) -> (F : Set) -> (_ : Proof (AddCommGroup F)) -> (_ : Proof (Module X F)) -> (_ : Proof (TopologicalSpace F)) -> (f : (Elem E -> Elem F)) -> (f' : Elem (ContinuousLinearMap X X (RingHom__id X) E F)) -> (g' : Elem (ContinuousLinearMap X X (RingHom__id X) E F)) -> (x : Elem E) -> (h : Proof (HasStrictFDerivAt X E F f f' x)) -> (h' : Proof (Eqt (ContinuousLinearMap X X (RingHom__id X) E F) f' g')) -> Proof (HasStrictFDerivAt X E F f g' x).
 
 (; //LEAN:HasStrictFDerivAt.hasFDerivAt ;)
-HasStrictFDerivAt__hasFDerivAt : (X : Set) -> (_ : Proof (NontriviallyNormedField X)) -> (E : Set) -> (_ : Proof (AddCommGroup E)) -> (_ : Proof (Module X E)) -> (_ : Proof (TopologicalSpace E)) -> (F : Set) -> (_ : Proof (AddCommGroup F)) -> (_ : Proof (Module X F)) -> (_ : Proof (TopologicalSpace F)) -> (f : (Elem E -> Elem F)) -> (f' : Elem (ContinuousLinearMap X X (RingHom__id X) E F)) -> (x7 : Elem E) -> (hf : Proof (HasStrictFDerivAt X E F f f' x7)) -> Proof (HasFDerivAt X E F f f' x7).
+HasStrictFDerivAt__hasFDerivAt : (X : Set) -> (_ : Proof (NontriviallyNormedField X)) -> (E : Set) -> (_ : Proof (AddCommGroup E)) -> (_ : Proof (Module X E)) -> (_ : Proof (TopologicalSpace E)) -> (F : Set) -> (_ : Proof (AddCommGroup F)) -> (_ : Proof (Module X F)) -> (_ : Proof (TopologicalSpace F)) -> (f : (Elem E -> Elem F)) -> (f' : Elem (ContinuousLinearMap X X (RingHom__id X) E F)) -> (x : Elem E) -> (hf : Proof (HasStrictFDerivAt X E F f f' x)) -> Proof (HasFDerivAt X E F f f' x).
 
 (; //LEAN:Iff.rfl ;)
 Iff__rfl : (a : Prop) -> Proof (iff a a).
@@ -275,7 +275,7 @@ Iio_mem_nhds : (X : Set) -> (_ : Proof (TopologicalSpace X)) -> (_ : Proof (Line
 
 (; doc: The canonical homomorphism `Int → R`. In most use cases, the target type will have a ring structure, and this homomorphism should be a ring homomorphism.  `IntCast` and `NatCast` exist to allow different libraries with their own types that can be notated as natural numbers to have consistent `simp` normal forms without needing to create coercion simplification sets that are aware of all combinations. Libraries should make it easy to work with `IntCast` where possible. For instance, in Mathlib there will be such a homomorphism (and thus an `IntCast R` instance) whenever `R` is an additive group with a `1`. ;)
 (; //LEAN:Int.cast ;)
-Int__cast : (R : Set) -> (x1 : Elem Int) -> Elem R.
+Int__cast : (R : Set) -> (x : Elem Int) -> Elem R.
 
 (; doc: `a ∩ b` is the intersection of `a` and `b`.  Conventions for notations in identifiers:   * The recommended spelling of `∩` in identifiers is `inter`. ;)
 (; //LEAN:Inter.inter ;)
@@ -287,13 +287,13 @@ Inv__inv : (X : Set) -> (x : Elem X) -> Elem X.
 
 (; doc: `IsOpen s` means that `s` is open in the ambient topological space on `X` ;)
 (; //LEAN:IsOpen ;)
-IsOpen : (X : Set) -> (x1 : Elem (powerset X)) -> Prop.
+IsOpen : (X : Set) -> (x : Elem (powerset X)) -> Prop.
 
 (; //LEAN:IsOpen.mem_nhds ;)
-IsOpen__mem_nhds : (X : Set) -> (_ : Proof (TopologicalSpace X)) -> (x1 : Elem X) -> (s : Elem (powerset X)) -> (hs : Proof (IsOpen X s)) -> (hx : Proof (Membership__mem X (powerset X) s x1)) -> Proof (Membership__mem (powerset X) (Filter X) (nhds X x1) s).
+IsOpen__mem_nhds : (X : Set) -> (_ : Proof (TopologicalSpace X)) -> (x : Elem X) -> (s : Elem (powerset X)) -> (hs : Proof (IsOpen X s)) -> (hx : Proof (Membership__mem X (powerset X) s x)) -> Proof (Membership__mem (powerset X) (Filter X) (nhds X x) s).
 
 (; //LEAN:IsOpen.uniqueDiffWithinAt ;)
-IsOpen__uniqueDiffWithinAt : (X : Set) -> (E : Set) -> (_ : Proof (DivisionSemiring X)) -> (_ : Proof (AddCommGroup E)) -> (_ : Proof (Module X E)) -> (_ : Proof (TopologicalSpace E)) -> (_ : Proof (TopologicalSpace X)) -> (_ : Proof (Filter__NeBot X (nhdsWithin X 0 (Compl__compl (powerset X) (Singleton__singleton X (powerset X) 0))))) -> (x5 : Elem E) -> (s : Elem (powerset E)) -> (_ : Proof (ContinuousAdd E)) -> (hs : Proof (IsOpen E s)) -> (xs : Proof (Membership__mem E (powerset E) s x5)) -> Proof (UniqueDiffWithinAt X E s x5).
+IsOpen__uniqueDiffWithinAt : (X : Set) -> (E : Set) -> (_ : Proof (DivisionSemiring X)) -> (_ : Proof (AddCommGroup E)) -> (_ : Proof (Module X E)) -> (_ : Proof (TopologicalSpace E)) -> (_ : Proof (TopologicalSpace X)) -> (_ : Proof (Filter__NeBot X (nhdsWithin X 0 (Compl__compl (powerset X) (Singleton__singleton X (powerset X) 0))))) -> (x : Elem E) -> (s : Elem (powerset E)) -> (_ : Proof (ContinuousAdd E)) -> (hs : Proof (IsOpen E s)) -> (xs : Proof (Membership__mem E (powerset E) s x)) -> Proof (UniqueDiffWithinAt X E s x).
 
 (; doc: An isometry is continuous. ;)
 (; //LEAN:Isometry.continuous ;)
@@ -329,7 +329,7 @@ NNReal__toReal : (x : Elem NNReal) -> Elem Real.
 
 (; doc: The canonical homomorphism `Nat → R`. In most use cases, the target type will have a (semi)ring structure, and this homomorphism should be a (semi)ring homomorphism.  `NatCast` and `IntCast` exist to allow different libraries with their own types that can be notated as natural numbers to have consistent `simp` normal forms without needing to create coercion simplification sets that are aware of all combinations. Libraries should make it easy to work with `NatCast` where possible. For instance, in Mathlib there will be such a homomorphism (and thus a `NatCast R` instance) whenever `R` is an additive monoid with a `1`.  The prototypical example is `Int.ofNat`. ;)
 (; //LEAN:Nat.cast ;)
-Nat__cast : (R : Set) -> (x1 : Elem Nat) -> Elem R.
+Nat__cast : (R : Set) -> (x : Elem Nat) -> Elem R.
 
 (; //LEAN:NegZeroClass.toZero ;)
 NegZeroClass__toZero : (G : Set) -> Proof (Zero G).
@@ -484,11 +484,11 @@ Union__union : (X : Set) -> (x : Elem X) -> (x1 : Elem X) -> Elem X.
 
 (; doc: A property ensuring that the tangent cone to `s` at `x` spans a dense subset of the whole space. The main role of this property is to ensure that the differential within `s` at `x` is unique, hence this name. The uniqueness it asserts is proved in `UniqueDiffWithinAt.eq` in `Mathlib/Analysis/Calculus/FDeriv/Basic.lean`. To avoid pathologies in dimension 0, we also require that `x` belongs to the closure of `s` (which is automatic when `E` is not `0`-dimensional). ;)
 (; //LEAN:UniqueDiffWithinAt ;)
-UniqueDiffWithinAt : (R : Set) -> (E : Set) -> (s : Elem (powerset E)) -> (x4 : Elem E) -> Prop.
+UniqueDiffWithinAt : (R : Set) -> (E : Set) -> (s : Elem (powerset E)) -> (x : Elem E) -> Prop.
 
 (; doc: `UniqueDiffWithinAt` achieves its goal: it implies the uniqueness of the derivative. ;)
 (; //LEAN:UniqueDiffWithinAt.eq ;)
-UniqueDiffWithinAt__eq : (X : Set) -> (_ : Proof (NontriviallyNormedField X)) -> (E : Set) -> (_ : Proof (AddCommGroup E)) -> (_ : Proof (Module X E)) -> (_ : Proof (TopologicalSpace E)) -> (_ : Proof (ContinuousAdd E)) -> (F : Set) -> (_ : Proof (AddCommGroup F)) -> (_ : Proof (Module X F)) -> (_ : Proof (TopologicalSpace F)) -> (_ : Proof (ContinuousAdd F)) -> (f : (Elem E -> Elem F)) -> (f' : Elem (ContinuousLinearMap X X (RingHom__id X) E F)) -> (f1' : Elem (ContinuousLinearMap X X (RingHom__id X) E F)) -> (x7 : Elem E) -> (s : Elem (powerset E)) -> (_ : Proof (T2Space F)) -> (H : Proof (UniqueDiffWithinAt X E s x7)) -> (hf : Proof (HasFDerivWithinAt X E F f f' s x7)) -> (hg : Proof (HasFDerivWithinAt X E F f f1' s x7)) -> Proof (Eqt (ContinuousLinearMap X X (RingHom__id X) E F) f' f1').
+UniqueDiffWithinAt__eq : (X : Set) -> (_ : Proof (NontriviallyNormedField X)) -> (E : Set) -> (_ : Proof (AddCommGroup E)) -> (_ : Proof (Module X E)) -> (_ : Proof (TopologicalSpace E)) -> (_ : Proof (ContinuousAdd E)) -> (F : Set) -> (_ : Proof (AddCommGroup F)) -> (_ : Proof (Module X F)) -> (_ : Proof (TopologicalSpace F)) -> (_ : Proof (ContinuousAdd F)) -> (f : (Elem E -> Elem F)) -> (f' : Elem (ContinuousLinearMap X X (RingHom__id X) E F)) -> (f1' : Elem (ContinuousLinearMap X X (RingHom__id X) E F)) -> (x : Elem E) -> (s : Elem (powerset E)) -> (_ : Proof (T2Space F)) -> (H : Proof (UniqueDiffWithinAt X E s x)) -> (hf : Proof (HasFDerivWithinAt X E F f f' s x)) -> (hg : Proof (HasFDerivWithinAt X E F f f1' s x)) -> Proof (Eqt (ContinuousLinearMap X X (RingHom__id X) E F) f' f1').
 
 (; doc: The closure of `s` is the smallest closed set containing `s`. ;)
 (; //LEAN:closure ;)
@@ -514,11 +514,11 @@ eq_self : (X : Set) -> (a : Elem X) -> Proof (Eqt Prop (Eqt X a a) True).
 
 (; doc: If `f` has a derivative at `x`, then `fderiv 𝕜 f x` is such a derivative. Otherwise, it is set to `0`. ;)
 (; //LEAN:fderiv ;)
-fderiv : (X : Set) -> (E : Set) -> (F : Set) -> (f : (Elem E -> Elem F)) -> (x7 : Elem E) -> Elem (ContinuousLinearMap X X (RingHom__id X) E F).
+fderiv : (X : Set) -> (E : Set) -> (F : Set) -> (f : (Elem E -> Elem F)) -> (x : Elem E) -> Elem (ContinuousLinearMap X X (RingHom__id X) E F).
 
 (; doc: If `f` has a derivative at `x` within `s`, then `fderivWithin 𝕜 f s x` is such a derivative. Otherwise, it is set to `0`. We also set it to be zero, if zero is one of possible derivatives. ;)
 (; //LEAN:fderivWithin ;)
-fderivWithin : (X : Set) -> (E : Set) -> (F : Set) -> (f : (Elem E -> Elem F)) -> (s : Elem (powerset E)) -> (x7 : Elem E) -> Elem (ContinuousLinearMap X X (RingHom__id X) E F).
+fderivWithin : (X : Set) -> (E : Set) -> (F : Set) -> (f : (Elem E -> Elem F)) -> (s : Elem (powerset E)) -> (x : Elem E) -> Elem (ContinuousLinearMap X X (RingHom__id X) E F).
 
 (; //LEAN:forall_congr ;)
 forall_congr : (X : Set) -> (p : (Elem X -> Prop)) -> (q : (Elem X -> Prop)) -> (h : Proof (forall X (a2 => Eqt Prop (p a2) (q a2)))) -> Proof (Eqt Prop (forall X (a => p a)) (forall X (a1 => q a1))).
@@ -528,7 +528,7 @@ forall_congr : (X : Set) -> (p : (Elem X -> Prop)) -> (q : (Elem X -> Prop)) -> 
 funext : (X : Set) -> (beta : (Elem X -> Set)) -> (f : ((x3 : Elem X) -> Elem (beta x3))) -> (g : ((x2 : Elem X) -> Elem (beta x2))) -> (h : Proof (forall X (x1 => Eqt (beta x1) (f x1) (g x1)))) -> Proof (Eqt ((x : Elem X) -> Elem (beta x)) f g).
 
 (; //LEAN:hasFDerivAtFilter_const ;)
-hasFDerivAtFilter_const : (X : Set) -> (_ : Proof (NontriviallyNormedField X)) -> (E : Set) -> (_ : Proof (AddCommGroup E)) -> (_ : Proof (Module X E)) -> (_ : Proof (TopologicalSpace E)) -> (F : Set) -> (_ : Proof (AddCommGroup F)) -> (_ : Proof (Module X F)) -> (_ : Proof (TopologicalSpace F)) -> (c : Elem F) -> (L : Elem (Filter (Prod E E))) -> Proof (HasFDerivAtFilter X E F (x7 => c) 0 L).
+hasFDerivAtFilter_const : (X : Set) -> (_ : Proof (NontriviallyNormedField X)) -> (E : Set) -> (_ : Proof (AddCommGroup E)) -> (_ : Proof (Module X E)) -> (_ : Proof (TopologicalSpace E)) -> (F : Set) -> (_ : Proof (AddCommGroup F)) -> (_ : Proof (Module X F)) -> (_ : Proof (TopologicalSpace F)) -> (c : Elem F) -> (L : Elem (Filter (Prod E E))) -> Proof (HasFDerivAtFilter X E F (x => c) 0 L).
 
 (; //LEAN:hasFDerivAtFilter_id ;)
 hasFDerivAtFilter_id : (X : Set) -> (_ : Proof (NontriviallyNormedField X)) -> (E : Set) -> (_ : Proof (AddCommGroup E)) -> (_ : Proof (Module X E)) -> (_ : Proof (TopologicalSpace E)) -> (L : Elem (Filter (Prod E E))) -> Proof (HasFDerivAtFilter X E E (id E) (ContinuousLinearMap__id X E) L).
@@ -540,38 +540,38 @@ hasFDerivAtFilter_iff_isLittleO : (X : Set) -> (_ : Proof (NontriviallyNormedFie
 hasFDerivAtFilter_iff_tendsto : (X : Set) -> (_ : Proof (NontriviallyNormedField X)) -> (E : Set) -> (_ : Proof (NormedAddCommGroup E)) -> (_ : Proof (NormedSpace X E)) -> (F : Set) -> (_ : Proof (NormedAddCommGroup F)) -> (_ : Proof (NormedSpace X F)) -> (f : (Elem E -> Elem F)) -> (f' : Elem (ContinuousLinearMap X X (RingHom__id X) E F)) -> (L : Elem (Filter (Prod E E))) -> Proof (iff (HasFDerivAtFilter X E F f f' L) (Filter__Tendsto (Prod E E) Real (p => times (Inv__inv Real (Norm__norm E (minus (Prod__fst E E p) (Prod__snd E E p)))) (Norm__norm F (minus (minus (f (Prod__fst E E p)) (f (Prod__snd E E p))) (f' (minus (Prod__fst E E p) (Prod__snd E E p)))))) L (nhds Real 0))).
 
 (; //LEAN:hasFDerivAt_iff_isLittleO ;)
-hasFDerivAt_iff_isLittleO : (X : Set) -> (_ : Proof (NontriviallyNormedField X)) -> (E : Set) -> (_ : Proof (SeminormedAddCommGroup E)) -> (_ : Proof (NormedSpace X E)) -> (F : Set) -> (_ : Proof (SeminormedAddCommGroup F)) -> (_ : Proof (NormedSpace X F)) -> (f : (Elem E -> Elem F)) -> (f' : Elem (ContinuousLinearMap X X (RingHom__id X) E F)) -> (x5 : Elem E) -> Proof (iff (HasFDerivAt X E F f f' x5) (Asymptotics__IsLittleO E F E (nhds E x5) (x' => minus (minus (f x') (f x5)) (f' (minus x' x5))) (x'1 => minus x'1 x5))).
+hasFDerivAt_iff_isLittleO : (X : Set) -> (_ : Proof (NontriviallyNormedField X)) -> (E : Set) -> (_ : Proof (SeminormedAddCommGroup E)) -> (_ : Proof (NormedSpace X E)) -> (F : Set) -> (_ : Proof (SeminormedAddCommGroup F)) -> (_ : Proof (NormedSpace X F)) -> (f : (Elem E -> Elem F)) -> (f' : Elem (ContinuousLinearMap X X (RingHom__id X) E F)) -> (x : Elem E) -> Proof (iff (HasFDerivAt X E F f f' x) (Asymptotics__IsLittleO E F E (nhds E x) (x' => minus (minus (f x') (f x)) (f' (minus x' x))) (x'1 => minus x'1 x))).
 
 (; //LEAN:hasFDerivAt_iff_isLittleO_nhds_zero ;)
-hasFDerivAt_iff_isLittleO_nhds_zero : (X : Set) -> (_ : Proof (NontriviallyNormedField X)) -> (E : Set) -> (_ : Proof (NormedAddCommGroup E)) -> (_ : Proof (NormedSpace X E)) -> (F : Set) -> (_ : Proof (NormedAddCommGroup F)) -> (_ : Proof (NormedSpace X F)) -> (f : (Elem E -> Elem F)) -> (f' : Elem (ContinuousLinearMap X X (RingHom__id X) E F)) -> (x5 : Elem E) -> Proof (iff (HasFDerivAt X E F f f' x5) (Asymptotics__IsLittleO E F E (nhds E 0) (h => minus (minus (f (plus x5 h)) (f x5)) (f' h)) (h1 => h1))).
+hasFDerivAt_iff_isLittleO_nhds_zero : (X : Set) -> (_ : Proof (NontriviallyNormedField X)) -> (E : Set) -> (_ : Proof (NormedAddCommGroup E)) -> (_ : Proof (NormedSpace X E)) -> (F : Set) -> (_ : Proof (NormedAddCommGroup F)) -> (_ : Proof (NormedSpace X F)) -> (f : (Elem E -> Elem F)) -> (f' : Elem (ContinuousLinearMap X X (RingHom__id X) E F)) -> (x : Elem E) -> Proof (iff (HasFDerivAt X E F f f' x) (Asymptotics__IsLittleO E F E (nhds E 0) (h => minus (minus (f (plus x h)) (f x)) (f' h)) (h1 => h1))).
 
 (; //LEAN:hasFDerivAt_iff_tendsto ;)
-hasFDerivAt_iff_tendsto : (X : Set) -> (_ : Proof (NontriviallyNormedField X)) -> (E : Set) -> (_ : Proof (NormedAddCommGroup E)) -> (_ : Proof (NormedSpace X E)) -> (F : Set) -> (_ : Proof (NormedAddCommGroup F)) -> (_ : Proof (NormedSpace X F)) -> (f : (Elem E -> Elem F)) -> (f' : Elem (ContinuousLinearMap X X (RingHom__id X) E F)) -> (x5 : Elem E) -> Proof (iff (HasFDerivAt X E F f f' x5) (Filter__Tendsto E Real (x' => times (Inv__inv Real (Norm__norm E (minus x' x5))) (Norm__norm F (minus (minus (f x') (f x5)) (f' (minus x' x5))))) (nhds E x5) (nhds Real 0))).
+hasFDerivAt_iff_tendsto : (X : Set) -> (_ : Proof (NontriviallyNormedField X)) -> (E : Set) -> (_ : Proof (NormedAddCommGroup E)) -> (_ : Proof (NormedSpace X E)) -> (F : Set) -> (_ : Proof (NormedAddCommGroup F)) -> (_ : Proof (NormedSpace X F)) -> (f : (Elem E -> Elem F)) -> (f' : Elem (ContinuousLinearMap X X (RingHom__id X) E F)) -> (x : Elem E) -> Proof (iff (HasFDerivAt X E F f f' x) (Filter__Tendsto E Real (x' => times (Inv__inv Real (Norm__norm E (minus x' x))) (Norm__norm F (minus (minus (f x') (f x)) (f' (minus x' x))))) (nhds E x) (nhds Real 0))).
 
 (; //LEAN:hasFDerivWithinAt_congr_set ;)
-hasFDerivWithinAt_congr_set : (X : Set) -> (_ : Proof (NontriviallyNormedField X)) -> (E : Set) -> (_ : Proof (AddCommGroup E)) -> (_ : Proof (Module X E)) -> (_ : Proof (TopologicalSpace E)) -> (F : Set) -> (_ : Proof (AddCommGroup F)) -> (_ : Proof (Module X F)) -> (_ : Proof (TopologicalSpace F)) -> (f : (Elem E -> Elem F)) -> (f' : Elem (ContinuousLinearMap X X (RingHom__id X) E F)) -> (x7 : Elem E) -> (s : Elem (powerset E)) -> (t : Elem (powerset E)) -> (h : Proof (Filter__EventuallyEqSet E (nhds E x7) s t)) -> Proof (iff (HasFDerivWithinAt X E F f f' s x7) (HasFDerivWithinAt X E F f f' t x7)).
+hasFDerivWithinAt_congr_set : (X : Set) -> (_ : Proof (NontriviallyNormedField X)) -> (E : Set) -> (_ : Proof (AddCommGroup E)) -> (_ : Proof (Module X E)) -> (_ : Proof (TopologicalSpace E)) -> (F : Set) -> (_ : Proof (AddCommGroup F)) -> (_ : Proof (Module X F)) -> (_ : Proof (TopologicalSpace F)) -> (f : (Elem E -> Elem F)) -> (f' : Elem (ContinuousLinearMap X X (RingHom__id X) E F)) -> (x : Elem E) -> (s : Elem (powerset E)) -> (t : Elem (powerset E)) -> (h : Proof (Filter__EventuallyEqSet E (nhds E x) s t)) -> Proof (iff (HasFDerivWithinAt X E F f f' s x) (HasFDerivWithinAt X E F f f' t x)).
 
 (; doc: In the case `y = x`, see also `hasFDerivWithinAt_congr_set_nhdsNE`, which does not require the domain to be a T₁ space. ;)
 (; //LEAN:hasFDerivWithinAt_congr_set' ;)
-hasFDerivWithinAt_congr_set' : (X : Set) -> (_ : Proof (NontriviallyNormedField X)) -> (E : Set) -> (_ : Proof (AddCommGroup E)) -> (_ : Proof (Module X E)) -> (_ : Proof (TopologicalSpace E)) -> (F : Set) -> (_ : Proof (AddCommGroup F)) -> (_ : Proof (Module X F)) -> (_ : Proof (TopologicalSpace F)) -> (f : (Elem E -> Elem F)) -> (f' : Elem (ContinuousLinearMap X X (RingHom__id X) E F)) -> (x7 : Elem E) -> (s : Elem (powerset E)) -> (t : Elem (powerset E)) -> (_ : Proof (T1Space E)) -> (y : Elem E) -> (h1 : Proof (Filter__EventuallyEqSet E (nhdsWithin E x7 (Compl__compl (powerset E) (Singleton__singleton E (powerset E) y))) s t)) -> Proof (iff (HasFDerivWithinAt X E F f f' s x7) (HasFDerivWithinAt X E F f f' t x7)).
+hasFDerivWithinAt_congr_set' : (X : Set) -> (_ : Proof (NontriviallyNormedField X)) -> (E : Set) -> (_ : Proof (AddCommGroup E)) -> (_ : Proof (Module X E)) -> (_ : Proof (TopologicalSpace E)) -> (F : Set) -> (_ : Proof (AddCommGroup F)) -> (_ : Proof (Module X F)) -> (_ : Proof (TopologicalSpace F)) -> (f : (Elem E -> Elem F)) -> (f' : Elem (ContinuousLinearMap X X (RingHom__id X) E F)) -> (x : Elem E) -> (s : Elem (powerset E)) -> (t : Elem (powerset E)) -> (_ : Proof (T1Space E)) -> (y : Elem E) -> (h1 : Proof (Filter__EventuallyEqSet E (nhdsWithin E x (Compl__compl (powerset E) (Singleton__singleton E (powerset E) y))) s t)) -> Proof (iff (HasFDerivWithinAt X E F f f' s x) (HasFDerivWithinAt X E F f f' t x)).
 
 (; //LEAN:hasFDerivWithinAt_iff_isLittleO ;)
-hasFDerivWithinAt_iff_isLittleO : (X : Set) -> (_ : Proof (NontriviallyNormedField X)) -> (E : Set) -> (_ : Proof (SeminormedAddCommGroup E)) -> (_ : Proof (NormedSpace X E)) -> (F : Set) -> (_ : Proof (SeminormedAddCommGroup F)) -> (_ : Proof (NormedSpace X F)) -> (f : (Elem E -> Elem F)) -> (f' : Elem (ContinuousLinearMap X X (RingHom__id X) E F)) -> (s : Elem (powerset E)) -> (x5 : Elem E) -> Proof (iff (HasFDerivWithinAt X E F f f' s x5) (Asymptotics__IsLittleO E F E (nhdsWithin E x5 s) (x' => minus (minus (f x') (f x5)) (f' (minus x' x5))) (x'1 => minus x'1 x5))).
+hasFDerivWithinAt_iff_isLittleO : (X : Set) -> (_ : Proof (NontriviallyNormedField X)) -> (E : Set) -> (_ : Proof (SeminormedAddCommGroup E)) -> (_ : Proof (NormedSpace X E)) -> (F : Set) -> (_ : Proof (SeminormedAddCommGroup F)) -> (_ : Proof (NormedSpace X F)) -> (f : (Elem E -> Elem F)) -> (f' : Elem (ContinuousLinearMap X X (RingHom__id X) E F)) -> (s : Elem (powerset E)) -> (x : Elem E) -> Proof (iff (HasFDerivWithinAt X E F f f' s x) (Asymptotics__IsLittleO E F E (nhdsWithin E x s) (x' => minus (minus (f x') (f x)) (f' (minus x' x))) (x'1 => minus x'1 x))).
 
 (; //LEAN:hasFDerivWithinAt_iff_tendsto ;)
-hasFDerivWithinAt_iff_tendsto : (X : Set) -> (_ : Proof (NontriviallyNormedField X)) -> (E : Set) -> (_ : Proof (NormedAddCommGroup E)) -> (_ : Proof (NormedSpace X E)) -> (F : Set) -> (_ : Proof (NormedAddCommGroup F)) -> (_ : Proof (NormedSpace X F)) -> (f : (Elem E -> Elem F)) -> (f' : Elem (ContinuousLinearMap X X (RingHom__id X) E F)) -> (x5 : Elem E) -> (s : Elem (powerset E)) -> Proof (iff (HasFDerivWithinAt X E F f f' s x5) (Filter__Tendsto E Real (x' => times (Inv__inv Real (Norm__norm E (minus x' x5))) (Norm__norm F (minus (minus (f x') (f x5)) (f' (minus x' x5))))) (nhdsWithin E x5 s) (nhds Real 0))).
+hasFDerivWithinAt_iff_tendsto : (X : Set) -> (_ : Proof (NontriviallyNormedField X)) -> (E : Set) -> (_ : Proof (NormedAddCommGroup E)) -> (_ : Proof (NormedSpace X E)) -> (F : Set) -> (_ : Proof (NormedAddCommGroup F)) -> (_ : Proof (NormedSpace X F)) -> (f : (Elem E -> Elem F)) -> (f' : Elem (ContinuousLinearMap X X (RingHom__id X) E F)) -> (x : Elem E) -> (s : Elem (powerset E)) -> Proof (iff (HasFDerivWithinAt X E F f f' s x) (Filter__Tendsto E Real (x' => times (Inv__inv Real (Norm__norm E (minus x' x))) (Norm__norm F (minus (minus (f x') (f x)) (f' (minus x' x))))) (nhdsWithin E x s) (nhds Real 0))).
 
 (; //LEAN:hasFDerivWithinAt_inter ;)
-hasFDerivWithinAt_inter : (X : Set) -> (_ : Proof (NontriviallyNormedField X)) -> (E : Set) -> (_ : Proof (AddCommGroup E)) -> (_ : Proof (Module X E)) -> (_ : Proof (TopologicalSpace E)) -> (F : Set) -> (_ : Proof (AddCommGroup F)) -> (_ : Proof (Module X F)) -> (_ : Proof (TopologicalSpace F)) -> (f : (Elem E -> Elem F)) -> (f' : Elem (ContinuousLinearMap X X (RingHom__id X) E F)) -> (x7 : Elem E) -> (s : Elem (powerset E)) -> (t : Elem (powerset E)) -> (h : Proof (Membership__mem (powerset E) (Filter E) (nhds E x7) t)) -> Proof (iff (HasFDerivWithinAt X E F f f' (Inter__inter (powerset E) s t) x7) (HasFDerivWithinAt X E F f f' s x7)).
+hasFDerivWithinAt_inter : (X : Set) -> (_ : Proof (NontriviallyNormedField X)) -> (E : Set) -> (_ : Proof (AddCommGroup E)) -> (_ : Proof (Module X E)) -> (_ : Proof (TopologicalSpace E)) -> (F : Set) -> (_ : Proof (AddCommGroup F)) -> (_ : Proof (Module X F)) -> (_ : Proof (TopologicalSpace F)) -> (f : (Elem E -> Elem F)) -> (f' : Elem (ContinuousLinearMap X X (RingHom__id X) E F)) -> (x : Elem E) -> (s : Elem (powerset E)) -> (t : Elem (powerset E)) -> (h : Proof (Membership__mem (powerset E) (Filter E) (nhds E x) t)) -> Proof (iff (HasFDerivWithinAt X E F f f' (Inter__inter (powerset E) s t) x) (HasFDerivWithinAt X E F f f' s x)).
 
 (; //LEAN:hasFDerivWithinAt_inter' ;)
-hasFDerivWithinAt_inter' : (X : Set) -> (_ : Proof (NontriviallyNormedField X)) -> (E : Set) -> (_ : Proof (AddCommGroup E)) -> (_ : Proof (Module X E)) -> (_ : Proof (TopologicalSpace E)) -> (F : Set) -> (_ : Proof (AddCommGroup F)) -> (_ : Proof (Module X F)) -> (_ : Proof (TopologicalSpace F)) -> (f : (Elem E -> Elem F)) -> (f' : Elem (ContinuousLinearMap X X (RingHom__id X) E F)) -> (x7 : Elem E) -> (s : Elem (powerset E)) -> (t : Elem (powerset E)) -> (h : Proof (Membership__mem (powerset E) (Filter E) (nhdsWithin E x7 s) t)) -> Proof (iff (HasFDerivWithinAt X E F f f' (Inter__inter (powerset E) s t) x7) (HasFDerivWithinAt X E F f f' s x7)).
+hasFDerivWithinAt_inter' : (X : Set) -> (_ : Proof (NontriviallyNormedField X)) -> (E : Set) -> (_ : Proof (AddCommGroup E)) -> (_ : Proof (Module X E)) -> (_ : Proof (TopologicalSpace E)) -> (F : Set) -> (_ : Proof (AddCommGroup F)) -> (_ : Proof (Module X F)) -> (_ : Proof (TopologicalSpace F)) -> (f : (Elem E -> Elem F)) -> (f' : Elem (ContinuousLinearMap X X (RingHom__id X) E F)) -> (x : Elem E) -> (s : Elem (powerset E)) -> (t : Elem (powerset E)) -> (h : Proof (Membership__mem (powerset E) (Filter E) (nhdsWithin E x s) t)) -> Proof (iff (HasFDerivWithinAt X E F f f' (Inter__inter (powerset E) s t) x) (HasFDerivWithinAt X E F f f' s x)).
 
 (; //LEAN:hasFDerivWithinAt_sdiff_singleton ;)
-hasFDerivWithinAt_sdiff_singleton : (X : Set) -> (_ : Proof (NontriviallyNormedField X)) -> (E : Set) -> (_ : Proof (AddCommGroup E)) -> (_ : Proof (Module X E)) -> (_ : Proof (TopologicalSpace E)) -> (F : Set) -> (_ : Proof (AddCommGroup F)) -> (_ : Proof (Module X F)) -> (_ : Proof (TopologicalSpace F)) -> (f : (Elem E -> Elem F)) -> (f' : Elem (ContinuousLinearMap X X (RingHom__id X) E F)) -> (x7 : Elem E) -> (s : Elem (powerset E)) -> (_ : Proof (T1Space E)) -> (y : Elem E) -> Proof (iff (HasFDerivWithinAt X E F f f' (SDiff__sdiff (powerset E) s (Singleton__singleton E (powerset E) y)) x7) (HasFDerivWithinAt X E F f f' s x7)).
+hasFDerivWithinAt_sdiff_singleton : (X : Set) -> (_ : Proof (NontriviallyNormedField X)) -> (E : Set) -> (_ : Proof (AddCommGroup E)) -> (_ : Proof (Module X E)) -> (_ : Proof (TopologicalSpace E)) -> (F : Set) -> (_ : Proof (AddCommGroup F)) -> (_ : Proof (Module X F)) -> (_ : Proof (TopologicalSpace F)) -> (f : (Elem E -> Elem F)) -> (f' : Elem (ContinuousLinearMap X X (RingHom__id X) E F)) -> (x : Elem E) -> (s : Elem (powerset E)) -> (_ : Proof (T1Space E)) -> (y : Elem E) -> Proof (iff (HasFDerivWithinAt X E F f f' (SDiff__sdiff (powerset E) s (Singleton__singleton E (powerset E) y)) x) (HasFDerivWithinAt X E F f f' s x)).
 
 (; //LEAN:hasFDerivWithinAt_univ ;)
-hasFDerivWithinAt_univ : (X : Set) -> (_ : Proof (NontriviallyNormedField X)) -> (E : Set) -> (_ : Proof (AddCommGroup E)) -> (_ : Proof (Module X E)) -> (_ : Proof (TopologicalSpace E)) -> (F : Set) -> (_ : Proof (AddCommGroup F)) -> (_ : Proof (Module X F)) -> (_ : Proof (TopologicalSpace F)) -> (f : (Elem E -> Elem F)) -> (f' : Elem (ContinuousLinearMap X X (RingHom__id X) E F)) -> (x7 : Elem E) -> Proof (iff (HasFDerivWithinAt X E F f f' (Set__univ E) x7) (HasFDerivAt X E F f f' x7)).
+hasFDerivWithinAt_univ : (X : Set) -> (_ : Proof (NontriviallyNormedField X)) -> (E : Set) -> (_ : Proof (AddCommGroup E)) -> (_ : Proof (Module X E)) -> (_ : Proof (TopologicalSpace E)) -> (F : Set) -> (_ : Proof (AddCommGroup F)) -> (_ : Proof (Module X F)) -> (_ : Proof (TopologicalSpace F)) -> (f : (Elem E -> Elem F)) -> (f' : Elem (ContinuousLinearMap X X (RingHom__id X) E F)) -> (x : Elem E) -> Proof (iff (HasFDerivWithinAt X E F f f' (Set__univ E) x) (HasFDerivAt X E F f f' x)).
 
 (; doc: The identity function. `id` takes an implicit argument `α : Sort u` (a type in any universe), and an argument `a : α`, and returns `a`.  Although this may look like a useless function, one application of the identity function is to explicitly put a type on an expression. If `e` has type `T`, and `T'` is definitionally equal to `T`, then `@id T' e` typechecks, and Lean knows that this expression has type `T'` rather than `T`. This can make a difference for typeclass inference, since `T` and `T'` may have different typeclass instances on them. `show T' from e` is sugar for an `@id T' e` expression. ;)
 (; //LEAN:id ;)
@@ -595,11 +595,11 @@ mt : (a : Prop) -> (b : Prop) -> (h1 : Proof (if a b)) -> (h2 : Proof (not b)) -
 
 (; doc: A set is called a neighborhood of `x` if it contains an open set around `x`. The set of all neighborhoods of `x` forms a filter, the neighborhood filter at `x`, is here defined as the infimum over the principal filters of all open sets containing `x`. ;)
 (; //LEAN:nhds ;)
-nhds : (X : Set) -> (x1 : Elem X) -> Elem (Filter X).
+nhds : (X : Set) -> (x : Elem X) -> Elem (Filter X).
 
 (; doc: The "neighborhood within" filter. Elements of `𝓝[s] x` are sets containing the intersection of `s` and a neighborhood of `x`. ;)
 (; //LEAN:nhdsWithin ;)
-nhdsWithin : (X : Set) -> (x1 : Elem X) -> (s : Elem (powerset X)) -> Elem (Filter X).
+nhdsWithin : (X : Set) -> (x : Elem X) -> (s : Elem (powerset X)) -> Elem (Filter X).
 
 (; //LEAN:nhdsWithin_le_nhds ;)
 nhdsWithin_le_nhds : (X : Set) -> (_ : Proof (TopologicalSpace X)) -> (a : Elem X) -> (s : Elem (powerset X)) -> Proof (Leq (nhdsWithin X a s) (nhds X a)).

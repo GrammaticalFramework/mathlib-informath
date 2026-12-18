@@ -221,30 +221,30 @@ Inter__inter : (X : Set) -> (x : Elem X) -> (x1 : Elem X) -> Elem X.
 
 (; doc: Two elements `x` and `y` are complements of each other if `x ⊔ y = ⊤` and `x ⊓ y = ⊥`. ;)
 (; //LEAN:IsCompl ;)
-IsCompl : (X : Set) -> (x2 : Elem X) -> (y : Elem X) -> Prop.
+IsCompl : (X : Set) -> (x : Elem X) -> (y : Elem X) -> Prop.
 
 (; doc: If `x` and `y` are to be complementary in an order, they should be codisjoint. ;)
 (; //LEAN:IsCompl.codisjoint ;)
-IsCompl__codisjoint : (X : Set) -> (_ : Proof (PartialOrder X)) -> (_ : Proof (BoundedOrder X)) -> (x2 : Elem X) -> (y : Elem X) -> (self : Proof (IsCompl X x2 y)) -> Proof (Codisjoint X x2 y).
+IsCompl__codisjoint : (X : Set) -> (_ : Proof (PartialOrder X)) -> (_ : Proof (BoundedOrder X)) -> (x : Elem X) -> (y : Elem X) -> (self : Proof (IsCompl X x y)) -> Proof (Codisjoint X x y).
 
 (; //LEAN:IsCompl.compl_eq ;)
 IsCompl__compl_eq : (X : Set) -> (_ : Proof (HeytingAlgebra X)) -> (a : Elem X) -> (b : Elem X) -> (h : Proof (IsCompl X a b)) -> Proof (Eqt X (Compl__compl X a) b).
 
 (; doc: If `x` and `y` are to be complementary in an order, they should be disjoint. ;)
 (; //LEAN:IsCompl.disjoint ;)
-IsCompl__disjoint : (X : Set) -> (_ : Proof (PartialOrder X)) -> (_ : Proof (BoundedOrder X)) -> (x2 : Elem X) -> (y : Elem X) -> (self : Proof (IsCompl X x2 y)) -> Proof (Disjoint X x2 y).
+IsCompl__disjoint : (X : Set) -> (_ : Proof (PartialOrder X)) -> (_ : Proof (BoundedOrder X)) -> (x : Elem X) -> (y : Elem X) -> (self : Proof (IsCompl X x y)) -> Proof (Disjoint X x y).
 
 (; //LEAN:IsCompl.inf_eq_bot ;)
-IsCompl__inf_eq_bot : (X : Set) -> (_ : Proof (Lattice X)) -> (_ : Proof (BoundedOrder X)) -> (x2 : Elem X) -> (y : Elem X) -> (h : Proof (IsCompl X x2 y)) -> Proof (Eqt X (Min__min X x2 y) (Bot__bot X)).
+IsCompl__inf_eq_bot : (X : Set) -> (_ : Proof (Lattice X)) -> (_ : Proof (BoundedOrder X)) -> (x : Elem X) -> (y : Elem X) -> (h : Proof (IsCompl X x y)) -> Proof (Eqt X (Min__min X x y) (Bot__bot X)).
 
 (; //LEAN:IsCompl.mk ;)
-IsCompl__mk : (X : Set) -> (_ : Proof (PartialOrder X)) -> (_ : Proof (BoundedOrder X)) -> (x2 : Elem X) -> (y : Elem X) -> (disjoint : Proof (Disjoint X x2 y)) -> (codisjoint : Proof (Codisjoint X x2 y)) -> Proof (IsCompl X x2 y).
+IsCompl__mk : (X : Set) -> (_ : Proof (PartialOrder X)) -> (_ : Proof (BoundedOrder X)) -> (x : Elem X) -> (y : Elem X) -> (disjoint : Proof (Disjoint X x y)) -> (codisjoint : Proof (Codisjoint X x y)) -> Proof (IsCompl X x y).
 
 (; //LEAN:IsCompl.sup_eq_top ;)
-IsCompl__sup_eq_top : (X : Set) -> (_ : Proof (Lattice X)) -> (_ : Proof (BoundedOrder X)) -> (x2 : Elem X) -> (y : Elem X) -> (h : Proof (IsCompl X x2 y)) -> Proof (Eqt X (Max__max X x2 y) (Top__top X)).
+IsCompl__sup_eq_top : (X : Set) -> (_ : Proof (Lattice X)) -> (_ : Proof (BoundedOrder X)) -> (x : Elem X) -> (y : Elem X) -> (h : Proof (IsCompl X x y)) -> Proof (Eqt X (Max__max X x y) (Top__top X)).
 
 (; //LEAN:IsCompl.symm ;)
-IsCompl__symm : (X : Set) -> (_ : Proof (PartialOrder X)) -> (_ : Proof (BoundedOrder X)) -> (x2 : Elem X) -> (y : Elem X) -> (h : Proof (IsCompl X x2 y)) -> Proof (IsCompl X y x2).
+IsCompl__symm : (X : Set) -> (_ : Proof (PartialOrder X)) -> (_ : Proof (BoundedOrder X)) -> (x : Elem X) -> (y : Elem X) -> (h : Proof (IsCompl X x y)) -> Proof (IsCompl X y x).
 
 (; doc: `IsEmpty α` expresses that `α` is empty.  ;)
 (; //LEAN:IsEmpty ;)
@@ -621,7 +621,7 @@ Unique : (X : Set) -> Prop.
 and_iff_left : (b : Prop) -> (a : Prop) -> (hb : Proof b) -> Proof (iff (and a b) a).
 
 (; //LEAN:compl_compl ;)
-compl_compl : (X : Set) -> (_ : Proof (BooleanAlgebra X)) -> (x1 : Elem X) -> Proof (Eqt X (Compl__compl X (Compl__compl X x1)) x1).
+compl_compl : (X : Set) -> (_ : Proof (BooleanAlgebra X)) -> (x : Elem X) -> Proof (Eqt X (Compl__compl X (Compl__compl X x)) x).
 
 (; //LEAN:compl_eq_comm ;)
 compl_eq_comm : (X : Set) -> (x : Elem X) -> (y : Elem X) -> (_ : Proof (BooleanAlgebra X)) -> Proof (iff (Eqt X (Compl__compl X x) y) (Eqt X (Compl__compl X y) x)).

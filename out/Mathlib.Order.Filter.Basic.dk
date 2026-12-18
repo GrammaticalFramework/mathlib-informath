@@ -770,14 +770,14 @@ Filter__EventuallyEq__fun_mul : (X : Set) -> (Y : Set) -> (f : (Elem X -> Elem Y
 
 (; //LEAN:Filter.EventuallyEq.add ;)
 def Filter__EventuallyEq__add : (X : Set) -> (Y : Set) -> (f : (Elem X -> Elem Y)) -> (f' : (Elem X -> Elem Y)) -> (g : (Elem X -> Elem Y)) -> (g' : (Elem X -> Elem Y)) -> (l : Elem (Filter X)) -> (h : Proof (Filter__EventuallyEq X Y l f g)) -> (h' : Proof (Filter__EventuallyEq X Y l f' g')) -> Proof (Filter__EventuallyEq X Y l (plus f f') (plus g g')) :=
-  X => Y => f => f' => g => g' => l => h => h' => Filter__EventuallyEq__comp_u2082_ X Y Y Y f g f' g' l h (x1 => x2 => plus x1 x2) h'.
+  X => Y => f => f' => g => g' => l => h => h' => Filter__EventuallyEq__comp_u2082_ X Y Y Y f g f' g' l h (x => x1 => plus x x1) h'.
 
 (; //LEAN:Filter.EventuallyEq.fun_add ;)
 Filter__EventuallyEq__fun_add : (X : Set) -> (Y : Set) -> (f : (Elem X -> Elem Y)) -> (f' : (Elem X -> Elem Y)) -> (g : (Elem X -> Elem Y)) -> (g' : (Elem X -> Elem Y)) -> (l : Elem (Filter X)) -> (h : Proof (Filter__EventuallyEq X Y l f g)) -> (h' : Proof (Filter__EventuallyEq X Y l f' g')) -> Proof (Filter__EventuallyEq X Y l (i => plus (f i) (f' i)) (i1 => plus (g i1) (g' i1))).
 
 (; //LEAN:Filter.EventuallyEq.mul ;)
 def Filter__EventuallyEq__mul : (X : Set) -> (Y : Set) -> (f : (Elem X -> Elem Y)) -> (f' : (Elem X -> Elem Y)) -> (g : (Elem X -> Elem Y)) -> (g' : (Elem X -> Elem Y)) -> (l : Elem (Filter X)) -> (h : Proof (Filter__EventuallyEq X Y l f g)) -> (h' : Proof (Filter__EventuallyEq X Y l f' g')) -> Proof (Filter__EventuallyEq X Y l (times f f') (times g g')) :=
-  X => Y => f => f' => g => g' => l => h => h' => Filter__EventuallyEq__comp_u2082_ X Y Y Y f g f' g' l h (x1 => x2 => times x1 x2) h'.
+  X => Y => f => f' => g => g' => l => h => h' => Filter__EventuallyEq__comp_u2082_ X Y Y Y f g f' g' l h (x => x1 => times x x1) h'.
 
 (; //LEAN:Filter.EventuallyEq.add_left ;)
 def Filter__EventuallyEq__add_left : (X : Set) -> (Y : Set) -> (l : Elem (Filter X)) -> (f1 : (Elem X -> Elem Y)) -> (f2 : (Elem X -> Elem Y)) -> (f3 : (Elem X -> Elem Y)) -> (h : Proof (Filter__EventuallyEq X Y l f1 f2)) -> Proof (Filter__EventuallyEq X Y l (plus f3 f1) (plus f3 f2)) :=
@@ -797,14 +797,14 @@ def Filter__EventuallyEq__add_right : (X : Set) -> (Y : Set) -> (l : Elem (Filte
 
 (; //LEAN:Filter.EventuallyEq.const_smul ;)
 def Filter__EventuallyEq__const_smul : (X : Set) -> (Y : Set) -> (Z : Set) -> (f : (Elem X -> Elem Y)) -> (g : (Elem X -> Elem Y)) -> (l : Elem (Filter X)) -> (h : Proof (Filter__EventuallyEq X Y l f g)) -> (c : Elem Z) -> Proof (Filter__EventuallyEq X Y l (HSMul__hSMul Z (Elem X -> Elem Y) (Elem X -> Elem Y) c f) (HSMul__hSMul Z (Elem X -> Elem Y) (Elem X -> Elem Y) c g)) :=
-  X => Y => Z => f => g => l => h => c => Filter__EventuallyEq__fun_comp X Y Y f g l h (x1 => HSMul__hSMul Z Y Y c x1).
+  X => Y => Z => f => g => l => h => c => Filter__EventuallyEq__fun_comp X Y Y f g l h (x => HSMul__hSMul Z Y Y c x).
 
 (; //LEAN:Filter.EventuallyEq.fun_const_vadd ;)
 Filter__EventuallyEq__fun_const_vadd : (X : Set) -> (Y : Set) -> (Z : Set) -> (f : (Elem X -> Elem Y)) -> (g : (Elem X -> Elem Y)) -> (l : Elem (Filter X)) -> (h : Proof (Filter__EventuallyEq X Y l f g)) -> (c : Elem Z) -> Proof (Filter__EventuallyEq X Y l (i => HVAdd__hVAdd Z Y Y c (f i)) (i1 => HVAdd__hVAdd Z Y Y c (g i1))).
 
 (; //LEAN:Filter.EventuallyEq.pow_const ;)
 def Filter__EventuallyEq__pow_const : (X : Set) -> (Y : Set) -> (Z : Set) -> (f : (Elem X -> Elem Y)) -> (g : (Elem X -> Elem Y)) -> (l : Elem (Filter X)) -> (h : Proof (Filter__EventuallyEq X Y l f g)) -> (c : Elem Z) -> Proof (Filter__EventuallyEq X Y l (pow f c) (pow g c)) :=
-  X => Y => Z => f => g => l => h => c => Filter__EventuallyEq__fun_comp X Y Y f g l h (x1 => pow x1 c).
+  X => Y => Z => f => g => l => h => c => Filter__EventuallyEq__fun_comp X Y Y f g l h (x => pow x c).
 
 (; //LEAN:Filter.EventuallyEq.fun_const_smul ;)
 Filter__EventuallyEq__fun_const_smul : (X : Set) -> (Y : Set) -> (Z : Set) -> (f : (Elem X -> Elem Y)) -> (g : (Elem X -> Elem Y)) -> (l : Elem (Filter X)) -> (h : Proof (Filter__EventuallyEq X Y l f g)) -> (c : Elem Z) -> Proof (Filter__EventuallyEq X Y l (i => HSMul__hSMul Z Y Y c (f i)) (i1 => HSMul__hSMul Z Y Y c (g i1))).
@@ -814,7 +814,7 @@ Filter__EventuallyEq__fun_pow_const : (X : Set) -> (Y : Set) -> (Z : Set) -> (f 
 
 (; //LEAN:Filter.EventuallyEq.const_vadd ;)
 def Filter__EventuallyEq__const_vadd : (X : Set) -> (Y : Set) -> (Z : Set) -> (f : (Elem X -> Elem Y)) -> (g : (Elem X -> Elem Y)) -> (l : Elem (Filter X)) -> (h : Proof (Filter__EventuallyEq X Y l f g)) -> (c : Elem Z) -> Proof (Filter__EventuallyEq X Y l (HVAdd__hVAdd Z (Elem X -> Elem Y) (Elem X -> Elem Y) c f) (HVAdd__hVAdd Z (Elem X -> Elem Y) (Elem X -> Elem Y) c g)) :=
-  X => Y => Z => f => g => l => h => c => Filter__EventuallyEq__fun_comp X Y Y f g l h (x1 => HVAdd__hVAdd Z Y Y c x1).
+  X => Y => Z => f => g => l => h => c => Filter__EventuallyEq__fun_comp X Y Y f g l h (x => HVAdd__hVAdd Z Y Y c x).
 
 (; //LEAN:Filter.EventuallyEq.fun_inv ;)
 Filter__EventuallyEq__fun_inv : (X : Set) -> (Y : Set) -> (f : (Elem X -> Elem Y)) -> (g : (Elem X -> Elem Y)) -> (l : Elem (Filter X)) -> (h : Proof (Filter__EventuallyEq X Y l f g)) -> Proof (Filter__EventuallyEq X Y l (i => Inv__inv Y (f i)) (i1 => Inv__inv Y (g i1))).
@@ -832,7 +832,7 @@ Filter__EventuallyEq__fun_neg : (X : Set) -> (Y : Set) -> (f : (Elem X -> Elem Y
 
 (; //LEAN:Filter.EventuallyEq.div ;)
 def Filter__EventuallyEq__div : (X : Set) -> (Y : Set) -> (f : (Elem X -> Elem Y)) -> (f' : (Elem X -> Elem Y)) -> (g : (Elem X -> Elem Y)) -> (g' : (Elem X -> Elem Y)) -> (l : Elem (Filter X)) -> (h : Proof (Filter__EventuallyEq X Y l f g)) -> (h' : Proof (Filter__EventuallyEq X Y l f' g')) -> Proof (Filter__EventuallyEq X Y l (div f f') (div g g')) :=
-  X => Y => f => f' => g => g' => l => h => h' => Filter__EventuallyEq__comp_u2082_ X Y Y Y f g f' g' l h (x1 => x2 => div x1 x2) h'.
+  X => Y => f => f' => g => g' => l => h => h' => Filter__EventuallyEq__comp_u2082_ X Y Y Y f g f' g' l h (x => x1 => div x x1) h'.
 
 (; //LEAN:Filter.EventuallyEq.fun_sub ;)
 Filter__EventuallyEq__fun_sub : (X : Set) -> (Y : Set) -> (f : (Elem X -> Elem Y)) -> (f' : (Elem X -> Elem Y)) -> (g : (Elem X -> Elem Y)) -> (g' : (Elem X -> Elem Y)) -> (l : Elem (Filter X)) -> (h : Proof (Filter__EventuallyEq X Y l f g)) -> (h' : Proof (Filter__EventuallyEq X Y l f' g')) -> Proof (Filter__EventuallyEq X Y l (i => minus (f i) (f' i)) (i1 => minus (g i1) (g' i1))).
@@ -842,30 +842,30 @@ Filter__EventuallyEq__fun_div : (X : Set) -> (Y : Set) -> (f : (Elem X -> Elem Y
 
 (; //LEAN:Filter.EventuallyEq.sub ;)
 def Filter__EventuallyEq__sub : (X : Set) -> (Y : Set) -> (f : (Elem X -> Elem Y)) -> (f' : (Elem X -> Elem Y)) -> (g : (Elem X -> Elem Y)) -> (g' : (Elem X -> Elem Y)) -> (l : Elem (Filter X)) -> (h : Proof (Filter__EventuallyEq X Y l f g)) -> (h' : Proof (Filter__EventuallyEq X Y l f' g')) -> Proof (Filter__EventuallyEq X Y l (minus f f') (minus g g')) :=
-  X => Y => f => f' => g => g' => l => h => h' => Filter__EventuallyEq__comp_u2082_ X Y Y Y f g f' g' l h (x1 => x2 => minus x1 x2) h'.
+  X => Y => f => f' => g => g' => l => h => h' => Filter__EventuallyEq__comp_u2082_ X Y Y Y f g f' g' l h (x => x1 => minus x x1) h'.
 
 (; //LEAN:Filter.EventuallyEq.vadd ;)
-def Filter__EventuallyEq__vadd : (X : Set) -> (Y : Set) -> (X1 : Set) -> (l : Elem (Filter X)) -> (f : (Elem X -> Elem X1)) -> (f' : (Elem X -> Elem X1)) -> (g : (Elem X -> Elem Y)) -> (g' : (Elem X -> Elem Y)) -> (hf : Proof (Filter__EventuallyEq X X1 l f f')) -> (hg : Proof (Filter__EventuallyEq X Y l g g')) -> Proof (Filter__EventuallyEq X Y l (x1 => HVAdd__hVAdd X1 Y Y (f x1) (g x1)) (x2 => HVAdd__hVAdd X1 Y Y (f' x2) (g' x2))) :=
-  X => Y => X1 => l => f => f' => g => g' => hf => hg => Filter__EventuallyEq__comp_u2082_ X X1 Y Y f f' g g' l hf (x1 => x2 => HVAdd__hVAdd X1 Y Y x1 x2) hg.
+def Filter__EventuallyEq__vadd : (X : Set) -> (Y : Set) -> (X1 : Set) -> (l : Elem (Filter X)) -> (f : (Elem X -> Elem X1)) -> (f' : (Elem X -> Elem X1)) -> (g : (Elem X -> Elem Y)) -> (g' : (Elem X -> Elem Y)) -> (hf : Proof (Filter__EventuallyEq X X1 l f f')) -> (hg : Proof (Filter__EventuallyEq X Y l g g')) -> Proof (Filter__EventuallyEq X Y l (x => HVAdd__hVAdd X1 Y Y (f x) (g x)) (x1 => HVAdd__hVAdd X1 Y Y (f' x1) (g' x1))) :=
+  X => Y => X1 => l => f => f' => g => g' => hf => hg => Filter__EventuallyEq__comp_u2082_ X X1 Y Y f f' g g' l hf (x => x1 => HVAdd__hVAdd X1 Y Y x x1) hg.
 
 (; //LEAN:Filter.EventuallyEq.smul ;)
-def Filter__EventuallyEq__smul : (X : Set) -> (Y : Set) -> (X1 : Set) -> (l : Elem (Filter X)) -> (f : (Elem X -> Elem X1)) -> (f' : (Elem X -> Elem X1)) -> (g : (Elem X -> Elem Y)) -> (g' : (Elem X -> Elem Y)) -> (hf : Proof (Filter__EventuallyEq X X1 l f f')) -> (hg : Proof (Filter__EventuallyEq X Y l g g')) -> Proof (Filter__EventuallyEq X Y l (x1 => HSMul__hSMul X1 Y Y (f x1) (g x1)) (x2 => HSMul__hSMul X1 Y Y (f' x2) (g' x2))) :=
-  X => Y => X1 => l => f => f' => g => g' => hf => hg => Filter__EventuallyEq__comp_u2082_ X X1 Y Y f f' g g' l hf (x1 => x2 => HSMul__hSMul X1 Y Y x1 x2) hg.
+def Filter__EventuallyEq__smul : (X : Set) -> (Y : Set) -> (X1 : Set) -> (l : Elem (Filter X)) -> (f : (Elem X -> Elem X1)) -> (f' : (Elem X -> Elem X1)) -> (g : (Elem X -> Elem Y)) -> (g' : (Elem X -> Elem Y)) -> (hf : Proof (Filter__EventuallyEq X X1 l f f')) -> (hg : Proof (Filter__EventuallyEq X Y l g g')) -> Proof (Filter__EventuallyEq X Y l (x => HSMul__hSMul X1 Y Y (f x) (g x)) (x1 => HSMul__hSMul X1 Y Y (f' x1) (g' x1))) :=
+  X => Y => X1 => l => f => f' => g => g' => hf => hg => Filter__EventuallyEq__comp_u2082_ X X1 Y Y f f' g g' l hf (x => x1 => HSMul__hSMul X1 Y Y x x1) hg.
 
 (; //LEAN:Filter.EventuallyEq.fun_star ;)
 Filter__EventuallyEq__fun_star : (X : Set) -> (R : Set) -> (_ : Proof (Star R)) -> (f : (Elem X -> Elem R)) -> (g : (Elem X -> Elem R)) -> (l : Elem (Filter X)) -> (h : Proof (Filter__EventuallyEq X R l f g)) -> Proof (Filter__EventuallyEq X R l (i => Star__star R (f i)) (i1 => Star__star R (g i1))).
 
 (; //LEAN:Filter.EventuallyEq.star ;)
 def Filter__EventuallyEq__star : (X : Set) -> (R : Set) -> (_ : Proof (Star R)) -> (f : (Elem X -> Elem R)) -> (g : (Elem X -> Elem R)) -> (l : Elem (Filter X)) -> (h : Proof (Filter__EventuallyEq X R l f g)) -> Proof (Filter__EventuallyEq X R l (Star__star (Elem X -> Elem R) f) (Star__star (Elem X -> Elem R) g)) :=
-  X => R => x => f => g => l => h => Filter__EventuallyEq__fun_comp X R R f g l h (Star__star R).
+  X => R => D => f => g => l => h => Filter__EventuallyEq__fun_comp X R R f g l h (Star__star R).
 
 (; //LEAN:Filter.EventuallyEq.sup ;)
 def Filter__EventuallyEq__sup : (X : Set) -> (Y : Set) -> (_ : Proof (Max Y)) -> (l : Elem (Filter X)) -> (f : (Elem X -> Elem Y)) -> (f' : (Elem X -> Elem Y)) -> (g : (Elem X -> Elem Y)) -> (g' : (Elem X -> Elem Y)) -> (hf : Proof (Filter__EventuallyEq X Y l f f')) -> (hg : Proof (Filter__EventuallyEq X Y l g g')) -> Proof (Filter__EventuallyEq X Y l (Max__max (Elem X -> Elem Y) f g) (Max__max (Elem X -> Elem Y) f' g')) :=
-  X => Y => x => l => f => f' => g => g' => hf => hg => Filter__EventuallyEq__comp_u2082_ X Y Y Y f f' g g' l hf (x1 => x2 => Max__max Y x1 x2) hg.
+  X => Y => D => l => f => f' => g => g' => hf => hg => Filter__EventuallyEq__comp_u2082_ X Y Y Y f f' g g' l hf (x => x1 => Max__max Y x x1) hg.
 
 (; //LEAN:Filter.EventuallyEq.inf ;)
 def Filter__EventuallyEq__inf : (X : Set) -> (Y : Set) -> (_ : Proof (Min Y)) -> (l : Elem (Filter X)) -> (f : (Elem X -> Elem Y)) -> (f' : (Elem X -> Elem Y)) -> (g : (Elem X -> Elem Y)) -> (g' : (Elem X -> Elem Y)) -> (hf : Proof (Filter__EventuallyEq X Y l f f')) -> (hg : Proof (Filter__EventuallyEq X Y l g g')) -> Proof (Filter__EventuallyEq X Y l (Min__min (Elem X -> Elem Y) f g) (Min__min (Elem X -> Elem Y) f' g')) :=
-  X => Y => x => l => f => f' => g => g' => hf => hg => Filter__EventuallyEq__comp_u2082_ X Y Y Y f f' g g' l hf (x1 => x2 => Min__min Y x1 x2) hg.
+  X => Y => D => l => f => f' => g => g' => hf => hg => Filter__EventuallyEq__comp_u2082_ X Y Y Y f f' g g' l hf (x => x1 => Min__min Y x x1) hg.
 
 (; //LEAN:Filter.EventuallyEq.preimage ;)
 def Filter__EventuallyEq__preimage : (X : Set) -> (Y : Set) -> (l : Elem (Filter X)) -> (f : (Elem X -> Elem Y)) -> (g : (Elem X -> Elem Y)) -> (h : Proof (Filter__EventuallyEq X Y l f g)) -> (s : Elem (powerset Y)) -> Proof (Filter__EventuallyEqSet X l (Set__preimage X Y f s) (Set__preimage X Y g s)) :=
@@ -957,7 +957,7 @@ Filter__EventuallyEq__sub_eq : (X : Set) -> (Y : Set) -> (_ : Proof (AddGroup Y)
 
 (; //LEAN:Filter.eventuallyEq_iff_sub ;)
 def Filter__eventuallyEq_iff_sub : (X : Set) -> (Y : Set) -> (_ : Proof (AddGroup Y)) -> (f : (Elem X -> Elem Y)) -> (g : (Elem X -> Elem Y)) -> (l : Elem (Filter X)) -> Proof (iff (Filter__EventuallyEq X Y l f g) (Filter__EventuallyEq X Y l (minus f g) 0)) :=
-  X => Y => x => f => g => l => iffI (Filter__EventuallyEq X Y l f g) (Filter__EventuallyEq X Y l (minus f g) 0) (h => Filter__EventuallyEq__sub_eq X Y f g l h) (h1 => Eq__mp (Filter__EventuallyEq X Y l (plus (minus f g) g) (plus 0 g)) (Filter__EventuallyEq X Y l f g) (congr (Elem X -> Elem Y) Prop (Filter__EventuallyEq__part1 l (plus (minus f g) g)) (Filter__EventuallyEq__part1 l f) (plus 0 g) g (congrArg (Elem X -> Elem Y) ((Elem X -> Elem Y) -> Prop) (plus (minus f g) g) f (Filter__EventuallyEq__part2 l) (sub_add_cancel (Elem X -> Elem Y) f g)) (zero_add (Elem X -> Elem Y) g)) (Filter__EventuallyEq__add X Y (minus f g) g 0 g l h1 (Filter__EventuallyEq__refl X Y l g))).
+  X => Y => D => f => g => l => iffI (Filter__EventuallyEq X Y l f g) (Filter__EventuallyEq X Y l (minus f g) 0) (h => Filter__EventuallyEq__sub_eq X Y f g l h) (h1 => Eq__mp (Filter__EventuallyEq X Y l (plus (minus f g) g) (plus 0 g)) (Filter__EventuallyEq X Y l f g) (congr (Elem X -> Elem Y) Prop (Filter__EventuallyEq__part1 l (plus (minus f g) g)) (Filter__EventuallyEq__part1 l f) (plus 0 g) g (congrArg (Elem X -> Elem Y) ((Elem X -> Elem Y) -> Prop) (plus (minus f g) g) f (Filter__EventuallyEq__part2 l) (sub_add_cancel (Elem X -> Elem Y) f g)) (zero_add (Elem X -> Elem Y) g)) (Filter__EventuallyEq__add X Y (minus f g) g 0 g l h1 (Filter__EventuallyEq__refl X Y l g))).
 
 (; //LEAN:Filter.eventuallyEq_iff_all_subsets ;)
 def Filter__eventuallyEq_iff_all_subsets : (X : Set) -> (Y : Set) -> (f : (Elem X -> Elem Y)) -> (g : (Elem X -> Elem Y)) -> (l : Elem (Filter X)) -> Proof (iff (Filter__EventuallyEq X Y l f g) (forall (powerset X) (s => Filter__Eventually X (x => if (Membership__mem X (powerset X) s x) (Eqt Y (f x) (g x))) l))) :=
@@ -965,84 +965,84 @@ def Filter__eventuallyEq_iff_all_subsets : (X : Set) -> (Y : Set) -> (f : (Elem 
 
 (; //LEAN:Filter.EventuallyLE.congr ;)
 def Filter__EventuallyLE__congr : (X : Set) -> (Y : Set) -> (_ : Proof (LE Y)) -> (l : Elem (Filter X)) -> (f : (Elem X -> Elem Y)) -> (f' : (Elem X -> Elem Y)) -> (g : (Elem X -> Elem Y)) -> (g' : (Elem X -> Elem Y)) -> (H : Proof (Filter__EventuallyLE X Y l f g)) -> (hf : Proof (Filter__EventuallyEq X Y l f f')) -> (hg : Proof (Filter__EventuallyEq X Y l g g')) -> Proof (Filter__EventuallyLE X Y l f' g') :=
-  X => Y => x => l => f => f' => g => g' => H => hf => hg => Filter__Eventually__mp X (x1 => Leq (f x1) (g x1)) (x2 => Leq (f' x2) (g' x2)) l H (Filter__Eventually__mp X (x3 => Eqt Y (g x3) (g' x3)) (x4 => if (Leq (f x4) (g x4)) (Leq (f' x4) (g' x4))) l hg (Filter__Eventually__mono X (x5 => Eqt Y (f x5) (f' x5)) (x6 => if (Eqt Y (g x6) (g' x6)) (if (Leq (f x6) (g x6)) (Leq (f' x6) (g' x6)))) l hf (forallI X (x7 => if (Eqt Y (f x7) (f' x7)) (if (Eqt Y (g x7) (g' x7)) (if (Leq (f x7) (g x7)) (Leq (f' x7) (g' x7))))) (x7 => ifI (Eqt Y (f x7) (f' x7)) (if (Eqt Y (g x7) (g' x7)) (if (Leq (f x7) (g x7)) (Leq (f' x7) (g' x7)))) (hf1 => ifI (Eqt Y (g x7) (g' x7)) (if (Leq (f x7) (g x7)) (Leq (f' x7) (g' x7))) (hg1 => ifI (Leq (f x7) (g x7)) (Leq (f' x7) (g' x7)) (H1 => Eq__mp (Leq (f' x7) (g x7)) (Leq (f' x7) (g' x7)) (congrArg Y Prop (g x7) (g' x7) (a => Leq (f' x7) a) hg1) (Eq__mp (Leq (f x7) (g x7)) (Leq (f' x7) (g x7)) (congrArg Y Prop (f x7) (f' x7) (a1 => Leq a1 (g x7)) hf1) H1)))))))).
+  X => Y => D => l => f => f' => g => g' => H => hf => hg => Filter__Eventually__mp X (x => Leq (f x) (g x)) (x1 => Leq (f' x1) (g' x1)) l H (Filter__Eventually__mp X (x2 => Eqt Y (g x2) (g' x2)) (x3 => if (Leq (f x3) (g x3)) (Leq (f' x3) (g' x3))) l hg (Filter__Eventually__mono X (x4 => Eqt Y (f x4) (f' x4)) (x5 => if (Eqt Y (g x5) (g' x5)) (if (Leq (f x5) (g x5)) (Leq (f' x5) (g' x5)))) l hf (forallI X (x6 => if (Eqt Y (f x6) (f' x6)) (if (Eqt Y (g x6) (g' x6)) (if (Leq (f x6) (g x6)) (Leq (f' x6) (g' x6))))) (x6 => ifI (Eqt Y (f x6) (f' x6)) (if (Eqt Y (g x6) (g' x6)) (if (Leq (f x6) (g x6)) (Leq (f' x6) (g' x6)))) (hf1 => ifI (Eqt Y (g x6) (g' x6)) (if (Leq (f x6) (g x6)) (Leq (f' x6) (g' x6))) (hg1 => ifI (Leq (f x6) (g x6)) (Leq (f' x6) (g' x6)) (H1 => Eq__mp (Leq (f' x6) (g x6)) (Leq (f' x6) (g' x6)) (congrArg Y Prop (g x6) (g' x6) (a => Leq (f' x6) a) hg1) (Eq__mp (Leq (f x6) (g x6)) (Leq (f' x6) (g x6)) (congrArg Y Prop (f x6) (f' x6) (a1 => Leq a1 (g x6)) hf1) H1)))))))).
 
 (; //LEAN:Filter.eventuallyLE_congr ;)
 def Filter__eventuallyLE_congr : (X : Set) -> (Y : Set) -> (_ : Proof (LE Y)) -> (l : Elem (Filter X)) -> (f : (Elem X -> Elem Y)) -> (f' : (Elem X -> Elem Y)) -> (g : (Elem X -> Elem Y)) -> (g' : (Elem X -> Elem Y)) -> (hf : Proof (Filter__EventuallyEq X Y l f f')) -> (hg : Proof (Filter__EventuallyEq X Y l g g')) -> Proof (iff (Filter__EventuallyLE X Y l f g) (Filter__EventuallyLE X Y l f' g')) :=
-  X => Y => x => l => f => f' => g => g' => hf => hg => iffI (Filter__EventuallyLE X Y l f g) (Filter__EventuallyLE X Y l f' g') (H => Filter__EventuallyLE__congr X Y l f f' g g' H hf hg) (H1 => Filter__EventuallyLE__congr X Y l f' f g' g H1 (Filter__EventuallyEq__symm X Y f f' l hf) (Filter__EventuallyEq__symm X Y g g' l hg)).
+  X => Y => D => l => f => f' => g => g' => hf => hg => iffI (Filter__EventuallyLE X Y l f g) (Filter__EventuallyLE X Y l f' g') (H => Filter__EventuallyLE__congr X Y l f f' g g' H hf hg) (H1 => Filter__EventuallyLE__congr X Y l f' f g' g H1 (Filter__EventuallyEq__symm X Y f f' l hf) (Filter__EventuallyEq__symm X Y g g' l hg)).
 
 (; //LEAN:Filter.eventuallyLE_iff_all_subsets ;)
-def Filter__eventuallyLE_iff_all_subsets : (X : Set) -> (Y : Set) -> (_ : Proof (LE Y)) -> (f : (Elem X -> Elem Y)) -> (g : (Elem X -> Elem Y)) -> (l : Elem (Filter X)) -> Proof (iff (Filter__EventuallyLE X Y l f g) (forall (powerset X) (s => Filter__Eventually X (x1 => if (Membership__mem X (powerset X) s x1) (Leq (f x1) (g x1))) l))) :=
-  X => Y => x => f => g => l => Filter__eventually_iff_all_subsets X l (x1 => Leq (f x1) (g x1)).
+def Filter__eventuallyLE_iff_all_subsets : (X : Set) -> (Y : Set) -> (_ : Proof (LE Y)) -> (f : (Elem X -> Elem Y)) -> (g : (Elem X -> Elem Y)) -> (l : Elem (Filter X)) -> Proof (iff (Filter__EventuallyLE X Y l f g) (forall (powerset X) (s => Filter__Eventually X (x => if (Membership__mem X (powerset X) s x) (Leq (f x) (g x))) l))) :=
+  X => Y => D => f => g => l => Filter__eventually_iff_all_subsets X l (x => Leq (f x) (g x)).
 
 (; //LEAN:Filter.EventuallyEq.ge ;)
 Filter__EventuallyEq__ge : (X : Set) -> (Y : Set) -> (_ : Proof (Preorder Y)) -> (l : Elem (Filter X)) -> (f : (Elem X -> Elem Y)) -> (g : (Elem X -> Elem Y)) -> (h : Proof (Filter__EventuallyEq X Y l f g)) -> Proof (Filter__EventuallyLE X Y l g f).
 
 (; //LEAN:Filter.EventuallyEq.le ;)
 def Filter__EventuallyEq__le : (X : Set) -> (Y : Set) -> (_ : Proof (Preorder Y)) -> (l : Elem (Filter X)) -> (f : (Elem X -> Elem Y)) -> (g : (Elem X -> Elem Y)) -> (h : Proof (Filter__EventuallyEq X Y l f g)) -> Proof (Filter__EventuallyLE X Y l f g) :=
-  X => Y => x => l => f => g => h => Filter__Eventually__mono X (x1 => Eqt Y (f x1) (g x1)) (x2 => Leq (f x2) (g x2)) l h (forallI X (x3 => if (Eqt Y (f x3) (g x3)) (Leq (f x3) (g x3))) (x3 => le_of_eq Y (f x3) (g x3))).
+  X => Y => D => l => f => g => h => Filter__Eventually__mono X (x => Eqt Y (f x) (g x)) (x1 => Leq (f x1) (g x1)) l h (forallI X (x2 => if (Eqt Y (f x2) (g x2)) (Leq (f x2) (g x2))) (x2 => le_of_eq Y (f x2) (g x2))).
 
 (; //LEAN:Filter.EventuallyLE.refl ;)
 def Filter__EventuallyLE__refl : (X : Set) -> (Y : Set) -> (_ : Proof (Preorder Y)) -> (l : Elem (Filter X)) -> (f : (Elem X -> Elem Y)) -> Proof (Filter__EventuallyLE X Y l f f) :=
-  X => Y => x => l => f => Filter__EventuallyEq__le X Y l f f (Filter__EventuallyEq__rfl X Y l f).
+  X => Y => D => l => f => Filter__EventuallyEq__le X Y l f f (Filter__EventuallyEq__rfl X Y l f).
 
 (; //LEAN:Filter.EventuallyLE.rfl ;)
 def Filter__EventuallyLE__rfl : (X : Set) -> (Y : Set) -> (_ : Proof (Preorder Y)) -> (l : Elem (Filter X)) -> (f : (Elem X -> Elem Y)) -> Proof (Filter__EventuallyLE X Y l f f) :=
-  X => Y => x => l => f => Filter__EventuallyLE__refl X Y l f.
+  X => Y => D => l => f => Filter__EventuallyLE__refl X Y l f.
 
 (; //LEAN:Filter.EventuallyLE.trans ;)
 def Filter__EventuallyLE__trans : (X : Set) -> (Y : Set) -> (_ : Proof (Preorder Y)) -> (l : Elem (Filter X)) -> (f : (Elem X -> Elem Y)) -> (g : (Elem X -> Elem Y)) -> (h : (Elem X -> Elem Y)) -> (H1 : Proof (Filter__EventuallyLE X Y l f g)) -> (H2 : Proof (Filter__EventuallyLE X Y l g h)) -> Proof (Filter__EventuallyLE X Y l f h) :=
-  X => Y => x => l => f => g => h => H1 => H2 => Filter__Eventually__mp X (x1 => Leq (g x1) (h x1)) (x2 => Leq (f x2) (h x2)) l H2 (Filter__Eventually__mono X (x3 => Leq (f x3) (g x3)) (x4 => if (Leq (g x4) (h x4)) (Leq (f x4) (h x4))) l H1 (forallI X (x5 => if (Leq (f x5) (g x5)) (if (Leq (g x5) (h x5)) (Leq (f x5) (h x5)))) (x5 => le_trans Y (f x5) (g x5) (h x5)))).
+  X => Y => D => l => f => g => h => H1 => H2 => Filter__Eventually__mp X (x => Leq (g x) (h x)) (x1 => Leq (f x1) (h x1)) l H2 (Filter__Eventually__mono X (x2 => Leq (f x2) (g x2)) (x3 => if (Leq (g x3) (h x3)) (Leq (f x3) (h x3))) l H1 (forallI X (x4 => if (Leq (f x4) (g x4)) (if (Leq (g x4) (h x4)) (Leq (f x4) (h x4)))) (x4 => le_trans Y (f x4) (g x4) (h x4)))).
 
 (; //LEAN:Filter.EventuallyEq.trans_le ;)
 def Filter__EventuallyEq__trans_le : (X : Set) -> (Y : Set) -> (_ : Proof (Preorder Y)) -> (l : Elem (Filter X)) -> (f : (Elem X -> Elem Y)) -> (g : (Elem X -> Elem Y)) -> (h : (Elem X -> Elem Y)) -> (H1 : Proof (Filter__EventuallyEq X Y l f g)) -> (H2 : Proof (Filter__EventuallyLE X Y l g h)) -> Proof (Filter__EventuallyLE X Y l f h) :=
-  X => Y => x => l => f => g => h => H1 => H2 => Filter__EventuallyLE__trans X Y l f g h (Filter__EventuallyEq__le X Y l f g H1) H2.
+  X => Y => D => l => f => g => h => H1 => H2 => Filter__EventuallyLE__trans X Y l f g h (Filter__EventuallyEq__le X Y l f g H1) H2.
 
 (; //LEAN:Filter.EventuallyLE.trans_eq ;)
 def Filter__EventuallyLE__trans_eq : (X : Set) -> (Y : Set) -> (_ : Proof (Preorder Y)) -> (l : Elem (Filter X)) -> (f : (Elem X -> Elem Y)) -> (g : (Elem X -> Elem Y)) -> (h : (Elem X -> Elem Y)) -> (H1 : Proof (Filter__EventuallyLE X Y l f g)) -> (H2 : Proof (Filter__EventuallyEq X Y l g h)) -> Proof (Filter__EventuallyLE X Y l f h) :=
-  X => Y => x => l => f => g => h => H1 => H2 => Filter__EventuallyLE__trans X Y l f g h H1 (Filter__EventuallyEq__le X Y l g h H2).
+  X => Y => D => l => f => g => h => H1 => H2 => Filter__EventuallyLE__trans X Y l f g h H1 (Filter__EventuallyEq__le X Y l g h H2).
 
 (; //LEAN:Filter.EventuallyLE.antisymm ;)
 def Filter__EventuallyLE__antisymm : (X : Set) -> (Y : Set) -> (_ : Proof (PartialOrder Y)) -> (l : Elem (Filter X)) -> (f : (Elem X -> Elem Y)) -> (g : (Elem X -> Elem Y)) -> (h1 : Proof (Filter__EventuallyLE X Y l f g)) -> (h2 : Proof (Filter__EventuallyLE X Y l g f)) -> Proof (Filter__EventuallyEq X Y l f g) :=
-  X => Y => x => l => f => g => h1 => h2 => Filter__Eventually__mp X (x1 => Leq (g x1) (f x1)) (x2 => Eqt Y (f x2) (g x2)) l h2 (Filter__Eventually__mono X (x3 => Leq (f x3) (g x3)) (x4 => if (Leq (g x4) (f x4)) (Eqt Y (f x4) (g x4))) l h1 (forallI X (x5 => if (Leq (f x5) (g x5)) (if (Leq (g x5) (f x5)) (Eqt Y (f x5) (g x5)))) (x5 => le_antisymm Y (f x5) (g x5)))).
+  X => Y => D => l => f => g => h1 => h2 => Filter__Eventually__mp X (x => Leq (g x) (f x)) (x1 => Eqt Y (f x1) (g x1)) l h2 (Filter__Eventually__mono X (x2 => Leq (f x2) (g x2)) (x3 => if (Leq (g x3) (f x3)) (Eqt Y (f x3) (g x3))) l h1 (forallI X (x4 => if (Leq (f x4) (g x4)) (if (Leq (g x4) (f x4)) (Eqt Y (f x4) (g x4)))) (x4 => le_antisymm Y (f x4) (g x4)))).
 
 (; //LEAN:Filter.eventuallyLE_antisymm_iff ;)
 Filter__eventuallyLE_antisymm_iff : (X : Set) -> (Y : Set) -> (_ : Proof (PartialOrder Y)) -> (l : Elem (Filter X)) -> (f : (Elem X -> Elem Y)) -> (g : (Elem X -> Elem Y)) -> Proof (iff (Filter__EventuallyEq X Y l f g) (and (Filter__EventuallyLE X Y l f g) (Filter__EventuallyLE X Y l g f))).
 
 (; //LEAN:Filter.EventuallyLE.ge_iff_eq ;)
 def Filter__EventuallyLE__ge_iff_eq : (X : Set) -> (Y : Set) -> (_ : Proof (PartialOrder Y)) -> (l : Elem (Filter X)) -> (f : (Elem X -> Elem Y)) -> (g : (Elem X -> Elem Y)) -> (h : Proof (Filter__EventuallyLE X Y l f g)) -> Proof (iff (Filter__EventuallyLE X Y l g f) (Filter__EventuallyEq X Y l f g)) :=
-  X => Y => x => l => f => g => h => iffI (Filter__EventuallyLE X Y l g f) (Filter__EventuallyEq X Y l f g) (h' => Filter__EventuallyLE__antisymm X Y l f g h h') (Filter__EventuallyEq__ge X Y l f g).
+  X => Y => D => l => f => g => h => iffI (Filter__EventuallyLE X Y l g f) (Filter__EventuallyEq X Y l f g) (h' => Filter__EventuallyLE__antisymm X Y l f g h h') (Filter__EventuallyEq__ge X Y l f g).
 
 (; //LEAN:Filter.EventuallyLE.ge_iff_eq' ;)
 Filter__EventuallyLE__ge_iff_eq' : (X : Set) -> (Y : Set) -> (_ : Proof (PartialOrder Y)) -> (l : Elem (Filter X)) -> (f : (Elem X -> Elem Y)) -> (g : (Elem X -> Elem Y)) -> (h : Proof (Filter__EventuallyLE X Y l g f)) -> Proof (iff (Filter__EventuallyLE X Y l f g) (Filter__EventuallyEq X Y l f g)).
 
 (; //LEAN:Filter.Eventually.ne_of_lt ;)
-def Filter__Eventually__ne_of_lt : (X : Set) -> (Y : Set) -> (_ : Proof (Preorder Y)) -> (l : Elem (Filter X)) -> (f : (Elem X -> Elem Y)) -> (g : (Elem X -> Elem Y)) -> (h : Proof (Filter__Eventually X (x2 => Lt (f x2) (g x2)) l)) -> Proof (Filter__Eventually X (x1 => Neq (f x1) (g x1)) l) :=
-  X => Y => x => l => f => g => h => Filter__Eventually__mono X (x1 => Lt (f x1) (g x1)) (x2 => Neq (f x2) (g x2)) l h (forallI X (x3 => if (Lt (f x3) (g x3)) (Neq (f x3) (g x3))) (x3 => ifI (Lt (f x3) (g x3)) (Neq (f x3) (g x3)) (hx => LT__lt__ne Y (f x3) (g x3) hx))).
+def Filter__Eventually__ne_of_lt : (X : Set) -> (Y : Set) -> (_ : Proof (Preorder Y)) -> (l : Elem (Filter X)) -> (f : (Elem X -> Elem Y)) -> (g : (Elem X -> Elem Y)) -> (h : Proof (Filter__Eventually X (x1 => Lt (f x1) (g x1)) l)) -> Proof (Filter__Eventually X (x => Neq (f x) (g x)) l) :=
+  X => Y => D => l => f => g => h => Filter__Eventually__mono X (x => Lt (f x) (g x)) (x1 => Neq (f x1) (g x1)) l h (forallI X (x2 => if (Lt (f x2) (g x2)) (Neq (f x2) (g x2))) (x2 => ifI (Lt (f x2) (g x2)) (Neq (f x2) (g x2)) (hx => LT__lt__ne Y (f x2) (g x2) hx))).
 
 (; //LEAN:Filter.Eventually.ne_of_gt ;)
-Filter__Eventually__ne_of_gt : (X : Set) -> (Y : Set) -> (_ : Proof (Preorder Y)) -> (l : Elem (Filter X)) -> (f : (Elem X -> Elem Y)) -> (g : (Elem X -> Elem Y)) -> (h : Proof (Filter__Eventually X (x2 => Lt (g x2) (f x2)) l)) -> Proof (Filter__Eventually X (x1 => Neq (f x1) (g x1)) l).
+Filter__Eventually__ne_of_gt : (X : Set) -> (Y : Set) -> (_ : Proof (Preorder Y)) -> (l : Elem (Filter X)) -> (f : (Elem X -> Elem Y)) -> (g : (Elem X -> Elem Y)) -> (h : Proof (Filter__Eventually X (x1 => Lt (g x1) (f x1)) l)) -> Proof (Filter__Eventually X (x => Neq (f x) (g x)) l).
 
 (; //LEAN:Filter.Eventually.ne_top_of_lt ;)
-def Filter__Eventually__ne_top_of_lt : (X : Set) -> (Y : Set) -> (_ : Proof (Preorder Y)) -> (_ : Proof (OrderTop Y)) -> (l : Elem (Filter X)) -> (f : (Elem X -> Elem Y)) -> (g : (Elem X -> Elem Y)) -> (h : Proof (Filter__Eventually X (x3 => Lt (f x3) (g x3)) l)) -> Proof (Filter__Eventually X (x2 => Neq (f x2) (Top__top Y)) l) :=
-  X => Y => x => x1 => l => f => g => h => Filter__Eventually__mono X (x2 => Lt (f x2) (g x2)) (x3 => Neq (f x3) (Top__top Y)) l h (forallI X (x4 => if (Lt (f x4) (g x4)) (Neq (f x4) (Top__top Y))) (x4 => ifI (Lt (f x4) (g x4)) (Neq (f x4) (Top__top Y)) (hx => LT__lt__ne_top Y (f x4) (g x4) hx))).
+def Filter__Eventually__ne_top_of_lt : (X : Set) -> (Y : Set) -> (_ : Proof (Preorder Y)) -> (_ : Proof (OrderTop Y)) -> (l : Elem (Filter X)) -> (f : (Elem X -> Elem Y)) -> (g : (Elem X -> Elem Y)) -> (h : Proof (Filter__Eventually X (x1 => Lt (f x1) (g x1)) l)) -> Proof (Filter__Eventually X (x => Neq (f x) (Top__top Y)) l) :=
+  X => Y => D => D1 => l => f => g => h => Filter__Eventually__mono X (x => Lt (f x) (g x)) (x1 => Neq (f x1) (Top__top Y)) l h (forallI X (x2 => if (Lt (f x2) (g x2)) (Neq (f x2) (Top__top Y))) (x2 => ifI (Lt (f x2) (g x2)) (Neq (f x2) (Top__top Y)) (hx => LT__lt__ne_top Y (f x2) (g x2) hx))).
 
 (; //LEAN:Filter.Eventually.ne_bot_of_gt ;)
-Filter__Eventually__ne_bot_of_gt : (X : Set) -> (Y : Set) -> (_ : Proof (Preorder Y)) -> (_ : Proof (OrderBot Y)) -> (l : Elem (Filter X)) -> (f : (Elem X -> Elem Y)) -> (g : (Elem X -> Elem Y)) -> (h : Proof (Filter__Eventually X (x3 => Lt (g x3) (f x3)) l)) -> Proof (Filter__Eventually X (x2 => Neq (f x2) (Bot__bot Y)) l).
+Filter__Eventually__ne_bot_of_gt : (X : Set) -> (Y : Set) -> (_ : Proof (Preorder Y)) -> (_ : Proof (OrderBot Y)) -> (l : Elem (Filter X)) -> (f : (Elem X -> Elem Y)) -> (g : (Elem X -> Elem Y)) -> (h : Proof (Filter__Eventually X (x1 => Lt (g x1) (f x1)) l)) -> Proof (Filter__Eventually X (x => Neq (f x) (Bot__bot Y)) l).
 
 (; //LEAN:Filter.Eventually.bot_lt_of_ne ;)
-Filter__Eventually__bot_lt_of_ne : (X : Set) -> (Y : Set) -> (_ : Proof (PartialOrder Y)) -> (_ : Proof (OrderBot Y)) -> (l : Elem (Filter X)) -> (f : (Elem X -> Elem Y)) -> (h : Proof (Filter__Eventually X (x3 => Neq (f x3) (Bot__bot Y)) l)) -> Proof (Filter__Eventually X (x2 => Lt (Bot__bot Y) (f x2)) l).
+Filter__Eventually__bot_lt_of_ne : (X : Set) -> (Y : Set) -> (_ : Proof (PartialOrder Y)) -> (_ : Proof (OrderBot Y)) -> (l : Elem (Filter X)) -> (f : (Elem X -> Elem Y)) -> (h : Proof (Filter__Eventually X (x1 => Neq (f x1) (Bot__bot Y)) l)) -> Proof (Filter__Eventually X (x => Lt (Bot__bot Y) (f x)) l).
 
 (; //LEAN:Filter.Eventually.lt_top_of_ne ;)
-def Filter__Eventually__lt_top_of_ne : (X : Set) -> (Y : Set) -> (_ : Proof (PartialOrder Y)) -> (_ : Proof (OrderTop Y)) -> (l : Elem (Filter X)) -> (f : (Elem X -> Elem Y)) -> (h : Proof (Filter__Eventually X (x3 => Neq (f x3) (Top__top Y)) l)) -> Proof (Filter__Eventually X (x2 => Lt (f x2) (Top__top Y)) l) :=
-  X => Y => x => x1 => l => f => h => Filter__Eventually__mono X (x2 => Neq (f x2) (Top__top Y)) (x3 => Lt (f x3) (Top__top Y)) l h (forallI X (x4 => if (Neq (f x4) (Top__top Y)) (Lt (f x4) (Top__top Y))) (x4 => ifI (Neq (f x4) (Top__top Y)) (Lt (f x4) (Top__top Y)) (hx => Ne__lt_top Y (f x4) hx))).
+def Filter__Eventually__lt_top_of_ne : (X : Set) -> (Y : Set) -> (_ : Proof (PartialOrder Y)) -> (_ : Proof (OrderTop Y)) -> (l : Elem (Filter X)) -> (f : (Elem X -> Elem Y)) -> (h : Proof (Filter__Eventually X (x1 => Neq (f x1) (Top__top Y)) l)) -> Proof (Filter__Eventually X (x => Lt (f x) (Top__top Y)) l) :=
+  X => Y => D => D1 => l => f => h => Filter__Eventually__mono X (x => Neq (f x) (Top__top Y)) (x1 => Lt (f x1) (Top__top Y)) l h (forallI X (x2 => if (Neq (f x2) (Top__top Y)) (Lt (f x2) (Top__top Y))) (x2 => ifI (Neq (f x2) (Top__top Y)) (Lt (f x2) (Top__top Y)) (hx => Ne__lt_top Y (f x2) hx))).
 
 (; //LEAN:Filter.Eventually.lt_top_iff_ne_top ;)
-def Filter__Eventually__lt_top_iff_ne_top : (X : Set) -> (Y : Set) -> (_ : Proof (PartialOrder Y)) -> (_ : Proof (OrderTop Y)) -> (l : Elem (Filter X)) -> (f : (Elem X -> Elem Y)) -> Proof (iff (Filter__Eventually X (x2 => Lt (f x2) (Top__top Y)) l) (Filter__Eventually X (x3 => Neq (f x3) (Top__top Y)) l)) :=
-  X => Y => x => x1 => l => f => iffI (Filter__Eventually X (x2 => Lt (f x2) (Top__top Y)) l) (Filter__Eventually X (x3 => Neq (f x3) (Top__top Y)) l) (Filter__Eventually__ne_of_lt X Y l f (x4 => Top__top Y)) (Filter__Eventually__lt_top_of_ne X Y l f).
+def Filter__Eventually__lt_top_iff_ne_top : (X : Set) -> (Y : Set) -> (_ : Proof (PartialOrder Y)) -> (_ : Proof (OrderTop Y)) -> (l : Elem (Filter X)) -> (f : (Elem X -> Elem Y)) -> Proof (iff (Filter__Eventually X (x => Lt (f x) (Top__top Y)) l) (Filter__Eventually X (x1 => Neq (f x1) (Top__top Y)) l)) :=
+  X => Y => D => D1 => l => f => iffI (Filter__Eventually X (x => Lt (f x) (Top__top Y)) l) (Filter__Eventually X (x1 => Neq (f x1) (Top__top Y)) l) (Filter__Eventually__ne_of_lt X Y l f (x2 => Top__top Y)) (Filter__Eventually__lt_top_of_ne X Y l f).
 
 (; //LEAN:Filter.Eventually.bot_lt_iff_ne_bot ;)
-Filter__Eventually__bot_lt_iff_ne_bot : (X : Set) -> (Y : Set) -> (_ : Proof (PartialOrder Y)) -> (_ : Proof (OrderBot Y)) -> (l : Elem (Filter X)) -> (f : (Elem X -> Elem Y)) -> Proof (iff (Filter__Eventually X (x2 => Lt (Bot__bot Y) (f x2)) l) (Filter__Eventually X (x3 => Neq (f x3) (Bot__bot Y)) l)).
+Filter__Eventually__bot_lt_iff_ne_bot : (X : Set) -> (Y : Set) -> (_ : Proof (PartialOrder Y)) -> (_ : Proof (OrderBot Y)) -> (l : Elem (Filter X)) -> (f : (Elem X -> Elem Y)) -> Proof (iff (Filter__Eventually X (x => Lt (Bot__bot Y) (f x)) l) (Filter__Eventually X (x1 => Neq (f x1) (Bot__bot Y)) l)).
 
 (; //LEAN:Filter.eventuallySubset_iff ;)
 def Filter__eventuallySubset_iff : (X : Set) -> (s : Elem (powerset X)) -> (t : Elem (powerset X)) -> (l : Elem (Filter X)) -> Proof (iff (Filter__EventuallySubset X l s t) (Filter__EventuallyLE X Prop l (x => Membership__mem X (powerset X) s x) (x1 => Membership__mem X (powerset X) t x1))) :=
@@ -1123,11 +1123,11 @@ Filter__EventuallyLE__inf_le_of_left_le : (X : Set) -> (Y : Set) -> (_ : Proof (
 
 (; //LEAN:Filter.EventuallyLE.le_sup_of_le_left ;)
 def Filter__EventuallyLE__le_sup_of_le_left : (X : Set) -> (Y : Set) -> (_ : Proof (SemilatticeSup Y)) -> (l : Elem (Filter X)) -> (f : (Elem X -> Elem Y)) -> (g : (Elem X -> Elem Y)) -> (h : (Elem X -> Elem Y)) -> (hf : Proof (Filter__EventuallyLE X Y l h f)) -> Proof (Filter__EventuallyLE X Y l h (Max__max (Elem X -> Elem Y) f g)) :=
-  X => Y => x => l => f => g => h => hf => Filter__Eventually__mono X (x1 => Leq (h x1) (f x1)) (x2 => Leq (h x2) (Max__max__app1 f g x2)) l hf (forallI X (x5 => if (Leq (h x5) (f x5)) (Leq (h x5) (Max__max Y (f x5) (g x5)))) (x5 => le_sup_of_le_left Y (f x5) (g x5) (h x5))).
+  X => Y => D => l => f => g => h => hf => Filter__Eventually__mono X (x => Leq (h x) (f x)) (x1 => Leq (h x1) (Max__max__app1 f g x1)) l hf (forallI X (x4 => if (Leq (h x4) (f x4)) (Leq (h x4) (Max__max Y (f x4) (g x4)))) (x4 => le_sup_of_le_left Y (f x4) (g x4) (h x4))).
 
 (; //LEAN:Filter.EventuallyLE.le_sup_of_le_right ;)
 def Filter__EventuallyLE__le_sup_of_le_right : (X : Set) -> (Y : Set) -> (_ : Proof (SemilatticeSup Y)) -> (l : Elem (Filter X)) -> (f : (Elem X -> Elem Y)) -> (g : (Elem X -> Elem Y)) -> (h : (Elem X -> Elem Y)) -> (hg : Proof (Filter__EventuallyLE X Y l h g)) -> Proof (Filter__EventuallyLE X Y l h (Max__max (Elem X -> Elem Y) f g)) :=
-  X => Y => x => l => f => g => h => hg => Filter__Eventually__mono X (x1 => Leq (h x1) (g x1)) (x2 => Leq (h x2) (Max__max__app1 f g x2)) l hg (forallI X (x5 => if (Leq (h x5) (g x5)) (Leq (h x5) (Max__max Y (f x5) (g x5)))) (x5 => le_sup_of_le_right Y (f x5) (g x5) (h x5))).
+  X => Y => D => l => f => g => h => hg => Filter__Eventually__mono X (x => Leq (h x) (g x)) (x1 => Leq (h x1) (Max__max__app1 f g x1)) l hg (forallI X (x4 => if (Leq (h x4) (g x4)) (Leq (h x4) (Max__max Y (f x4) (g x4)))) (x4 => le_sup_of_le_right Y (f x4) (g x4) (h x4))).
 
 (; //LEAN:Filter.EventuallyLE.inf_le_of_right_le ;)
 Filter__EventuallyLE__inf_le_of_right_le : (X : Set) -> (Y : Set) -> (_ : Proof (SemilatticeInf Y)) -> (l : Elem (Filter X)) -> (f : (Elem X -> Elem Y)) -> (g : (Elem X -> Elem Y)) -> (h : (Elem X -> Elem Y)) -> (hg : Proof (Filter__EventuallyLE X Y l g h)) -> Proof (Filter__EventuallyLE X Y l (Min__min (Elem X -> Elem Y) f g) h).
@@ -1150,7 +1150,7 @@ def LE__le__eventuallySubset : (X : Set) -> (l : Elem (Filter X)) -> (s : Elem (
 
 (; //LEAN:LE.le.eventuallyLE ;)
 def LE__le__eventuallyLE : (X : Set) -> (Y : Set) -> (_ : Proof (LE Y)) -> (l : Elem (Filter X)) -> (f : (Elem X -> Elem Y)) -> (g : (Elem X -> Elem Y)) -> (h : Proof (Leq f g)) -> Proof (Filter__EventuallyLE X Y l f g) :=
-  X => Y => x => l => f => g => h => Filter__Eventually__of_forall X (x1 => Leq (f x1) (g x1)) l h.
+  X => Y => D => l => f => g => h => Filter__Eventually__of_forall X (x => Leq (f x) (g x)) l h.
 
 (; //LEAN:Filter.EventuallySubset.of_subset ;)
 def Filter__EventuallySubset__of_subset : (X : Set) -> (l : Elem (Filter X)) -> (s : Elem (powerset X)) -> (t : Elem (powerset X)) -> (h : Proof (Set__Subset X s t)) -> Proof (Filter__EventuallySubset X l s t) :=

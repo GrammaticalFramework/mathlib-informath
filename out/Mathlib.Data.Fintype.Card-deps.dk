@@ -10,7 +10,7 @@ Membership__mem__part1 : (a1 : Elem (powerset X)) -> (Elem X -> Prop).
 Subtype__mk__part1 : ((val : Elem X) -> (Proof (p val) -> Elem (Subtype X (x2 => p x2)))).
 
 (; a constant with an instance argument that the statement gives ;)
-Subtype__val__part1 : (Elem (Subtype X (x4 => p x4)) -> Elem X).
+Subtype__val__part1 : (Elem (Subtype X (x2 => p x2)) -> Elem X).
 
 (; a constant with an instance argument that the statement gives ;)
 Sum__inl__part1 : (Elem X -> Elem (Sum X Y)).
@@ -191,7 +191,7 @@ Finset__map : (X : Set) -> (Y : Set) -> (f : Elem (Function__Embedding X Y)) -> 
 Finset__mem_coe : (X : Set) -> (a : Elem X) -> (s : Elem (Finset X)) -> Proof (iff (Membership__mem X (powerset X) (SetLike__coe (Finset X) X s) a) (Membership__mem X (Finset X) s a)).
 
 (; //LEAN:Finset.mem_univ ;)
-Finset__mem_univ : (X : Set) -> (_ : Proof (Fintype X)) -> (x1 : Elem X) -> Proof (Membership__mem X (Finset X) (Finset__univ X) x1).
+Finset__mem_univ : (X : Set) -> (_ : Proof (Fintype X)) -> (x : Elem X) -> Proof (Membership__mem X (Finset X) (Finset__univ X) x).
 
 (; //LEAN:Finset.subset_compl_iff_disjoint_left ;)
 Finset__subset_compl_iff_disjoint_left : (X : Set) -> (s : Elem (Finset X)) -> (t : Elem (Finset X)) -> (_ : Proof (Fintype X)) -> Proof (iff (Set__Subset X s (Compl__compl (Finset X) t)) (Disjoint (Finset X) t s)).
@@ -428,7 +428,7 @@ Singleton__singleton : (X : Set) -> (Y : Set) -> (x : Elem X) -> Elem Y.
 Std__Irrefl : (X : Set) -> (r : (Elem X -> (Elem X -> Prop))) -> Prop.
 
 (; //LEAN:Std.le_refl._simp_1 ;)
-Std__le_refl___simp_1 : (X : Set) -> (_ : Proof (LE X)) -> (_ : Proof (Std__Refl X (x1 => x2 => Leq x1 x2))) -> (a : Elem X) -> Proof (Eqt Prop (Leq a a) True).
+Std__le_refl___simp_1 : (X : Set) -> (_ : Proof (LE X)) -> (_ : Proof (Std__Refl X (x => x1 => Leq x x1))) -> (a : Elem X) -> Proof (Eqt Prop (Leq a a) True).
 
 (; doc: A _subsingleton_ is a type with at most one element. It is either empty or has a unique element.  All propositions are subsingletons because of proof irrelevance: false propositions are empty, and all proofs of a true proposition are equal to one another. Some non-propositional types are also subsingletons. ;)
 (; //LEAN:Subsingleton ;)

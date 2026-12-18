@@ -1,17 +1,17 @@
 (; Mathlib.Data.Nat.Choose.Sum: statements exported from Mathlib by MathlibInformath/Export.lean ;)
 
 (; //LEAN:Commute.add_pow ;)
-Commute__add_pow : (R : Set) -> (_ : Proof (Semiring R)) -> (x1 : Elem R) -> (y : Elem R) -> (h : Proof (Commute R x1 y)) -> (n : Elem Nat) -> Proof (Eqt R (pow (plus x1 y) n) (Finset__sum Nat R (Finset__range (plus n 1)) (m => times (times (pow x1 m) (pow y (minus n m))) (Nat__cast R (Nat__choose n m))))).
+Commute__add_pow : (R : Set) -> (_ : Proof (Semiring R)) -> (x : Elem R) -> (y : Elem R) -> (h : Proof (Commute R x y)) -> (n : Elem Nat) -> Proof (Eqt R (pow (plus x y) n) (Finset__sum Nat R (Finset__range (plus n 1)) (m => times (times (pow x m) (pow y (minus n m))) (Nat__cast R (Nat__choose n m))))).
 
 (; //LEAN:Commute.add_pow' ;)
-Commute__add_pow' : (R : Set) -> (_ : Proof (Semiring R)) -> (x1 : Elem R) -> (y : Elem R) -> (h : Proof (Commute R x1 y)) -> (n : Elem Nat) -> Proof (Eqt R (pow (plus x1 y) n) (Finset__sum (Prod Nat Nat) R (Finset__HasAntidiagonal__antidiagonal Nat instAddNat n) (m => HSMul__hSMul Nat R R (Nat__choose n (Prod__fst Nat Nat m)) (times (pow x1 (Prod__fst Nat Nat m)) (pow y (Prod__snd Nat Nat m)))))).
+Commute__add_pow' : (R : Set) -> (_ : Proof (Semiring R)) -> (x : Elem R) -> (y : Elem R) -> (h : Proof (Commute R x y)) -> (n : Elem Nat) -> Proof (Eqt R (pow (plus x y) n) (Finset__sum (Prod Nat Nat) R (Finset__HasAntidiagonal__antidiagonal Nat instAddNat n) (m => HSMul__hSMul Nat R R (Nat__choose n (Prod__fst Nat Nat m)) (times (pow x (Prod__fst Nat Nat m)) (pow y (Prod__snd Nat Nat m)))))).
 
 (; //LEAN:add_pow ;)
-def add_pow : (R : Set) -> (_ : Proof (CommSemiring R)) -> (x1 : Elem R) -> (y : Elem R) -> (n : Elem Nat) -> Proof (Eqt R (pow (plus x1 y) n) (Finset__sum Nat R (Finset__range (plus n 1)) (m => times (times (pow x1 m) (pow y (minus n m))) (Nat__cast R (Nat__choose n m))))) :=
-  R => x => x1 => y => n => Commute__add_pow R x1 y (Commute__all R x1 y) n.
+def add_pow : (R : Set) -> (_ : Proof (CommSemiring R)) -> (x : Elem R) -> (y : Elem R) -> (n : Elem Nat) -> Proof (Eqt R (pow (plus x y) n) (Finset__sum Nat R (Finset__range (plus n 1)) (m => times (times (pow x m) (pow y (minus n m))) (Nat__cast R (Nat__choose n m))))) :=
+  R => D => x => y => n => Commute__add_pow R x y (Commute__all R x y) n.
 
 (; //LEAN:sub_pow ;)
-sub_pow : (R : Set) -> (_ : Proof (CommRing R)) -> (x1 : Elem R) -> (y : Elem R) -> (n : Elem Nat) -> Proof (Eqt R (pow (minus x1 y) n) (Finset__sum Nat R (Finset__range (plus n 1)) (m => times (times (times (pow (Neg__neg R 1) (plus m n)) (pow x1 m)) (pow y (minus n m))) (Nat__cast R (Nat__choose n m))))).
+sub_pow : (R : Set) -> (_ : Proof (CommRing R)) -> (x : Elem R) -> (y : Elem R) -> (n : Elem Nat) -> Proof (Eqt R (pow (minus x y) n) (Finset__sum Nat R (Finset__range (plus n 1)) (m => times (times (times (pow (Neg__neg R 1) (plus m n)) (pow x m)) (pow y (minus n m))) (Nat__cast R (Nat__choose n m))))).
 
 (; //LEAN:Nat.sum_range_choose ;)
 Nat__sum_range_choose : (n : Elem Nat) -> Proof (Eq (Finset__sum Nat Nat (Finset__range (plus n 1)) (m => Nat__choose n m)) (pow 2 n)).
@@ -44,10 +44,10 @@ Int__alternating_sum_range_choose : (n : Elem Nat) -> Proof (Eq (Finset__sum Nat
 Int__alternating_sum_range_choose_of_ne : (n : Elem Nat) -> (h0 : Proof (Neq n 0)) -> Proof (Eq (Finset__sum Nat Int (Finset__range (plus n 1)) (m => times (pow (Neg__neg Int 1) m) (Nat__cast Int (Nat__choose n m)))) 0).
 
 (; //LEAN:Finset.sum_powerset_apply_card ;)
-Finset__sum_powerset_apply_card : (X : Set) -> (Y : Set) -> (_ : Proof (AddCommMonoid X)) -> (f : (Elem Nat -> Elem X)) -> (x1 : Elem (Finset Y)) -> Proof (Eqt X (Finset__sum (Finset Y) X (Finset__powerset Y x1) (m => f (Finset__card Y m))) (Finset__sum Nat X (Finset__range (plus (Finset__card Y x1) 1)) (m1 => HSMul__hSMul Nat X X (Nat__choose (Finset__card Y x1) m1) (f m1)))).
+Finset__sum_powerset_apply_card : (X : Set) -> (Y : Set) -> (_ : Proof (AddCommMonoid X)) -> (f : (Elem Nat -> Elem X)) -> (x : Elem (Finset Y)) -> Proof (Eqt X (Finset__sum (Finset Y) X (Finset__powerset Y x) (m => f (Finset__card Y m))) (Finset__sum Nat X (Finset__range (plus (Finset__card Y x) 1)) (m1 => HSMul__hSMul Nat X X (Nat__choose (Finset__card Y x) m1) (f m1)))).
 
 (; //LEAN:Finset.sum_powerset_neg_one_pow_card ;)
-Finset__sum_powerset_neg_one_pow_card : (X : Set) -> (x1 : Elem (Finset X)) -> Proof (Eq (Finset__sum (Finset X) Int (Finset__powerset X x1) (m => pow (Neg__neg Int 1) (Finset__card X m))) (ite Int (Eqt (Finset X) x1 (EmptyCollection__emptyCollection (Finset X))) 1 0)).
+Finset__sum_powerset_neg_one_pow_card : (X : Set) -> (x : Elem (Finset X)) -> Proof (Eq (Finset__sum (Finset X) Int (Finset__powerset X x) (m => pow (Neg__neg Int 1) (Finset__card X m))) (ite Int (Eqt (Finset X) x (EmptyCollection__emptyCollection (Finset X))) 1 0)).
 
 (; //LEAN:Finset.sum_powerset_neg_one_pow_card_of_nonempty ;)
 Finset__sum_powerset_neg_one_pow_card_of_nonempty : (X : Set) -> (x : Elem (Finset X)) -> (h0 : Proof (Finset__Nonempty X x)) -> Proof (Eq (Finset__sum (Finset X) Int (Finset__powerset X x) (m => pow (Neg__neg Int 1) (Finset__card X m))) 0).

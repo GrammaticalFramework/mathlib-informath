@@ -4,7 +4,7 @@
 DFunLike__coe__app : (a1 : Elem (Equiv (Subtype (AddMonoidHom Int A) (f1 => Eqt A (f1 (Nat__cast Int n)) 0)) (AddMonoidHom (ZMod n) A))) -> (a2 : Elem (Subtype (AddMonoidHom Int A) (f2 => Eqt A (f2 (Nat__cast Int n)) 0))) -> (a3 : Elem (ZMod n)) -> Elem A.
 
 (; a constant applied as a function: DFunLike.coe ;)
-Equiv__subtypeEquivRight__app : (a1 : Proof (forall (AddMonoidHom Int A) (x3 => iff (Eqt A (x3 (Nat__cast Int n)) 0) (Leq (AddMonoidHom__ker Int (ZMod n) (Int__castAddHom (ZMod n))) (AddMonoidHom__ker Int A x3))))) -> (a2 : Elem (Subtype (AddMonoidHom Int A) (f1 => Eqt A (f1 (Nat__cast Int n)) 0))) -> Elem (Subtype (AddMonoidHom Int A) (x4 => Leq (AddMonoidHom__ker Int (ZMod n) (Int__castAddHom (ZMod n))) (AddMonoidHom__ker Int A x4))).
+Equiv__subtypeEquivRight__app : (a1 : Proof (forall (AddMonoidHom Int A) (x2 => iff (Eqt A (x2 (Nat__cast Int n)) 0) (Leq (AddMonoidHom__ker Int (ZMod n) (Int__castAddHom (ZMod n))) (AddMonoidHom__ker Int A x2))))) -> (a2 : Elem (Subtype (AddMonoidHom Int A) (f1 => Eqt A (f1 (Nat__cast Int n)) 0))) -> Elem (Subtype (AddMonoidHom Int A) (x3 => Leq (AddMonoidHom__ker Int (ZMod n) (Int__castAddHom (ZMod n))) (AddMonoidHom__ker Int A x3))).
 
 (; a constant applied as a function: DFunLike.coe ;)
 Int__castAddHom__app : (a1 : Set) -> (a2 : Elem Int) -> Elem (ZMod n).
@@ -60,7 +60,7 @@ AddMonoidHom : (M : Set) -> (N : Set) -> Set.
 AddMonoidHom__comp : (M : Set) -> (N : Set) -> (P : Set) -> (hnp : Elem (AddMonoidHom N P)) -> (hmn : Elem (AddMonoidHom M N)) -> Elem (AddMonoidHom M P).
 
 (; //LEAN:AddMonoidHom.ext ;)
-AddMonoidHom__ext : (M : Set) -> (N : Set) -> (_ : Proof (AddZero M)) -> (_ : Proof (AddZero N)) -> (f : Elem (AddMonoidHom M N)) -> (g : Elem (AddMonoidHom M N)) -> (h : Proof (forall M (x2 => Eqt N (f x2) (g x2)))) -> Proof (Eqt (AddMonoidHom M N) f g).
+AddMonoidHom__ext : (M : Set) -> (N : Set) -> (_ : Proof (AddZero M)) -> (_ : Proof (AddZero N)) -> (f : Elem (AddMonoidHom M N)) -> (g : Elem (AddMonoidHom M N)) -> (h : Proof (forall M (x => Eqt N (f x) (g x)))) -> Proof (Eqt (AddMonoidHom M N) f g).
 
 (; doc: The additive kernel of an `AddMonoid` homomorphism is the `AddSubgroup` of elements such that `f x = 0` ;)
 (; //LEAN:AddMonoidHom.ker ;)
@@ -71,7 +71,7 @@ AddMonoidHom__ker : (G : Set) -> (M : Set) -> (f : Elem (AddMonoidHom G M)) -> E
 AddMonoidHom__liftOfRightInverse : (X : Set) -> (X1 : Set) -> (X2 : Set) -> (f : Elem (AddMonoidHom X X1)) -> (f_neg : (Elem X1 -> Elem X)) -> (hf : Proof (Function__RightInverse X X1 f_neg f)) -> Elem (Equiv (Subtype (AddMonoidHom X X2) (g => Leq (AddMonoidHom__ker X X1 f) (AddMonoidHom__ker X X2 g))) (AddMonoidHom X1 X2)).
 
 (; //LEAN:AddMonoidHom.liftOfRightInverse_comp_apply ;)
-AddMonoidHom__liftOfRightInverse_comp_apply : (X : Set) -> (X1 : Set) -> (X2 : Set) -> (_ : Proof (AddGroup X)) -> (_ : Proof (AddGroup X1)) -> (_ : Proof (AddGroup X2)) -> (f : Elem (AddMonoidHom X X1)) -> (f_neg : (Elem X1 -> Elem X)) -> (hf : Proof (Function__RightInverse X X1 f_neg f)) -> (g : Elem (Subtype (AddMonoidHom X X2) (g4 => Leq (AddMonoidHom__ker X X1 f) (AddMonoidHom__ker X X2 g4)))) -> (x3 : Elem X) -> Proof (Eqt X2 (DFunLike__coe__app (AddMonoidHom__liftOfRightInverse X X1 X2 f f_neg hf) g (f x3)) (Subtype__val__app g x3)).
+AddMonoidHom__liftOfRightInverse_comp_apply : (X : Set) -> (X1 : Set) -> (X2 : Set) -> (_ : Proof (AddGroup X)) -> (_ : Proof (AddGroup X1)) -> (_ : Proof (AddGroup X2)) -> (f : Elem (AddMonoidHom X X1)) -> (f_neg : (Elem X1 -> Elem X)) -> (hf : Proof (Function__RightInverse X X1 f_neg f)) -> (g : Elem (Subtype (AddMonoidHom X X2) (g4 => Leq (AddMonoidHom__ker X X1 f) (AddMonoidHom__ker X X2 g4)))) -> (x : Elem X) -> Proof (Eqt X2 (DFunLike__coe__app (AddMonoidHom__liftOfRightInverse X X1 X2 f f_neg hf) g (f x)) (Subtype__val__app g x)).
 
 (; doc: An additive subgroup of an additive group `G` is a subset containing 0, closed under addition and additive inverse.  [Wikidata Q466109](https://www.wikidata.org/wiki/Q466109) ;)
 (; //LEAN:AddSubgroup ;)
@@ -230,7 +230,7 @@ Int__ModEq : (n : Elem Int) -> (a : Elem Int) -> (b : Elem Int) -> Prop.
 
 (; doc: The canonical homomorphism `Int → R`. In most use cases, the target type will have a ring structure, and this homomorphism should be a ring homomorphism.  `IntCast` and `NatCast` exist to allow different libraries with their own types that can be notated as natural numbers to have consistent `simp` normal forms without needing to create coercion simplification sets that are aware of all combinations. Libraries should make it easy to work with `IntCast` where possible. For instance, in Mathlib there will be such a homomorphism (and thus an `IntCast R` instance) whenever `R` is an additive group with a `1`. ;)
 (; //LEAN:Int.cast ;)
-Int__cast : (R : Set) -> (x1 : Elem Int) -> Elem R.
+Int__cast : (R : Set) -> (x : Elem Int) -> Elem R.
 
 (; doc: `coe : ℤ → α` as an `AddMonoidHom`. ;)
 (; //LEAN:Int.castAddHom ;)
@@ -286,7 +286,7 @@ Membership__mem : (X : Set) -> (Z : Set) -> (x : Elem Z) -> (x1 : Elem X) -> Pro
 Module : (R : Set) -> (M : Set) -> Prop.
 
 (; //LEAN:MonoidHom.mk ;)
-MonoidHom__mk : (M : Set) -> (N : Set) -> (toOneHom : Elem (OneHom M N)) -> (map_mul' : Proof (forall M (x2 => forall M (y => Eqt N (OneHom__toFun M N toOneHom (times x2 y)) (times (OneHom__toFun M N toOneHom x2) (OneHom__toFun M N toOneHom y)))))) -> Elem (MonoidHom M N).
+MonoidHom__mk : (M : Set) -> (N : Set) -> (toOneHom : Elem (OneHom M N)) -> (map_mul' : Proof (forall M (x => forall M (y => Eqt N (OneHom__toFun M N toOneHom (times x y)) (times (OneHom__toFun M N toOneHom x) (OneHom__toFun M N toOneHom y)))))) -> Elem (MonoidHom M N).
 
 (; doc: A type class for natural numbers which are greater than or equal to `2`.  `NeZero` and `AtLeastTwo` are used for numeric literals, and also for groups of related lemmas sharing a common value of `n` that needs to be nonzero, or at least `2`, and where it is convenient to pass this information implicitly. Instances for these classes cover some of the cases where it is most structurally obvious from the syntactic form of `n` that it satisfies the required conditions, such as `m + 1`. Less widely used cases may be defined as lemmas rather than global instances and then made into instances locally where needed. If implicit arguments, appearing before other explicit arguments, are allowed to be `autoParam`s in a future version of Lean, such an `autoParam` that is proved `by lia` might be a more general replacement for the use of typeclass inference for this purpose. ;)
 (; //LEAN:Nat.AtLeastTwo ;)
@@ -312,7 +312,7 @@ Nat__card : (X : Set) -> Elem Nat.
 
 (; doc: The canonical homomorphism `Nat → R`. In most use cases, the target type will have a (semi)ring structure, and this homomorphism should be a (semi)ring homomorphism.  `NatCast` and `IntCast` exist to allow different libraries with their own types that can be notated as natural numbers to have consistent `simp` normal forms without needing to create coercion simplification sets that are aware of all combinations. Libraries should make it easy to work with `NatCast` where possible. For instance, in Mathlib there will be such a homomorphism (and thus a `NatCast R` instance) whenever `R` is an additive monoid with a `1`.  The prototypical example is `Int.ofNat`. ;)
 (; //LEAN:Nat.cast ;)
-Nat__cast : (R : Set) -> (x1 : Elem Nat) -> Elem R.
+Nat__cast : (R : Set) -> (x : Elem Nat) -> Elem R.
 
 (; //LEAN:Nat.cast_one ;)
 Nat__cast_one : (R : Set) -> (_ : Proof (AddMonoidWithOne R)) -> Proof (Eqt R (Nat__cast R 1) 1).
@@ -395,7 +395,7 @@ Ring : (R : Set) -> Prop.
 RingEquiv : (R : Set) -> (S : Set) -> Set.
 
 (; //LEAN:RingEquiv.mk ;)
-RingEquiv__mk : (R : Set) -> (S : Set) -> (toEquiv : Elem (Equiv R S)) -> (map_mul' : Proof (forall R (x5 => forall R (y1 => Eqt S (Equiv__toFun R S toEquiv (times x5 y1)) (times (Equiv__toFun R S toEquiv x5) (Equiv__toFun R S toEquiv y1)))))) -> (map_add' : Proof (forall R (x4 => forall R (y => Eqt S (Equiv__toFun R S toEquiv (plus x4 y)) (plus (Equiv__toFun R S toEquiv x4) (Equiv__toFun R S toEquiv y)))))) -> Elem (RingEquiv R S).
+RingEquiv__mk : (R : Set) -> (S : Set) -> (toEquiv : Elem (Equiv R S)) -> (map_mul' : Proof (forall R (x1 => forall R (y1 => Eqt S (Equiv__toFun R S toEquiv (times x1 y1)) (times (Equiv__toFun R S toEquiv x1) (Equiv__toFun R S toEquiv y1)))))) -> (map_add' : Proof (forall R (x => forall R (y => Eqt S (Equiv__toFun R S toEquiv (plus x y)) (plus (Equiv__toFun R S toEquiv x) (Equiv__toFun R S toEquiv y)))))) -> Elem (RingEquiv R S).
 
 (; doc: Produce a ring isomorphism from a bijective ring homomorphism. ;)
 (; //LEAN:RingEquiv.ofBijective ;)
@@ -427,17 +427,17 @@ RingHom__id : (X : Set) -> Elem (RingHom X X).
 
 (; doc: Ring homomorphisms preserve additive inverse. ;)
 (; //LEAN:RingHom.map_neg ;)
-RingHom__map_neg : (X : Set) -> (Y : Set) -> (_ : Proof (NonAssocRing X)) -> (_ : Proof (NonAssocRing Y)) -> (f : Elem (RingHom X Y)) -> (x2 : Elem X) -> Proof (Eqt Y (f (Neg__neg X x2)) (Neg__neg Y (f x2))).
+RingHom__map_neg : (X : Set) -> (Y : Set) -> (_ : Proof (NonAssocRing X)) -> (_ : Proof (NonAssocRing Y)) -> (f : Elem (RingHom X Y)) -> (x : Elem X) -> Proof (Eqt Y (f (Neg__neg X x)) (Neg__neg Y (f x))).
 
 (; //LEAN:RingHom.map_pow ;)
 RingHom__map_pow : (X : Set) -> (Y : Set) -> (_ : Proof (Semiring X)) -> (_ : Proof (Semiring Y)) -> (f : Elem (RingHom X Y)) -> (a : Elem X) -> (n : Elem Nat) -> Proof (Eqt Y (f (pow a n)) (pow (f a) n)).
 
 (; doc: Ring homomorphisms preserve subtraction. ;)
 (; //LEAN:RingHom.map_sub ;)
-RingHom__map_sub : (X : Set) -> (Y : Set) -> (_ : Proof (NonAssocRing X)) -> (_ : Proof (NonAssocRing Y)) -> (f : Elem (RingHom X Y)) -> (x2 : Elem X) -> (y : Elem X) -> Proof (Eqt Y (f (minus x2 y)) (minus (f x2) (f y))).
+RingHom__map_sub : (X : Set) -> (Y : Set) -> (_ : Proof (NonAssocRing X)) -> (_ : Proof (NonAssocRing Y)) -> (f : Elem (RingHom X Y)) -> (x : Elem X) -> (y : Elem X) -> Proof (Eqt Y (f (minus x y)) (minus (f x) (f y))).
 
 (; //LEAN:RingHom.mk ;)
-RingHom__mk : (X : Set) -> (Y : Set) -> (toMonoidHom : Elem (MonoidHom X Y)) -> (map_zero' : Proof (Eqt Y (OneHom__toFun X Y (MonoidHom__toOneHom X Y toMonoidHom) 0) 0)) -> (map_add' : Proof (forall X (x2 => forall X (y => Eqt Y (OneHom__toFun X Y (MonoidHom__toOneHom X Y toMonoidHom) (plus x2 y)) (plus (OneHom__toFun X Y (MonoidHom__toOneHom X Y toMonoidHom) x2) (OneHom__toFun X Y (MonoidHom__toOneHom X Y toMonoidHom) y)))))) -> Elem (RingHom X Y).
+RingHom__mk : (X : Set) -> (Y : Set) -> (toMonoidHom : Elem (MonoidHom X Y)) -> (map_zero' : Proof (Eqt Y (OneHom__toFun X Y (MonoidHom__toOneHom X Y toMonoidHom) 0) 0)) -> (map_add' : Proof (forall X (x => forall X (y => Eqt Y (OneHom__toFun X Y (MonoidHom__toOneHom X Y toMonoidHom) (plus x y)) (plus (OneHom__toFun X Y (MonoidHom__toOneHom X Y toMonoidHom) x) (OneHom__toFun X Y (MonoidHom__toOneHom X Y toMonoidHom) y)))))) -> Elem (RingHom X Y).
 
 (; doc: `SMulMemClass S R M` says `S` is a type of subsets `s ≤ M` that are closed under the scalar action of `R` on `M`.  Note that only `R` is marked as an `outParam` here, since `M` is supplied by the `SetLike` class instead. ;)
 (; //LEAN:SMulMemClass ;)
@@ -531,7 +531,7 @@ ZMod__chineseRemainder___proof_6 : (m : Elem Nat) -> (n : Elem Nat) -> (x : Elem
 ZMod__chineseRemainder___proof_9 : (m : Elem Nat) -> (n : Elem Nat) -> (x : Elem (ZMod (times m n))) -> (y : Elem (ZMod (times m n))) -> Proof (Eqt (Prod (ZMod m) (ZMod n)) (ZMod__castHom__app (ZMod__chineseRemainder___proof_2 m n) (Prod (ZMod m) (ZMod n)) (plus x y)) (plus (ZMod__castHom__app (ZMod__chineseRemainder___proof_2 m n) (Prod (ZMod m) (ZMod n)) x) (ZMod__castHom__app (ZMod__chineseRemainder___proof_2 m n) (Prod (ZMod m) (ZMod n)) y))).
 
 (; //LEAN:ZMod.lift._proof_1 ;)
-ZMod__lift___proof_1 : (n : Elem Nat) -> (A : Set) -> (_ : Proof (AddGroup A)) -> (x1 : Elem (AddMonoidHom Int A)) -> Proof (iff (Eqt A (x1 (Nat__cast Int n)) 0) (Leq (AddMonoidHom__ker Int (ZMod n) (Int__castAddHom (ZMod n))) (AddMonoidHom__ker Int A x1))).
+ZMod__lift___proof_1 : (n : Elem Nat) -> (A : Set) -> (_ : Proof (AddGroup A)) -> (x : Elem (AddMonoidHom Int A)) -> Proof (iff (Eqt A (x (Nat__cast Int n)) 0) (Leq (AddMonoidHom__ker Int (ZMod n) (Int__castAddHom (ZMod n))) (AddMonoidHom__ker Int A x))).
 
 (; //LEAN:ZMod.unitOfCoprime._proof_1 ;)
 ZMod__unitOfCoprime___proof_1 : (n : Elem Nat) -> (x : Elem Nat) -> (h : Proof (Nat__Coprime x n)) -> Proof (Eqt (ZMod n) (times (Inv__inv (ZMod n) (Nat__cast (ZMod n) x)) (Nat__cast (ZMod n) x)) 1).
@@ -551,10 +551,10 @@ abs : (X : Set) -> (a : Elem X) -> Elem X.
 
 (; doc: `addOrderOf a` is the order of the element `a`, i.e. the `n ≥ 1`, s.t. `n • a = 0` if it exists. Otherwise, i.e. if `a` is of infinite order, then `addOrderOf a` is `0` by convention. ;)
 (; //LEAN:addOrderOf ;)
-addOrderOf : (G : Set) -> (x1 : Elem G) -> Elem Nat.
+addOrderOf : (G : Set) -> (x : Elem G) -> Elem Nat.
 
 (; //LEAN:add_left_iterate ;)
-add_left_iterate : (M : Set) -> (_ : Proof (AddMonoid M)) -> (a : Elem M) -> (n : Elem Nat) -> Proof (Eqt (Elem M -> Elem M) (Nat__iterate__part1 (x4 => plus a x4) n) (x5 => plus (HSMul__hSMul Nat M M n a) x5)).
+add_left_iterate : (M : Set) -> (_ : Proof (AddMonoid M)) -> (a : Elem M) -> (n : Elem Nat) -> Proof (Eqt (Elem M -> Elem M) (Nat__iterate__part1 (x3 => plus a x3) n) (x4 => plus (HSMul__hSMul Nat M M n a) x4)).
 
 (; doc: Cast across a type equality. If `h : α = β` is an equality of types, and `a : α`, then `a : β` will usually not typecheck directly, but this function will allow you to work around this and embed `a` in type `β` as `cast h a : β`.  It is best to avoid this function if you can, because it is more complicated to reason about terms containing casts, but if the types don't match up definitionally sometimes there isn't anything better you can do.  For more information: [Equality](https://lean-lang.org/theorem_proving_in_lean4/quantifiers_and_equality.html#equality) ;)
 (; //LEAN:cast ;)

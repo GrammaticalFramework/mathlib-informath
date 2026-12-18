@@ -21,7 +21,7 @@ Finset__Ico : (X : Set) -> (a : Elem X) -> (b : Elem X) -> Elem (Finset X).
 Finset__card : (X : Set) -> (s : Elem (Finset X)) -> Elem Nat.
 
 (; //LEAN:Finset.card_filter_le ;)
-Finset__card_filter_le : (X : Set) -> (s : Elem (Finset X)) -> (p : (Elem X -> Prop)) -> Proof (Leq (Finset__card X (Finset__filter X (x1 => p x1) s)) (Finset__card X s)).
+Finset__card_filter_le : (X : Set) -> (s : Elem (Finset X)) -> (p : (Elem X -> Prop)) -> Proof (Leq (Finset__card X (Finset__filter X (x => p x) s)) (Finset__card X s)).
 
 (; //LEAN:Finset.card_lt_card ;)
 Finset__card_lt_card : (X : Set) -> (s : Elem (Finset X)) -> (t : Elem (Finset X)) -> (h : Proof (HasSSubset__SSubset (Finset X) s t)) -> Proof (Lt (Finset__card X s) (Finset__card X t)).
@@ -34,7 +34,7 @@ Finset__card_range : (n : Elem Nat) -> Proof (Eq (Finset__card Nat (Finset__rang
 Finset__filter : (X : Set) -> (p : (Elem X -> Prop)) -> (s : Elem (Finset X)) -> Elem (Finset X).
 
 (; //LEAN:Finset.filter_ssubset ;)
-Finset__filter_ssubset : (X : Set) -> (p : (Elem X -> Prop)) -> (s : Elem (Finset X)) -> Proof (iff (HasSSubset__SSubset (Finset X) (Finset__filter X (x1 => p x1) s) s) (exists X (x2 => and (Membership__mem X (Finset X) s x2) (not (p x2))))).
+Finset__filter_ssubset : (X : Set) -> (p : (Elem X -> Prop)) -> (s : Elem (Finset X)) -> Proof (iff (HasSSubset__SSubset (Finset X) (Finset__filter X (x => p x) s) s) (exists X (x1 => and (Membership__mem X (Finset X) s x1) (not (p x1))))).
 
 (; //LEAN:Finset.mem_range._simp_1 ;)
 Finset__mem_range___simp_1 : (n : Elem Nat) -> (m : Elem Nat) -> Proof (Eqt Prop (Membership__mem Nat (Finset Nat) (Finset__range n) m) (Lt m n)).
@@ -105,7 +105,7 @@ Nat__card : (X : Set) -> Elem Nat.
 
 (; doc: The canonical homomorphism `Nat → R`. In most use cases, the target type will have a (semi)ring structure, and this homomorphism should be a (semi)ring homomorphism.  `NatCast` and `IntCast` exist to allow different libraries with their own types that can be notated as natural numbers to have consistent `simp` normal forms without needing to create coercion simplification sets that are aware of all combinations. Libraries should make it easy to work with `NatCast` where possible. For instance, in Mathlib there will be such a homomorphism (and thus a `NatCast R` instance) whenever `R` is an additive monoid with a `1`.  The prototypical example is `Int.ofNat`. ;)
 (; //LEAN:Nat.cast ;)
-Nat__cast : (R : Set) -> (x1 : Elem Nat) -> Elem R.
+Nat__cast : (R : Set) -> (x : Elem Nat) -> Elem R.
 
 (; //LEAN:Nat.coprime_zero_right._simp_1 ;)
 Nat__coprime_zero_right___simp_1 : (n : Elem Nat) -> Proof (Eqt Prop (Nat__Coprime n 0) (Eq n 1)).

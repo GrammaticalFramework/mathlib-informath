@@ -1,7 +1,7 @@
 (; constants used by Mathlib.Topology.Compactness.Compact, declared with their translated types ;)
 
 (; a constant with an instance argument that the statement gives ;)
-Bornology__IsBounded__in : (X : Set) -> (x : Elem (Bornology__on X)) -> (s : Elem (powerset X)) -> Prop.
+Bornology__IsBounded__in : (X : Set) -> (D : Elem (Bornology__on X)) -> (s : Elem (powerset X)) -> Prop.
 
 (; the structures of a class on its parameters ;)
 Bornology__on : (X : Set) -> Set.
@@ -13,24 +13,24 @@ Compl__compl__part1 : (Elem (powerset Y) -> Elem (powerset Y)).
 Membership__mem__part1 : (a1 : Elem (Finset X)) -> (Elem X -> Prop).
 
 (; a constant with an instance argument that the statement gives ;)
-Subtype__val__part1 : (Elem (Subtype X (x2 => Membership__mem X (powerset X) s x2)) -> Elem X).
+Subtype__val__part1 : (Elem (Subtype X (x1 => Membership__mem X (powerset X) s x1)) -> Elem X).
 
 (; the structures of a class on its parameters ;)
 TopologicalSpace__on : (X : Set) -> Set.
 
 (; doc: A point `x` is an accumulation point of a filter `F` if `𝓝[≠] x ⊓ F ≠ ⊥`. See also `ClusterPt`. ;)
 (; //LEAN:AccPt ;)
-AccPt : (X : Set) -> (x1 : Elem X) -> (F : Elem (Filter X)) -> Prop.
+AccPt : (X : Set) -> (x : Elem X) -> (F : Elem (Filter X)) -> Prop.
 
 (; doc: If `x` is an accumulation point of `F` and `F ≤ G`, then `x` is an accumulation point of `G`.  ;)
 (; //LEAN:AccPt.mono ;)
-AccPt__mono : (X : Set) -> (_ : Proof (TopologicalSpace X)) -> (x1 : Elem X) -> (F : Elem (Filter X)) -> (G : Elem (Filter X)) -> (h : Proof (AccPt X x1 F)) -> (hFG : Proof (Leq F G)) -> Proof (AccPt X x1 G).
+AccPt__mono : (X : Set) -> (_ : Proof (TopologicalSpace X)) -> (x : Elem X) -> (F : Elem (Filter X)) -> (G : Elem (Filter X)) -> (h : Proof (AccPt X x F)) -> (hFG : Proof (Leq F G)) -> Proof (AccPt X x G).
 
 (; //LEAN:And.imp_right ;)
 And__imp_right : (a : Prop) -> (b : Prop) -> (c : Prop) -> (h : Proof (if a b)) -> (h1 : Proof (and c a)) -> Proof (and c b).
 
 (; //LEAN:Antitone.directed_ge ;)
-Antitone__directed_ge : (X : Set) -> (Y : Set) -> (_ : Proof (Preorder X)) -> (_ : Proof (IsDirectedOrder X)) -> (_ : Proof (Preorder Y)) -> (f : (Elem X -> Elem Y)) -> (hf : Proof (Antitone X Y f)) -> Proof (Directed Y X (x2 => x3 => Leq x3 x2) f).
+Antitone__directed_ge : (X : Set) -> (Y : Set) -> (_ : Proof (Preorder X)) -> (_ : Proof (IsDirectedOrder X)) -> (_ : Proof (Preorder Y)) -> (f : (Elem X -> Elem Y)) -> (hf : Proof (Antitone X Y f)) -> Proof (Directed Y X (x => x1 => Leq x1 x) f).
 
 (; doc: A **bornology** on a type `α` is a filter of cobounded sets which contains the cofinite filter. Such spaces are equivalently specified by their bounded sets, see `Bornology.ofBounded` and `Bornology.ext_iff_isBounded` ;)
 (; //LEAN:Bornology ;)
@@ -49,13 +49,13 @@ Bot__bot : (X : Set) -> Elem X.
 
 (; doc: A point `x` is a cluster point of a filter `F` if `𝓝 x ⊓ F ≠ ⊥`. Also known as an accumulation point or a limit point, but beware that terminology varies. This is *not* the same as asking `𝓝[≠] x ⊓ F ≠ ⊥`, which is called `AccPt` in Mathlib. See `mem_closure_iff_clusterPt` in particular. ;)
 (; //LEAN:ClusterPt ;)
-ClusterPt : (X : Set) -> (x1 : Elem X) -> (F : Elem (Filter X)) -> Prop.
+ClusterPt : (X : Set) -> (x : Elem X) -> (F : Elem (Filter X)) -> Prop.
 
 (; //LEAN:ClusterPt.mono ;)
-ClusterPt__mono : (X : Set) -> (_ : Proof (TopologicalSpace X)) -> (x1 : Elem X) -> (f : Elem (Filter X)) -> (g : Elem (Filter X)) -> (H : Proof (ClusterPt X x1 f)) -> (h : Proof (Leq f g)) -> Proof (ClusterPt X x1 g).
+ClusterPt__mono : (X : Set) -> (_ : Proof (TopologicalSpace X)) -> (x : Elem X) -> (f : Elem (Filter X)) -> (g : Elem (Filter X)) -> (H : Proof (ClusterPt X x f)) -> (h : Proof (Leq f g)) -> Proof (ClusterPt X x g).
 
 (; //LEAN:ClusterPt.of_le_nhds' ;)
-ClusterPt__of_le_nhds' : (X : Set) -> (_ : Proof (TopologicalSpace X)) -> (x1 : Elem X) -> (f : Elem (Filter X)) -> (H : Proof (Leq f (nhds X x1))) -> (hf : Proof (Filter__NeBot X f)) -> Proof (ClusterPt X x1 f).
+ClusterPt__of_le_nhds' : (X : Set) -> (_ : Proof (TopologicalSpace X)) -> (x : Elem X) -> (f : Elem (Filter X)) -> (H : Proof (Leq f (nhds X x))) -> (hf : Proof (Filter__NeBot X f)) -> Proof (ClusterPt X x f).
 
 (; doc: Type class for compact spaces. Separation is sometimes included in the definition, especially in the French literature, but we do not include it here. ;)
 (; //LEAN:CompactSpace ;)
@@ -63,7 +63,7 @@ CompactSpace : (X : Set) -> Prop.
 
 (; doc: In a compact space, `Set.univ` is a compact set. ;)
 (; //LEAN:CompactSpace.isCompact_univ ;)
-CompactSpace__isCompact_univ : (X : Set) -> (x : Proof (TopologicalSpace X)) -> (_ : Proof (CompactSpace X)) -> Proof (IsCompact X (Set__univ X)).
+CompactSpace__isCompact_univ : (X : Set) -> (D : Proof (TopologicalSpace X)) -> (_ : Proof (CompactSpace X)) -> Proof (IsCompact X (Set__univ X)).
 
 (; //LEAN:CompactSpace.mk ;)
 CompactSpace__mk : (X : Set) -> (_ : Proof (TopologicalSpace X)) -> (isCompact_univ : Proof (IsCompact X (Set__univ X))) -> Proof (CompactSpace X).
@@ -298,10 +298,10 @@ IsDiscrete : (X : Set) -> (s : Elem (powerset X)) -> Prop.
 
 (; doc: `IsOpen s` means that `s` is open in the ambient topological space on `X` ;)
 (; //LEAN:IsOpen ;)
-IsOpen : (X : Set) -> (x1 : Elem (powerset X)) -> Prop.
+IsOpen : (X : Set) -> (x : Elem (powerset X)) -> Prop.
 
 (; //LEAN:IsOpen.mem_nhds ;)
-IsOpen__mem_nhds : (X : Set) -> (_ : Proof (TopologicalSpace X)) -> (x1 : Elem X) -> (s : Elem (powerset X)) -> (hs : Proof (IsOpen X s)) -> (hx : Proof (Membership__mem X (powerset X) s x1)) -> Proof (Membership__mem (powerset X) (Filter X) (nhds X x1) s).
+IsOpen__mem_nhds : (X : Set) -> (_ : Proof (TopologicalSpace X)) -> (x : Elem X) -> (s : Elem (powerset X)) -> (hs : Proof (IsOpen X s)) -> (hx : Proof (Membership__mem X (powerset X) s x)) -> Proof (Membership__mem (powerset X) (Filter X) (nhds X x) s).
 
 (; doc: **Alias** of `le_trans`. ;)
 (; //LEAN:LE.le.trans ;)
@@ -309,7 +309,7 @@ LE__le__trans : (X : Set) -> (_ : Proof (Preorder X)) -> (a : Elem X) -> (b : El
 
 (; doc: A point `x` is a cluster point of a sequence `u` along a filter `F` if it is a cluster point of `map u F`. ;)
 (; //LEAN:MapClusterPt ;)
-MapClusterPt : (X : Set) -> (I : Set) -> (x1 : Elem X) -> (F : Elem (Filter I)) -> (u : (Elem I -> Elem X)) -> Prop.
+MapClusterPt : (X : Set) -> (I : Set) -> (x : Elem X) -> (F : Elem (Filter I)) -> (u : (Elem I -> Elem X)) -> Prop.
 
 (; doc: The membership relation `a ∈ s : Prop` where `a : α`, `s : γ`.  Conventions for notations in identifiers:   * The recommended spelling of `∈` in identifiers is `mem`. ;)
 (; //LEAN:Membership.mem ;)
@@ -331,7 +331,7 @@ NoncompactSpace__mk : (X : Set) -> (_ : Proof (TopologicalSpace X)) -> (noncompa
 
 (; doc: In a noncompact space, `Set.univ` is not a compact set. ;)
 (; //LEAN:NoncompactSpace.noncompact_univ ;)
-NoncompactSpace__noncompact_univ : (X : Set) -> (x : Proof (TopologicalSpace X)) -> (_ : Proof (NoncompactSpace X)) -> Proof (not (IsCompact X (Set__univ X))).
+NoncompactSpace__noncompact_univ : (X : Set) -> (D : Proof (TopologicalSpace X)) -> (_ : Proof (NoncompactSpace X)) -> Proof (not (IsCompact X (Set__univ X))).
 
 (; doc: `Nonempty α` is a typeclass that says that `α` is not an empty type, that is, there exists an element in the type. It differs from `Inhabited α` in that `Nonempty α` is a `Prop`, which means that it does not actually carry an element of `α`, only a proof that *there exists* such an element. Given `Nonempty α`, you can construct an element of `α` *nonconstructively* using `Classical.choice`. ;)
 (; //LEAN:Nonempty ;)
@@ -415,7 +415,7 @@ Set__Subsingleton__induction_on : (X : Set) -> (s : Elem (powerset X)) -> (p : (
 
 (; doc: `accumulate s` is the union of `s y` for `y ≤ x`. ;)
 (; //LEAN:Set.accumulate ;)
-Set__accumulate : (X : Set) -> (Y : Set) -> (s : (Elem X -> Elem (powerset Y))) -> (x1 : Elem X) -> Elem (powerset Y).
+Set__accumulate : (X : Set) -> (Y : Set) -> (s : (Elem X -> Elem (powerset Y))) -> (x : Elem X) -> Elem (powerset Y).
 
 (; //LEAN:Set.biInter_subset_biInter_left ;)
 Set__biInter_subset_biInter_left : (X : Set) -> (Y : Set) -> (s : Elem (powerset X)) -> (s' : Elem (powerset X)) -> (t : (Elem X -> Elem (powerset Y))) -> (h : Proof (Set__Subset X s' s)) -> Proof (Set__Subset Y (Set__iInter Y X (x => Set__iInter Y (Membership__mem X (powerset X) s x) (h1 => t x))) (Set__iInter Y X (x1 => Set__iInter Y (Membership__mem X (powerset X) s' x1) (h2 => t x1)))).
@@ -587,7 +587,7 @@ Topology__IsEmbedding : (X : Set) -> (Y : Set) -> (f : (Elem X -> Elem Y)) -> Pr
 Topology__IsEmbedding__isInducing : (X : Set) -> (Y : Set) -> (f : (Elem X -> Elem Y)) -> (_ : Proof (TopologicalSpace X)) -> (_ : Proof (TopologicalSpace Y)) -> (hf : Proof (Topology__IsEmbedding X Y f)) -> Proof (Topology__IsInducing X Y f).
 
 (; //LEAN:Topology.IsEmbedding.subtypeVal ;)
-Topology__IsEmbedding__subtypeVal : (X : Set) -> (_ : Proof (TopologicalSpace X)) -> (p : (Elem X -> Prop)) -> Proof (Topology__IsEmbedding (Subtype X (x1 => p x1)) X Subtype__val__part1).
+Topology__IsEmbedding__subtypeVal : (X : Set) -> (_ : Proof (TopologicalSpace X)) -> (p : (Elem X -> Prop)) -> Proof (Topology__IsEmbedding (Subtype X (x => p x)) X Subtype__val__part1).
 
 (; doc: A function `f : X → Y` between topological spaces is inducing if the topology on `X` is induced by the topology on `Y` through `f`, meaning that a set `s : Set X` is open iff it is the preimage under `f` of some open set `t : Set Y`. ;)
 (; //LEAN:Topology.IsInducing ;)
@@ -702,7 +702,7 @@ le_iInf : (X : Set) -> (I : Set) -> (_ : Proof (CompleteLattice X)) -> (f : (Ele
 
 (; doc: If a filter `f` is majorated by some `𝓝 x`, then it is majorated by `𝓝 (Filter.lim f)`. We formulate this lemma with a `[Nonempty X]` argument of `lim` derived from `h` to make it useful for types without a `[Nonempty X]` instance. Because of the built-in proof irrelevance, Lean will unify this instance with any other instance. ;)
 (; //LEAN:le_nhds_lim ;)
-le_nhds_lim : (X : Set) -> (_ : Proof (TopologicalSpace X)) -> (f : Elem (Filter X)) -> (h : Proof (exists X (x1 => Leq f (nhds X x1)))) -> Proof (Leq f (nhds X (Filter__lim X f))).
+le_nhds_lim : (X : Set) -> (_ : Proof (TopologicalSpace X)) -> (f : Elem (Filter X)) -> (h : Proof (exists X (x => Leq f (nhds X x)))) -> Proof (Leq f (nhds X (Filter__lim X f))).
 
 (; doc: A version of `le_refl` where the argument is implicit ;)
 (; //LEAN:le_rfl ;)
@@ -712,14 +712,14 @@ le_rfl : (X : Set) -> (_ : Proof (Preorder X)) -> (a : Elem X) -> Proof (Leq a a
 le_top___simp_2 : (X : Set) -> (_ : Proof (LE X)) -> (_ : Proof (OrderTop X)) -> (a : Elem X) -> Proof (Eqt Prop (Leq a (Top__top X)) True).
 
 (; //LEAN:mem_interior_iff_mem_nhds ;)
-mem_interior_iff_mem_nhds : (X : Set) -> (_ : Proof (TopologicalSpace X)) -> (x1 : Elem X) -> (s : Elem (powerset X)) -> Proof (iff (Membership__mem X (powerset X) (interior X s) x1) (Membership__mem (powerset X) (Filter X) (nhds X x1) s)).
+mem_interior_iff_mem_nhds : (X : Set) -> (_ : Proof (TopologicalSpace X)) -> (x : Elem X) -> (s : Elem (powerset X)) -> Proof (iff (Membership__mem X (powerset X) (interior X s) x) (Membership__mem (powerset X) (Filter X) (nhds X x) s)).
 
 (; //LEAN:mem_nhdsWithin_of_mem_nhds ;)
 mem_nhdsWithin_of_mem_nhds : (X : Set) -> (_ : Proof (TopologicalSpace X)) -> (s : Elem (powerset X)) -> (t : Elem (powerset X)) -> (a : Elem X) -> (h : Proof (Membership__mem (powerset X) (Filter X) (nhds X a) s)) -> Proof (Membership__mem (powerset X) (Filter X) (nhdsWithin X a t) s).
 
 (; doc: A set is called a neighborhood of `x` if it contains an open set around `x`. The set of all neighborhoods of `x` forms a filter, the neighborhood filter at `x`, is here defined as the infimum over the principal filters of all open sets containing `x`. ;)
 (; //LEAN:nhds ;)
-nhds : (X : Set) -> (x1 : Elem X) -> Elem (Filter X).
+nhds : (X : Set) -> (x : Elem X) -> Elem (Filter X).
 
 (; doc: The filter of neighborhoods of a set in a topological space. ;)
 (; //LEAN:nhdsSet ;)
@@ -731,10 +731,10 @@ nhdsSetWithin : (X : Set) -> (s : Elem (powerset X)) -> (t : Elem (powerset X)) 
 
 (; doc: The "neighborhood within" filter. Elements of `𝓝[s] x` are sets containing the intersection of `s` and a neighborhood of `x`. ;)
 (; //LEAN:nhdsWithin ;)
-nhdsWithin : (X : Set) -> (x1 : Elem X) -> (s : Elem (powerset X)) -> Elem (Filter X).
+nhdsWithin : (X : Set) -> (x : Elem X) -> (s : Elem (powerset X)) -> Elem (Filter X).
 
 (; //LEAN:nhds_le_nhdsSet ;)
-nhds_le_nhdsSet : (X : Set) -> (_ : Proof (TopologicalSpace X)) -> (s : Elem (powerset X)) -> (x1 : Elem X) -> (h : Proof (Membership__mem X (powerset X) s x1)) -> Proof (Leq (nhds X x1) (nhdsSet X s)).
+nhds_le_nhdsSet : (X : Set) -> (_ : Proof (TopologicalSpace X)) -> (s : Elem (powerset X)) -> (x : Elem X) -> (h : Proof (Membership__mem X (powerset X) s x)) -> Proof (Leq (nhds X x) (nhdsSet X s)).
 
 (; //LEAN:of_eq_true ;)
 of_eq_true : (p : Prop) -> (h : Proof (Eqt Prop p True)) -> Proof p.

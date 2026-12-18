@@ -192,7 +192,7 @@ Ordering : Set.
 
 (; doc: `Compares o a b` means that `a` and `b` have the ordering relation `o` between them, assuming that the relation `a < b` is defined.  ;)
 (; //LEAN:Ordering.Compares ;)
-Ordering__Compares : (X : Set) -> (x1 : Elem Ordering) -> (x2 : Elem X) -> (x3 : Elem X) -> Prop.
+Ordering__Compares : (X : Set) -> (x : Elem Ordering) -> (x1 : Elem X) -> (x2 : Elem X) -> Prop.
 
 (; //LEAN:Ordering.Compares.cmp_eq ;)
 Ordering__Compares__cmp_eq : (X : Set) -> (_ : Proof (LinearOrder X)) -> (a : Elem X) -> (b : Elem X) -> (o : Elem Ordering) -> (h : Proof (Ordering__Compares X o a b)) -> Proof (Eqt Ordering (cmp X a b) o).

@@ -23,11 +23,11 @@ Continuous : (X : Set) -> (Y : Set) -> (f : (Elem X -> Elem Y)) -> Prop.
 Continuous__comp : (X : Set) -> (Y : Set) -> (Z : Set) -> (_ : Proof (TopologicalSpace X)) -> (_ : Proof (TopologicalSpace Y)) -> (_ : Proof (TopologicalSpace Z)) -> (f : (Elem X -> Elem Y)) -> (g : (Elem Y -> Elem Z)) -> (hg : Proof (Continuous Y Z g)) -> (hf : Proof (Continuous X Y f)) -> Proof (Continuous X Z (Function__comp X Y Z g f)).
 
 (; //LEAN:Continuous.tendsto ;)
-Continuous__tendsto : (X : Set) -> (Y : Set) -> (_ : Proof (TopologicalSpace X)) -> (_ : Proof (TopologicalSpace Y)) -> (f : (Elem X -> Elem Y)) -> (hf : Proof (Continuous X Y f)) -> (x2 : Elem X) -> Proof (Filter__Tendsto X Y f (nhds X x2) (nhds Y (f x2))).
+Continuous__tendsto : (X : Set) -> (Y : Set) -> (_ : Proof (TopologicalSpace X)) -> (_ : Proof (TopologicalSpace Y)) -> (f : (Elem X -> Elem Y)) -> (hf : Proof (Continuous X Y f)) -> (x : Elem X) -> Proof (Filter__Tendsto X Y f (nhds X x) (nhds Y (f x))).
 
 (; doc: A function between topological spaces is continuous at a point `x₀` if `f x` tends to `f x₀` when `x` tends to `x₀`. ;)
 (; //LEAN:ContinuousAt ;)
-ContinuousAt : (X : Set) -> (Y : Set) -> (f : (Elem X -> Elem Y)) -> (x2 : Elem X) -> Prop.
+ContinuousAt : (X : Set) -> (Y : Set) -> (f : (Elem X -> Elem Y)) -> (x : Elem X) -> Prop.
 
 (; doc: A function between topological spaces is continuous on a subset `s` when it's continuous at every point of `s` within `s`. ;)
 (; //LEAN:ContinuousOn ;)
@@ -35,7 +35,7 @@ ContinuousOn : (X : Set) -> (Y : Set) -> (f : (Elem X -> Elem Y)) -> (s : Elem (
 
 (; doc: A function between topological spaces is continuous at a point `x₀` within a subset `s` if `f x` tends to `f x₀` when `x` tends to `x₀` while staying within `s`. ;)
 (; //LEAN:ContinuousWithinAt ;)
-ContinuousWithinAt : (X : Set) -> (Y : Set) -> (f : (Elem X -> Elem Y)) -> (s : Elem (powerset X)) -> (x2 : Elem X) -> Prop.
+ContinuousWithinAt : (X : Set) -> (Y : Set) -> (f : (Elem X -> Elem Y)) -> (s : Elem (powerset X)) -> (x : Elem X) -> Prop.
 
 (; doc: **Alias** of `le_of_eq`. ;)
 (; //LEAN:Eq.le ;)
@@ -109,7 +109,7 @@ Iff__symm : (a : Prop) -> (b : Prop) -> (h : Proof (iff a b)) -> Proof (iff b a)
 
 (; doc: `Int.floor a` is the greatest integer `z` such that `z ≤ a`. It is denoted with `⌊a⌋`. ;)
 (; //LEAN:Int.floor ;)
-Int__floor : (X : Set) -> (x3 : Elem X) -> Elem Int.
+Int__floor : (X : Set) -> (x : Elem X) -> Elem Int.
 
 (; doc: `a⁻¹` computes the inverse of `a`. The meaning of this notation is type-dependent.  Conventions for notations in identifiers:   * The recommended spelling of `⁻¹` in identifiers is `inv`. ;)
 (; //LEAN:Inv.inv ;)
@@ -120,7 +120,7 @@ Inv__inv : (X : Set) -> (x : Elem X) -> Elem X.
 IsSquare : (X : Set) -> (a : Elem X) -> Prop.
 
 (; //LEAN:IsSquare.nonneg ;)
-IsSquare__nonneg : (R : Set) -> (_ : Proof (Semiring R)) -> (_ : Proof (LinearOrder R)) -> (_ : Proof (ExistsAddOfLE R)) -> (x2 : Elem R) -> (h3 : Proof (IsSquare R x2)) -> Proof (Leq 0 x2).
+IsSquare__nonneg : (R : Set) -> (_ : Proof (Semiring R)) -> (_ : Proof (LinearOrder R)) -> (_ : Proof (ExistsAddOfLE R)) -> (x : Elem R) -> (h3 : Proof (IsSquare R x)) -> Proof (Leq 0 x).
 
 (; doc: **Alias** of `le_trans`. ;)
 (; //LEAN:LE.le.trans ;)
@@ -155,7 +155,7 @@ Membership__mem : (X : Set) -> (Z : Set) -> (x : Elem Z) -> (x1 : Elem X) -> Pro
 MonoidWithZeroHom : (X : Set) -> (Y : Set) -> Set.
 
 (; //LEAN:MonoidWithZeroHom.mk ;)
-MonoidWithZeroHom__mk : (X : Set) -> (Y : Set) -> (toZeroHom : Elem (ZeroHom X Y)) -> (map_one' : Proof (Eqt Y (ZeroHom__toFun X Y toZeroHom 1) 1)) -> (map_mul' : Proof (forall X (x2 => forall X (y => Eqt Y (ZeroHom__toFun X Y toZeroHom (times x2 y)) (times (ZeroHom__toFun X Y toZeroHom x2) (ZeroHom__toFun X Y toZeroHom y)))))) -> Elem (MonoidWithZeroHom X Y).
+MonoidWithZeroHom__mk : (X : Set) -> (Y : Set) -> (toZeroHom : Elem (ZeroHom X Y)) -> (map_one' : Proof (Eqt Y (ZeroHom__toFun X Y toZeroHom 1) 1)) -> (map_mul' : Proof (forall X (x => forall X (y => Eqt Y (ZeroHom__toFun X Y toZeroHom (times x y)) (times (ZeroHom__toFun X Y toZeroHom x) (ZeroHom__toFun X Y toZeroHom y)))))) -> Elem (MonoidWithZeroHom X Y).
 
 (; doc: A function `f` is monotone if `a ≤ b` implies `f a ≤ f b`. ;)
 (; //LEAN:Monotone ;)
@@ -178,11 +178,11 @@ NNReal__toReal : (x : Elem NNReal) -> Elem Real.
 
 (; doc: The canonical homomorphism `Nat → R`. In most use cases, the target type will have a (semi)ring structure, and this homomorphism should be a (semi)ring homomorphism.  `NatCast` and `IntCast` exist to allow different libraries with their own types that can be notated as natural numbers to have consistent `simp` normal forms without needing to create coercion simplification sets that are aware of all combinations. Libraries should make it easy to work with `NatCast` where possible. For instance, in Mathlib there will be such a homomorphism (and thus a `NatCast R` instance) whenever `R` is an additive monoid with a `1`.  The prototypical example is `Int.ofNat`. ;)
 (; //LEAN:Nat.cast ;)
-Nat__cast : (R : Set) -> (x1 : Elem Nat) -> Elem R.
+Nat__cast : (R : Set) -> (x : Elem Nat) -> Elem R.
 
 (; doc: `⌊a⌋₊` is the greatest natural `n` such that `n ≤ a`. If `a` is negative, then `⌊a⌋₊ = 0`. ;)
 (; //LEAN:Nat.floor ;)
-Nat__floor : (X : Set) -> (x3 : Elem X) -> Elem Nat.
+Nat__floor : (X : Set) -> (x : Elem X) -> Elem Nat.
 
 (; doc: Integer square root function. Implemented via Newton's method. ;)
 (; //LEAN:Nat.sqrt ;)
@@ -197,23 +197,23 @@ Neg__neg : (X : Set) -> (x : Elem X) -> Elem X.
 OrderIso : (X : Set) -> (Y : Set) -> Set.
 
 (; //LEAN:OrderIso.apply_symm_apply ;)
-OrderIso__apply_symm_apply : (X : Set) -> (Y : Set) -> (_ : Proof (LE X)) -> (_ : Proof (LE Y)) -> (e : Elem (OrderIso X Y)) -> (x2 : Elem Y) -> Proof (Eqt Y (e (OrderIso__symm__app e x2)) x2).
+OrderIso__apply_symm_apply : (X : Set) -> (Y : Set) -> (_ : Proof (LE X)) -> (_ : Proof (LE Y)) -> (e : Elem (OrderIso X Y)) -> (x : Elem Y) -> Proof (Eqt Y (e (OrderIso__symm__app e x)) x).
 
 (; //LEAN:OrderIso.continuous ;)
 OrderIso__continuous : (X : Set) -> (Y : Set) -> (_ : Proof (Preorder X)) -> (_ : Proof (Preorder Y)) -> (_ : Proof (TopologicalSpace X)) -> (_ : Proof (TopologicalSpace Y)) -> (_ : Proof (OrderTopology X)) -> (_ : Proof (OrderTopology Y)) -> (e : Elem (OrderIso X Y)) -> Proof (Continuous X Y e).
 
 (; //LEAN:OrderIso.le_iff_le ;)
-OrderIso__le_iff_le : (X : Set) -> (Y : Set) -> (_ : Proof (LE X)) -> (_ : Proof (LE Y)) -> (e : Elem (OrderIso X Y)) -> (x2 : Elem X) -> (y : Elem X) -> Proof (iff (Leq (e x2) (e y)) (Leq x2 y)).
+OrderIso__le_iff_le : (X : Set) -> (Y : Set) -> (_ : Proof (LE X)) -> (_ : Proof (LE Y)) -> (e : Elem (OrderIso X Y)) -> (x : Elem X) -> (y : Elem X) -> Proof (iff (Leq (e x) (e y)) (Leq x y)).
 
 (; //LEAN:OrderIso.lt_iff_lt ;)
-OrderIso__lt_iff_lt : (X : Set) -> (Y : Set) -> (_ : Proof (Preorder X)) -> (_ : Proof (Preorder Y)) -> (e : Elem (OrderIso X Y)) -> (x2 : Elem X) -> (y : Elem X) -> Proof (iff (Lt (e x2) (e y)) (Lt x2 y)).
+OrderIso__lt_iff_lt : (X : Set) -> (Y : Set) -> (_ : Proof (Preorder X)) -> (_ : Proof (Preorder Y)) -> (e : Elem (OrderIso X Y)) -> (x : Elem X) -> (y : Elem X) -> Proof (iff (Lt (e x) (e y)) (Lt x y)).
 
 (; doc: Inverse of an order isomorphism. ;)
 (; //LEAN:OrderIso.symm ;)
 OrderIso__symm : (X : Set) -> (Y : Set) -> (e : Elem (OrderIso X Y)) -> Elem (OrderIso Y X).
 
 (; //LEAN:OrderIso.symm_apply_apply ;)
-OrderIso__symm_apply_apply : (X : Set) -> (Y : Set) -> (_ : Proof (LE X)) -> (_ : Proof (LE Y)) -> (e : Elem (OrderIso X Y)) -> (x2 : Elem X) -> Proof (Eqt X (OrderIso__symm__app e (e x2)) x2).
+OrderIso__symm_apply_apply : (X : Set) -> (Y : Set) -> (_ : Proof (LE X)) -> (_ : Proof (LE Y)) -> (e : Elem (OrderIso X Y)) -> (x : Elem X) -> Proof (Eqt X (OrderIso__symm__app e (e x)) x).
 
 (; doc: Makes a Galois connection from an order-preserving bijection.  ;)
 (; //LEAN:OrderIso.to_galoisConnection ;)
@@ -287,11 +287,11 @@ mul_self_nonneg : (R : Set) -> (_ : Proof (Semiring R)) -> (_ : Proof (LinearOrd
 
 (; doc: A set is called a neighborhood of `x` if it contains an open set around `x`. The set of all neighborhoods of `x` forms a filter, the neighborhood filter at `x`, is here defined as the infimum over the principal filters of all open sets containing `x`. ;)
 (; //LEAN:nhds ;)
-nhds : (X : Set) -> (x1 : Elem X) -> Elem (Filter X).
+nhds : (X : Set) -> (x : Elem X) -> Elem (Filter X).
 
 (; doc: The "neighborhood within" filter. Elements of `𝓝[s] x` are sets containing the intersection of `s` and a neighborhood of `x`. ;)
 (; //LEAN:nhdsWithin ;)
-nhdsWithin : (X : Set) -> (x1 : Elem X) -> (s : Elem (powerset X)) -> Elem (Filter X).
+nhdsWithin : (X : Set) -> (x : Elem X) -> (s : Elem (powerset X)) -> Elem (Filter X).
 
 (; doc: The [axiom](https://lean-lang.org/doc/reference/4.36.0-rc2/find/?domain=Verso.Genre.Manual.section&name=axioms) of **propositional extensionality**. It asserts that if propositions `a` and `b` are logically equivalent (that is, if `a` can be proved from `b` and vice versa), then `a` and `b` are *equal*, meaning `a` can be replaced with `b` in all contexts.  The standard logical connectives provably respect propositional extensionality. However, an axiom is needed for higher order expressions like `P a` where `P : Prop → Prop` is unknown, as well as for equality. Propositional extensionality is intuitionistically valid. ;)
 (; //LEAN:propext ;)

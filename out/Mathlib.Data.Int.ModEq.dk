@@ -12,18 +12,18 @@ AddCommGroup__modEq_iff_intModEq : (a : Elem Int) -> (b : Elem Int) -> (z : Elem
 
 (; //LEAN:AddCommGroup.intCast_modEq_intCast ;)
 def AddCommGroup__intCast_modEq_intCast : (G : Set) -> (_ : Proof (AddCommGroupWithOne G)) -> (a : Elem Int) -> (b : Elem Int) -> (z : Elem Int) -> Proof (iff (AddCommGroup__ModEq G (Int__cast G z) (Int__cast G a) (Int__cast G b)) (AddCommGroup__ModEq Int z a b)) :=
-  G => x => a => b => z => AddCommGroup__map_modEq_iff Int a b z G (AddMonoidHom Int G) (Int__castAddHom G) (Int__cast_injective G).
+  G => D => a => b => z => AddCommGroup__map_modEq_iff Int a b z G (AddMonoidHom Int G) (Int__castAddHom G) (Int__cast_injective G).
 
 (; //LEAN:AddCommGroup.intCast_modEq_intCast' ;)
 AddCommGroup__intCast_modEq_intCast' : (G : Set) -> (_ : Proof (AddCommGroupWithOne G)) -> (a : Elem Int) -> (b : Elem Int) -> (n : Elem Nat) -> Proof (iff (AddCommGroup__ModEq G (Nat__cast G n) (Int__cast G a) (Int__cast G b)) (AddCommGroup__ModEq Int (Nat__cast Int n) a b)).
 
 (; //LEAN:AddCommGroup.ModEq.of_intCast ;)
 def AddCommGroup__ModEq__of_intCast : (G : Set) -> (_ : Proof (AddCommGroupWithOne G)) -> (a : Elem Int) -> (b : Elem Int) -> (z : Elem Int) -> (h1 : Proof (AddCommGroup__ModEq G (Int__cast G z) (Int__cast G a) (Int__cast G b))) -> Proof (AddCommGroup__ModEq Int z a b) :=
-  G => x => a => b => z => iffEl (AddCommGroup__ModEq G (Int__cast G z) (Int__cast G a) (Int__cast G b)) (AddCommGroup__ModEq Int z a b) (AddCommGroup__intCast_modEq_intCast G a b z).
+  G => D => a => b => z => iffEl (AddCommGroup__ModEq G (Int__cast G z) (Int__cast G a) (Int__cast G b)) (AddCommGroup__ModEq Int z a b) (AddCommGroup__intCast_modEq_intCast G a b z).
 
 (; //LEAN:AddCommGroup.ModEq.intCast ;)
 def AddCommGroup__ModEq__intCast : (G : Set) -> (_ : Proof (AddCommGroupWithOne G)) -> (a : Elem Int) -> (b : Elem Int) -> (z : Elem Int) -> (h1 : Proof (AddCommGroup__ModEq Int z a b)) -> Proof (AddCommGroup__ModEq G (Int__cast G z) (Int__cast G a) (Int__cast G b)) :=
-  G => x => a => b => z => iffEr (AddCommGroup__ModEq G (Int__cast G z) (Int__cast G a) (Int__cast G b)) (AddCommGroup__ModEq Int z a b) (AddCommGroup__intCast_modEq_intCast G a b z).
+  G => D => a => b => z => iffEr (AddCommGroup__ModEq G (Int__cast G z) (Int__cast G a) (Int__cast G b)) (AddCommGroup__ModEq Int z a b) (AddCommGroup__intCast_modEq_intCast G a b z).
 
 (; //LEAN:Int.ModEq.refl ;)
 def Int__ModEq__refl : (n : Elem Int) -> (a : Elem Int) -> Proof (Int__ModEq n a a) :=

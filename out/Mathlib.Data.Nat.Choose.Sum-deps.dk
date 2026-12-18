@@ -33,7 +33,7 @@ Finset : (X : Set) -> Set.
 
 (; doc: The antidiagonal of an element `n` is the finset of pairs `(i, j)` such that `i + j = n`. ;)
 (; //LEAN:Finset.HasAntidiagonal.antidiagonal ;)
-Finset__HasAntidiagonal__antidiagonal : (A : Set) -> (x : Proof (Add A)) -> (x1 : Elem A) -> Elem (Finset (Prod A A)).
+Finset__HasAntidiagonal__antidiagonal : (A : Set) -> (D : Proof (Add A)) -> (x : Elem A) -> Elem (Finset (Prod A A)).
 
 (; doc: The finset $[a, b]$ of elements `x` such that `a ≤ x` and `x ≤ b`. Basically `Set.Icc a b` as a finset. ;)
 (; //LEAN:Finset.Icc ;)
@@ -69,7 +69,7 @@ HSMul__hSMul : (X : Set) -> (Y : Set) -> (Z : Set) -> (x : Elem X) -> (x1 : Elem
 
 (; doc: The canonical homomorphism `Nat → R`. In most use cases, the target type will have a (semi)ring structure, and this homomorphism should be a (semi)ring homomorphism.  `NatCast` and `IntCast` exist to allow different libraries with their own types that can be notated as natural numbers to have consistent `simp` normal forms without needing to create coercion simplification sets that are aware of all combinations. Libraries should make it easy to work with `NatCast` where possible. For instance, in Mathlib there will be such a homomorphism (and thus a `NatCast R` instance) whenever `R` is an additive monoid with a `1`.  The prototypical example is `Int.ofNat`. ;)
 (; //LEAN:Nat.cast ;)
-Nat__cast : (R : Set) -> (x1 : Elem Nat) -> Elem R.
+Nat__cast : (R : Set) -> (x : Elem Nat) -> Elem R.
 
 (; doc: `choose n k` is the number of `k`-element subsets in an `n`-element set. Also known as binomial coefficients. For the fact that this is the number of `k`-element-subsets of an `n`-element set, see `Finset.card_powersetCard`. ;)
 (; //LEAN:Nat.choose ;)

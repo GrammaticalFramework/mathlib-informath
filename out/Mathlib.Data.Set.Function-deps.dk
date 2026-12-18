@@ -28,7 +28,7 @@ Set__image__part1 : (a1 : (Elem X -> Elem Y)) -> (Elem (powerset X) -> Elem (pow
 Set__preimage__part1 : (a1 : (Elem X -> Elem Y)) -> (Elem (powerset Y) -> Elem (powerset X)).
 
 (; a constant with an instance argument that the statement gives ;)
-Subtype__val__part1 : (Elem (Subtype Y (x2 => p x2)) -> Elem Y).
+Subtype__val__part1 : (Elem (Subtype Y (x1 => p x1)) -> Elem Y).
 
 (; doc: An element of `α` that satisfies `cond` belongs to the range of `coe`. ;)
 (; //LEAN:CanLift.prf ;)
@@ -84,7 +84,7 @@ Equiv__Perm : (X : Set) -> Set.
 
 (; doc: Extend the domain of `e : Equiv.Perm α` to one that is over `β` via `f : α → Subtype p`, where `p : β → Prop`, permuting only the `b : β` that satisfy `p b`. This can be used to extend the domain across a function `f : α → β`, keeping everything outside of `Set.range f` fixed. For this use-case `Equiv` given by `f` can be constructed by `Equiv.of_leftInverse'` or `Equiv.of_leftInverse` when there is a known inverse, or `Equiv.ofInjective` in the general case.  ;)
 (; //LEAN:Equiv.Perm.extendDomain ;)
-Equiv__Perm__extendDomain : (X : Set) -> (X1 : Set) -> (e : Elem (Equiv__Perm X)) -> (p : (Elem X1 -> Prop)) -> (f : Elem (Equiv X (Subtype X1 (x1 => p x1)))) -> Elem (Equiv__Perm X1).
+Equiv__Perm__extendDomain : (X : Set) -> (X1 : Set) -> (e : Elem (Equiv__Perm X)) -> (p : (Elem X1 -> Prop)) -> (f : Elem (Equiv X (Subtype X1 (x => p x)))) -> Elem (Equiv__Perm X1).
 
 (; //LEAN:Equiv.apply_symm_apply ;)
 Equiv__apply_symm_apply : (X : Set) -> (Y : Set) -> (e : Elem (Equiv X Y)) -> (x : Elem Y) -> Proof (Eqt Y (e (Equiv__symm__app e x)) x).
@@ -161,7 +161,7 @@ Function__invFun : (X : Set) -> (Y : Set) -> (f : (Elem X -> Elem Y)) -> (x : El
 Function__update : (X : Set) -> (beta : (Elem X -> Set)) -> (f : ((a1 : Elem X) -> Elem (beta a1))) -> (a' : Elem X) -> (v : Elem (beta a')) -> (a : Elem X) -> Elem (beta a).
 
 (; //LEAN:Function.update_comp_eq_of_forall_ne' ;)
-Function__update_comp_eq_of_forall_ne' : (X : Set) -> (beta : (Elem X -> Set)) -> (X1 : Set) -> (g : ((a2 : Elem X) -> Elem (beta a2))) -> (f : (Elem X1 -> Elem X)) -> (i : Elem X) -> (a : Elem (beta i)) -> (h : Proof (forall X1 (x1 => Neq (f x1) i))) -> Proof (Eqt ((j : Elem X1) -> Elem (beta (f j))) (j1 => Function__update__app1 g i a (f j1)) (j2 => g (f j2))).
+Function__update_comp_eq_of_forall_ne' : (X : Set) -> (beta : (Elem X -> Set)) -> (X1 : Set) -> (g : ((a2 : Elem X) -> Elem (beta a2))) -> (f : (Elem X1 -> Elem X)) -> (i : Elem X) -> (a : Elem (beta i)) -> (h : Proof (forall X1 (x => Neq (f x) i))) -> Proof (Eqt ((j : Elem X1) -> Elem (beta (f j))) (j1 => Function__update__app1 g i a (f j1)) (j2 => g (f j2))).
 
 (; doc: Strict subset relation: `a ⊂ b`  Conventions for notations in identifiers:   * The recommended spelling of `⊂` in identifiers is `ssubset`. ;)
 (; //LEAN:HasSSubset.SSubset ;)

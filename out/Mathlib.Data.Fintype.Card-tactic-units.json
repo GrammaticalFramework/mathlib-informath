@@ -625,7 +625,7 @@
    },
    {
     "unit": "enough",
-    "prop": "forall Set (Y1 => forall (Fintype Y1) (x5 => if (Lt (Fintype__card Y1) (Fintype__card X)) (P Y1 x5)))",
+    "prop": "forall Set (Y1 => forall (Fintype Y1) (D5 => if (Lt (Fintype__card Y1) (Fintype__card X)) (P Y1 D5)))",
     "by": "apply hstep",
     "depth": 1
    },

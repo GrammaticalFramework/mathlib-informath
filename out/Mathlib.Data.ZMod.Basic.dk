@@ -72,7 +72,7 @@ ZMod__natCast_self' : (n : Elem Nat) -> Proof (Eqt (ZMod (plus n 1)) (plus (Nat_
 ZMod__natCast_pow_eq_zero_of_le : (p : Elem Nat) -> (m : Elem Nat) -> (n : Elem Nat) -> (h : Proof (Leq n m)) -> Proof (Eqt (ZMod (pow p n)) (pow (Nat__cast (ZMod (pow p n)) p) m) 0).
 
 (; //LEAN:ZMod.cast ;)
-ZMod__cast : (R : Set) -> (n : Elem Nat) -> (x1 : Elem (ZMod n)) -> Elem R.
+ZMod__cast : (R : Set) -> (n : Elem Nat) -> (x : Elem (ZMod n)) -> Elem R.
 
 (; //LEAN:ZMod.cast_zero ;)
 ZMod__cast_zero : (n : Elem Nat) -> (R : Set) -> (_ : Proof (AddGroupWithOne R)) -> Proof (Eqt R (ZMod__cast R n 0) 0).
@@ -131,11 +131,11 @@ ZMod__intCast_comp_cast : (n : Elem Nat) -> (R : Set) -> (_ : Proof (Ring R)) ->
 
 (; //LEAN:ZMod.natCast_val ;)
 def ZMod__natCast_val : (n : Elem Nat) -> (R : Set) -> (_ : Proof (Ring R)) -> (_ : Proof (NeZero Nat n)) -> (i : Elem (ZMod n)) -> Proof (Eqt R (Nat__cast R (ZMod__val n i)) (ZMod__cast R n i)) :=
-  n => R => x => h => i => id (Eqt R (Nat__cast R (ZMod__val n i)) (ZMod__cast R n i)) (congrFun (ZMod n) (x1 => R) (Function__comp (ZMod n) Nat R Nat__cast__part1 (ZMod__val n)) (ZMod__cast R n) (ZMod__natCast_comp_val n R) i).
+  n => R => D => h => i => id (Eqt R (Nat__cast R (ZMod__val n i)) (ZMod__cast R n i)) (congrFun (ZMod n) (x => R) (Function__comp (ZMod n) Nat R Nat__cast__part1 (ZMod__val n)) (ZMod__cast R n) (ZMod__natCast_comp_val n R) i).
 
 (; //LEAN:ZMod.intCast_cast ;)
 def ZMod__intCast_cast : (n : Elem Nat) -> (R : Set) -> (_ : Proof (Ring R)) -> (i : Elem (ZMod n)) -> Proof (Eqt R (Int__cast R (ZMod__cast Int n i)) (ZMod__cast R n i)) :=
-  n => R => x => i => id (Eqt R (Int__cast R (ZMod__cast Int n i)) (ZMod__cast R n i)) (congrFun (ZMod n) (x1 => R) (Function__comp (ZMod n) Int R Int__cast__part1 (ZMod__cast Int n)) (ZMod__cast R n) (ZMod__intCast_comp_cast n R) i).
+  n => R => D => i => id (Eqt R (Int__cast R (ZMod__cast Int n i)) (ZMod__cast R n i)) (congrFun (ZMod n) (x => R) (Function__comp (ZMod n) Int R Int__cast__part1 (ZMod__cast Int n)) (ZMod__cast R n) (ZMod__intCast_comp_cast n R) i).
 
 (; //LEAN:ZMod.cast_add_eq_ite ;)
 ZMod__cast_add_eq_ite : (n : Elem Nat) -> (a : Elem (ZMod n)) -> (b : Elem (ZMod n)) -> Proof (Eq (ZMod__cast Int n (plus a b)) (ite Int (Leq (Nat__cast Int n) (plus (ZMod__cast Int n a) (ZMod__cast Int n b))) (minus (plus (ZMod__cast Int n a) (ZMod__cast Int n b)) (Nat__cast Int n)) (plus (ZMod__cast Int n a) (ZMod__cast Int n b)))).
@@ -155,27 +155,27 @@ def ZMod__castHom : (n : Elem Nat) -> (m : Elem Nat) -> (h : Proof (divide m n))
 
 (; //LEAN:ZMod.castHom_apply ;)
 def ZMod__castHom_apply : (n : Elem Nat) -> (R : Set) -> (_ : Proof (Ring R)) -> (m : Elem Nat) -> (_ : Proof (CharP R m)) -> (h1 : Proof (divide m n)) -> (i : Elem (ZMod n)) -> Proof (Eqt R (ZMod__castHom__app h1 R i) (ZMod__cast R n i)) :=
-  n => R => x => m => h => h1 => i => rfl R (ZMod__castHom__app h1 R i).
+  n => R => D => m => h => h1 => i => rfl R (ZMod__castHom__app h1 R i).
 
 (; //LEAN:ZMod.cast_sub ;)
 def ZMod__cast_sub : (n : Elem Nat) -> (R : Set) -> (_ : Proof (Ring R)) -> (m : Elem Nat) -> (_ : Proof (CharP R m)) -> (h1 : Proof (divide m n)) -> (a : Elem (ZMod n)) -> (b : Elem (ZMod n)) -> Proof (Eqt R (ZMod__cast R n (minus a b)) (minus (ZMod__cast R n a) (ZMod__cast R n b))) :=
-  n => R => x => m => h => h1 => a => b => RingHom__map_sub (ZMod n) R (ZMod__castHom n m h1 R) a b.
+  n => R => D => m => h => h1 => a => b => RingHom__map_sub (ZMod n) R (ZMod__castHom n m h1 R) a b.
 
 (; //LEAN:ZMod.cast_neg ;)
 def ZMod__cast_neg : (n : Elem Nat) -> (R : Set) -> (_ : Proof (Ring R)) -> (m : Elem Nat) -> (_ : Proof (CharP R m)) -> (h1 : Proof (divide m n)) -> (a : Elem (ZMod n)) -> Proof (Eqt R (ZMod__cast R n (Neg__neg (ZMod n) a)) (Neg__neg R (ZMod__cast R n a))) :=
-  n => R => x => m => h => h1 => a => RingHom__map_neg (ZMod n) R (ZMod__castHom n m h1 R) a.
+  n => R => D => m => h => h1 => a => RingHom__map_neg (ZMod n) R (ZMod__castHom n m h1 R) a.
 
 (; //LEAN:ZMod.cast_pow ;)
 def ZMod__cast_pow : (n : Elem Nat) -> (R : Set) -> (_ : Proof (Ring R)) -> (m : Elem Nat) -> (_ : Proof (CharP R m)) -> (h1 : Proof (divide m n)) -> (a : Elem (ZMod n)) -> (k : Elem Nat) -> Proof (Eqt R (ZMod__cast R n (pow a k)) (pow (ZMod__cast R n a) k)) :=
-  n => R => x => m => h => h1 => a => k => RingHom__map_pow (ZMod n) R (ZMod__castHom n m h1 R) a k.
+  n => R => D => m => h => h1 => a => k => RingHom__map_pow (ZMod n) R (ZMod__castHom n m h1 R) a k.
 
 (; //LEAN:ZMod.cast_natCast ;)
 def ZMod__cast_natCast : (n : Elem Nat) -> (R : Set) -> (_ : Proof (Ring R)) -> (m : Elem Nat) -> (_ : Proof (CharP R m)) -> (h1 : Proof (divide m n)) -> (k : Elem Nat) -> Proof (Eqt R (ZMod__cast R n (Nat__cast (ZMod n) k)) (Nat__cast R k)) :=
-  n => R => x => m => h => h1 => k => map_natCast (ZMod n) R (RingHom (ZMod n) R) (ZMod__castHom n m h1 R) k.
+  n => R => D => m => h => h1 => k => map_natCast (ZMod n) R (RingHom (ZMod n) R) (ZMod__castHom n m h1 R) k.
 
 (; //LEAN:ZMod.cast_intCast ;)
 def ZMod__cast_intCast : (n : Elem Nat) -> (R : Set) -> (_ : Proof (Ring R)) -> (m : Elem Nat) -> (_ : Proof (CharP R m)) -> (h1 : Proof (divide m n)) -> (k : Elem Int) -> Proof (Eqt R (ZMod__cast R n (Int__cast (ZMod n) k)) (Int__cast R k)) :=
-  n => R => x => m => h => h1 => k => map_intCast (RingHom (ZMod n) R) (ZMod n) R (ZMod__castHom n m h1 R) k.
+  n => R => D => m => h => h1 => k => map_intCast (RingHom (ZMod n) R) (ZMod n) R (ZMod__castHom n m h1 R) k.
 
 (; //LEAN:ZMod.castHom_surjective ;)
 def ZMod__castHom_surjective : (n : Elem Nat) -> (m : Elem Nat) -> (h : Proof (divide m n)) -> Proof (Function__Surjective (ZMod n) (ZMod m) (ZMod__castHom n m h (ZMod m))) :=
@@ -218,7 +218,7 @@ def ZMod__ringEquivOfPrime : (R : Set) -> (p : Elem Nat) -> (hp : Proof (prime p
 
 (; //LEAN:ZMod.ringEquivOfPrime_eq_ringEquiv ;)
 def ZMod__ringEquivOfPrime_eq_ringEquiv : (R : Set) -> (_ : Proof (Ring R)) -> (_ : Proof (Fintype R)) -> (p : Elem Nat) -> (_ : Proof (CharP R p)) -> (hp : Proof (prime p)) -> (hR : Proof (Eq (Fintype__card R) p)) -> Proof (Eqt (RingEquiv (ZMod p) R) (ZMod__ringEquivOfPrime R p hp hR) (ZMod__ringEquiv p R hR)) :=
-  R => x => x1 => p => h => hp => hR => rfl (RingEquiv (ZMod p) R) (ZMod__ringEquivOfPrime R p hp hR).
+  R => D => D1 => p => h => hp => hR => rfl (RingEquiv (ZMod p) R) (ZMod__ringEquivOfPrime R p hp hR).
 
 (; //LEAN:ZMod.ringEquivCongr ;)
 ZMod__ringEquivCongr : (m : Elem Nat) -> (n : Elem Nat) -> (h : Proof (Eq m n)) -> Elem (RingEquiv (ZMod m) (ZMod n)).
@@ -564,11 +564,11 @@ ZMod__ringHom_map_cast : (n : Elem Nat) -> (R : Set) -> (_ : Proof (NonAssocRing
 
 (; //LEAN:ZMod.ringHom_rightInverse ;)
 def ZMod__ringHom_rightInverse : (n : Elem Nat) -> (R : Set) -> (_ : Proof (NonAssocRing R)) -> (f : Elem (RingHom R (ZMod n))) -> Proof (Function__RightInverse R (ZMod n) (ZMod__cast R n) f) :=
-  n => R => x => f => ZMod__ringHom_map_cast n R f.
+  n => R => D => f => ZMod__ringHom_map_cast n R f.
 
 (; //LEAN:ZMod.ringHom_surjective ;)
 def ZMod__ringHom_surjective : (n : Elem Nat) -> (R : Set) -> (_ : Proof (NonAssocRing R)) -> (f : Elem (RingHom R (ZMod n))) -> Proof (Function__Surjective R (ZMod n) f) :=
-  n => R => x => f => Function__RightInverse__surjective R (ZMod n) f (ZMod__cast R n) (ZMod__ringHom_rightInverse n R f).
+  n => R => D => f => Function__RightInverse__surjective R (ZMod n) f (ZMod__cast R n) (ZMod__ringHom_rightInverse n R f).
 
 (; //LEAN:ZMod.castHom_self ;)
 def ZMod__castHom_self : (n : Elem Nat) -> Proof (Eqt (RingHom (ZMod n) (ZMod n)) (ZMod__castHom n n (dvd_rfl Nat n) (ZMod n)) (RingHom__id (ZMod n))) :=
@@ -580,40 +580,40 @@ def ZMod__castHom_comp : (n : Elem Nat) -> (m : Elem Nat) -> (d : Elem Nat) -> (
 
 (; //LEAN:ZMod.lift ;)
 def ZMod__lift : (n : Elem Nat) -> (A : Set) -> Elem (Equiv (Subtype (AddMonoidHom Int A) (f => Eqt A (f (Nat__cast Int n)) 0)) (AddMonoidHom (ZMod n) A)) :=
-  n => A => Equiv__trans (Subtype (AddMonoidHom Int A) (x1 => Eqt A (x1 (Nat__cast Int n)) 0)) (Subtype (AddMonoidHom Int A) (x2 => Leq (AddMonoidHom__ker Int (ZMod n) (Int__castAddHom (ZMod n))) (AddMonoidHom__ker Int A x2))) (AddMonoidHom (ZMod n) A) (Equiv__subtypeEquivRight (AddMonoidHom Int A) (f => Eqt A (f (Nat__cast Int n)) 0) (x3 => Leq (AddMonoidHom__ker Int (ZMod n) (Int__castAddHom (ZMod n))) (AddMonoidHom__ker Int A x3)) (ZMod__lift___proof_1 n A)) (AddMonoidHom__liftOfRightInverse Int (ZMod n) A (Int__castAddHom (ZMod n)) (ZMod__cast Int n) (ZMod__intCast_zmod_cast n)).
+  n => A => Equiv__trans (Subtype (AddMonoidHom Int A) (x => Eqt A (x (Nat__cast Int n)) 0)) (Subtype (AddMonoidHom Int A) (x1 => Leq (AddMonoidHom__ker Int (ZMod n) (Int__castAddHom (ZMod n))) (AddMonoidHom__ker Int A x1))) (AddMonoidHom (ZMod n) A) (Equiv__subtypeEquivRight (AddMonoidHom Int A) (f => Eqt A (f (Nat__cast Int n)) 0) (x2 => Leq (AddMonoidHom__ker Int (ZMod n) (Int__castAddHom (ZMod n))) (AddMonoidHom__ker Int A x2)) (ZMod__lift___proof_1 n A)) (AddMonoidHom__liftOfRightInverse Int (ZMod n) A (Int__castAddHom (ZMod n)) (ZMod__cast Int n) (ZMod__intCast_zmod_cast n)).
 
 (; //LEAN:ZMod.lift_coe ;)
-def ZMod__lift_coe : (n : Elem Nat) -> (A : Set) -> (_ : Proof (AddGroup A)) -> (f : Elem (Subtype (AddMonoidHom Int A) (f4 => Eqt A (f4 (Nat__cast Int n)) 0))) -> (x1 : Elem Int) -> Proof (Eqt A (DFunLike__coe__app (ZMod__lift n A) f (Int__cast (ZMod n) x1)) (Subtype__val__app f x1)) :=
-  n => A => x => f => x1 => AddMonoidHom__liftOfRightInverse_comp_apply Int (ZMod n) A (Int__castAddHom (ZMod n)) (ZMod__cast Int n) (forallI (ZMod n) (x2 => Eqt (ZMod n) (Int__cast (ZMod n) (ZMod__cast Int n x2)) x2) (x2 => ZMod__intCast_zmod_cast n x2)) (Equiv__subtypeEquivRight__app (ZMod__lift___proof_1 n A) f) x1.
+def ZMod__lift_coe : (n : Elem Nat) -> (A : Set) -> (_ : Proof (AddGroup A)) -> (f : Elem (Subtype (AddMonoidHom Int A) (f4 => Eqt A (f4 (Nat__cast Int n)) 0))) -> (x : Elem Int) -> Proof (Eqt A (DFunLike__coe__app (ZMod__lift n A) f (Int__cast (ZMod n) x)) (Subtype__val__app f x)) :=
+  n => A => D => f => x => AddMonoidHom__liftOfRightInverse_comp_apply Int (ZMod n) A (Int__castAddHom (ZMod n)) (ZMod__cast Int n) (forallI (ZMod n) (x1 => Eqt (ZMod n) (Int__cast (ZMod n) (ZMod__cast Int n x1)) x1) (x1 => ZMod__intCast_zmod_cast n x1)) (Equiv__subtypeEquivRight__app (ZMod__lift___proof_1 n A) f) x.
 
 (; //LEAN:ZMod.lift_castAddHom ;)
-def ZMod__lift_castAddHom : (n : Elem Nat) -> (A : Set) -> (_ : Proof (AddGroup A)) -> (f : Elem (Subtype (AddMonoidHom Int A) (f4 => Eqt A (f4 (Nat__cast Int n)) 0))) -> (x1 : Elem Int) -> Proof (Eqt A (DFunLike__coe__app (ZMod__lift n A) f (Int__castAddHom__app (ZMod n) x1)) (Subtype__val__app f x1)) :=
-  n => A => x => f => x1 => AddMonoidHom__liftOfRightInverse_comp_apply Int (ZMod n) A (Int__castAddHom (ZMod n)) (ZMod__cast Int n) (forallI (ZMod n) (x2 => Eqt (ZMod n) (Int__cast (ZMod n) (ZMod__cast Int n x2)) x2) (x2 => ZMod__intCast_zmod_cast n x2)) (Equiv__subtypeEquivRight__app (ZMod__lift___proof_1 n A) f) x1.
+def ZMod__lift_castAddHom : (n : Elem Nat) -> (A : Set) -> (_ : Proof (AddGroup A)) -> (f : Elem (Subtype (AddMonoidHom Int A) (f4 => Eqt A (f4 (Nat__cast Int n)) 0))) -> (x : Elem Int) -> Proof (Eqt A (DFunLike__coe__app (ZMod__lift n A) f (Int__castAddHom__app (ZMod n) x)) (Subtype__val__app f x)) :=
+  n => A => D => f => x => AddMonoidHom__liftOfRightInverse_comp_apply Int (ZMod n) A (Int__castAddHom (ZMod n)) (ZMod__cast Int n) (forallI (ZMod n) (x1 => Eqt (ZMod n) (Int__cast (ZMod n) (ZMod__cast Int n x1)) x1) (x1 => ZMod__intCast_zmod_cast n x1)) (Equiv__subtypeEquivRight__app (ZMod__lift___proof_1 n A) f) x.
 
 (; //LEAN:ZMod.lift_comp_coe ;)
 def ZMod__lift_comp_coe : (n : Elem Nat) -> (A : Set) -> (_ : Proof (AddGroup A)) -> (f : Elem (Subtype (AddMonoidHom Int A) (f3 => Eqt A (f3 (Nat__cast Int n)) 0))) -> Proof (Eqt (Elem Int -> Elem A) (Function__comp Int (ZMod n) A (ZMod__lift__app n f) Int__cast__part1) (Subtype__val (AddMonoidHom Int A) (f2 => Eqt A (f2 (Nat__cast Int n)) 0) f)) :=
-  n => A => x => f => funext Int (x1 => A) (Function__comp Int (ZMod n) A (ZMod__lift__app n f) Int__cast__part1) (Subtype__val (AddMonoidHom Int A) (f2 => Eqt A (f2 (Nat__cast Int n)) 0) f) (ZMod__lift_coe n A f).
+  n => A => D => f => funext Int (x => A) (Function__comp Int (ZMod n) A (ZMod__lift__app n f) Int__cast__part1) (Subtype__val (AddMonoidHom Int A) (f2 => Eqt A (f2 (Nat__cast Int n)) 0) f) (ZMod__lift_coe n A f).
 
 (; //LEAN:ZMod.lift_comp_castAddHom ;)
 def ZMod__lift_comp_castAddHom : (n : Elem Nat) -> (A : Set) -> (_ : Proof (AddGroup A)) -> (f : Elem (Subtype (AddMonoidHom Int A) (f3 => Eqt A (f3 (Nat__cast Int n)) 0))) -> Proof (Eqt (AddMonoidHom Int A) (AddMonoidHom__comp Int (ZMod n) A (ZMod__lift__app n f) (Int__castAddHom (ZMod n))) (Subtype__val (AddMonoidHom Int A) (f2 => Eqt A (f2 (Nat__cast Int n)) 0) f)) :=
-  n => A => x => f => AddMonoidHom__ext Int A (AddMonoidHom__comp Int (ZMod n) A (ZMod__lift__app n f) (Int__castAddHom (ZMod n))) (Subtype__val (AddMonoidHom Int A) (f2 => Eqt A (f2 (Nat__cast Int n)) 0) f) (ZMod__lift_castAddHom n A f).
+  n => A => D => f => AddMonoidHom__ext Int A (AddMonoidHom__comp Int (ZMod n) A (ZMod__lift__app n f) (Int__castAddHom (ZMod n))) (Subtype__val (AddMonoidHom Int A) (f2 => Eqt A (f2 (Nat__cast Int n)) 0) f) (ZMod__lift_castAddHom n A f).
 
 (; //LEAN:ZMod.lift_injective ;)
 ZMod__lift_injective : (n : Elem Nat) -> (A : Set) -> (_ : Proof (AddGroup A)) -> (f : Elem (Subtype (AddMonoidHom Int A) (f3 => Eqt A (f3 (Nat__cast Int n)) 0))) -> Proof (iff (Function__Injective (ZMod n) A (ZMod__lift__app n f)) (forall Int (m => if (Eqt A (Subtype__val__app f m) 0) (Eqt (ZMod n) (Int__cast (ZMod n) m) 0)))).
 
 (; //LEAN:zmod_smul_mem ;)
-zmod_smul_mem : (n : Elem Nat) -> (S : Set) -> (G : Set) -> (_ : Proof (AddCommGroup G)) -> (_ : Proof (AddSubgroupClass S G)) -> (K : Elem S) -> (_ : Proof (Module (ZMod n) G)) -> (x3 : Elem G) -> (hx : Proof (Membership__mem G S K x3)) -> (a : Elem (ZMod n)) -> Proof (Membership__mem G S K (HSMul__hSMul (ZMod n) G G a x3)).
+zmod_smul_mem : (n : Elem Nat) -> (S : Set) -> (G : Set) -> (_ : Proof (AddCommGroup G)) -> (_ : Proof (AddSubgroupClass S G)) -> (K : Elem S) -> (_ : Proof (Module (ZMod n) G)) -> (x : Elem G) -> (hx : Proof (Membership__mem G S K x)) -> (a : Elem (ZMod n)) -> Proof (Membership__mem G S K (HSMul__hSMul (ZMod n) G G a x)).
 
 (; //LEAN:smulMemClass ;)
 def smulMemClass : (n : Elem Nat) -> (S : Set) -> (G : Set) -> (_ : Proof (AddCommGroup G)) -> (_ : Proof (AddSubgroupClass S G)) -> (_ : Proof (Module (ZMod n) G)) -> Proof (SMulMemClass S (ZMod n) G) :=
-  n => S => G => x => h => x2 => SMulMemClass__mk S (ZMod n) G (forallI S (x3 => forall (ZMod n) (x7 => forall G (x8 => if (Membership__mem G S x3 x8) (Membership__mem G S x3 (HSMul__hSMul (ZMod n) G G x7 x8))))) (x3 => forallI (ZMod n) (x4 => forall G (x6 => if (Membership__mem G S x3 x6) (Membership__mem G S x3 (HSMul__hSMul (ZMod n) G G x4 x6)))) (x4 => forallI G (x5 => if (Membership__mem G S x3 x5) (Membership__mem G S x3 (HSMul__hSMul (ZMod n) G G x4 x5))) (x5 => ifI (Membership__mem G S x3 x5) (Membership__mem G S x3 (HSMul__hSMul (ZMod n) G G x4 x5)) (hx => zmod_smul_mem n S G x3 x5 hx x4))))).
+  n => S => G => D => h => D2 => SMulMemClass__mk S (ZMod n) G (forallI S (x => forall (ZMod n) (x4 => forall G (x5 => if (Membership__mem G S x x5) (Membership__mem G S x (HSMul__hSMul (ZMod n) G G x4 x5))))) (x => forallI (ZMod n) (x1 => forall G (x3 => if (Membership__mem G S x x3) (Membership__mem G S x (HSMul__hSMul (ZMod n) G G x1 x3)))) (x1 => forallI G (x2 => if (Membership__mem G S x x2) (Membership__mem G S x (HSMul__hSMul (ZMod n) G G x1 x2))) (x2 => ifI (Membership__mem G S x x2) (Membership__mem G S x (HSMul__hSMul (ZMod n) G G x1 x2)) (hx => zmod_smul_mem n S G x x2 hx x1))))).
 
 (; //LEAN:AddSubgroupClass.coe_zmod_smul ;)
-def AddSubgroupClass__coe_zmod_smul : (n : Elem Nat) -> (S : Set) -> (G : Set) -> (_ : Proof (AddCommGroup G)) -> (_ : Proof (AddSubgroupClass S G)) -> (K : Elem S) -> (_ : Proof (Module (ZMod n) G)) -> (a : Elem (ZMod n)) -> (x3 : Elem (Subtype G (x8 => Membership__mem G S K x8))) -> Proof (Eqt G (Subtype__val G (x4 => Membership__mem G S K x4) (HSMul__hSMul (ZMod n) (Subtype G (x5 => Membership__mem G S K x5)) (Subtype G (x6 => Membership__mem G S K x6)) a x3)) (HSMul__hSMul (ZMod n) G G a (Subtype__val G (x7 => Membership__mem G S K x7) x3))) :=
-  n => S => G => x => h => K => x2 => a => x3 => rfl G (Subtype__val G (x4 => Membership__mem G S K x4) (HSMul__hSMul (ZMod n) (Subtype G (x5 => Membership__mem G S K x5)) (Subtype G (x6 => Membership__mem G S K x6)) a x3)).
+def AddSubgroupClass__coe_zmod_smul : (n : Elem Nat) -> (S : Set) -> (G : Set) -> (_ : Proof (AddCommGroup G)) -> (_ : Proof (AddSubgroupClass S G)) -> (K : Elem S) -> (_ : Proof (Module (ZMod n) G)) -> (a : Elem (ZMod n)) -> (x : Elem (Subtype G (x5 => Membership__mem G S K x5))) -> Proof (Eqt G (Subtype__val G (x1 => Membership__mem G S K x1) (HSMul__hSMul (ZMod n) (Subtype G (x2 => Membership__mem G S K x2)) (Subtype G (x3 => Membership__mem G S K x3)) a x)) (HSMul__hSMul (ZMod n) G G a (Subtype__val G (x4 => Membership__mem G S K x4) x))) :=
+  n => S => G => D => h => K => D2 => a => x => rfl G (Subtype__val G (x1 => Membership__mem G S K x1) (HSMul__hSMul (ZMod n) (Subtype G (x2 => Membership__mem G S K x2)) (Subtype G (x3 => Membership__mem G S K x3)) a x)).
 
 (; //LEAN:ZModModule.char_nsmul_eq_zero ;)
-ZModModule__char_nsmul_eq_zero : (n : Elem Nat) -> (G : Set) -> (_ : Proof (AddCommGroup G)) -> (_ : Proof (Module (ZMod n) G)) -> (x2 : Elem G) -> Proof (Eqt G (HSMul__hSMul Nat G G n x2) 0).
+ZModModule__char_nsmul_eq_zero : (n : Elem Nat) -> (G : Set) -> (_ : Proof (AddCommGroup G)) -> (_ : Proof (Module (ZMod n) G)) -> (x : Elem G) -> Proof (Eqt G (HSMul__hSMul Nat G G n x) 0).
 
 (; //LEAN:ZModModule.char_ne_one ;)
 ZModModule__char_ne_one : (n : Elem Nat) -> (G : Set) -> (_ : Proof (AddCommGroup G)) -> (_ : Proof (Module (ZMod n) G)) -> Proof (Neq n 1).
@@ -622,20 +622,20 @@ ZModModule__char_ne_one : (n : Elem Nat) -> (G : Set) -> (_ : Proof (AddCommGrou
 ZModModule__two_le_char : (n : Elem Nat) -> (G : Set) -> (_ : Proof (AddCommGroup G)) -> (_ : Proof (Module (ZMod n) G)) -> (_ : Proof (NeZero Nat n)) -> Proof (Leq 2 n).
 
 (; //LEAN:ZModModule.periodicPts_add_left ;)
-def ZModModule__periodicPts_add_left : (n : Elem Nat) -> (G : Set) -> (_ : Proof (AddCommGroup G)) -> (_ : Proof (Module (ZMod n) G)) -> (_ : Proof (NeZero Nat n)) -> (x2 : Elem G) -> Proof (Eqt (powerset G) (Function__periodicPts G (x3 => plus x2 x3)) (Set__univ G)) :=
-  n => G => x => x1 => h => x2 => Set__eq_univ_of_forall G (Function__periodicPts G (x3 => plus x2 x3)) (forallI G (y => exists Nat (n2 => and (Gt n2 0) (Function__IsPeriodicPt G (x31 => plus x2 x31) n2 y))) (y => existsI Nat (n1 => and (Gt n1 0) (Function__IsPeriodicPt G (x4 => plus x2 x4) n1 y)) n (andI (Gt n 0) (Function__IsPeriodicPt G (x5 => plus x2 x5) n y) (NeZero__pos Nat n) (Eq__mpr (Function__IsPeriodicPt G (x6 => plus x2 x6) n y) (Function__IsFixedPt G (x7 => x7) y) (id (Eqt Prop (Function__IsPeriodicPt G (x8 => plus x2 x8) n y) (Function__IsFixedPt G (x9 => x9) y)) (congrFun' G Prop (Function__IsFixedPt G (Nat__iterate__part1 (x12 => plus x2 x12) n)) (Function__IsFixedPt G (x13 => x13)) (congrArg (Elem G -> Elem G) (Elem G -> Prop) (Nat__iterate__part1 (x16 => plus x2 x16) n) (x17 => x17) (Function__IsFixedPt G) (Eq__trans (Elem G -> Elem G) (Nat__iterate__part1 (x19 => plus x2 x19) n) (x20 => plus (HSMul__hSMul Nat G G n x2) x20) (x21 => x21) (add_left_iterate G x2 n) (funext G (x22 => G) (x23 => plus (HSMul__hSMul Nat G G n x2) x23) (x24 => x24) (forallI G (x25 => Eqt G (plus (HSMul__hSMul Nat G G n x2) x25) x25) (x25 => Eq__trans G (plus (HSMul__hSMul Nat G G n x2) x25) (plus 0 x25) x25 (congrFun' G G (x26 => plus (HSMul__hSMul Nat G G n x2) x26) (x27 => plus 0 x27) (congrArg G (Elem G -> Elem G) (HSMul__hSMul Nat G G n x2) 0 (x29 => x30 => plus x29 x30) (ZModModule__char_nsmul_eq_zero n G x2)) x25) (zero_add G x25)))))) y)) (Function__isFixedPt_id G y))))).
+def ZModModule__periodicPts_add_left : (n : Elem Nat) -> (G : Set) -> (_ : Proof (AddCommGroup G)) -> (_ : Proof (Module (ZMod n) G)) -> (_ : Proof (NeZero Nat n)) -> (x : Elem G) -> Proof (Eqt (powerset G) (Function__periodicPts G (x1 => plus x x1)) (Set__univ G)) :=
+  n => G => D => D1 => h => x => Set__eq_univ_of_forall G (Function__periodicPts G (x1 => plus x x1)) (forallI G (y => exists Nat (n2 => and (Gt n2 0) (Function__IsPeriodicPt G (x29 => plus x x29) n2 y))) (y => existsI Nat (n1 => and (Gt n1 0) (Function__IsPeriodicPt G (x2 => plus x x2) n1 y)) n (andI (Gt n 0) (Function__IsPeriodicPt G (x3 => plus x x3) n y) (NeZero__pos Nat n) (Eq__mpr (Function__IsPeriodicPt G (x4 => plus x x4) n y) (Function__IsFixedPt G (x5 => x5) y) (id (Eqt Prop (Function__IsPeriodicPt G (x6 => plus x x6) n y) (Function__IsFixedPt G (x7 => x7) y)) (congrFun' G Prop (Function__IsFixedPt G (Nat__iterate__part1 (x10 => plus x x10) n)) (Function__IsFixedPt G (x11 => x11)) (congrArg (Elem G -> Elem G) (Elem G -> Prop) (Nat__iterate__part1 (x14 => plus x x14) n) (x15 => x15) (Function__IsFixedPt G) (Eq__trans (Elem G -> Elem G) (Nat__iterate__part1 (x17 => plus x x17) n) (x18 => plus (HSMul__hSMul Nat G G n x) x18) (x19 => x19) (add_left_iterate G x n) (funext G (x20 => G) (x21 => plus (HSMul__hSMul Nat G G n x) x21) (x22 => x22) (forallI G (x23 => Eqt G (plus (HSMul__hSMul Nat G G n x) x23) x23) (x23 => Eq__trans G (plus (HSMul__hSMul Nat G G n x) x23) (plus 0 x23) x23 (congrFun' G G (x24 => plus (HSMul__hSMul Nat G G n x) x24) (x25 => plus 0 x25) (congrArg G (Elem G -> Elem G) (HSMul__hSMul Nat G G n x) 0 (x27 => x28 => plus x27 x28) (ZModModule__char_nsmul_eq_zero n G x)) x23) (zero_add G x23)))))) y)) (Function__isFixedPt_id G y))))).
 
 (; //LEAN:ZModModule.add_self ;)
-ZModModule__add_self : (G : Set) -> (_ : Proof (AddCommGroup G)) -> (_ : Proof (Module (ZMod 2) G)) -> (x2 : Elem G) -> Proof (Eqt G (plus x2 x2) 0).
+ZModModule__add_self : (G : Set) -> (_ : Proof (AddCommGroup G)) -> (_ : Proof (Module (ZMod 2) G)) -> (x : Elem G) -> Proof (Eqt G (plus x x) 0).
 
 (; //LEAN:ZModModule.neg_eq_self ;)
-ZModModule__neg_eq_self : (G : Set) -> (_ : Proof (AddCommGroup G)) -> (_ : Proof (Module (ZMod 2) G)) -> (x2 : Elem G) -> Proof (Eqt G (Neg__neg G x2) x2).
+ZModModule__neg_eq_self : (G : Set) -> (_ : Proof (AddCommGroup G)) -> (_ : Proof (Module (ZMod 2) G)) -> (x : Elem G) -> Proof (Eqt G (Neg__neg G x) x).
 
 (; //LEAN:ZModModule.sub_eq_add ;)
-ZModModule__sub_eq_add : (G : Set) -> (_ : Proof (AddCommGroup G)) -> (_ : Proof (Module (ZMod 2) G)) -> (x2 : Elem G) -> (y : Elem G) -> Proof (Eqt G (minus x2 y) (plus x2 y)).
+ZModModule__sub_eq_add : (G : Set) -> (_ : Proof (AddCommGroup G)) -> (_ : Proof (Module (ZMod 2) G)) -> (x : Elem G) -> (y : Elem G) -> Proof (Eqt G (minus x y) (plus x y)).
 
 (; //LEAN:ZModModule.add_add_add_cancel ;)
-ZModModule__add_add_add_cancel : (G : Set) -> (_ : Proof (AddCommGroup G)) -> (_ : Proof (Module (ZMod 2) G)) -> (x2 : Elem G) -> (y : Elem G) -> (z : Elem G) -> Proof (Eqt G (plus (plus x2 y) (plus y z)) (plus x2 z)).
+ZModModule__add_add_add_cancel : (G : Set) -> (_ : Proof (AddCommGroup G)) -> (_ : Proof (Module (ZMod 2) G)) -> (x : Elem G) -> (y : Elem G) -> (z : Elem G) -> Proof (Eqt G (plus (plus x y) (plus y z)) (plus x z)).
 
 (; //LEAN:pow_zmod_val_inv_pow ;)
 pow_zmod_val_inv_pow : (X : Set) -> (_ : Proof (Group X)) -> (n : Elem Nat) -> (hn : Proof (Eq (gcd (Nat__card X) n) 1)) -> (a : Elem X) -> Proof (Eqt X (pow (pow a (ZMod__val (Nat__card X) (Inv__inv (ZMod (Nat__card X)) (Nat__cast (ZMod (Nat__card X)) n)))) n) a).

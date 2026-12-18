@@ -39,20 +39,20 @@ Finset__filter : (X : Set) -> (p : (Elem X -> Prop)) -> (s : Elem (Finset X)) ->
 Finset__inf' : (X : Set) -> (Y : Set) -> (s : Elem (Finset Y)) -> (H : Proof (Finset__Nonempty Y s)) -> (f : (Elem Y -> Elem X)) -> Elem X.
 
 (; //LEAN:Finset.mem_univ ;)
-Finset__mem_univ : (X : Set) -> (_ : Proof (Fintype X)) -> (x1 : Elem X) -> Proof (Membership__mem X (Finset X) (Finset__univ X) x1).
+Finset__mem_univ : (X : Set) -> (_ : Proof (Fintype X)) -> (x : Elem X) -> Proof (Membership__mem X (Finset X) (Finset__univ X) x).
 
 (; doc: `∑ x ∈ s, f x` is the sum of `f x` as `x` ranges over the elements of the finite set `s`.  When the index type is a `Fintype`, the notation `∑ x, f x`, is a shorthand for `∑ x ∈ Finset.univ, f x`. ;)
 (; //LEAN:Finset.sum ;)
 Finset__sum : (I : Set) -> (M : Set) -> (s : Elem (Finset I)) -> (f : (Elem I -> Elem M)) -> Elem M.
 
 (; //LEAN:Finset.sum_const ;)
-Finset__sum_const : (I : Set) -> (M : Set) -> (s : Elem (Finset I)) -> (_ : Proof (AddCommMonoid M)) -> (b : Elem M) -> Proof (Eqt M (Finset__sum I M s (x1 => b)) (HSMul__hSMul Nat M M (Finset__card I s) b)).
+Finset__sum_const : (I : Set) -> (M : Set) -> (s : Elem (Finset I)) -> (_ : Proof (AddCommMonoid M)) -> (b : Elem M) -> Proof (Eqt M (Finset__sum I M s (x => b)) (HSMul__hSMul Nat M M (Finset__card I s) b)).
 
 (; //LEAN:Finset.sum_fiberwise_of_maps_to ;)
 Finset__sum_fiberwise_of_maps_to : (I : Set) -> (J : Set) -> (M : Set) -> (_ : Proof (AddCommMonoid M)) -> (s : Elem (Finset I)) -> (t : Elem (Finset J)) -> (g : (Elem I -> Elem J)) -> (h : Proof (forall I (i3 => if (Membership__mem I (Finset I) s i3) (Membership__mem J (Finset J) t (g i3))))) -> (f : (Elem I -> Elem M)) -> Proof (Eqt M (Finset__sum J M t (j => Finset__sum I M (Finset__filter I (i => Eqt J (g i) j) s) (i1 => f i1))) (Finset__sum I M s (i2 => f i2))).
 
 (; //LEAN:Finset.sum_le_sum_fiberwise_of_sum_fiber_nonpos ;)
-Finset__sum_le_sum_fiberwise_of_sum_fiber_nonpos : (I : Set) -> (N : Set) -> (_ : Proof (AddCommMonoid N)) -> (_ : Proof (Preorder N)) -> (s : Elem (Finset I)) -> (X : Set) -> (t : Elem (Finset X)) -> (g : (Elem I -> Elem X)) -> (f : (Elem I -> Elem N)) -> (h1 : Proof (forall X (y1 => if (not (Membership__mem X (Finset X) t y1)) (Leq (Finset__sum I N (Finset__filter I (x6 => Eqt X (g x6) y1) s) (x7 => f x7)) 0)))) -> Proof (Leq (Finset__sum I N s (x3 => f x3)) (Finset__sum X N t (y => Finset__sum I N (Finset__filter I (x4 => Eqt X (g x4) y) s) (x5 => f x5)))).
+Finset__sum_le_sum_fiberwise_of_sum_fiber_nonpos : (I : Set) -> (N : Set) -> (_ : Proof (AddCommMonoid N)) -> (_ : Proof (Preorder N)) -> (s : Elem (Finset I)) -> (X : Set) -> (t : Elem (Finset X)) -> (g : (Elem I -> Elem X)) -> (f : (Elem I -> Elem N)) -> (h1 : Proof (forall X (y1 => if (not (Membership__mem X (Finset X) t y1)) (Leq (Finset__sum I N (Finset__filter I (x3 => Eqt X (g x3) y1) s) (x4 => f x4)) 0)))) -> Proof (Leq (Finset__sum I N s (x => f x)) (Finset__sum X N t (y => Finset__sum I N (Finset__filter I (x1 => Eqt X (g x1) y) s) (x2 => f x2)))).
 
 (; doc: `univ` is the universal finite set of type `Finset α` implied from the assumption `Fintype α`. ;)
 (; //LEAN:Finset.univ ;)
@@ -99,7 +99,7 @@ Nat__ModEq : (n : Elem Nat) -> (a : Elem Nat) -> (b : Elem Nat) -> Prop.
 
 (; doc: The canonical homomorphism `Nat → R`. In most use cases, the target type will have a (semi)ring structure, and this homomorphism should be a (semi)ring homomorphism.  `NatCast` and `IntCast` exist to allow different libraries with their own types that can be notated as natural numbers to have consistent `simp` normal forms without needing to create coercion simplification sets that are aware of all combinations. Libraries should make it easy to work with `NatCast` where possible. For instance, in Mathlib there will be such a homomorphism (and thus a `NatCast R` instance) whenever `R` is an additive monoid with a `1`.  The prototypical example is `Int.ofNat`. ;)
 (; //LEAN:Nat.cast ;)
-Nat__cast : (R : Set) -> (x1 : Elem Nat) -> Elem R.
+Nat__cast : (R : Set) -> (x : Elem Nat) -> Elem R.
 
 (; //LEAN:Nat.mod_lt ;)
 Nat__mod_lt : (x : Elem Nat) -> (y : Elem Nat) -> (hy : Proof (Lt 0 y)) -> Proof (Lt (HMod__hMod Nat Nat Nat x y) y).
@@ -117,7 +117,7 @@ Set__Iio : (X : Set) -> (b : Elem X) -> Elem (powerset X).
 Set__Infinite : (X : Set) -> (s : Elem (powerset X)) -> Prop.
 
 (; //LEAN:Set.Infinite.exists_lt_map_eq_of_mapsTo ;)
-Set__Infinite__exists_lt_map_eq_of_mapsTo : (X : Set) -> (Y : Set) -> (_ : Proof (LinearOrder X)) -> (s : Elem (powerset X)) -> (t : Elem (powerset Y)) -> (f : (Elem X -> Elem Y)) -> (hs : Proof (Set__Infinite X s)) -> (hf : Proof (Set__MapsTo X Y f s t)) -> (ht : Proof (Set__Finite Y t)) -> Proof (exists X (x1 => and (Membership__mem X (powerset X) s x1) (exists X (y => and (Membership__mem X (powerset X) s y) (and (Lt x1 y) (Eqt Y (f x1) (f y))))))).
+Set__Infinite__exists_lt_map_eq_of_mapsTo : (X : Set) -> (Y : Set) -> (_ : Proof (LinearOrder X)) -> (s : Elem (powerset X)) -> (t : Elem (powerset Y)) -> (f : (Elem X -> Elem Y)) -> (hs : Proof (Set__Infinite X s)) -> (hf : Proof (Set__MapsTo X Y f s t)) -> (ht : Proof (Set__Finite Y t)) -> Proof (exists X (x => and (Membership__mem X (powerset X) s x) (exists X (y => and (Membership__mem X (powerset X) s y) (and (Lt x y) (Eqt Y (f x) (f y))))))).
 
 (; //LEAN:Set.finite_lt_nat ;)
 Set__finite_lt_nat : (n : Elem Nat) -> Proof (Set__Finite Nat (Set__ofPred Nat (i => Lt i n))).

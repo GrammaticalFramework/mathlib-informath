@@ -54,7 +54,7 @@ Finset : (X : Set) -> Set.
 
 (; doc: The antidiagonal of an element `n` is the finset of pairs `(i, j)` such that `i + j = n`. ;)
 (; //LEAN:Finset.HasAntidiagonal.antidiagonal ;)
-Finset__HasAntidiagonal__antidiagonal : (A : Set) -> (x : Proof (Add A)) -> (x1 : Elem A) -> Elem (Finset (Prod A A)).
+Finset__HasAntidiagonal__antidiagonal : (A : Set) -> (D : Proof (Add A)) -> (x : Elem A) -> Elem (Finset (Prod A A)).
 
 (; doc: The finset $[a, b]$ of elements `x` such that `a ≤ x` and `x ≤ b`. Basically `Set.Icc a b` as a finset. ;)
 (; //LEAN:Finset.Icc ;)
@@ -96,7 +96,7 @@ Finset__filter : (X : Set) -> (p : (Elem X -> Prop)) -> (s : Elem (Finset X)) ->
 Finset__filterMap : (X : Set) -> (Y : Set) -> (f : (Elem X -> Elem (Option Y))) -> (s : Elem (Finset X)) -> (f_inj : Proof (forall X (a => forall X (a' => forall Y (b => if (Membership__mem Y (Option Y) (f a) b) (if (Membership__mem Y (Option Y) (f a') b) (Eqt X a a'))))))) -> Elem (Finset Y).
 
 (; //LEAN:Finset.filter_subset_filter ;)
-Finset__filter_subset_filter : (X : Set) -> (p : (Elem X -> Prop)) -> (s : Elem (Finset X)) -> (t : Elem (Finset X)) -> (h : Proof (Set__Subset X s t)) -> Proof (Set__Subset X (Finset__filter X (x1 => p x1) s) (Finset__filter X (x2 => p x2) t)).
+Finset__filter_subset_filter : (X : Set) -> (p : (Elem X -> Prop)) -> (s : Elem (Finset X)) -> (t : Elem (Finset X)) -> (h : Proof (Set__Subset X s t)) -> Proof (Set__Subset X (Finset__filter X (x => p x) s) (Finset__filter X (x1 => p x1) t)).
 
 (; doc: `fold op b f s` folds the commutative associative operation `op` over the `f`-image of `s`, i.e. `fold (+) b f {1,2,3} = f 1 + f 2 + f 3 + b`. ;)
 (; //LEAN:Finset.fold ;)
@@ -196,11 +196,11 @@ List__Pairwise__nodup : (X : Set) -> (l : Elem (List X)) -> (r : (Elem X -> (Ele
 
 (; doc: **Alias** of the reverse direction of `List.sortedGT_iff_pairwise`. ;)
 (; //LEAN:List.Pairwise.sortedGT ;)
-List__Pairwise__sortedGT : (X : Set) -> (l : Elem (List X)) -> (_ : Proof (Preorder X)) -> (h : Proof (List__Pairwise X (x1 => x2 => Gt x1 x2) l)) -> Proof (List__SortedGT X l).
+List__Pairwise__sortedGT : (X : Set) -> (l : Elem (List X)) -> (_ : Proof (Preorder X)) -> (h : Proof (List__Pairwise X (x => x1 => Gt x x1) l)) -> Proof (List__SortedGT X l).
 
 (; doc: **Alias** of the reverse direction of `List.sortedLT_iff_pairwise`. ;)
 (; //LEAN:List.Pairwise.sortedLT ;)
-List__Pairwise__sortedLT : (X : Set) -> (l : Elem (List X)) -> (_ : Proof (Preorder X)) -> (h : Proof (List__Pairwise X (x1 => x2 => Lt x1 x2) l)) -> Proof (List__SortedLT X l).
+List__Pairwise__sortedLT : (X : Set) -> (l : Elem (List X)) -> (_ : Proof (Preorder X)) -> (h : Proof (List__Pairwise X (x => x1 => Lt x x1) l)) -> Proof (List__SortedLT X l).
 
 (; doc: `l.SortedGT` means that the list is strictly antitonic. ;)
 (; //LEAN:List.SortedGT ;)
@@ -266,7 +266,7 @@ Nat__Prime__two_le : (p : Elem Nat) -> (h : Proof (prime p)) -> Proof (Leq 2 p).
 
 (; doc: The canonical homomorphism `Nat → R`. In most use cases, the target type will have a (semi)ring structure, and this homomorphism should be a (semi)ring homomorphism.  `NatCast` and `IntCast` exist to allow different libraries with their own types that can be notated as natural numbers to have consistent `simp` normal forms without needing to create coercion simplification sets that are aware of all combinations. Libraries should make it easy to work with `NatCast` where possible. For instance, in Mathlib there will be such a homomorphism (and thus a `NatCast R` instance) whenever `R` is an additive monoid with a `1`.  The prototypical example is `Int.ofNat`. ;)
 (; //LEAN:Nat.cast ;)
-Nat__cast : (R : Set) -> (x1 : Elem Nat) -> Elem R.
+Nat__cast : (R : Set) -> (x : Elem Nat) -> Elem R.
 
 (; doc: `Nat.cast` as an embedding into monoids of characteristic `0`.  ;)
 (; //LEAN:Nat.castEmbedding ;)

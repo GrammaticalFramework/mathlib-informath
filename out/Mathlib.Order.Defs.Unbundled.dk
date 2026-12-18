@@ -155,14 +155,14 @@ def trichotomous_of : (X : Set) -> (r : (Elem X -> (Elem X -> Prop))) -> (_ : Pr
   X => r => h => trichotomous X r.
 
 (; //LEAN:stdIsPreorder_iff ;)
-def stdIsPreorder_iff : (X : Set) -> (_ : Proof (LE X)) -> Proof (iff (Std__IsPreorder X) (IsPreorder X (x1 => x2 => Leq x1 x2))) :=
-  X => x => iffI (Std__IsPreorder X) (IsPreorder X (x1 => x2 => Leq x1 x2)) (h => IsPreorder__mk X (x3 => x4 => Leq x3 x4)) (h1 => Std__IsPreorder__mk X (refl X (x5 => x6 => Leq x5 x6)) (forallI X (x7 => forall X (x13 => forall X (x14 => if (Leq x7 x13) (if (Leq x13 x14) (Leq x7 x14))))) (x7 => forallI X (x8 => forall X (x12 => if (Leq x7 x8) (if (Leq x8 x12) (Leq x7 x12)))) (x8 => forallI X (x9 => if (Leq x7 x8) (if (Leq x8 x9) (Leq x7 x9))) (x9 => trans X (x10 => x11 => Leq x10 x11) x7 x8 x9))))).
+def stdIsPreorder_iff : (X : Set) -> (_ : Proof (LE X)) -> Proof (iff (Std__IsPreorder X) (IsPreorder X (x => x1 => Leq x x1))) :=
+  X => D => iffI (Std__IsPreorder X) (IsPreorder X (x => x1 => Leq x x1)) (h => IsPreorder__mk X (x2 => x3 => Leq x2 x3)) (h1 => Std__IsPreorder__mk X (refl X (x4 => x5 => Leq x4 x5)) (forallI X (x6 => forall X (x12 => forall X (x13 => if (Leq x6 x12) (if (Leq x12 x13) (Leq x6 x13))))) (x6 => forallI X (x7 => forall X (x11 => if (Leq x6 x7) (if (Leq x7 x11) (Leq x6 x11)))) (x7 => forallI X (x8 => if (Leq x6 x7) (if (Leq x7 x8) (Leq x6 x8))) (x8 => trans X (x9 => x10 => Leq x9 x10) x6 x7 x8))))).
 
 (; //LEAN:stdIsPartialOrder_iff ;)
-stdIsPartialOrder_iff : (X : Set) -> (_ : Proof (LE X)) -> Proof (iff (Std__IsPartialOrder X) (IsPartialOrder X (x1 => x2 => Leq x1 x2))).
+stdIsPartialOrder_iff : (X : Set) -> (_ : Proof (LE X)) -> Proof (iff (Std__IsPartialOrder X) (IsPartialOrder X (x => x1 => Leq x x1))).
 
 (; //LEAN:stdIsLinearOrder_iff ;)
-stdIsLinearOrder_iff : (X : Set) -> (_ : Proof (LE X)) -> Proof (iff (Std__IsLinearOrder X) (IsLinearOrder X (x1 => x2 => Leq x1 x2))).
+stdIsLinearOrder_iff : (X : Set) -> (_ : Proof (LE X)) -> Proof (iff (Std__IsLinearOrder X) (IsLinearOrder X (x => x1 => Leq x x1))).
 
 (; //LEAN:Equivalence.stdRefl ;)
 def Equivalence__stdRefl : (X : Set) -> (r : (Elem X -> (Elem X -> Prop))) -> (h : Proof (Equivalence X r)) -> Proof (Std__Refl X r) :=
@@ -181,25 +181,25 @@ def Equivalence__isEquiv : (X : Set) -> (r : (Elem X -> (Elem X -> Prop))) -> (h
   X => r => h => IsEquiv__mk X r.
 
 (; //LEAN:Minimal ;)
-def Minimal : (X : Set) -> (P : (Elem X -> Prop)) -> (x1 : Elem X) -> Prop :=
-  X => P => x1 => and (P x1) (forall X (y => if (P y) (if (Leq y x1) (Leq x1 y)))).
+def Minimal : (X : Set) -> (P : (Elem X -> Prop)) -> (x : Elem X) -> Prop :=
+  X => P => x => and (P x) (forall X (y => if (P y) (if (Leq y x) (Leq x y)))).
 
 (; //LEAN:Maximal ;)
-Maximal : (X : Set) -> (P : (Elem X -> Prop)) -> (x1 : Elem X) -> Prop.
+Maximal : (X : Set) -> (P : (Elem X -> Prop)) -> (x : Elem X) -> Prop.
 
 (; //LEAN:Maximal.prop ;)
-Maximal__prop : (X : Set) -> (_ : Proof (LE X)) -> (P : (Elem X -> Prop)) -> (x1 : Elem X) -> (h : Proof (Maximal X P x1)) -> Proof (P x1).
+Maximal__prop : (X : Set) -> (_ : Proof (LE X)) -> (P : (Elem X -> Prop)) -> (x : Elem X) -> (h : Proof (Maximal X P x)) -> Proof (P x).
 
 (; //LEAN:Minimal.prop ;)
-def Minimal__prop : (X : Set) -> (_ : Proof (LE X)) -> (P : (Elem X -> Prop)) -> (x1 : Elem X) -> (h : Proof (Minimal X P x1)) -> Proof (P x1) :=
-  X => x => P => x1 => h => andEl (P x1) (forall X (y => if (P y) (if (Leq y x1) (Leq x1 y)))) h.
+def Minimal__prop : (X : Set) -> (_ : Proof (LE X)) -> (P : (Elem X -> Prop)) -> (x : Elem X) -> (h : Proof (Minimal X P x)) -> Proof (P x) :=
+  X => D => P => x => h => andEl (P x) (forall X (y => if (P y) (if (Leq y x) (Leq x y)))) h.
 
 (; //LEAN:Maximal.le_of_ge ;)
-Maximal__le_of_ge : (X : Set) -> (_ : Proof (LE X)) -> (P : (Elem X -> Prop)) -> (x1 : Elem X) -> (y : Elem X) -> (h : Proof (Maximal X P x1)) -> (hy : Proof (P y)) -> (hle : Proof (Leq x1 y)) -> Proof (Leq y x1).
+Maximal__le_of_ge : (X : Set) -> (_ : Proof (LE X)) -> (P : (Elem X -> Prop)) -> (x : Elem X) -> (y : Elem X) -> (h : Proof (Maximal X P x)) -> (hy : Proof (P y)) -> (hle : Proof (Leq x y)) -> Proof (Leq y x).
 
 (; //LEAN:Minimal.le_of_le ;)
-def Minimal__le_of_le : (X : Set) -> (_ : Proof (LE X)) -> (P : (Elem X -> Prop)) -> (x1 : Elem X) -> (y : Elem X) -> (h : Proof (Minimal X P x1)) -> (hy : Proof (P y)) -> (hle : Proof (Leq y x1)) -> Proof (Leq x1 y) :=
-  X => x => P => x1 => y => h => hy => hle => andEr (P x1) (forall X (y1 => if (P y1) (if (Leq y1 x1) (Leq x1 y1)))) h y hy hle.
+def Minimal__le_of_le : (X : Set) -> (_ : Proof (LE X)) -> (P : (Elem X -> Prop)) -> (x : Elem X) -> (y : Elem X) -> (h : Proof (Minimal X P x)) -> (hy : Proof (P y)) -> (hle : Proof (Leq y x)) -> Proof (Leq x y) :=
+  X => D => P => x => y => h => hy => hle => andEr (P x) (forall X (y1 => if (P y1) (if (Leq y1 x) (Leq x y1)))) h y hy hle.
 
 (; //LEAN:MinimalFor ;)
 def MinimalFor : (I : Set) -> (X : Set) -> (P : (Elem I -> Prop)) -> (f : (Elem I -> Elem X)) -> (i : Elem I) -> Prop :=
@@ -213,14 +213,14 @@ MaximalFor__prop : (I : Set) -> (X : Set) -> (_ : Proof (LE X)) -> (P : (Elem I 
 
 (; //LEAN:MinimalFor.prop ;)
 def MinimalFor__prop : (I : Set) -> (X : Set) -> (_ : Proof (LE X)) -> (P : (Elem I -> Prop)) -> (f : (Elem I -> Elem X)) -> (i : Elem I) -> (h : Proof (MinimalFor I X P f i)) -> Proof (P i) :=
-  I => X => x => P => f => i => h => andEl (P i) (forall I (j => if (P j) (if (Leq (f j) (f i)) (Leq (f i) (f j))))) h.
+  I => X => D => P => f => i => h => andEl (P i) (forall I (j => if (P j) (if (Leq (f j) (f i)) (Leq (f i) (f j))))) h.
 
 (; //LEAN:MaximalFor.le_of_le ;)
 MaximalFor__le_of_le : (I : Set) -> (X : Set) -> (_ : Proof (LE X)) -> (P : (Elem I -> Prop)) -> (f : (Elem I -> Elem X)) -> (i : Elem I) -> (j : Elem I) -> (h : Proof (MaximalFor I X P f i)) -> (hj : Proof (P j)) -> (hji : Proof (Leq (f i) (f j))) -> Proof (Leq (f j) (f i)).
 
 (; //LEAN:MinimalFor.le_of_le ;)
 def MinimalFor__le_of_le : (I : Set) -> (X : Set) -> (_ : Proof (LE X)) -> (P : (Elem I -> Prop)) -> (f : (Elem I -> Elem X)) -> (i : Elem I) -> (j : Elem I) -> (h : Proof (MinimalFor I X P f i)) -> (hj : Proof (P j)) -> (hji : Proof (Leq (f j) (f i))) -> Proof (Leq (f i) (f j)) :=
-  I => X => x => P => f => i => j => h => hj => hji => andEr (P i) (forall I (j1 => if (P j1) (if (Leq (f j1) (f i)) (Leq (f i) (f j1))))) h j hj hji.
+  I => X => D => P => f => i => j => h => hj => hji => andEr (P i) (forall I (j1 => if (P j1) (if (Leq (f j1) (f i)) (Leq (f i) (f j1))))) h j hj hji.
 
 (; //LEAN:IsUpperSet ;)
 def IsUpperSet : (X : Set) -> (s : Elem (powerset X)) -> Prop :=

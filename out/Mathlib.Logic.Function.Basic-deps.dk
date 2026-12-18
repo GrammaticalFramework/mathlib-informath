@@ -411,7 +411,7 @@ antisymm_of : (X : Set) -> (r : (Elem X -> (Elem X -> Prop))) -> (_ : Proof (Std
 
 (; doc: A function applied to a `dite` is a `dite` of that function applied to each of the branches. ;)
 (; //LEAN:apply_dite ;)
-apply_dite : (X : Set) -> (Y : Set) -> (f : (Elem X -> Elem Y)) -> (P : Prop) -> (x1 : (Proof P -> Elem X)) -> (y : (Proof (not P) -> Elem X)) -> Proof (Eqt Y (f (dite X P x1 y)) (dite Y P (h => f (x1 h)) (h1 => f (y h1)))).
+apply_dite : (X : Set) -> (Y : Set) -> (f : (Elem X -> Elem Y)) -> (P : Prop) -> (x : (Proof P -> Elem X)) -> (y : (Proof (not P) -> Elem X)) -> Proof (Eqt Y (f (dite X P x y)) (dite Y P (h => f (x h)) (h1 => f (y h1)))).
 
 (; doc: Cast across a type equality. If `h : α = β` is an equality of types, and `a : α`, then `a : β` will usually not typecheck directly, but this function will allow you to work around this and embed `a` in type `β` as `cast h a : β`.  It is best to avoid this function if you can, because it is more complicated to reason about terms containing casts, but if the types don't match up definitionally sometimes there isn't anything better you can do.  For more information: [Equality](https://lean-lang.org/theorem_proving_in_lean4/quantifiers_and_equality.html#equality) ;)
 (; //LEAN:cast ;)

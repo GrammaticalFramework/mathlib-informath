@@ -199,7 +199,7 @@ not_false_eq_true : Proof (Eqt Prop (not false) True).
 not_imp_not : (a : Prop) -> (b : Prop) -> Proof (iff (if (not a) (not b)) (if b a)).
 
 (; //LEAN:not_irreducible_pow ;)
-not_irreducible_pow : (M : Set) -> (_ : Proof (Monoid M)) -> (x1 : Elem M) -> (n : Elem Nat) -> (h : Proof (Neq n 1)) -> Proof (not (Irreducible M (pow x1 n))).
+not_irreducible_pow : (M : Set) -> (_ : Proof (Monoid M)) -> (x : Elem M) -> (n : Elem Nat) -> (h : Proof (Neq n 1)) -> Proof (not (Irreducible M (pow x n))).
 
 (; //LEAN:not_le_of_gt ;)
 not_le_of_gt : (X : Set) -> (_ : Proof (Preorder X)) -> (a : Elem X) -> (b : Elem X) -> (hab : Proof (Lt a b)) -> Proof (not (Leq b a)).

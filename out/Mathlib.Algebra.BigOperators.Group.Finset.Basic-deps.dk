@@ -4,7 +4,7 @@
 Equiv__symm__app : (a1 : Elem (Equiv I J)) -> (a2 : Elem J) -> Elem I.
 
 (; a constant with an instance argument that the statement gives ;)
-Function__extend__app1 : (a1 : (Elem (Subtype I (x1 => Membership__mem I (Finset I) s x1)) -> Elem I)) -> (a2 : (Elem (Subtype I (x3 => Membership__mem I (Finset I) s x3)) -> Elem M)) -> (a3 : (Elem I -> Elem M)) -> (a4 : Elem I) -> Elem M.
+Function__extend__app1 : (a1 : (Elem (Subtype I (x => Membership__mem I (Finset I) s x)) -> Elem I)) -> (a2 : (Elem (Subtype I (x2 => Membership__mem I (Finset I) s x2)) -> Elem M)) -> (a3 : (Elem I -> Elem M)) -> (a4 : Elem I) -> Elem M.
 
 (; a constant with an instance argument that the statement gives ;)
 Membership__mem__part1 : (a1 : Elem (powerset J)) -> (Elem J -> Prop).
@@ -25,7 +25,7 @@ Set__MapsTo__part2 : (a1 : (Elem I -> Elem J)) -> (Elem (powerset I) -> (Elem (p
 Set__image__part1 : (a1 : (Elem I -> Elem J)) -> (Elem (powerset I) -> Elem (powerset J)).
 
 (; a constant with an instance argument that the statement gives ;)
-Subtype__val__part1 : (Elem (Subtype I (x5 => Membership__mem I (Finset I) s x5)) -> Elem I).
+Subtype__val__part1 : (Elem (Subtype I (x4 => Membership__mem I (Finset I) s x4)) -> Elem I).
 
 (; doc: Commutative version of `AddCancelMonoid`. ;)
 (; //LEAN:AddCancelCommMonoid ;)
@@ -164,7 +164,7 @@ Finset__erase : (X : Set) -> (s : Elem (Finset X)) -> (a : Elem X) -> Elem (Fins
 Finset__filter : (X : Set) -> (p : (Elem X -> Prop)) -> (s : Elem (Finset X)) -> Elem (Finset X).
 
 (; //LEAN:Finset.filter_subset ;)
-Finset__filter_subset : (X : Set) -> (p : (Elem X -> Prop)) -> (s : Elem (Finset X)) -> Proof (Set__Subset X (Finset__filter X (x1 => p x1) s) s).
+Finset__filter_subset : (X : Set) -> (p : (Elem X -> Prop)) -> (s : Elem (Finset X)) -> Proof (Set__Subset X (Finset__filter X (x => p x) s) s).
 
 (; doc: `fold op b f s` folds the commutative associative operation `op` over the `f`-image of `s`, i.e. `fold (+) b f {1,2,3} = f 1 + f 2 + f 3 + b`. ;)
 (; //LEAN:Finset.fold ;)
@@ -197,7 +197,7 @@ Finset__image : (X : Set) -> (Y : Set) -> (f : (Elem X -> Elem Y)) -> (s : Elem 
 Finset__map : (X : Set) -> (Y : Set) -> (f : Elem (Function__Embedding X Y)) -> (s : Elem (Finset X)) -> Elem (Finset Y).
 
 (; //LEAN:Finset.mem_filter ;)
-Finset__mem_filter : (X : Set) -> (p : (Elem X -> Prop)) -> (s : Elem (Finset X)) -> (a : Elem X) -> Proof (iff (Membership__mem X (Finset X) (Finset__filter X (x1 => p x1) s) a) (and (Membership__mem X (Finset X) s a) (p a))).
+Finset__mem_filter : (X : Set) -> (p : (Elem X -> Prop)) -> (s : Elem (Finset X)) -> (a : Elem X) -> Proof (iff (Membership__mem X (Finset X) (Finset__filter X (x => p x) s) a) (and (Membership__mem X (Finset X) s a) (p a))).
 
 (; //LEAN:Finset.mem_image_of_mem ;)
 Finset__mem_image_of_mem : (X : Set) -> (Y : Set) -> (s : Elem (Finset X)) -> (f : (Elem X -> Elem Y)) -> (a : Elem X) -> (h : Proof (Membership__mem X (Finset X) s a)) -> Proof (Membership__mem Y (Finset Y) (Finset__image X Y f s) (f a)).
@@ -212,17 +212,17 @@ Finset__mem_sdiff___simp_1 : (X : Set) -> (s : Elem (Finset X)) -> (t : Elem (Fi
 Finset__mem_union : (X : Set) -> (s : Elem (Finset X)) -> (t : Elem (Finset X)) -> (a : Elem X) -> Proof (iff (Membership__mem X (Finset X) (Union__union (Finset X) s t) a) (or (Membership__mem X (Finset X) s a) (Membership__mem X (Finset X) t a))).
 
 (; //LEAN:Finset.mem_univ ;)
-Finset__mem_univ : (X : Set) -> (_ : Proof (Fintype X)) -> (x1 : Elem X) -> Proof (Membership__mem X (Finset X) (Finset__univ X) x1).
+Finset__mem_univ : (X : Set) -> (_ : Proof (Fintype X)) -> (x : Elem X) -> Proof (Membership__mem X (Finset X) (Finset__univ X) x).
 
 (; //LEAN:Finset.mem_univ._simp_1 ;)
-Finset__mem_univ___simp_1 : (X : Set) -> (_ : Proof (Fintype X)) -> (x1 : Elem X) -> Proof (Eqt Prop (Membership__mem X (Finset X) (Finset__univ X) x1) True).
+Finset__mem_univ___simp_1 : (X : Set) -> (_ : Proof (Fintype X)) -> (x : Elem X) -> Proof (Eqt Prop (Membership__mem X (Finset X) (Finset__univ X) x) True).
 
 (; doc: `∏ x ∈ s, f x` is the product of `f x` as `x` ranges over the elements of the finite set `s`.  When the index type is a `Fintype`, the notation `∏ x, f x`, is a shorthand for `∏ x ∈ Finset.univ, f x`. ;)
 (; //LEAN:Finset.prod ;)
 Finset__prod : (I : Set) -> (M : Set) -> (s : Elem (Finset I)) -> (f : (Elem I -> Elem M)) -> Elem M.
 
 (; //LEAN:Finset.prod_const_one ;)
-Finset__prod_const_one : (I : Set) -> (M : Set) -> (s : Elem (Finset I)) -> (_ : Proof (CommMonoid M)) -> Proof (Eqt M (Finset__prod I M s (x1 => 1)) 1).
+Finset__prod_const_one : (I : Set) -> (M : Set) -> (s : Elem (Finset I)) -> (_ : Proof (CommMonoid M)) -> Proof (Eqt M (Finset__prod I M s (x => 1)) 1).
 
 (; doc: `range n` is the set of natural numbers less than `n`. ;)
 (; //LEAN:Finset.range ;)
@@ -236,14 +236,14 @@ Finset__subset_univ : (X : Set) -> (_ : Proof (Fintype X)) -> (s : Elem (Finset 
 
 (; doc: Given a finset `s` and a predicate `p`, `s.subtype p` is the finset of `Subtype p` whose elements belong to `s`. ;)
 (; //LEAN:Finset.subtype ;)
-Finset__subtype : (X : Set) -> (p : (Elem X -> Prop)) -> (s : Elem (Finset X)) -> Elem (Finset (Subtype X (x1 => p x1))).
+Finset__subtype : (X : Set) -> (p : (Elem X -> Prop)) -> (s : Elem (Finset X)) -> Elem (Finset (Subtype X (x => p x))).
 
 (; doc: `∑ x ∈ s, f x` is the sum of `f x` as `x` ranges over the elements of the finite set `s`.  When the index type is a `Fintype`, the notation `∑ x, f x`, is a shorthand for `∑ x ∈ Finset.univ, f x`. ;)
 (; //LEAN:Finset.sum ;)
 Finset__sum : (I : Set) -> (M : Set) -> (s : Elem (Finset I)) -> (f : (Elem I -> Elem M)) -> Elem M.
 
 (; //LEAN:Finset.sum_const_zero ;)
-Finset__sum_const_zero : (I : Set) -> (M : Set) -> (s : Elem (Finset I)) -> (_ : Proof (AddCommMonoid M)) -> Proof (Eqt M (Finset__sum I M s (x1 => 0)) 0).
+Finset__sum_const_zero : (I : Set) -> (M : Set) -> (s : Elem (Finset I)) -> (_ : Proof (AddCommMonoid M)) -> Proof (Eqt M (Finset__sum I M s (x => 0)) 0).
 
 (; doc: Given a finset of elements `α ⊕ β`, extract all the elements of the form `α`. This forms a quasi-inverse to `disjSum`, in that it recovers its left input.  See also `List.partitionMap`. ;)
 (; //LEAN:Finset.toLeft ;)
@@ -319,17 +319,17 @@ IsAddUnit : (M : Set) -> (a : Elem M) -> Prop.
 
 (; doc: Two elements `x` and `y` are complements of each other if `x ⊔ y = ⊤` and `x ⊓ y = ⊥`. ;)
 (; //LEAN:IsCompl ;)
-IsCompl : (X : Set) -> (x2 : Elem X) -> (y : Elem X) -> Prop.
+IsCompl : (X : Set) -> (x : Elem X) -> (y : Elem X) -> Prop.
 
 (; doc: If `x` and `y` are to be complementary in an order, they should be disjoint. ;)
 (; //LEAN:IsCompl.disjoint ;)
-IsCompl__disjoint : (X : Set) -> (_ : Proof (PartialOrder X)) -> (_ : Proof (BoundedOrder X)) -> (x2 : Elem X) -> (y : Elem X) -> (self : Proof (IsCompl X x2 y)) -> Proof (Disjoint X x2 y).
+IsCompl__disjoint : (X : Set) -> (_ : Proof (PartialOrder X)) -> (_ : Proof (BoundedOrder X)) -> (x : Elem X) -> (y : Elem X) -> (self : Proof (IsCompl X x y)) -> Proof (Disjoint X x y).
 
 (; //LEAN:IsCompl.sup_eq_top ;)
-IsCompl__sup_eq_top : (X : Set) -> (_ : Proof (Lattice X)) -> (_ : Proof (BoundedOrder X)) -> (x2 : Elem X) -> (y : Elem X) -> (h : Proof (IsCompl X x2 y)) -> Proof (Eqt X (Max__max X x2 y) (Top__top X)).
+IsCompl__sup_eq_top : (X : Set) -> (_ : Proof (Lattice X)) -> (_ : Proof (BoundedOrder X)) -> (x : Elem X) -> (y : Elem X) -> (h : Proof (IsCompl X x y)) -> Proof (Eqt X (Max__max X x y) (Top__top X)).
 
 (; //LEAN:IsCompl.symm ;)
-IsCompl__symm : (X : Set) -> (_ : Proof (PartialOrder X)) -> (_ : Proof (BoundedOrder X)) -> (x2 : Elem X) -> (y : Elem X) -> (h : Proof (IsCompl X x2 y)) -> Proof (IsCompl X y x2).
+IsCompl__symm : (X : Set) -> (_ : Proof (PartialOrder X)) -> (_ : Proof (BoundedOrder X)) -> (x : Elem X) -> (y : Elem X) -> (h : Proof (IsCompl X x y)) -> Proof (IsCompl X y x).
 
 (; doc: An element `a : M` of a `Monoid` is a unit if it has a two-sided inverse. The actual definition says that `a` is equal to some `u : Mˣ`, where `Mˣ` is a bundled version of `IsUnit`. ;)
 (; //LEAN:IsUnit ;)
@@ -349,7 +349,7 @@ List__Nodup : (X : Set) -> (x : Elem (List X)) -> Prop.
 
 (; doc: Counts the number of times an element occurs in a list.  Examples: * `[1, 1, 2, 3, 5].count 1 = 2` * `[1, 1, 2, 3, 5].count 5 = 1` * `[1, 1, 2, 3, 5].count 4 = 0` ;)
 (; //LEAN:List.count ;)
-List__count : (X : Set) -> (a : Elem X) -> (x1 : Elem (List X)) -> Elem Nat.
+List__count : (X : Set) -> (a : Elem X) -> (x : Elem (List X)) -> Elem Nat.
 
 (; doc: The length of a list.  This function is overridden in the compiler to `lengthTR`, which uses constant stack space.  Examples: * `([] : List String).length = 0` * `["green", "brown"].length = 2` ;)
 (; //LEAN:List.length ;)
@@ -361,11 +361,11 @@ List__map : (X : Set) -> (Y : Set) -> (f : (Elem X -> Elem Y)) -> (l : Elem (Lis
 
 (; doc: Computes the product of the elements of a list.  Examples: * `[a, b, c].prod = a * (b * (c * 1))` * `[1, 2, 5].prod = 10` ;)
 (; //LEAN:List.prod ;)
-List__prod : (X : Set) -> (x2 : Elem (List X)) -> Elem X.
+List__prod : (X : Set) -> (x : Elem (List X)) -> Elem X.
 
 (; doc: Computes the sum of the elements of a list.  Examples: * `[a, b, c].sum = a + (b + (c + 0))` * `[1, 2, 5].sum = 8` ;)
 (; //LEAN:List.sum ;)
-List__sum : (X : Set) -> (x2 : Elem (List X)) -> Elem X.
+List__sum : (X : Set) -> (x : Elem (List X)) -> Elem X.
 
 (; doc: `toFinset l` removes duplicates from the list `l` to produce a finset. ;)
 (; //LEAN:List.toFinset ;)
@@ -392,7 +392,7 @@ Multiset__card_bind : (X : Set) -> (Y : Set) -> (s : Elem (Multiset X)) -> (f : 
 
 (; doc: `count a s` is the multiplicity of `a` in `s`. ;)
 (; //LEAN:Multiset.count ;)
-Multiset__count : (X : Set) -> (a : Elem X) -> (x1 : Elem (Multiset X)) -> Elem Nat.
+Multiset__count : (X : Set) -> (a : Elem X) -> (x : Elem (Multiset X)) -> Elem Nat.
 
 (; doc: `map f s` is the lift of the list `map` operation. The multiplicity of `b` in `map f s` is the number of `a ∈ s` (counting multiplicity) such that `f a = b`. ;)
 (; //LEAN:Multiset.map ;)
@@ -403,7 +403,7 @@ Multiset__map_const : (X : Set) -> (Y : Set) -> (s : Elem (Multiset X)) -> (b : 
 
 (; doc: Product of a multiset given a commutative monoid structure on `M`. `prod {a, b, c} = a * b * c` ;)
 (; //LEAN:Multiset.prod ;)
-Multiset__prod : (M : Set) -> (x1 : Elem (Multiset M)) -> Elem M.
+Multiset__prod : (M : Set) -> (x : Elem (Multiset M)) -> Elem M.
 
 (; //LEAN:Multiset.prod_dvd_prod_of_dvd ;)
 Multiset__prod_dvd_prod_of_dvd : (M : Set) -> (N : Set) -> (_ : Proof (CommMonoid N)) -> (S : Elem (Multiset M)) -> (g1 : (Elem M -> Elem N)) -> (g2 : (Elem M -> Elem N)) -> (h : Proof (forall M (a => if (Membership__mem M (Multiset M) S a) (divide (g1 a) (g2 a))))) -> Proof (divide (Multiset__prod N (Multiset__map M N g1 S)) (Multiset__prod N (Multiset__map M N g2 S))).
@@ -417,10 +417,10 @@ Multiset__replicate : (X : Set) -> (n : Elem Nat) -> (a : Elem X) -> Elem (Multi
 
 (; doc: Sum of a multiset given a commutative additive monoid structure on `M`. `sum {a, b, c} = a + b + c` ;)
 (; //LEAN:Multiset.sum ;)
-Multiset__sum : (M : Set) -> (x1 : Elem (Multiset M)) -> Elem M.
+Multiset__sum : (M : Set) -> (x : Elem (Multiset M)) -> Elem M.
 
 (; //LEAN:Multiset.sum_map_tsub ;)
-Multiset__sum_map_tsub : (I : Set) -> (M : Set) -> (_ : Proof (AddCommMonoid M)) -> (_ : Proof (PartialOrder M)) -> (_ : Proof (ExistsAddOfLE M)) -> (_ : Proof (OrderedSub M)) -> (l : Elem (Multiset I)) -> (f : (Elem I -> Elem M)) -> (g : (Elem I -> Elem M)) -> (hfg : Proof (forall I (x4 => if (Membership__mem I (Multiset I) l x4) (Leq (g x4) (f x4))))) -> Proof (Eqt M (Multiset__sum M (Multiset__map I M (x3 => minus (f x3) (g x3)) l)) (minus (Multiset__sum M (Multiset__map I M f l)) (Multiset__sum M (Multiset__map I M g l)))).
+Multiset__sum_map_tsub : (I : Set) -> (M : Set) -> (_ : Proof (AddCommMonoid M)) -> (_ : Proof (PartialOrder M)) -> (_ : Proof (ExistsAddOfLE M)) -> (_ : Proof (OrderedSub M)) -> (l : Elem (Multiset I)) -> (f : (Elem I -> Elem M)) -> (g : (Elem I -> Elem M)) -> (hfg : Proof (forall I (x1 => if (Membership__mem I (Multiset I) l x1) (Leq (g x1) (f x1))))) -> Proof (Eqt M (Multiset__sum M (Multiset__map I M (x => minus (f x) (g x)) l)) (minus (Multiset__sum M (Multiset__map I M f l)) (Multiset__sum M (Multiset__map I M g l)))).
 
 (; //LEAN:Multiset.sum_replicate ;)
 Multiset__sum_replicate : (M : Set) -> (_ : Proof (AddCommMonoid M)) -> (n : Elem Nat) -> (a : Elem M) -> Proof (Eqt M (Multiset__sum M (Multiset__replicate M n a)) (HSMul__hSMul Nat M M n a)).

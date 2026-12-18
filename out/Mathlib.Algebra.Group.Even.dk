@@ -64,11 +64,11 @@ def even_toAdd_iff : (X : Set) -> (a : Elem (Multiplicative X)) -> Proof (iff (e
 
 (; //LEAN:Even.zero ;)
 def Even__zero : (X : Set) -> (_ : Proof (AddZeroClass X)) -> Proof (even 0) :=
-  X => x => existsI X (r => Eqt X 0 (plus r r)) 0 (Eq__symm X (plus 0 0) 0 (add_zero X 0)).
+  X => D => existsI X (r => Eqt X 0 (plus r r)) 0 (Eq__symm X (plus 0 0) 0 (add_zero X 0)).
 
 (; //LEAN:IsSquare.one ;)
 def IsSquare__one : (X : Set) -> (_ : Proof (MulOneClass X)) -> Proof (IsSquare X 1) :=
-  X => x => existsI X (r => Eqt X 1 (times r r)) 1 (Eq__symm X (times 1 1) 1 (mul_one X 1)).
+  X => D => existsI X (r => Eqt X 1 (times r r)) 1 (Eq__symm X (times 1 1) 1 (mul_one X 1)).
 
 (; //LEAN:Even.map ;)
 Even__map : (F : Set) -> (X : Set) -> (Y : Set) -> (_ : Proof (AddZeroClass X)) -> (_ : Proof (AddZeroClass Y)) -> (a : Elem X) -> (f : Elem F) -> (h1 : Proof (even a)) -> Proof (even (f a)).
@@ -90,19 +90,19 @@ even_iff_exists_two_nsmul : (X : Set) -> (_ : Proof (AddMonoid X)) -> (a : Elem 
 
 (; //LEAN:IsSquare.exists_sq ;)
 def IsSquare__exists_sq : (X : Set) -> (_ : Proof (Monoid X)) -> (a : Elem X) -> (h : Proof (IsSquare X a)) -> Proof (exists X (r => Eqt X a (pow r 2))) :=
-  X => x => a => iffEl (IsSquare X a) (exists X (r => Eqt X a (pow r 2))) (isSquare_iff_exists_sq X a).
+  X => D => a => iffEl (IsSquare X a) (exists X (r => Eqt X a (pow r 2))) (isSquare_iff_exists_sq X a).
 
 (; //LEAN:Even.exists_two_nsmul ;)
 def Even__exists_two_nsmul : (X : Set) -> (_ : Proof (AddMonoid X)) -> (a : Elem X) -> (h : Proof (even a)) -> Proof (exists X (r => Eqt X a (HSMul__hSMul Nat X X 2 r))) :=
-  X => x => a => iffEl (even a) (exists X (r => Eqt X a (HSMul__hSMul Nat X X 2 r))) (even_iff_exists_two_nsmul X a).
+  X => D => a => iffEl (even a) (exists X (r => Eqt X a (HSMul__hSMul Nat X X 2 r))) (even_iff_exists_two_nsmul X a).
 
 (; //LEAN:Even.two_nsmul ;)
 def Even__two_nsmul : (X : Set) -> (_ : Proof (AddMonoid X)) -> (r : Elem X) -> Proof (even (HSMul__hSMul Nat X X 2 r)) :=
-  X => x => r => existsI X (r1 => Eqt X (HSMul__hSMul Nat X X 2 r) (plus r1 r1)) r (two_nsmul X r).
+  X => D => r => existsI X (r1 => Eqt X (HSMul__hSMul Nat X X 2 r) (plus r1 r1)) r (two_nsmul X r).
 
 (; //LEAN:IsSquare.sq ;)
 def IsSquare__sq : (X : Set) -> (_ : Proof (Monoid X)) -> (r : Elem X) -> Proof (IsSquare X (pow r 2)) :=
-  X => x => r => existsI X (r1 => Eqt X (pow r 2) (times r1 r1)) r (pow_two X r).
+  X => D => r => existsI X (r1 => Eqt X (pow r 2) (times r1 r1)) r (pow_two X r).
 
 (; //LEAN:IsSquare.pow ;)
 IsSquare__pow : (X : Set) -> (_ : Proof (Monoid X)) -> (a : Elem X) -> (n : Elem Nat) -> (h : Proof (IsSquare X a)) -> Proof (IsSquare X (pow a n)).
@@ -130,11 +130,11 @@ isSquare_inv : (X : Set) -> (_ : Proof (DivisionMonoid X)) -> (a : Elem X) -> Pr
 
 (; //LEAN:IsSquare.inv ;)
 def IsSquare__inv : (X : Set) -> (_ : Proof (DivisionMonoid X)) -> (a : Elem X) -> (h : Proof (IsSquare X a)) -> Proof (IsSquare X (Inv__inv X a)) :=
-  X => x => a => iffEr (IsSquare X (Inv__inv X a)) (IsSquare X a) (isSquare_inv X a).
+  X => D => a => iffEr (IsSquare X (Inv__inv X a)) (IsSquare X a) (isSquare_inv X a).
 
 (; //LEAN:Even.neg ;)
 def Even__neg : (X : Set) -> (_ : Proof (SubtractionMonoid X)) -> (a : Elem X) -> (h : Proof (even a)) -> Proof (even (Neg__neg X a)) :=
-  X => x => a => iffEr (even (Neg__neg X a)) (even a) (even_neg X a).
+  X => D => a => iffEr (even (Neg__neg X a)) (even a) (even_neg X a).
 
 (; //LEAN:Even.zsmul_right ;)
 Even__zsmul_right : (X : Set) -> (_ : Proof (SubtractionMonoid X)) -> (a : Elem X) -> (n : Elem Int) -> (h : Proof (even a)) -> Proof (even (HSMul__hSMul Int X X n a)).

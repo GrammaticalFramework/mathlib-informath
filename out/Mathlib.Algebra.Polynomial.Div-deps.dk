@@ -14,7 +14,7 @@ AddMonoidAlgebra__instDecidableEq : (R : Set) -> (M : Set) -> Proof (DecidableEq
 
 (; doc: Two elements of a `Monoid` are `Associated` if one of them is another one multiplied by a unit on the right.  ;)
 (; //LEAN:Associated ;)
-Associated : (M : Set) -> (x1 : Elem M) -> (y : Elem M) -> Prop.
+Associated : (M : Set) -> (x : Elem M) -> (y : Elem M) -> Prop.
 
 (; doc: A commutative ring is a ring with commutative multiplication. ;)
 (; //LEAN:CommRing ;)
@@ -104,7 +104,7 @@ Min__min : (X : Set) -> (x : Elem X) -> (x1 : Elem X) -> Elem X.
 
 (; doc: The canonical homomorphism `Nat → R`. In most use cases, the target type will have a (semi)ring structure, and this homomorphism should be a (semi)ring homomorphism.  `NatCast` and `IntCast` exist to allow different libraries with their own types that can be notated as natural numbers to have consistent `simp` normal forms without needing to create coercion simplification sets that are aware of all combinations. Libraries should make it easy to work with `NatCast` where possible. For instance, in Mathlib there will be such a homomorphism (and thus a `NatCast R` instance) whenever `R` is an additive monoid with a `1`.  The prototypical example is `Int.ofNat`. ;)
 (; //LEAN:Nat.cast ;)
-Nat__cast : (R : Set) -> (x1 : Elem Nat) -> Elem R.
+Nat__cast : (R : Set) -> (x : Elem Nat) -> Elem R.
 
 (; doc: If `p` is a (decidable) predicate on `ℕ` and `hp : ∃ (n : ℕ), p n` is a proof that there exists some natural number satisfying `p`, then `Nat.find hp` is the smallest natural number satisfying `p`. Note that `Nat.find` is protected, meaning that you can't just write `find`, even if the `Nat` namespace is open.  The API for `Nat.find` is:  * `Nat.find_spec` is the proof that `Nat.find hp` satisfies `p`. * `Nat.find_min` is the proof that if `m < Nat.find hp` then `m` does not satisfy `p`. * `Nat.find_min'` is the proof that if `m` does satisfy `p` then `Nat.find hp ≤ m`. ;)
 (; //LEAN:Nat.find ;)
@@ -157,15 +157,15 @@ Polynomial__degree : (R : Set) -> (p : Elem (Polynomial R)) -> Elem (WithBot Nat
 
 (; doc: See `divByMonic`.  ;)
 (; //LEAN:Polynomial.divModByMonicAux._unary ;)
-Polynomial__divModByMonicAux___unary : (R : Set) -> (x1 : Elem (PSigma (Polynomial R) (p => PSigma (Polynomial R) (q => Polynomial__Monic R q)))) -> Elem (Prod (Polynomial R) (Polynomial R)).
+Polynomial__divModByMonicAux___unary : (R : Set) -> (x : Elem (PSigma (Polynomial R) (p => PSigma (Polynomial R) (q => Polynomial__Monic R q)))) -> Elem (Prod (Polynomial R) (Polynomial R)).
 
 (; doc: `eval x p` is the evaluation of the polynomial `p` at `x` ;)
 (; //LEAN:Polynomial.eval ;)
-Polynomial__eval : (R : Set) -> (x1 : Elem R) -> (p : Elem (Polynomial R)) -> Elem R.
+Polynomial__eval : (R : Set) -> (x : Elem R) -> (p : Elem (Polynomial R)) -> Elem R.
 
 (; doc: Evaluate a polynomial `p` given a ring hom `f` from the scalar ring to the target and a value `x` for the variable in the target ;)
 (; //LEAN:Polynomial.eval₂ ;)
-Polynomial__eval_u2082_ : (R : Set) -> (S : Set) -> (f : Elem (RingHom R S)) -> (x2 : Elem S) -> (p : Elem (Polynomial R)) -> Elem S.
+Polynomial__eval_u2082_ : (R : Set) -> (S : Set) -> (f : Elem (RingHom R S)) -> (x : Elem S) -> (p : Elem (Polynomial R)) -> Elem S.
 
 (; doc: `leadingCoeff p` gives the coefficient of the highest power of `X` in `p`. ;)
 (; //LEAN:Polynomial.leadingCoeff ;)
@@ -176,10 +176,10 @@ Polynomial__leadingCoeff_ne_zero : (R : Set) -> (_ : Proof (Semiring R)) -> (p :
 
 (; doc: `map f p` maps a polynomial `p` across a ring hom `f` ;)
 (; //LEAN:Polynomial.map ;)
-Polynomial__map : (R : Set) -> (S : Set) -> (f : Elem (RingHom R S)) -> (x2 : Elem (Polynomial R)) -> Elem (Polynomial S).
+Polynomial__map : (R : Set) -> (S : Set) -> (f : Elem (RingHom R S)) -> (x : Elem (Polynomial R)) -> Elem (Polynomial S).
 
 (; //LEAN:Polynomial.monic_X_sub_C ;)
-Polynomial__monic_X_sub_C : (R : Set) -> (_ : Proof (Ring R)) -> (x1 : Elem R) -> Proof (Polynomial__Monic R (minus (Polynomial__X R) (Polynomial__C__app x1))).
+Polynomial__monic_X_sub_C : (R : Set) -> (_ : Proof (Ring R)) -> (x : Elem R) -> Proof (Polynomial__Monic R (minus (Polynomial__X R) (Polynomial__C__app x))).
 
 (; //LEAN:Polynomial.monic_one ;)
 Polynomial__monic_one : (R : Set) -> (_ : Proof (Semiring R)) -> Proof (Polynomial__Monic R 1).
@@ -199,7 +199,7 @@ Polynomial__natDegree_le_natDegree : (R : Set) -> (S : Set) -> (_ : Proof (Semir
 Polynomial__natTrailingDegree : (R : Set) -> (p : Elem (Polynomial R)) -> Elem Nat.
 
 (; //LEAN:Polynomial.subsingleton_isRoot_of_natDegree_eq_one ;)
-Polynomial__subsingleton_isRoot_of_natDegree_eq_one : (R : Set) -> (_ : Proof (Semiring R)) -> (p : Elem (Polynomial R)) -> (_ : Proof (IsLeftCancelMulZero R)) -> (h1 : Proof (Eq (Polynomial__natDegree R p) 1)) -> Proof (Set__Subsingleton R (Set__ofPred R (x1 => Polynomial__IsRoot R p x1))).
+Polynomial__subsingleton_isRoot_of_natDegree_eq_one : (R : Set) -> (_ : Proof (Semiring R)) -> (p : Elem (Polynomial R)) -> (_ : Proof (IsLeftCancelMulZero R)) -> (h1 : Proof (Eq (Polynomial__natDegree R p) 1)) -> Proof (Set__Subsingleton R (Set__ofPred R (x => Polynomial__IsRoot R p x))).
 
 (; doc: `trailingCoeff p` gives the coefficient of the smallest power of `X` in `p`. ;)
 (; //LEAN:Polynomial.trailingCoeff ;)

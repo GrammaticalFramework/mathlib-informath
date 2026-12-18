@@ -16,19 +16,19 @@ Group__on : (G : Set) -> Set.
 Multiplicative__ofAdd__app : (a1 : Elem X) -> Elem (Multiplicative X).
 
 (; a constant applied as a function: DFunLike.coe ;)
-finEquivMultiples__app : (a1 : Proof (IsOfFinAddOrder G x1)) -> (a2 : Elem (Fin (addOrderOf G x1))) -> Elem (Subtype G (x3 => Membership__mem G (AddSubmonoid G) (AddSubmonoid__multiples G x1) x3)).
+finEquivMultiples__app : (a1 : Proof (IsOfFinAddOrder G x)) -> (a2 : Elem (Fin (addOrderOf G x))) -> Elem (Subtype G (x2 => Membership__mem G (AddSubmonoid G) (AddSubmonoid__multiples G x) x2)).
 
 (; a constant applied as a function: DFunLike.coe ;)
-finEquivPowers__app : (a1 : Proof (IsOfFinOrder G x1)) -> (a2 : Elem (Fin (orderOf G x1))) -> Elem (Subtype G (x3 => Membership__mem G (Submonoid G) (Submonoid__powers G x1) x3)).
+finEquivPowers__app : (a1 : Proof (IsOfFinOrder G x)) -> (a2 : Elem (Fin (orderOf G x))) -> Elem (Subtype G (x2 => Membership__mem G (Submonoid G) (Submonoid__powers G x) x2)).
 
 (; a constant applied as a function: DFunLike.coe ;)
-finEquivZMultiples__app : (a1 : Proof (IsOfFinAddOrder G x1)) -> (a2 : Elem (Fin (addOrderOf G x1))) -> Elem (Subtype G (x3 => Membership__mem G (AddSubgroup G) (AddSubgroup__zmultiples G x1) x3)).
+finEquivZMultiples__app : (a1 : Proof (IsOfFinAddOrder G x)) -> (a2 : Elem (Fin (addOrderOf G x))) -> Elem (Subtype G (x2 => Membership__mem G (AddSubgroup G) (AddSubgroup__zmultiples G x) x2)).
 
 (; a constant applied as a function: DFunLike.coe ;)
-finEquivZPowers__app : (a1 : Proof (IsOfFinOrder G x1)) -> (a2 : Elem (Fin (orderOf G x1))) -> Elem (Subtype G (x3 => Membership__mem G (Subgroup G) (Subgroup__zpowers G x1) x3)).
+finEquivZPowers__app : (a1 : Proof (IsOfFinOrder G x)) -> (a2 : Elem (Fin (orderOf G x))) -> Elem (Subtype G (x2 => Membership__mem G (Subgroup G) (Subgroup__zpowers G x) x2)).
 
 (; a constant applied as a function: DFunLike.coe ;)
-multiplesEquivMultiples__app : (a1 : Proof (Eq (addOrderOf G x1) (addOrderOf G y))) -> (a2 : Elem (Subtype G (x3 => Membership__mem G (AddSubmonoid G) (AddSubmonoid__multiples G x1) x3))) -> Elem (Subtype G (x4 => Membership__mem G (AddSubmonoid G) (AddSubmonoid__multiples G y) x4)).
+multiplesEquivMultiples__app : (a1 : Proof (Eq (addOrderOf G x) (addOrderOf G y))) -> (a2 : Elem (Subtype G (x2 => Membership__mem G (AddSubmonoid G) (AddSubmonoid__multiples G x) x2))) -> Elem (Subtype G (x3 => Membership__mem G (AddSubmonoid G) (AddSubmonoid__multiples G y) x3)).
 
 (; a constant applied as a function: DFunLike.coe ;)
 nsmulCoprime__app : (a1 : Proof (Nat__Coprime (Nat__card G) n)) -> (a2 : Elem G) -> Elem G.
@@ -37,13 +37,13 @@ nsmulCoprime__app : (a1 : Proof (Nat__Coprime (Nat__card G) n)) -> (a2 : Elem G)
 powCoprime__app : (a1 : Proof (Nat__Coprime (Nat__card G) n)) -> (a2 : Elem G) -> Elem G.
 
 (; a constant applied as a function: DFunLike.coe ;)
-powersEquivPowers__app : (a1 : Proof (Eq (orderOf G x1) (orderOf G y))) -> (a2 : Elem (Subtype G (x3 => Membership__mem G (Submonoid G) (Submonoid__powers G x1) x3))) -> Elem (Subtype G (x4 => Membership__mem G (Submonoid G) (Submonoid__powers G y) x4)).
+powersEquivPowers__app : (a1 : Proof (Eq (orderOf G x) (orderOf G y))) -> (a2 : Elem (Subtype G (x2 => Membership__mem G (Submonoid G) (Submonoid__powers G x) x2))) -> Elem (Subtype G (x3 => Membership__mem G (Submonoid G) (Submonoid__powers G y) x3)).
 
 (; a constant applied as a function: DFunLike.coe ;)
-zmultiplesEquivZMultiples__app : (a1 : Proof (Eq (addOrderOf G x1) (addOrderOf G y))) -> (a2 : Elem (Subtype G (x3 => Membership__mem G (AddSubgroup G) (AddSubgroup__zmultiples G x1) x3))) -> Elem (Subtype G (x4 => Membership__mem G (AddSubgroup G) (AddSubgroup__zmultiples G y) x4)).
+zmultiplesEquivZMultiples__app : (a1 : Proof (Eq (addOrderOf G x) (addOrderOf G y))) -> (a2 : Elem (Subtype G (x2 => Membership__mem G (AddSubgroup G) (AddSubgroup__zmultiples G x) x2))) -> Elem (Subtype G (x3 => Membership__mem G (AddSubgroup G) (AddSubgroup__zmultiples G y) x3)).
 
 (; a constant applied as a function: DFunLike.coe ;)
-zpowersEquivZPowers__app : (a1 : Proof (Eq (orderOf G x1) (orderOf G y))) -> (a2 : Elem (Subtype G (x3 => Membership__mem G (Subgroup G) (Subgroup__zpowers G x1) x3))) -> Elem (Subtype G (x4 => Membership__mem G (Subgroup G) (Subgroup__zpowers G y) x4)).
+zpowersEquivZPowers__app : (a1 : Proof (Eq (orderOf G x) (orderOf G y))) -> (a2 : Elem (Subtype G (x2 => Membership__mem G (Subgroup G) (Subgroup__zpowers G x) x2))) -> Elem (Subtype G (x3 => Membership__mem G (Subgroup G) (Subgroup__zpowers G y) x3)).
 
 (; doc: `a + b` computes the sum of `a` and `b`. See `HAdd`. ;)
 (; //LEAN:Add.add ;)
@@ -94,7 +94,7 @@ AddGroupWithOne : (R : Set) -> Prop.
 AddLeftCancelMonoid : (M : Set) -> Prop.
 
 (; //LEAN:AddLeftCancelMonoid.addGroupOfFinite._proof_5 ;)
-AddLeftCancelMonoid__addGroupOfFinite___proof_5 : (G : Set) -> (_ : Proof (AddLeftCancelMonoid G)) -> (_ : Proof (Finite G)) -> (x1 : Elem G) -> Proof (Eqt G (plus (HSMul__hSMul Nat G G (minus (addOrderOf G x1) 1) x1) x1) 0).
+AddLeftCancelMonoid__addGroupOfFinite___proof_5 : (G : Set) -> (_ : Proof (AddLeftCancelMonoid G)) -> (_ : Proof (Finite G)) -> (x : Elem G) -> Proof (Eqt G (plus (HSMul__hSMul Nat G G (minus (addOrderOf G x) 1) x) x) 0).
 
 (; doc: An `AddMonoid` is an `AddSemigroup` with an element `0` such that `0 + a = a + 0 = a`. ;)
 (; //LEAN:AddMonoid ;)
@@ -117,7 +117,7 @@ AddRightCancelMonoid : (M : Set) -> Prop.
 
 (; doc: `x` is additive semiconjugate to `y` by `a` if `a + x = y + a`  ;)
 (; //LEAN:AddSemiconjBy ;)
-AddSemiconjBy : (M : Set) -> (a : Elem M) -> (x1 : Elem M) -> (y : Elem M) -> Prop.
+AddSemiconjBy : (M : Set) -> (a : Elem M) -> (x : Elem M) -> (y : Elem M) -> Prop.
 
 (; doc: An additive subgroup of an additive group `G` is a subset containing 0, closed under addition and additive inverse.  [Wikidata Q466109](https://www.wikidata.org/wiki/Q466109) ;)
 (; //LEAN:AddSubgroup ;)
@@ -129,7 +129,7 @@ AddSubgroup__Normal : (A : Set) -> (H : Elem (AddSubgroup A)) -> Prop.
 
 (; doc: For any subgroups `H` and `K`, view `H ⊓ K` as a subgroup of `K`. ;)
 (; //LEAN:AddSubgroup.addSubgroupOf ;)
-AddSubgroup__addSubgroupOf : (G : Set) -> (H : Elem (AddSubgroup G)) -> (K : Elem (AddSubgroup G)) -> Elem (AddSubgroup (Subtype G (x1 => Membership__mem G (AddSubgroup G) K x1))).
+AddSubgroup__addSubgroupOf : (G : Set) -> (H : Elem (AddSubgroup G)) -> (K : Elem (AddSubgroup G)) -> Elem (AddSubgroup (Subtype G (x => Membership__mem G (AddSubgroup G) K x))).
 
 (; doc: The `AddSubgroup` generated by a set ;)
 (; //LEAN:AddSubgroup.closure ;)
@@ -140,7 +140,7 @@ AddSubgroup__closure : (G : Set) -> (k : Elem (powerset G)) -> Elem (AddSubgroup
 AddSubgroup__index : (G : Set) -> (H : Elem (AddSubgroup G)) -> Elem Nat.
 
 (; //LEAN:AddSubgroup.mk ;)
-AddSubgroup__mk : (G : Set) -> (toAddSubmonoid : Elem (AddSubmonoid G)) -> (neg_mem' : Proof (forall G (x1 => if (Membership__mem G (powerset G) (AddSubsemigroup__carrier G (AddSubmonoid__toAddSubsemigroup G toAddSubmonoid)) x1) (Membership__mem G (powerset G) (AddSubsemigroup__carrier G (AddSubmonoid__toAddSubsemigroup G toAddSubmonoid)) (Neg__neg G x1))))) -> Elem (AddSubgroup G).
+AddSubgroup__mk : (G : Set) -> (toAddSubmonoid : Elem (AddSubmonoid G)) -> (neg_mem' : Proof (forall G (x => if (Membership__mem G (powerset G) (AddSubsemigroup__carrier G (AddSubmonoid__toAddSubsemigroup G toAddSubmonoid)) x) (Membership__mem G (powerset G) (AddSubsemigroup__carrier G (AddSubmonoid__toAddSubsemigroup G toAddSubmonoid)) (Neg__neg G x))))) -> Elem (AddSubgroup G).
 
 (; doc: If `H` and `K` are subgroups of an additive group `G`, then `relIndex H K : ℕ` is the index of `H ∩ K` in `K`. The function returns `0` if the index is infinite. ;)
 (; //LEAN:AddSubgroup.relIndex ;)
@@ -148,7 +148,7 @@ AddSubgroup__relIndex : (G : Set) -> (H : Elem (AddSubgroup G)) -> (K : Elem (Ad
 
 (; doc: The natural group hom from an `AddSubgroup` of `AddGroup` `G` to `G`. ;)
 (; //LEAN:AddSubgroup.subtype ;)
-AddSubgroup__subtype : (G : Set) -> (H : Elem (AddSubgroup G)) -> Elem (AddMonoidHom (Subtype G (x1 => Membership__mem G (AddSubgroup G) H x1)) G).
+AddSubgroup__subtype : (G : Set) -> (H : Elem (AddSubgroup G)) -> Elem (AddMonoidHom (Subtype G (x => Membership__mem G (AddSubgroup G) H x)) G).
 
 (; doc: Reinterpret an `AddSubgroup` as an `AddSubmonoid`. ;)
 (; //LEAN:AddSubgroup.toAddSubmonoid ;)
@@ -174,11 +174,11 @@ AddSubmonoid__mk : (M : Set) -> (toAddSubsemigroup : Elem (AddSubsemigroup M)) -
 
 (; doc: The additive submonoid generated by an element. ;)
 (; //LEAN:AddSubmonoid.multiples ;)
-AddSubmonoid__multiples : (A : Set) -> (x1 : Elem A) -> Elem (AddSubmonoid A).
+AddSubmonoid__multiples : (A : Set) -> (x : Elem A) -> Elem (AddSubmonoid A).
 
 (; doc: The natural monoid hom from an `AddSubmonoid` of `AddMonoid` `M` to `M`. ;)
 (; //LEAN:AddSubmonoid.subtype ;)
-AddSubmonoid__subtype : (M : Set) -> (S : Elem (AddSubmonoid M)) -> Elem (AddMonoidHom (Subtype M (x1 => Membership__mem M (AddSubmonoid M) S x1)) M).
+AddSubmonoid__subtype : (M : Set) -> (S : Elem (AddSubmonoid M)) -> Elem (AddMonoidHom (Subtype M (x => Membership__mem M (AddSubmonoid M) S x)) M).
 
 (; //LEAN:AddSubsemigroup.mk ;)
 AddSubsemigroup__mk : (M : Set) -> (carrier : Elem (powerset M)) -> (add_mem' : Proof (forall M (a => forall M (b => if (Membership__mem M (powerset M) carrier a) (if (Membership__mem M (powerset M) carrier b) (Membership__mem M (powerset M) carrier (plus a b))))))) -> Elem (AddSubsemigroup M).
@@ -339,7 +339,7 @@ Finset__le_card_of_inj_on_range : (X : Set) -> (s : Elem (Finset X)) -> (n : Ele
 Finset__mem_range_iff_mem_finset_range_of_mod_eq' : (X : Set) -> (f : (Elem Nat -> Elem X)) -> (a : Elem X) -> (n : Elem Nat) -> (hn : Proof (Lt 0 n)) -> (h : Proof (forall Nat (i1 => Eqt X (f (HMod__hMod Nat Nat Nat i1 n)) (f i1)))) -> Proof (iff (Membership__mem X (powerset X) (Set__range X Nat f) a) (Membership__mem X (Finset X) (Finset__image Nat X (i => f i) (Finset__range n)) a)).
 
 (; //LEAN:Finset.mem_univ ;)
-Finset__mem_univ : (X : Set) -> (_ : Proof (Fintype X)) -> (x1 : Elem X) -> Proof (Membership__mem X (Finset X) (Finset__univ X) x1).
+Finset__mem_univ : (X : Set) -> (_ : Proof (Fintype X)) -> (x : Elem X) -> Proof (Membership__mem X (Finset X) (Finset__univ X) x).
 
 (; doc: `range n` is the set of natural numbers less than `n`. ;)
 (; //LEAN:Finset.range ;)
@@ -503,16 +503,16 @@ IsMulTorsionFree : (M : Set) -> Prop.
 IsMulTorsionFree__mk : (M : Set) -> (_ : Proof (Monoid M)) -> (eq_of_pow_eq_pow_of_commute : Proof (forall Nat (n => if (Neq n 0) (forall M (a => forall M (b => if (Commute M a b) (if (Eqt M (pow a n) (pow b n)) (Eqt M a b)))))))) -> Proof (IsMulTorsionFree M).
 
 (; //LEAN:IsOfFinAddOrder.addUnit._proof_1 ;)
-IsOfFinAddOrder__addUnit___proof_1 : (M : Set) -> (_ : Proof (AddMonoid M)) -> (x1 : Elem M) -> (hx : Proof (IsOfFinAddOrder M x1)) -> Proof (Eqt M (plus x1 (HSMul__hSMul Nat M M (minus (addOrderOf M x1) 1) x1)) 0).
+IsOfFinAddOrder__addUnit___proof_1 : (M : Set) -> (_ : Proof (AddMonoid M)) -> (x : Elem M) -> (hx : Proof (IsOfFinAddOrder M x)) -> Proof (Eqt M (plus x (HSMul__hSMul Nat M M (minus (addOrderOf M x) 1) x)) 0).
 
 (; //LEAN:IsOfFinAddOrder.addUnit._proof_2 ;)
-IsOfFinAddOrder__addUnit___proof_2 : (M : Set) -> (_ : Proof (AddMonoid M)) -> (x1 : Elem M) -> (hx : Proof (IsOfFinAddOrder M x1)) -> Proof (Eqt M (plus (HSMul__hSMul Nat M M (minus (addOrderOf M x1) 1) x1) x1) 0).
+IsOfFinAddOrder__addUnit___proof_2 : (M : Set) -> (_ : Proof (AddMonoid M)) -> (x : Elem M) -> (hx : Proof (IsOfFinAddOrder M x)) -> Proof (Eqt M (plus (HSMul__hSMul Nat M M (minus (addOrderOf M x) 1) x) x) 0).
 
 (; //LEAN:IsOfFinOrder.unit._proof_1 ;)
-IsOfFinOrder__unit___proof_1 : (M : Set) -> (_ : Proof (Monoid M)) -> (x1 : Elem M) -> (hx : Proof (IsOfFinOrder M x1)) -> Proof (Eqt M (times x1 (pow x1 (minus (orderOf M x1) 1))) 1).
+IsOfFinOrder__unit___proof_1 : (M : Set) -> (_ : Proof (Monoid M)) -> (x : Elem M) -> (hx : Proof (IsOfFinOrder M x)) -> Proof (Eqt M (times x (pow x (minus (orderOf M x) 1))) 1).
 
 (; //LEAN:IsOfFinOrder.unit._proof_2 ;)
-IsOfFinOrder__unit___proof_2 : (M : Set) -> (_ : Proof (Monoid M)) -> (x1 : Elem M) -> (hx : Proof (IsOfFinOrder M x1)) -> Proof (Eqt M (times (pow x1 (minus (orderOf M x1) 1)) x1) 1).
+IsOfFinOrder__unit___proof_2 : (M : Set) -> (_ : Proof (Monoid M)) -> (x : Elem M) -> (hx : Proof (IsOfFinOrder M x)) -> Proof (Eqt M (times (pow x (minus (orderOf M x) 1)) x) 1).
 
 (; doc: An element `a` is *self-inverse* if `a⁻¹ = a`. ;)
 (; //LEAN:IsSelfInv ;)
@@ -543,7 +543,7 @@ LT__lt__not_ge : (X : Set) -> (_ : Proof (Preorder X)) -> (a : Elem X) -> (b : E
 LeftCancelMonoid : (M : Set) -> Prop.
 
 (; //LEAN:LeftCancelMonoid.groupOfFinite._proof_5 ;)
-LeftCancelMonoid__groupOfFinite___proof_5 : (G : Set) -> (_ : Proof (LeftCancelMonoid G)) -> (_ : Proof (Finite G)) -> (x1 : Elem G) -> Proof (Eqt G (times (pow x1 (minus (orderOf G x1) 1)) x1) 1).
+LeftCancelMonoid__groupOfFinite___proof_5 : (G : Set) -> (_ : Proof (LeftCancelMonoid G)) -> (_ : Proof (Finite G)) -> (x : Elem G) -> Proof (Eqt G (times (pow x (minus (orderOf G x) 1)) x) 1).
 
 (; doc: A linear order is reflexive, transitive, antisymmetric and total relation `≤`. We assume that every linear ordered type has decidable `(≤)`, `(<)`, and `(=)`. ;)
 (; //LEAN:LinearOrder ;)
@@ -618,7 +618,7 @@ Nat__card_pos_iff : (X : Set) -> Proof (iff (Lt 0 (Nat__card X)) (and (Nonempty 
 
 (; doc: The canonical homomorphism `Nat → R`. In most use cases, the target type will have a (semi)ring structure, and this homomorphism should be a (semi)ring homomorphism.  `NatCast` and `IntCast` exist to allow different libraries with their own types that can be notated as natural numbers to have consistent `simp` normal forms without needing to create coercion simplification sets that are aware of all combinations. Libraries should make it easy to work with `NatCast` where possible. For instance, in Mathlib there will be such a homomorphism (and thus a `NatCast R` instance) whenever `R` is an additive monoid with a `1`.  The prototypical example is `Int.ofNat`. ;)
 (; //LEAN:Nat.cast ;)
-Nat__cast : (R : Set) -> (x1 : Elem Nat) -> Elem R.
+Nat__cast : (R : Set) -> (x : Elem Nat) -> Elem R.
 
 (; doc: `divisors n` is the `Finset` of divisors of `n`. By convention, we set `divisors 0 = ∅`. ;)
 (; //LEAN:Nat.divisors ;)
@@ -694,7 +694,7 @@ PartialOrder : (X : Set) -> Prop.
 
 (; doc: The function supported at `i`, with value `x` there, and `1` elsewhere. ;)
 (; //LEAN:Pi.mulSingle ;)
-Pi__mulSingle : (I : Set) -> (M : (Elem I -> Set)) -> (i : Elem I) -> (x2 : Elem (M i)) -> (j : Elem I) -> Elem (M j).
+Pi__mulSingle : (I : Set) -> (M : (Elem I -> Set)) -> (i : Elem I) -> (x : Elem (M i)) -> (j : Elem I) -> Elem (M j).
 
 (; //LEAN:Pi.mulSingle_injective ;)
 Pi__mulSingle_injective : (I : Set) -> (M : (Elem I -> Set)) -> (_ : Proof ((i1 : Elem I) -> Proof (One (M i1)))) -> (i : Elem I) -> Proof (Function__Injective (M i) ((j : Elem I) -> Elem (M j)) (Pi__mulSingle I M i)).
@@ -725,7 +725,7 @@ Ring : (R : Set) -> Prop.
 
 (; doc: `x` is semiconjugate to `y` by `a`, if `a * x = y * a`.  ;)
 (; //LEAN:SemiconjBy ;)
-SemiconjBy : (M : Set) -> (a : Elem M) -> (x1 : Elem M) -> (y : Elem M) -> Prop.
+SemiconjBy : (M : Set) -> (a : Elem M) -> (x : Elem M) -> (y : Elem M) -> Prop.
 
 (; //LEAN:Semigroup.toMul ;)
 Semigroup__toMul : (G : Set) -> Proof (Mul G).
@@ -807,7 +807,7 @@ Subgroup__closure : (G : Set) -> (k : Elem (powerset G)) -> Elem (Subgroup G).
 Subgroup__index : (G : Set) -> (H : Elem (Subgroup G)) -> Elem Nat.
 
 (; //LEAN:Subgroup.mk ;)
-Subgroup__mk : (G : Set) -> (toSubmonoid : Elem (Submonoid G)) -> (inv_mem' : Proof (forall G (x1 => if (Membership__mem G (powerset G) (Subsemigroup__carrier G (Submonoid__toSubsemigroup G toSubmonoid)) x1) (Membership__mem G (powerset G) (Subsemigroup__carrier G (Submonoid__toSubsemigroup G toSubmonoid)) (Inv__inv G x1))))) -> Elem (Subgroup G).
+Subgroup__mk : (G : Set) -> (toSubmonoid : Elem (Submonoid G)) -> (inv_mem' : Proof (forall G (x => if (Membership__mem G (powerset G) (Subsemigroup__carrier G (Submonoid__toSubsemigroup G toSubmonoid)) x) (Membership__mem G (powerset G) (Subsemigroup__carrier G (Submonoid__toSubsemigroup G toSubmonoid)) (Inv__inv G x))))) -> Elem (Subgroup G).
 
 (; doc: If `H` and `K` are subgroups of a group `G`, then `relIndex H K : ℕ` is the index of `H ∩ K` in `K`. The function returns `0` if the index is infinite. ;)
 (; //LEAN:Subgroup.relIndex ;)
@@ -815,11 +815,11 @@ Subgroup__relIndex : (G : Set) -> (H : Elem (Subgroup G)) -> (K : Elem (Subgroup
 
 (; doc: For any subgroups `H` and `K`, view `H ⊓ K` as a subgroup of `K`. ;)
 (; //LEAN:Subgroup.subgroupOf ;)
-Subgroup__subgroupOf : (G : Set) -> (H : Elem (Subgroup G)) -> (K : Elem (Subgroup G)) -> Elem (Subgroup (Subtype G (x1 => Membership__mem G (Subgroup G) K x1))).
+Subgroup__subgroupOf : (G : Set) -> (H : Elem (Subgroup G)) -> (K : Elem (Subgroup G)) -> Elem (Subgroup (Subtype G (x => Membership__mem G (Subgroup G) K x))).
 
 (; doc: The natural group hom from a subgroup of group `G` to `G`. ;)
 (; //LEAN:Subgroup.subtype ;)
-Subgroup__subtype : (G : Set) -> (H : Elem (Subgroup G)) -> Elem (MonoidHom (Subtype G (x1 => Membership__mem G (Subgroup G) H x1)) G).
+Subgroup__subtype : (G : Set) -> (H : Elem (Subgroup G)) -> Elem (MonoidHom (Subtype G (x => Membership__mem G (Subgroup G) H x)) G).
 
 (; doc: Reinterpret a `Subgroup` as a `Submonoid`. ;)
 (; //LEAN:Subgroup.toSubmonoid ;)
@@ -849,7 +849,7 @@ Submonoid__powers : (M : Set) -> (n : Elem M) -> Elem (Submonoid M).
 
 (; doc: The natural monoid hom from a submonoid of monoid `M` to `M`. ;)
 (; //LEAN:Submonoid.subtype ;)
-Submonoid__subtype : (M : Set) -> (S : Elem (Submonoid M)) -> Elem (MonoidHom (Subtype M (x1 => Membership__mem M (Submonoid M) S x1)) M).
+Submonoid__subtype : (M : Set) -> (S : Elem (Submonoid M)) -> Elem (MonoidHom (Subtype M (x => Membership__mem M (Submonoid M) S x)) M).
 
 (; //LEAN:Subsemigroup.mk ;)
 Subsemigroup__mk : (M : Set) -> (carrier : Elem (powerset M)) -> (mul_mem' : Proof (forall M (a => forall M (b => if (Membership__mem M (powerset M) carrier a) (if (Membership__mem M (powerset M) carrier b) (Membership__mem M (powerset M) carrier (times a b))))))) -> Elem (Subsemigroup M).
@@ -932,7 +932,7 @@ addSubmonoidOfIdempotent___proof_1 : (M : Set) -> (_ : Proof (AddLeftCancelMonoi
 addSubmonoidOfIdempotent___proof_2 : (M : Set) -> (_ : Proof (AddLeftCancelMonoid M)) -> (_ : Proof (Finite M)) -> (S : Elem (powerset M)) -> (hS1 : Proof (Set__Nonempty M S)) -> (nsmul_mem : Proof (forall M (a => if (Membership__mem M (powerset M) S a) (forall Nat (n => Membership__mem M (powerset M) S (HSMul__hSMul Nat M M (plus n 1) a)))))) -> Proof (Membership__mem M (powerset M) S 0).
 
 (; //LEAN:addSubmonoidOfIdempotent._proof_3 ;)
-addSubmonoidOfIdempotent___proof_3 : (M : Set) -> (_ : Proof (AddLeftCancelMonoid M)) -> (S : Elem (powerset M)) -> (hS2 : Proof (Eqt (powerset M) (plus S S) S)) -> (x1 : Elem M) -> (x2 : Elem M) -> (ha : Proof (Membership__mem M (powerset M) S x1)) -> (hb : Proof (Membership__mem M (powerset M) S x2)) -> Proof (Membership__mem M (powerset M) S (plus x1 x2)).
+addSubmonoidOfIdempotent___proof_3 : (M : Set) -> (_ : Proof (AddLeftCancelMonoid M)) -> (S : Elem (powerset M)) -> (hS2 : Proof (Eqt (powerset M) (plus S S) S)) -> (x : Elem M) -> (x1 : Elem M) -> (ha : Proof (Membership__mem M (powerset M) S x)) -> (hb : Proof (Membership__mem M (powerset M) S x1)) -> Proof (Membership__mem M (powerset M) S (plus x x1)).
 
 (; //LEAN:add_nsmul ;)
 add_nsmul : (M : Set) -> (_ : Proof (AddMonoid M)) -> (a : Elem M) -> (m : Elem Nat) -> (n : Elem Nat) -> Proof (Eqt M (HSMul__hSMul Nat M M (plus m n) a) (plus (HSMul__hSMul Nat M M m a) (HSMul__hSMul Nat M M n a))).
@@ -968,22 +968,22 @@ eq_true : (p : Prop) -> (h : Proof p) -> Proof (Eqt Prop p True).
 finCongr : (n : Elem Nat) -> (m : Elem Nat) -> (eq : Proof (Eq n m)) -> Elem (Equiv (Fin n) (Fin m)).
 
 (; //LEAN:finEquivMultiples._proof_1 ;)
-finEquivMultiples___proof_1 : (G : Set) -> (_ : Proof (AddMonoid G)) -> (x1 : Elem G) -> (n : Elem (Fin (addOrderOf G x1))) -> Proof (exists Nat (y => Eqt G (HSMul__hSMul Nat G G y x1) (HSMul__hSMul Nat G G (Fin__val (addOrderOf G x1) n) x1))).
+finEquivMultiples___proof_1 : (G : Set) -> (_ : Proof (AddMonoid G)) -> (x : Elem G) -> (n : Elem (Fin (addOrderOf G x))) -> Proof (exists Nat (y => Eqt G (HSMul__hSMul Nat G G y x) (HSMul__hSMul Nat G G (Fin__val (addOrderOf G x) n) x))).
 
 (; //LEAN:finEquivMultiples._proof_2 ;)
-finEquivMultiples___proof_2 : (G : Set) -> (_ : Proof (AddMonoid G)) -> (x1 : Elem G) -> (hx : Proof (IsOfFinAddOrder G x1)) -> Proof (and (Function__Injective (Fin (addOrderOf G x1)) (Subtype G (x2 => Membership__mem G (AddSubmonoid G) (AddSubmonoid__multiples G x1) x2)) (n => Subtype__mk G (x3 => Membership__mem G (AddSubmonoid G) (AddSubmonoid__multiples G x1) x3) (HSMul__hSMul Nat G G (Fin__val (addOrderOf G x1) n) x1) (finEquivMultiples___proof_1 G x1 n))) (Function__Surjective (Fin (addOrderOf G x1)) (Subtype G (x4 => Membership__mem G (AddSubmonoid G) (AddSubmonoid__multiples G x1) x4)) (n1 => Subtype__mk G (x5 => Membership__mem G (AddSubmonoid G) (AddSubmonoid__multiples G x1) x5) (HSMul__hSMul Nat G G (Fin__val (addOrderOf G x1) n1) x1) (finEquivMultiples___proof_1 G x1 n1)))).
+finEquivMultiples___proof_2 : (G : Set) -> (_ : Proof (AddMonoid G)) -> (x : Elem G) -> (hx : Proof (IsOfFinAddOrder G x)) -> Proof (and (Function__Injective (Fin (addOrderOf G x)) (Subtype G (x1 => Membership__mem G (AddSubmonoid G) (AddSubmonoid__multiples G x) x1)) (n => Subtype__mk G (x2 => Membership__mem G (AddSubmonoid G) (AddSubmonoid__multiples G x) x2) (HSMul__hSMul Nat G G (Fin__val (addOrderOf G x) n) x) (finEquivMultiples___proof_1 G x n))) (Function__Surjective (Fin (addOrderOf G x)) (Subtype G (x3 => Membership__mem G (AddSubmonoid G) (AddSubmonoid__multiples G x) x3)) (n1 => Subtype__mk G (x4 => Membership__mem G (AddSubmonoid G) (AddSubmonoid__multiples G x) x4) (HSMul__hSMul Nat G G (Fin__val (addOrderOf G x) n1) x) (finEquivMultiples___proof_1 G x n1)))).
 
 (; //LEAN:finEquivPowers._proof_1 ;)
-finEquivPowers___proof_1 : (G : Set) -> (_ : Proof (Monoid G)) -> (x1 : Elem G) -> (n : Elem (Fin (orderOf G x1))) -> Proof (exists Nat (y => Eqt G (pow x1 y) (pow x1 (Fin__val (orderOf G x1) n)))).
+finEquivPowers___proof_1 : (G : Set) -> (_ : Proof (Monoid G)) -> (x : Elem G) -> (n : Elem (Fin (orderOf G x))) -> Proof (exists Nat (y => Eqt G (pow x y) (pow x (Fin__val (orderOf G x) n)))).
 
 (; //LEAN:finEquivPowers._proof_2 ;)
-finEquivPowers___proof_2 : (G : Set) -> (_ : Proof (Monoid G)) -> (x1 : Elem G) -> (hx : Proof (IsOfFinOrder G x1)) -> Proof (and (Function__Injective (Fin (orderOf G x1)) (Subtype G (x2 => Membership__mem G (Submonoid G) (Submonoid__powers G x1) x2)) (n => Subtype__mk G (x3 => Membership__mem G (Submonoid G) (Submonoid__powers G x1) x3) (pow x1 (Fin__val (orderOf G x1) n)) (finEquivPowers___proof_1 G x1 n))) (Function__Surjective (Fin (orderOf G x1)) (Subtype G (x4 => Membership__mem G (Submonoid G) (Submonoid__powers G x1) x4)) (n1 => Subtype__mk G (x5 => Membership__mem G (Submonoid G) (Submonoid__powers G x1) x5) (pow x1 (Fin__val (orderOf G x1) n1)) (finEquivPowers___proof_1 G x1 n1)))).
+finEquivPowers___proof_2 : (G : Set) -> (_ : Proof (Monoid G)) -> (x : Elem G) -> (hx : Proof (IsOfFinOrder G x)) -> Proof (and (Function__Injective (Fin (orderOf G x)) (Subtype G (x1 => Membership__mem G (Submonoid G) (Submonoid__powers G x) x1)) (n => Subtype__mk G (x2 => Membership__mem G (Submonoid G) (Submonoid__powers G x) x2) (pow x (Fin__val (orderOf G x) n)) (finEquivPowers___proof_1 G x n))) (Function__Surjective (Fin (orderOf G x)) (Subtype G (x3 => Membership__mem G (Submonoid G) (Submonoid__powers G x) x3)) (n1 => Subtype__mk G (x4 => Membership__mem G (Submonoid G) (Submonoid__powers G x) x4) (pow x (Fin__val (orderOf G x) n1)) (finEquivPowers___proof_1 G x n1)))).
 
 (; //LEAN:finEquivZMultiples_symm_apply._proof_1 ;)
-finEquivZMultiples_symm_apply___proof_1 : (G : Set) -> (_ : Proof (AddGroup G)) -> (x1 : Elem G) -> (n : Elem Nat) -> Proof (Eqt G ((x2 => HSMul__hSMul Int G G x2 x1) (Nat__cast Int n)) (HSMul__hSMul Nat G G n x1)).
+finEquivZMultiples_symm_apply___proof_1 : (G : Set) -> (_ : Proof (AddGroup G)) -> (x : Elem G) -> (n : Elem Nat) -> Proof (Eqt G ((x1 => HSMul__hSMul Int G G x1 x) (Nat__cast Int n)) (HSMul__hSMul Nat G G n x)).
 
 (; //LEAN:finEquivZPowers_symm_apply._proof_1 ;)
-finEquivZPowers_symm_apply___proof_1 : (G : Set) -> (_ : Proof (Group G)) -> (x1 : Elem G) -> (n : Elem Nat) -> Proof (Eqt G ((x2 => pow x1 x2) (Nat__cast Int n)) (pow x1 n)).
+finEquivZPowers_symm_apply___proof_1 : (G : Set) -> (_ : Proof (Group G)) -> (x : Elem G) -> (n : Elem Nat) -> Proof (Eqt G ((x1 => pow x x1) (Nat__cast Int n)) (pow x n)).
 
 (; //LEAN:forall_congr ;)
 forall_congr : (X : Set) -> (p : (Elem X -> Prop)) -> (q : (Elem X -> Prop)) -> (h : Proof (forall X (a2 => Eqt Prop (p a2) (q a2)))) -> Proof (Eqt Prop (forall X (a => p a)) (forall X (a1 => q a1))).
@@ -1061,7 +1061,7 @@ one_zpow : (X : Set) -> (_ : Proof (DivisionMonoid X)) -> (n : Elem Int) -> Proo
 powCardSubgroup___proof_1 : (G : Set) -> (_ : Proof (Group G)) -> (_ : Proof (Fintype G)) -> (S : Elem (powerset G)) -> (hS : Proof (Set__Nonempty G S)) -> Proof (Membership__mem G (powerset G) (pow S (Fintype__card G)) 1).
 
 (; //LEAN:powCardSubgroup._proof_2 ;)
-powCardSubgroup___proof_2 : (G : Set) -> (_ : Proof (Group G)) -> (_ : Proof (Fintype G)) -> (S : Elem (powerset G)) -> (one_mem : Proof (Membership__mem G (powerset G) (pow S (Fintype__card G)) 1)) -> Proof (exists G (x2 => Membership__mem G (powerset G) (pow S (Fintype__card G)) x2)).
+powCardSubgroup___proof_2 : (G : Set) -> (_ : Proof (Group G)) -> (_ : Proof (Fintype G)) -> (S : Elem (powerset G)) -> (one_mem : Proof (Membership__mem G (powerset G) (pow S (Fintype__card G)) 1)) -> Proof (exists G (x => Membership__mem G (powerset G) (pow S (Fintype__card G)) x)).
 
 (; //LEAN:powCardSubgroup._proof_3 ;)
 powCardSubgroup___proof_3 : (G : Set) -> (_ : Proof (Group G)) -> (_ : Proof (Fintype G)) -> (S : Elem (powerset G)) -> (one_mem : Proof (Membership__mem G (powerset G) (pow S (Fintype__card G)) 1)) -> Proof (Eqt (powerset G) (times (pow S (Fintype__card G)) (pow S (Fintype__card G))) (pow S (Fintype__card G))).
@@ -1097,7 +1097,7 @@ ringChar : (R : Set) -> Elem Nat.
 smulCardAddSubgroup___proof_1 : (G : Set) -> (_ : Proof (AddGroup G)) -> (_ : Proof (Fintype G)) -> (S : Elem (powerset G)) -> (hS : Proof (Set__Nonempty G S)) -> Proof (Membership__mem G (powerset G) (HSMul__hSMul Nat (powerset G) (powerset G) (Fintype__card G) S) 0).
 
 (; //LEAN:smulCardAddSubgroup._proof_2 ;)
-smulCardAddSubgroup___proof_2 : (G : Set) -> (_ : Proof (AddGroup G)) -> (_ : Proof (Fintype G)) -> (S : Elem (powerset G)) -> (zero_mem : Proof (Membership__mem G (powerset G) (HSMul__hSMul Nat (powerset G) (powerset G) (Fintype__card G) S) 0)) -> Proof (exists G (x2 => Membership__mem G (powerset G) (HSMul__hSMul Nat (powerset G) (powerset G) (Fintype__card G) S) x2)).
+smulCardAddSubgroup___proof_2 : (G : Set) -> (_ : Proof (AddGroup G)) -> (_ : Proof (Fintype G)) -> (S : Elem (powerset G)) -> (zero_mem : Proof (Membership__mem G (powerset G) (HSMul__hSMul Nat (powerset G) (powerset G) (Fintype__card G) S) 0)) -> Proof (exists G (x => Membership__mem G (powerset G) (HSMul__hSMul Nat (powerset G) (powerset G) (Fintype__card G) S) x)).
 
 (; //LEAN:smulCardAddSubgroup._proof_3 ;)
 smulCardAddSubgroup___proof_3 : (G : Set) -> (_ : Proof (AddGroup G)) -> (_ : Proof (Fintype G)) -> (S : Elem (powerset G)) -> (zero_mem : Proof (Membership__mem G (powerset G) (HSMul__hSMul Nat (powerset G) (powerset G) (Fintype__card G) S) 0)) -> Proof (Eqt (powerset G) (plus (HSMul__hSMul Nat (powerset G) (powerset G) (Fintype__card G) S) (HSMul__hSMul Nat (powerset G) (powerset G) (Fintype__card G) S)) (HSMul__hSMul Nat (powerset G) (powerset G) (Fintype__card G) S)).
@@ -1127,13 +1127,13 @@ submonoidOfIdempotent___proof_1 : (M : Set) -> (_ : Proof (LeftCancelMonoid M)) 
 submonoidOfIdempotent___proof_2 : (M : Set) -> (_ : Proof (LeftCancelMonoid M)) -> (_ : Proof (Finite M)) -> (S : Elem (powerset M)) -> (hS1 : Proof (Set__Nonempty M S)) -> (pow_mem : Proof (forall M (a => if (Membership__mem M (powerset M) S a) (forall Nat (n => Membership__mem M (powerset M) S (pow a (plus n 1))))))) -> Proof (Membership__mem M (powerset M) S 1).
 
 (; //LEAN:submonoidOfIdempotent._proof_3 ;)
-submonoidOfIdempotent___proof_3 : (M : Set) -> (_ : Proof (LeftCancelMonoid M)) -> (S : Elem (powerset M)) -> (hS2 : Proof (Eqt (powerset M) (times S S) S)) -> (x1 : Elem M) -> (x2 : Elem M) -> (ha : Proof (Membership__mem M (powerset M) S x1)) -> (hb : Proof (Membership__mem M (powerset M) S x2)) -> Proof (Membership__mem M (powerset M) S (times x1 x2)).
+submonoidOfIdempotent___proof_3 : (M : Set) -> (_ : Proof (LeftCancelMonoid M)) -> (S : Elem (powerset M)) -> (hS2 : Proof (Eqt (powerset M) (times S S) S)) -> (x : Elem M) -> (x1 : Elem M) -> (ha : Proof (Membership__mem M (powerset M) S x)) -> (hb : Proof (Membership__mem M (powerset M) S x1)) -> Proof (Membership__mem M (powerset M) S (times x x1)).
 
 (; //LEAN:zero_nsmul ;)
 zero_nsmul : (M : Set) -> (_ : Proof (AddMonoid M)) -> (a : Elem M) -> Proof (Eqt M (HSMul__hSMul Nat M M 0 a) 0).
 
 (; //LEAN:zmultiplesEquivZMultiples._proof_1 ;)
-zmultiplesEquivZMultiples___proof_1 : (G : Set) -> (_ : Proof (AddGroup G)) -> (x1 : Elem G) -> (_ : Proof (Finite G)) -> Proof (IsOfFinAddOrder G x1).
+zmultiplesEquivZMultiples___proof_1 : (G : Set) -> (_ : Proof (AddGroup G)) -> (x : Elem G) -> (_ : Proof (Finite G)) -> Proof (IsOfFinAddOrder G x).
 
 (; //LEAN:zpow_add ;)
 zpow_add : (G : Set) -> (_ : Proof (Group G)) -> (a : Elem G) -> (m : Elem Int) -> (n : Elem Int) -> Proof (Eqt G (pow a (plus m n)) (times (pow a m) (pow a n))).
@@ -1145,7 +1145,7 @@ zpow_mul : (X : Set) -> (_ : Proof (DivisionMonoid X)) -> (a : Elem X) -> (m : E
 zpow_natCast : (G : Set) -> (_ : Proof (DivInvMonoid G)) -> (a : Elem G) -> (n : Elem Nat) -> Proof (Eqt G (pow a (Nat__cast Int n)) (pow a n)).
 
 (; //LEAN:zpowersEquivZPowers._proof_1 ;)
-zpowersEquivZPowers___proof_1 : (G : Set) -> (_ : Proof (Group G)) -> (x1 : Elem G) -> (_ : Proof (Finite G)) -> Proof (IsOfFinOrder G x1).
+zpowersEquivZPowers___proof_1 : (G : Set) -> (_ : Proof (Group G)) -> (x : Elem G) -> (_ : Proof (Finite G)) -> Proof (IsOfFinOrder G x).
 
 (; //LEAN:zsmul_zero ;)
 zsmul_zero : (X : Set) -> (_ : Proof (SubtractionMonoid X)) -> (n : Elem Int) -> Proof (Eqt X (HSMul__hSMul Int X X n 0) 0).

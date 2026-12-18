@@ -8,11 +8,11 @@ Even__neg_one_pow : (X : Set) -> (_ : Proof (Monoid X)) -> (_ : Proof (HasDistri
 
 (; //LEAN:IsSquare.zero ;)
 def IsSquare__zero : (X : Set) -> (_ : Proof (MulZeroClass X)) -> Proof (IsSquare X 0) :=
-  X => x => existsI X (r => Eqt X 0 (times r r)) 0 (Eq__symm X (times 0 0) 0 (MulZeroClass__mul_zero X 0)).
+  X => D => existsI X (r => Eqt X 0 (times r r)) 0 (Eq__symm X (times 0 0) 0 (MulZeroClass__mul_zero X 0)).
 
 (; //LEAN:even_two ;)
 def even_two : (X : Set) -> (_ : Proof (AddMonoidWithOne X)) -> Proof (even 2) :=
-  X => x => existsI X (r => Eqt X 2 (plus r r)) 1 (Eq__mpr (Eqt X 2 (plus 1 1)) (Eqt X 2 2) (id (Eqt Prop (Eqt X 2 (plus 1 1)) (Eqt X 2 2)) (congrArg X Prop (plus 1 1) 2 (a => Eqt X 2 a) (one_add_one_eq_two X))) (Eq__refl X 2)).
+  X => D => existsI X (r => Eqt X 2 (plus r r)) 1 (Eq__mpr (Eqt X 2 (plus 1 1)) (Eqt X 2 2) (id (Eqt Prop (Eqt X 2 (plus 1 1)) (Eqt X 2 2)) (congrArg X Prop (plus 1 1) 2 (a => Eqt X 2 a) (one_add_one_eq_two X))) (Eq__refl X 2)).
 
 (; //LEAN:Even.mul_left ;)
 Even__mul_left : (X : Set) -> (a : Elem X) -> (_ : Proof (LeftDistribClass X)) -> (ha : Proof (even a)) -> (b : Elem X) -> Proof (even (times b a)).
@@ -28,22 +28,22 @@ even_iff_two_dvd : (X : Set) -> (_ : Proof (Semiring X)) -> (a : Elem X) -> Proo
 
 (; //LEAN:Even.two_dvd ;)
 def Even__two_dvd : (X : Set) -> (_ : Proof (Semiring X)) -> (a : Elem X) -> (h : Proof (even a)) -> Proof (divide 2 a) :=
-  X => x => a => iffEl (even a) (divide 2 a) (even_iff_two_dvd X a).
+  X => D => a => iffEl (even a) (divide 2 a) (even_iff_two_dvd X a).
 
 (; //LEAN:Even.trans_dvd ;)
 def Even__trans_dvd : (X : Set) -> (_ : Proof (Semiring X)) -> (a : Elem X) -> (b : Elem X) -> (ha : Proof (even a)) -> (hab : Proof (divide a b)) -> Proof (even b) :=
-  X => x => a => b => ha => hab => iffEr (even b) (divide 2 b) (even_iff_two_dvd X b) (Dvd__dvd__trans X 2 a b (Even__two_dvd X a ha) hab).
+  X => D => a => b => ha => hab => iffEr (even b) (divide 2 b) (even_iff_two_dvd X b) (Dvd__dvd__trans X 2 a b (Even__two_dvd X a ha) hab).
 
 (; //LEAN:Dvd.dvd.even ;)
 def Dvd__dvd__even : (X : Set) -> (_ : Proof (Semiring X)) -> (a : Elem X) -> (b : Elem X) -> (hab : Proof (divide a b)) -> (ha : Proof (even a)) -> Proof (even b) :=
-  X => x => a => b => hab => ha => Even__trans_dvd X a b ha hab.
+  X => D => a => b => hab => ha => Even__trans_dvd X a b ha hab.
 
 (; //LEAN:range_two_mul ;)
-range_two_mul : (X : Set) -> (_ : Proof (NonAssocSemiring X)) -> Proof (Eqt (powerset X) (Set__range X X (x1 => times 2 x1)) (Set__ofPred X (a => even a))).
+range_two_mul : (X : Set) -> (_ : Proof (NonAssocSemiring X)) -> Proof (Eqt (powerset X) (Set__range X X (x => times 2 x)) (Set__ofPred X (a => even a))).
 
 (; //LEAN:even_two_mul ;)
 def even_two_mul : (X : Set) -> (_ : Proof (Semiring X)) -> (a : Elem X) -> Proof (even (times 2 a)) :=
-  X => x => a => existsI X (r => Eqt X (times 2 a) (plus r r)) a (two_mul X a).
+  X => D => a => existsI X (r => Eqt X (times 2 a) (plus r r)) a (two_mul X a).
 
 (; //LEAN:Even.pow_of_ne_zero ;)
 Even__pow_of_ne_zero : (X : Set) -> (_ : Proof (Semiring X)) -> (a : Elem X) -> (ha : Proof (even a)) -> (n : Elem Nat) -> (h : Proof (Neq n 0)) -> Proof (even (pow a n)).
@@ -54,14 +54,14 @@ def Odd : (X : Set) -> (a : Elem X) -> Prop :=
 
 (; //LEAN:odd_iff_exists_bit1 ;)
 def odd_iff_exists_bit1 : (X : Set) -> (_ : Proof (Semiring X)) -> (a : Elem X) -> Proof (iff (odd a) (exists X (b => Eqt X a (plus (times 2 b) 1)))) :=
-  X => x => a => exists_congr X (k => Eqt X a (plus (times 2 k) 1)) (b => Eqt X a (plus (times 2 b) 1)) (forallI X (b1 => iff (Eqt X a (plus (times 2 b1) 1)) (Eqt X a (plus (times 2 b1) 1))) (b1 => Eq__mpr (iff (Eqt X a (plus (times 2 b1) 1)) (Eqt X a (plus (times 2 b1) 1))) (iff (Eqt X a (plus (plus b1 b1) 1)) (Eqt X a (plus (plus b1 b1) 1))) (id (Eqt Prop (iff (Eqt X a (plus (times 2 b1) 1)) (Eqt X a (plus (times 2 b1) 1))) (iff (Eqt X a (plus (plus b1 b1) 1)) (Eqt X a (plus (plus b1 b1) 1)))) (congrArg X Prop (times 2 b1) (plus b1 b1) (a1 => iff (Eqt X a (plus a1 1)) (Eqt X a (plus a1 1))) (two_mul X b1))) (Iff__rfl (Eqt X a (plus (plus b1 b1) 1))))).
+  X => D => a => exists_congr X (k => Eqt X a (plus (times 2 k) 1)) (b => Eqt X a (plus (times 2 b) 1)) (forallI X (b1 => iff (Eqt X a (plus (times 2 b1) 1)) (Eqt X a (plus (times 2 b1) 1))) (b1 => Eq__mpr (iff (Eqt X a (plus (times 2 b1) 1)) (Eqt X a (plus (times 2 b1) 1))) (iff (Eqt X a (plus (plus b1 b1) 1)) (Eqt X a (plus (plus b1 b1) 1))) (id (Eqt Prop (iff (Eqt X a (plus (times 2 b1) 1)) (Eqt X a (plus (times 2 b1) 1))) (iff (Eqt X a (plus (plus b1 b1) 1)) (Eqt X a (plus (plus b1 b1) 1)))) (congrArg X Prop (times 2 b1) (plus b1 b1) (a1 => iff (Eqt X a (plus a1 1)) (Eqt X a (plus a1 1))) (two_mul X b1))) (Iff__rfl (Eqt X a (plus (plus b1 b1) 1))))).
 
 (; //LEAN:Odd.exists_bit1 ;)
 def Odd__exists_bit1 : (X : Set) -> (_ : Proof (Semiring X)) -> (a : Elem X) -> (h : Proof (odd a)) -> Proof (exists X (b => Eqt X a (plus (times 2 b) 1))) :=
-  X => x => a => iffEl (odd a) (exists X (b => Eqt X a (plus (times 2 b) 1))) (odd_iff_exists_bit1 X a).
+  X => D => a => iffEl (odd a) (exists X (b => Eqt X a (plus (times 2 b) 1))) (odd_iff_exists_bit1 X a).
 
 (; //LEAN:range_two_mul_add_one ;)
-range_two_mul_add_one : (X : Set) -> (_ : Proof (Semiring X)) -> Proof (Eqt (powerset X) (Set__range X X (x1 => plus (times 2 x1) 1)) (Set__ofPred X (a => odd a))).
+range_two_mul_add_one : (X : Set) -> (_ : Proof (Semiring X)) -> Proof (Eqt (powerset X) (Set__range X X (x => plus (times 2 x) 1)) (Set__ofPred X (a => odd a))).
 
 (; //LEAN:Even.add_odd ;)
 Even__add_odd : (X : Set) -> (_ : Proof (Semiring X)) -> (a : Elem X) -> (b : Elem X) -> (h : Proof (even a)) -> (h1 : Proof (odd b)) -> Proof (odd (plus a b)).
@@ -77,27 +77,27 @@ Odd__add_odd : (X : Set) -> (_ : Proof (Semiring X)) -> (a : Elem X) -> (b : Ele
 
 (; //LEAN:odd_one ;)
 def odd_one : (X : Set) -> (_ : Proof (Semiring X)) -> Proof (odd 1) :=
-  X => x => existsI X (k => Eqt X 1 (plus (times 2 k) 1)) 0 (Eq__trans X 1 (plus 0 1) (plus (times 2 0) 1) (Eq__symm X (plus 0 1) 1 (zero_add X 1)) (id (Eqt X (plus 0 1) (plus (times 2 0) 1)) (congrArg X X 0 (times 2 0) (x1 => plus x1 1) (Eq__symm X (times 2 0) 0 (MulZeroClass__mul_zero X 2))))).
+  X => D => existsI X (k => Eqt X 1 (plus (times 2 k) 1)) 0 (Eq__trans X 1 (plus 0 1) (plus (times 2 0) 1) (Eq__symm X (plus 0 1) 1 (zero_add X 1)) (id (Eqt X (plus 0 1) (plus (times 2 0) 1)) (congrArg X X 0 (times 2 0) (x => plus x 1) (Eq__symm X (times 2 0) 0 (MulZeroClass__mul_zero X 2))))).
 
 (; //LEAN:Even.add_one ;)
 def Even__add_one : (X : Set) -> (_ : Proof (Semiring X)) -> (a : Elem X) -> (h : Proof (even a)) -> Proof (odd (plus a 1)) :=
-  X => x => a => h => Even__add_odd X a 1 h (odd_one X).
+  X => D => a => h => Even__add_odd X a 1 h (odd_one X).
 
 (; //LEAN:Even.one_add ;)
 def Even__one_add : (X : Set) -> (_ : Proof (Semiring X)) -> (a : Elem X) -> (h : Proof (even a)) -> Proof (odd (plus 1 a)) :=
-  X => x => a => h => Even__odd_add X a 1 h (odd_one X).
+  X => D => a => h => Even__odd_add X a 1 h (odd_one X).
 
 (; //LEAN:Odd.add_one ;)
 def Odd__add_one : (X : Set) -> (_ : Proof (Semiring X)) -> (a : Elem X) -> (h : Proof (odd a)) -> Proof (even (plus a 1)) :=
-  X => x => a => h => Odd__add_odd X a 1 h (odd_one X).
+  X => D => a => h => Odd__add_odd X a 1 h (odd_one X).
 
 (; //LEAN:Odd.one_add ;)
 def Odd__one_add : (X : Set) -> (_ : Proof (Semiring X)) -> (a : Elem X) -> (h : Proof (odd a)) -> Proof (even (plus 1 a)) :=
-  X => x => a => h => Odd__add_odd X 1 a (odd_one X) h.
+  X => D => a => h => Odd__add_odd X 1 a (odd_one X) h.
 
 (; //LEAN:odd_two_mul_add_one ;)
 def odd_two_mul_add_one : (X : Set) -> (_ : Proof (Semiring X)) -> (a : Elem X) -> Proof (odd (plus (times 2 a) 1)) :=
-  X => x => a => existsI X (k => Eqt X (plus (times 2 a) 1) (plus (times 2 k) 1)) a (rfl X (plus (times 2 a) 1)).
+  X => D => a => existsI X (k => Eqt X (plus (times 2 a) 1) (plus (times 2 k) 1)) a (rfl X (plus (times 2 a) 1)).
 
 (; //LEAN:odd_add_self_one' ;)
 odd_add_self_one' : (X : Set) -> (_ : Proof (Semiring X)) -> (a : Elem X) -> Proof (odd (plus a (plus a 1))).
@@ -113,7 +113,7 @@ Odd__map : (F : Set) -> (X : Set) -> (Y : Set) -> (_ : Proof (Semiring X)) -> (_
 
 (; //LEAN:Odd.natCast ;)
 def Odd__natCast : (R : Set) -> (_ : Proof (Semiring R)) -> (n : Elem Nat) -> (hn : Proof (odd n)) -> Proof (odd (Nat__cast R n)) :=
-  R => x => n => hn => Odd__map (RingHom Nat R) Nat R n (Nat__castRingHom R) hn.
+  R => D => n => hn => Odd__map (RingHom Nat R) Nat R n (Nat__castRingHom R) hn.
 
 (; //LEAN:Odd.mul ;)
 Odd__mul : (X : Set) -> (_ : Proof (Semiring X)) -> (a : Elem X) -> (b : Elem X) -> (h : Proof (odd a)) -> (h1 : Proof (odd b)) -> Proof (odd (times a b)).

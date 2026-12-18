@@ -179,7 +179,7 @@ IsEmpty : (X : Set) -> Prop.
 
 (; doc: `a` is a greatest lower bound of a set `s`; for a partial order, it is unique if exists. ;)
 (; //LEAN:IsGLB ;)
-IsGLB : (X : Set) -> (s : Elem (powerset X)) -> (x1 : Elem X) -> Prop.
+IsGLB : (X : Set) -> (s : Elem (powerset X)) -> (x : Elem X) -> Prop.
 
 (; doc: `a` is a greatest element of a set `s`; for a partial order, it is unique if exists. ;)
 (; //LEAN:IsGreatest ;)
@@ -187,14 +187,14 @@ IsGreatest : (X : Set) -> (s : Elem (powerset X)) -> (a : Elem X) -> Prop.
 
 (; doc: `a` is a least upper bound of a set `s`; for a partial order, it is unique if exists. ;)
 (; //LEAN:IsLUB ;)
-IsLUB : (X : Set) -> (s : Elem (powerset X)) -> (x1 : Elem X) -> Prop.
+IsLUB : (X : Set) -> (s : Elem (powerset X)) -> (x : Elem X) -> Prop.
 
 (; doc: `a` is a least element of a set `s`; for a partial order, it is unique if exists. ;)
 (; //LEAN:IsLeast ;)
 IsLeast : (X : Set) -> (s : Elem (powerset X)) -> (a : Elem X) -> Prop.
 
 (; //LEAN:IsLeast.orderBot._proof_2 ;)
-IsLeast__orderBot___proof_2 : (X : Set) -> (_ : Proof (Preorder X)) -> (s : Elem (powerset X)) -> (a : Elem X) -> (h : Proof (IsLeast X s a)) -> (x1 : Elem (Subtype X (a1 => Membership__mem X (powerset X) s a1))) -> Proof (Leq (Subtype__mk X (x2 => Membership__mem X (powerset X) s x2) a (IsLeast__orderBot___proof_1 X s a h)) x1).
+IsLeast__orderBot___proof_2 : (X : Set) -> (_ : Proof (Preorder X)) -> (s : Elem (powerset X)) -> (a : Elem X) -> (h : Proof (IsLeast X s a)) -> (x : Elem (Subtype X (a1 => Membership__mem X (powerset X) s a1))) -> Proof (Leq (Subtype__mk X (x1 => Membership__mem X (powerset X) s x1) a (IsLeast__orderBot___proof_1 X s a h)) x).
 
 (; doc: `a : α` is a top element of `α` if it is greater than or equal to any other element of `α`. This predicate is roughly an unbundled version of `OrderBot`, except that a preorder may have several top elements. When `α` is linear, this is useful to make a case disjunction on `NoMaxOrder α` within a proof. ;)
 (; //LEAN:IsTop ;)
@@ -229,7 +229,7 @@ Max__max : (X : Set) -> (x : Elem X) -> (x1 : Elem X) -> Elem X.
 
 (; doc: `Maximal P x` means that `x` is a maximal element satisfying `P`. ;)
 (; //LEAN:Maximal ;)
-Maximal : (X : Set) -> (P : (Elem X -> Prop)) -> (x1 : Elem X) -> Prop.
+Maximal : (X : Set) -> (P : (Elem X -> Prop)) -> (x : Elem X) -> Prop.
 
 (; doc: The membership relation `a ∈ s : Prop` where `a : α`, `s : γ`.  Conventions for notations in identifiers:   * The recommended spelling of `∈` in identifiers is `mem`. ;)
 (; //LEAN:Membership.mem ;)
@@ -241,7 +241,7 @@ Min__min : (X : Set) -> (x : Elem X) -> (x1 : Elem X) -> Elem X.
 
 (; doc: `Minimal P x` means that `x` is a minimal element satisfying `P`. ;)
 (; //LEAN:Minimal ;)
-Minimal : (X : Set) -> (P : (Elem X -> Prop)) -> (x1 : Elem X) -> Prop.
+Minimal : (X : Set) -> (P : (Elem X -> Prop)) -> (x : Elem X) -> Prop.
 
 (; doc: Order without bottom elements. ;)
 (; //LEAN:NoBotOrder ;)
@@ -286,17 +286,17 @@ OrderInfSet : (X : Set) -> Prop.
 OrderInfSet__mk : (X : Set) -> (isGLB_sInf_of_isGLB : Proof (forall (powerset X) (s => forall X (a => if (IsGLB X s a) (IsGLB X s (InfSet__sInf X s)))))) -> Elem (OrderInfSet__on X).
 
 (; //LEAN:OrderInfSet.ofOrderSupSet._proof_1 ;)
-OrderInfSet__ofOrderSupSet___proof_1 : (X : Set) -> (_ : Proof (Preorder X)) -> (_ : Proof (OrderSupSet X)) -> (x2 : Elem (powerset X)) -> (x3 : Elem X) -> (h : Proof (IsGLB X x2 x3)) -> Proof (IsGLB X x2 (SupSet__sSup X (lowerBounds X x2))).
+OrderInfSet__ofOrderSupSet___proof_1 : (X : Set) -> (_ : Proof (Preorder X)) -> (_ : Proof (OrderSupSet X)) -> (x : Elem (powerset X)) -> (x1 : Elem X) -> (h : Proof (IsGLB X x x1)) -> Proof (IsGLB X x (SupSet__sSup X (lowerBounds X x))).
 
 (; doc: `OrderSupSet α` expresses that `α` is equipped with the operation `sSup` that returns the least upper bound of a set whenever one exists. ;)
 (; //LEAN:OrderSupSet ;)
 OrderSupSet : (X : Set) -> Prop.
 
 (; //LEAN:OrderSupSet.choose._proof_1 ;)
-OrderSupSet__choose___proof_1 : (X : Set) -> (_ : Proof (Preorder X)) -> (d : Elem X) -> (x1 : Elem (powerset X)) -> (x2 : Elem X) -> (h : Proof (IsLUB X x1 x2)) -> Proof (IsLUB X x1 (dite X (exists X (x => (x3 => IsLUB X x1 x3) x)) (h1 => Exists__choose X (x4 => IsLUB X x1 x4) h1) (h2 => d))).
+OrderSupSet__choose___proof_1 : (X : Set) -> (_ : Proof (Preorder X)) -> (d : Elem X) -> (x : Elem (powerset X)) -> (x1 : Elem X) -> (h : Proof (IsLUB X x x1)) -> Proof (IsLUB X x (dite X (exists X (x => (x2 => IsLUB X x x2) x)) (h1 => Exists__choose X (x3 => IsLUB X x x3) h1) (h2 => d))).
 
 (; //LEAN:OrderSupSet.isLUB_sSup_of_isLUB ;)
-OrderSupSet__isLUB_sSup_of_isLUB : (X : Set) -> (x : Proof (LE X)) -> (_ : Proof (OrderSupSet X)) -> (s : Elem (powerset X)) -> (a : Elem X) -> (h : Proof (IsLUB X s a)) -> Proof (IsLUB X s (SupSet__sSup X s)).
+OrderSupSet__isLUB_sSup_of_isLUB : (X : Set) -> (D : Proof (LE X)) -> (_ : Proof (OrderSupSet X)) -> (s : Elem (powerset X)) -> (a : Elem X) -> (h : Proof (IsLUB X s a)) -> Proof (IsLUB X s (SupSet__sSup X s)).
 
 (; //LEAN:OrderSupSet.mk ;)
 OrderSupSet__mk : (X : Set) -> (isLUB_sSup_of_isLUB : Proof (forall (powerset X) (s => forall X (a => if (IsLUB X s a) (IsLUB X s (SupSet__sSup X s)))))) -> Elem (OrderSupSet__on X).
@@ -307,7 +307,7 @@ OrderTop : (X : Set) -> Prop.
 
 (; doc: `⊤` is the greatest element ;)
 (; //LEAN:OrderTop.le_top ;)
-OrderTop__le_top : (X : Set) -> (x : Proof (LE X)) -> (_ : Proof (OrderTop X)) -> (a : Elem X) -> Proof (Leq a (Top__top X)).
+OrderTop__le_top : (X : Set) -> (D : Proof (LE X)) -> (_ : Proof (OrderTop X)) -> (a : Elem X) -> Proof (Leq a (Top__top X)).
 
 (; doc: A partial order is a reflexive, transitive, antisymmetric relation `≤`. ;)
 (; //LEAN:PartialOrder ;)
@@ -366,7 +366,7 @@ SemilatticeSup__ofIsLUB___proof_1 : (X : Set) -> (_ : Proof (PartialOrder X)) ->
 SemilatticeSup__ofIsLUB___proof_2 : (X : Set) -> (_ : Proof (PartialOrder X)) -> (sup : (Elem X -> (Elem X -> Elem X))) -> (isLUB_pair : Proof (forall X (a1 => forall X (b1 => IsLUB X (Insert__insert X (powerset X) a1 (Singleton__singleton X (powerset X) b1)) (sup a1 b1))))) -> (a : Elem X) -> (b : Elem X) -> Proof (Leq b (sup a b)).
 
 (; //LEAN:SemilatticeSup.ofIsLUB._proof_3 ;)
-SemilatticeSup__ofIsLUB___proof_3 : (X : Set) -> (_ : Proof (PartialOrder X)) -> (sup : (Elem X -> (Elem X -> Elem X))) -> (isLUB_pair : Proof (forall X (a1 => forall X (b1 => IsLUB X (Insert__insert X (powerset X) a1 (Singleton__singleton X (powerset X) b1)) (sup a1 b1))))) -> (a : Elem X) -> (b : Elem X) -> (x1 : Elem X) -> (hac : Proof (Leq a x1)) -> (hbc : Proof (Leq b x1)) -> Proof (Leq (sup a b) x1).
+SemilatticeSup__ofIsLUB___proof_3 : (X : Set) -> (_ : Proof (PartialOrder X)) -> (sup : (Elem X -> (Elem X -> Elem X))) -> (isLUB_pair : Proof (forall X (a1 => forall X (b1 => IsLUB X (Insert__insert X (powerset X) a1 (Singleton__singleton X (powerset X) b1)) (sup a1 b1))))) -> (a : Elem X) -> (b : Elem X) -> (x : Elem X) -> (hac : Proof (Leq a x)) -> (hbc : Proof (Leq b x)) -> Proof (Leq (sup a b) x).
 
 (; doc: A bounded or final set. Not to be confused with `Bornology.IsBounded`. ;)
 (; //LEAN:Set.Bounded ;)

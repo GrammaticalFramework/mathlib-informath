@@ -30,7 +30,7 @@ Preorder__lt_iff_le_not_ge___autoParam : Elem Lean__Syntax.
 autoParam : (X : Set) -> (tactic : Elem Lean__Syntax) -> Set.
 
 (; //LEAN:decidableLTOfDecidableLE._proof_1 ;)
-decidableLTOfDecidableLE___proof_1 : (X : Set) -> (_ : Proof (Preorder X)) -> (x1 : Elem X) -> (x2 : Elem X) -> Proof (iff (and (Leq x1 x2) (not (Leq x2 x1))) (Lt x1 x2)).
+decidableLTOfDecidableLE___proof_1 : (X : Set) -> (_ : Proof (Preorder X)) -> (x : Elem X) -> (x1 : Elem X) -> Proof (iff (and (Leq x x1) (not (Leq x1 x))) (Lt x x1)).
 
 (; doc: Transfer decidability of `a` to decidability of `b`, if the propositions are equivalent. **Important**: this function should be used instead of `rw` on `Decidable b`, because the kernel will get stuck reducing the usage of `propext` otherwise, and `decide` will not work. ;)
 (; //LEAN:decidable_of_iff ;)

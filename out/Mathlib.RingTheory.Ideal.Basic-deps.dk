@@ -75,7 +75,7 @@ Ideal__equivFinTwo___proof_1 : (K : Set) -> (_ : Proof (DivisionSemiring K)) -> 
 Ideal__equivFinTwo___proof_2 : (K : Set) -> (_ : Proof (DivisionSemiring K)) -> (i : Elem (Fin 2)) -> Proof (Eqt (Fin 2) ((I => ite (Fin 2) (Eqt (Ideal K) I (Bot__bot (Ideal K))) 0 1) (Matrix__vecCons (Ideal K) 1 (Bot__bot (Ideal K)) (Matrix__vecCons (Ideal K) 0 (Top__top (Ideal K)) (Matrix__vecEmpty (Ideal K))) i)) i).
 
 (; //LEAN:Ideal.pi._proof_1 ;)
-Ideal__pi___proof_1 : (I : Set) -> (R : (Elem I -> Set)) -> (_ : Proof ((i12 : Elem I) -> Proof (Semiring (R i12)))) -> (I1 : ((i11 : Elem I) -> Elem (Ideal (R i11)))) -> (x1 : ((i10 : Elem I) -> Elem (R i10))) -> (x2 : ((i9 : Elem I) -> Elem (R i9))) -> (ha : Proof (Membership__mem ((i5 : Elem I) -> Elem (R i5)) (powerset ((i6 : Elem I) -> Elem (R i6))) (Set__ofPred ((i7 : Elem I) -> Elem (R i7)) (r1 => forall I (i8 => Membership__mem (R i8) (Ideal (R i8)) (I1 i8) (r1 i8)))) x1)) -> (hb : Proof (Membership__mem ((i1 : Elem I) -> Elem (R i1)) (powerset ((i2 : Elem I) -> Elem (R i2))) (Set__ofPred ((i3 : Elem I) -> Elem (R i3)) (r => forall I (i4 => Membership__mem (R i4) (Ideal (R i4)) (I1 i4) (r i4)))) x2)) -> (i : Elem I) -> Proof (Membership__mem (R i) (Ideal (R i)) (I1 i) (plus (x1 i) (x2 i))).
+Ideal__pi___proof_1 : (I : Set) -> (R : (Elem I -> Set)) -> (_ : Proof ((i12 : Elem I) -> Proof (Semiring (R i12)))) -> (I1 : ((i11 : Elem I) -> Elem (Ideal (R i11)))) -> (x : ((i10 : Elem I) -> Elem (R i10))) -> (x1 : ((i9 : Elem I) -> Elem (R i9))) -> (ha : Proof (Membership__mem ((i5 : Elem I) -> Elem (R i5)) (powerset ((i6 : Elem I) -> Elem (R i6))) (Set__ofPred ((i7 : Elem I) -> Elem (R i7)) (r1 => forall I (i8 => Membership__mem (R i8) (Ideal (R i8)) (I1 i8) (r1 i8)))) x)) -> (hb : Proof (Membership__mem ((i1 : Elem I) -> Elem (R i1)) (powerset ((i2 : Elem I) -> Elem (R i2))) (Set__ofPred ((i3 : Elem I) -> Elem (R i3)) (r => forall I (i4 => Membership__mem (R i4) (Ideal (R i4)) (I1 i4) (r i4)))) x1)) -> (i : Elem I) -> Proof (Membership__mem (R i) (Ideal (R i)) (I1 i) (plus (x i) (x1 i))).
 
 (; //LEAN:Ideal.pi._proof_2 ;)
 Ideal__pi___proof_2 : (I : Set) -> (R : (Elem I -> Set)) -> (_ : Proof ((i2 : Elem I) -> Proof (Semiring (R i2)))) -> (I1 : ((i1 : Elem I) -> Elem (Ideal (R i1)))) -> (i : Elem I) -> Proof (Membership__mem (R i) (Ideal (R i)) (I1 i) 0).
@@ -128,7 +128,7 @@ Multiset__map : (X : Set) -> (Y : Set) -> (f : (Elem X -> Elem Y)) -> (s : Elem 
 
 (; doc: Sum of a multiset given a commutative additive monoid structure on `M`. `sum {a, b, c} = a + b + c` ;)
 (; //LEAN:Multiset.sum ;)
-Multiset__sum : (M : Set) -> (x1 : Elem (Multiset M)) -> Elem M.
+Multiset__sum : (M : Set) -> (x : Elem (Multiset M)) -> Elem M.
 
 (; doc: `toFinset s` removes duplicates from the multiset `s` to produce a finset. ;)
 (; //LEAN:Multiset.toFinset ;)
@@ -142,7 +142,7 @@ Ne__bot_lt : (X : Set) -> (_ : Proof (PartialOrder X)) -> (_ : Proof (OrderBot X
 
 (; doc: The function supported at `i`, with value `x` there, and `0` elsewhere. ;)
 (; //LEAN:Pi.single ;)
-Pi__single : (I : Set) -> (M : (Elem I -> Set)) -> (i : Elem I) -> (x2 : Elem (M i)) -> (j : Elem I) -> Elem (M j).
+Pi__single : (I : Set) -> (M : (Elem I -> Set)) -> (i : Elem I) -> (x : Elem (M i)) -> (j : Elem I) -> Elem (M j).
 
 (; doc: A `Semiring` is a type with addition, multiplication, a `0` and a `1` where addition is commutative and associative, multiplication is associative and left and right distributive over addition, and `0` and `1` are additive and multiplicative identities. ;)
 (; //LEAN:Semiring ;)
@@ -173,7 +173,7 @@ SetLike__coe : (A : Set) -> (B : Set) -> (x : Elem A) -> Elem (powerset B).
 Singleton__singleton : (X : Set) -> (Y : Set) -> (x : Elem X) -> Elem Y.
 
 (; //LEAN:Submodule.mk ;)
-Submodule__mk : (R : Set) -> (M : Set) -> (toAddSubmonoid : Elem (AddSubmonoid M)) -> (smul_mem' : Proof (forall R (c => forall M (x3 => if (Membership__mem M (powerset M) (AddSubsemigroup__carrier M (AddSubmonoid__toAddSubsemigroup M toAddSubmonoid)) x3) (Membership__mem M (powerset M) (AddSubsemigroup__carrier M (AddSubmonoid__toAddSubsemigroup M toAddSubmonoid)) (HSMul__hSMul R M M c x3)))))) -> Elem (Submodule R M).
+Submodule__mk : (R : Set) -> (M : Set) -> (toAddSubmonoid : Elem (AddSubmonoid M)) -> (smul_mem' : Proof (forall R (c => forall M (x => if (Membership__mem M (powerset M) (AddSubsemigroup__carrier M (AddSubmonoid__toAddSubsemigroup M toAddSubmonoid)) x) (Membership__mem M (powerset M) (AddSubsemigroup__carrier M (AddSubmonoid__toAddSubsemigroup M toAddSubmonoid)) (HSMul__hSMul R M M c x)))))) -> Elem (Submodule R M).
 
 (; doc: The value in the underlying type that satisfies the predicate. ;)
 (; //LEAN:Subtype.val ;)

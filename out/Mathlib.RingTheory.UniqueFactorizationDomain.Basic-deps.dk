@@ -5,7 +5,7 @@ Associated__part2 : (Elem X -> (Elem X -> Prop)).
 
 (; doc: Two elements of a `Monoid` are `Associated` if one of them is another one multiplied by a unit on the right.  ;)
 (; //LEAN:Associated ;)
-Associated : (M : Set) -> (x1 : Elem M) -> (y : Elem M) -> Prop.
+Associated : (M : Set) -> (x : Elem M) -> (y : Elem M) -> Prop.
 
 (; doc: The quotient of a monoid by the `Associated` relation. Two elements `x` and `y` are associated iff there is a unit `u` such that `x * u = y`. There is a natural monoid structure on `Associates M`.  ;)
 (; //LEAN:Associates ;)
@@ -63,10 +63,10 @@ IsCancelMulZero : (X : Set) -> Prop.
 
 (; doc: `x` and `y` are relatively prime if every common divisor is a unit. ;)
 (; //LEAN:IsRelPrime ;)
-IsRelPrime : (X : Set) -> (x1 : Elem X) -> (y : Elem X) -> Prop.
+IsRelPrime : (X : Set) -> (x : Elem X) -> (y : Elem X) -> Prop.
 
 (; //LEAN:IsRelPrime.dvd_of_dvd_mul_right ;)
-IsRelPrime__dvd_of_dvd_mul_right : (X : Set) -> (_ : Proof (CommMonoid X)) -> (x1 : Elem X) -> (y : Elem X) -> (z : Elem X) -> (_ : Proof (DecompositionMonoid X)) -> (H1 : Proof (IsRelPrime X x1 z)) -> (H2 : Proof (divide x1 (times y z))) -> Proof (divide x1 y).
+IsRelPrime__dvd_of_dvd_mul_right : (X : Set) -> (_ : Proof (CommMonoid X)) -> (x : Elem X) -> (y : Elem X) -> (z : Elem X) -> (_ : Proof (DecompositionMonoid X)) -> (H1 : Proof (IsRelPrime X x z)) -> (H2 : Proof (divide x (times y z))) -> Proof (divide x y).
 
 (; doc: An element `a : M` of a `Monoid` is a unit if it has a two-sided inverse. The actual definition says that `a` is equal to some `u : Mˣ`, where `Mˣ` is a bundled version of `IsUnit`. ;)
 (; //LEAN:IsUnit ;)
@@ -98,11 +98,11 @@ Multiset__card : (X : Set) -> (x : Elem (Multiset X)) -> Elem Nat.
 
 (; doc: `count a s` is the multiplicity of `a` in `s`. ;)
 (; //LEAN:Multiset.count ;)
-Multiset__count : (X : Set) -> (a : Elem X) -> (x1 : Elem (Multiset X)) -> Elem Nat.
+Multiset__count : (X : Set) -> (a : Elem X) -> (x : Elem (Multiset X)) -> Elem Nat.
 
 (; doc: Product of a multiset given a commutative monoid structure on `M`. `prod {a, b, c} = a * b * c` ;)
 (; //LEAN:Multiset.prod ;)
-Multiset__prod : (M : Set) -> (x1 : Elem (Multiset M)) -> Elem M.
+Multiset__prod : (M : Set) -> (x : Elem (Multiset M)) -> Elem M.
 
 (; doc: `toFinset s` removes duplicates from the multiset `s` to produce a finset. ;)
 (; //LEAN:Multiset.toFinset ;)
@@ -134,7 +134,7 @@ UniqueFactorizationMonoid__exists_prime_factors : (X : Set) -> (_ : Proof (CommM
 UniqueFactorizationMonoid__factors : (X : Set) -> (a : Elem X) -> Elem (Multiset X).
 
 (; //LEAN:UniqueFactorizationMonoid.irreducible_iff_prime ;)
-UniqueFactorizationMonoid__irreducible_iff_prime : (X : Set) -> (x : Proof (CommMonoidWithZero X)) -> (_ : Proof (UniqueFactorizationMonoid X)) -> (a : Elem X) -> Proof (iff (Irreducible X a) (Prime X a)).
+UniqueFactorizationMonoid__irreducible_iff_prime : (X : Set) -> (D : Proof (CommMonoidWithZero X)) -> (_ : Proof (UniqueFactorizationMonoid X)) -> (a : Elem X) -> Proof (iff (Irreducible X a) (Prime X a)).
 
 (; //LEAN:UniqueFactorizationMonoid.mk ;)
 UniqueFactorizationMonoid__mk : (X : Set) -> (_ : Proof (CommMonoidWithZero X)) -> (_ : Proof (IsCancelMulZero X)) -> (_ : Proof (WellFounded X (DvdNotUnit X))) -> (irreducible_iff_prime : Proof (forall X (a => iff (Irreducible X a) (Prime X a)))) -> Proof (UniqueFactorizationMonoid X).
@@ -152,7 +152,7 @@ WellFoundedLT : (X : Set) -> Prop.
 WfDvdMonoid : (X : Set) -> Prop.
 
 (; //LEAN:WfDvdMonoid.isRelPrime_of_no_irreducible_factors ;)
-WfDvdMonoid__isRelPrime_of_no_irreducible_factors : (X : Set) -> (_ : Proof (CommMonoidWithZero X)) -> (_ : Proof (WfDvdMonoid X)) -> (x1 : Elem X) -> (y : Elem X) -> (nonzero : Proof (not (and (Eqt X x1 0) (Eqt X y 0)))) -> (H : Proof (forall X (z => if (Irreducible X z) (if (divide z x1) (not (divide z y)))))) -> Proof (IsRelPrime X x1 y).
+WfDvdMonoid__isRelPrime_of_no_irreducible_factors : (X : Set) -> (_ : Proof (CommMonoidWithZero X)) -> (_ : Proof (WfDvdMonoid X)) -> (x : Elem X) -> (y : Elem X) -> (nonzero : Proof (not (and (Eqt X x 0) (Eqt X y 0)))) -> (H : Proof (forall X (z => if (Irreducible X z) (if (divide z x) (not (divide z y)))))) -> Proof (IsRelPrime X x y).
 
 (; //LEAN:bot_lt_iff_ne_bot ;)
 bot_lt_iff_ne_bot : (X : Set) -> (_ : Proof (PartialOrder X)) -> (_ : Proof (OrderBot X)) -> (a : Elem X) -> Proof (iff (Lt (Bot__bot X) a) (Neq a (Bot__bot X))).

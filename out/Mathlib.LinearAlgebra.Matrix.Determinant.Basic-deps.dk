@@ -86,17 +86,17 @@ AlternatingMap__map_linearDependent : (I : Set) -> (K : Set) -> (M : Set) -> (N 
 AlternatingMap__map_perm : (R : Set) -> (_ : Proof (Semiring R)) -> (M : Set) -> (_ : Proof (AddCommMonoid M)) -> (_ : Proof (Module R M)) -> (N' : Set) -> (_ : Proof (AddCommGroup N')) -> (_ : Proof (Module R N')) -> (I : Set) -> (g : Elem (AlternatingMap R M N' I)) -> (_ : Proof (Fintype I)) -> (v : (Elem I -> Elem M)) -> ({|sigma|} : Elem (Equiv__Perm I)) -> Proof (Eqt N' (g (Function__comp I I M v {|sigma|})) (HSMul__hSMul (Units Int) N' N' (Equiv__Perm__sign__app {|sigma|}) (g v))).
 
 (; //LEAN:AlternatingMap.map_update_add ;)
-AlternatingMap__map_update_add : (R : Set) -> (_ : Proof (Semiring R)) -> (M : Set) -> (_ : Proof (AddCommMonoid M)) -> (_ : Proof (Module R M)) -> (N : Set) -> (_ : Proof (AddCommMonoid N)) -> (_ : Proof (Module R N)) -> (I : Set) -> (f : Elem (AlternatingMap R M N I)) -> (v : (Elem I -> Elem M)) -> (i : Elem I) -> (x6 : Elem M) -> (y : Elem M) -> Proof (Eqt N (f (Function__update I (x7 => M) v i (plus x6 y))) (plus (f (Function__update I (x8 => M) v i x6)) (f (Function__update I (x9 => M) v i y)))).
+AlternatingMap__map_update_add : (R : Set) -> (_ : Proof (Semiring R)) -> (M : Set) -> (_ : Proof (AddCommMonoid M)) -> (_ : Proof (Module R M)) -> (N : Set) -> (_ : Proof (AddCommMonoid N)) -> (_ : Proof (Module R N)) -> (I : Set) -> (f : Elem (AlternatingMap R M N I)) -> (v : (Elem I -> Elem M)) -> (i : Elem I) -> (x : Elem M) -> (y : Elem M) -> Proof (Eqt N (f (Function__update I (x1 => M) v i (plus x y))) (plus (f (Function__update I (x2 => M) v i x)) (f (Function__update I (x3 => M) v i y)))).
 
 (; //LEAN:AlternatingMap.map_update_smul ;)
-AlternatingMap__map_update_smul : (R : Set) -> (_ : Proof (Semiring R)) -> (M : Set) -> (_ : Proof (AddCommMonoid M)) -> (_ : Proof (Module R M)) -> (N : Set) -> (_ : Proof (AddCommMonoid N)) -> (_ : Proof (Module R N)) -> (I : Set) -> (f : Elem (AlternatingMap R M N I)) -> (v : (Elem I -> Elem M)) -> (i : Elem I) -> (r : Elem R) -> (x6 : Elem M) -> Proof (Eqt N (f (Function__update I (x7 => M) v i (HSMul__hSMul R M M r x6))) (HSMul__hSMul R N N r (f (Function__update I (x8 => M) v i x6)))).
+AlternatingMap__map_update_smul : (R : Set) -> (_ : Proof (Semiring R)) -> (M : Set) -> (_ : Proof (AddCommMonoid M)) -> (_ : Proof (Module R M)) -> (N : Set) -> (_ : Proof (AddCommMonoid N)) -> (_ : Proof (Module R N)) -> (I : Set) -> (f : Elem (AlternatingMap R M N I)) -> (v : (Elem I -> Elem M)) -> (i : Elem I) -> (r : Elem R) -> (x : Elem M) -> Proof (Eqt N (f (Function__update I (x1 => M) v i (HSMul__hSMul R M M r x))) (HSMul__hSMul R N N r (f (Function__update I (x2 => M) v i x)))).
 
 (; //LEAN:AlternatingMap.map_zero ;)
 AlternatingMap__map_zero : (R : Set) -> (_ : Proof (Semiring R)) -> (M : Set) -> (_ : Proof (AddCommMonoid M)) -> (_ : Proof (Module R M)) -> (N : Set) -> (_ : Proof (AddCommMonoid N)) -> (_ : Proof (Module R N)) -> (I : Set) -> (f : Elem (AlternatingMap R M N I)) -> Proof (Eqt N (f 0) 0).
 
 (; doc: The multilinear map associated to an alternating map ;)
 (; //LEAN:AlternatingMap.toMultilinearMap ;)
-AlternatingMap__toMultilinearMap : (R : Set) -> (M : Set) -> (N : Set) -> (I : Set) -> (self : Elem (AlternatingMap R M N I)) -> Elem (MultilinearMap R R (RingHom__id R) I (x5 => M) N).
+AlternatingMap__toMultilinearMap : (R : Set) -> (M : Set) -> (N : Set) -> (I : Set) -> (self : Elem (AlternatingMap R M N I)) -> Elem (MultilinearMap R R (RingHom__id R) I (x => M) N).
 
 (; doc: A commutative ring is a ring with commutative multiplication. ;)
 (; //LEAN:CommRing ;)
@@ -174,7 +174,7 @@ Finset__card : (X : Set) -> (s : Elem (Finset X)) -> Elem Nat.
 Finset__prod : (I : Set) -> (M : Set) -> (s : Elem (Finset I)) -> (f : (Elem I -> Elem M)) -> Elem M.
 
 (; //LEAN:Finset.prod_const ;)
-Finset__prod_const : (I : Set) -> (M : Set) -> (s : Elem (Finset I)) -> (_ : Proof (CommMonoid M)) -> (b : Elem M) -> Proof (Eqt M (Finset__prod I M s (x1 => b)) (pow b (Finset__card I s))).
+Finset__prod_const : (I : Set) -> (M : Set) -> (s : Elem (Finset I)) -> (_ : Proof (CommMonoid M)) -> (b : Elem M) -> Proof (Eqt M (Finset__prod I M s (x => b)) (pow b (Finset__card I s))).
 
 (; doc: `∑ x ∈ s, f x` is the sum of `f x` as `x` ranges over the elements of the finite set `s`.  When the index type is a `Fintype`, the notation `∑ x, f x`, is a shorthand for `∑ x ∈ Finset.univ, f x`. ;)
 (; //LEAN:Finset.sum ;)
@@ -214,7 +214,7 @@ Inhabited__default : (X : Set) -> Elem X.
 
 (; doc: The canonical homomorphism `Int → R`. In most use cases, the target type will have a ring structure, and this homomorphism should be a ring homomorphism.  `IntCast` and `NatCast` exist to allow different libraries with their own types that can be notated as natural numbers to have consistent `simp` normal forms without needing to create coercion simplification sets that are aware of all combinations. Libraries should make it easy to work with `IntCast` where possible. For instance, in Mathlib there will be such a homomorphism (and thus an `IntCast R` instance) whenever `R` is an additive group with a `1`. ;)
 (; //LEAN:Int.cast ;)
-Int__cast : (R : Set) -> (x1 : Elem Int) -> Elem R.
+Int__cast : (R : Set) -> (x : Elem Int) -> Elem R.
 
 (; doc: `coe : ℤ → α` as a `RingHom`. ;)
 (; //LEAN:Int.castRingHom ;)
@@ -295,7 +295,7 @@ Matrix__prodRingEquiv : (n : Set) -> (X : Set) -> (Y : Set) -> Elem (RingEquiv (
 Matrix__row : (m : Set) -> (n : Set) -> (X : Set) -> (A : (Matrix m n X)) -> (x : Elem m) -> (x1 : Elem n) -> Elem X.
 
 (; //LEAN:Matrix.smul_eq_diagonal_mul ;)
-Matrix__smul_eq_diagonal_mul : (m : Set) -> (n : Set) -> (X : Set) -> (_ : Proof (NonUnitalNonAssocSemiring X)) -> (_ : Proof (Fintype m)) -> (M : (Matrix m n X)) -> (a : Elem X) -> Proof (Eqt (Matrix m n X) (HSMul__hSMul X (Matrix m n X) (Matrix m n X) a M) (times (Matrix__diagonal m X (x3 => a)) M)).
+Matrix__smul_eq_diagonal_mul : (m : Set) -> (n : Set) -> (X : Set) -> (_ : Proof (NonUnitalNonAssocSemiring X)) -> (_ : Proof (Fintype m)) -> (M : (Matrix m n X)) -> (a : Elem X) -> Proof (Eqt (Matrix m n X) (HSMul__hSMul X (Matrix m n X) (Matrix m n X) a M) (times (Matrix__diagonal m X (x => a)) M)).
 
 (; doc: Given maps `(r : l → m)` and `(c : o → n)` reindexing the rows and columns of a matrix `M : Matrix m n α`, the matrix `M.submatrix r c : Matrix l o α` is defined by `(M.submatrix r c) i j = M (r i) (c j)` for `(i,j) : l × o`. Note that the total number of row and columns does not have to be preserved. ;)
 (; //LEAN:Matrix.submatrix ;)
@@ -353,7 +353,7 @@ MonoidHom : (M : Set) -> (N : Set) -> Set.
 MonoidHom__map_pow : (M : Set) -> (N : Set) -> (_ : Proof (Monoid M)) -> (_ : Proof (Monoid N)) -> (f : Elem (MonoidHom M N)) -> (a : Elem M) -> (n : Elem Nat) -> Proof (Eqt N (f (pow a n)) (pow (f a) n)).
 
 (; //LEAN:MonoidHom.mk ;)
-MonoidHom__mk : (M : Set) -> (N : Set) -> (toOneHom : Elem (OneHom M N)) -> (map_mul' : Proof (forall M (x2 => forall M (y => Eqt N (OneHom__toFun M N toOneHom (times x2 y)) (times (OneHom__toFun M N toOneHom x2) (OneHom__toFun M N toOneHom y)))))) -> Elem (MonoidHom M N).
+MonoidHom__mk : (M : Set) -> (N : Set) -> (toOneHom : Elem (OneHom M N)) -> (map_mul' : Proof (forall M (x => forall M (y => Eqt N (OneHom__toFun M N toOneHom (times x y)) (times (OneHom__toFun M N toOneHom x) (OneHom__toFun M N toOneHom y)))))) -> Elem (MonoidHom M N).
 
 (; doc: Type class for monoid actions on types, with notation `g • p`.  The `MulAction G P` typeclass says that the monoid `G` acts multiplicatively on a type `P`. More precisely this means that the action satisfies the two axioms `1 • p = p` and `(g₁ * g₂) • p = g₁ • (g₂ • p)`. A mathematician might simply say that the monoid `G` acts on `P`.  For example, if `G` is a group and `X` is a type, if a mathematician says say "let `G` act on the set `X`" they will probably mean `[MulAction G X]`.  [Wikidata Q288465](https://www.wikidata.org/wiki/Q288465) ;)
 (; //LEAN:MulAction ;)
@@ -364,7 +364,7 @@ MulAction : (X : Set) -> (Y : Set) -> Prop.
 MultilinearMap : (R : Set) -> (S : Set) -> ({|sigma|} : Elem (RingHom R S)) -> (I : Set) -> (M : (Elem I -> Set)) -> (N : Set) -> Set.
 
 (; //LEAN:MultilinearMap.alternatization_apply ;)
-MultilinearMap__alternatization_apply : (R : Set) -> (_ : Proof (Semiring R)) -> (M : Set) -> (_ : Proof (AddCommMonoid M)) -> (_ : Proof (Module R M)) -> (N' : Set) -> (_ : Proof (AddCommGroup N')) -> (_ : Proof (Module R N')) -> (I : Set) -> (_ : Proof (Fintype I)) -> (m : Elem (MultilinearMap R R (RingHom__id R) I (x13 => M) N')) -> (v : (Elem I -> Elem M)) -> Proof (Eqt N' (DFunLike__coe__app (MultilinearMap__alternatization R M N' I) m v) (Finset__sum (Equiv__Perm I) N' (Finset__univ (Equiv__Perm I)) ({|sigma|} => HSMul__hSMul (Units Int) N' N' (Equiv__Perm__sign__app {|sigma|}) (MultilinearMap__domDomCongr__app {|sigma|} m v)))).
+MultilinearMap__alternatization_apply : (R : Set) -> (_ : Proof (Semiring R)) -> (M : Set) -> (_ : Proof (AddCommMonoid M)) -> (_ : Proof (Module R M)) -> (N' : Set) -> (_ : Proof (AddCommGroup N')) -> (_ : Proof (Module R N')) -> (I : Set) -> (_ : Proof (Fintype I)) -> (m : Elem (MultilinearMap R R (RingHom__id R) I (x6 => M) N')) -> (v : (Elem I -> Elem M)) -> Proof (Eqt N' (DFunLike__coe__app (MultilinearMap__alternatization R M N' I) m v) (Finset__sum (Equiv__Perm I) N' (Finset__univ (Equiv__Perm I)) ({|sigma|} => HSMul__hSMul (Units Int) N' N' (Equiv__Perm__sign__app {|sigma|}) (MultilinearMap__domDomCongr__app {|sigma|} m v)))).
 
 (; doc: If `g` is a multilinear map and `f` is a collection of linear maps, then `g (f₁ m₁, ..., fₙ mₙ)` is again a multilinear map, that we call `g.compLinearMap f`. ;)
 (; //LEAN:MultilinearMap.compLinearMap ;)
@@ -375,11 +375,11 @@ MultilinearMap__compLinearMap : (X : Set) -> (X1 : Set) -> (X2 : Set) -> (sigma1
 MultilinearMap__map_smul_univ : (R : Set) -> (S : Set) -> (_ : Proof (Semiring R)) -> (_ : Proof (CommSemiring S)) -> ({|sigma|} : Elem (RingHom R S)) -> (I : Set) -> (M : (Elem I -> Set)) -> (N : Set) -> (_ : Proof ((i5 : Elem I) -> Proof (AddCommMonoid (M i5)))) -> (_ : Proof (AddCommMonoid N)) -> (_ : Proof ((i4 : Elem I) -> Proof (Module R (M i4)))) -> (_ : Proof (Module S N)) -> (f : Elem (MultilinearMap R S {|sigma|} I (i3 => M i3) N)) -> (_ : Proof (Fintype I)) -> (c : (Elem I -> Elem R)) -> (m : ((i2 : Elem I) -> Elem (M i2))) -> Proof (Eqt N (f (i => HSMul__hSMul R (M i) (M i) (c i) (m i))) (HSMul__hSMul S N N (Finset__prod I S (Finset__univ I) (i1 => {|sigma|} (c i1))) (f m))).
 
 (; //LEAN:MultilinearMap.map_update_smul_left ;)
-MultilinearMap__map_update_smul_left : (R : Set) -> (S : Set) -> (_ : Proof (Semiring R)) -> (_ : Proof (CommSemiring S)) -> ({|sigma|} : Elem (RingHom R S)) -> (I : Set) -> (M : (Elem I -> Set)) -> (N : Set) -> (_ : Proof ((i6 : Elem I) -> Proof (AddCommMonoid (M i6)))) -> (_ : Proof (AddCommMonoid N)) -> (_ : Proof ((i5 : Elem I) -> Proof (Module R (M i5)))) -> (_ : Proof (Module S N)) -> (f : Elem (MultilinearMap R S {|sigma|} I (i4 => M i4) N)) -> (_ : Proof (Fintype I)) -> (m : ((i3 : Elem I) -> Elem (M i3))) -> (i : Elem I) -> (c : Elem R) -> (x8 : Elem (M i)) -> Proof (Eqt N (f (Function__update I M (HSMul__hSMul R ((i1 : Elem I) -> Elem (M i1)) ((i2 : Elem I) -> Elem (M i2)) c m) i x8)) (HSMul__hSMul S N N (pow ({|sigma|} c) (minus (Fintype__card I) 1)) (f (Function__update I M m i x8)))).
+MultilinearMap__map_update_smul_left : (R : Set) -> (S : Set) -> (_ : Proof (Semiring R)) -> (_ : Proof (CommSemiring S)) -> ({|sigma|} : Elem (RingHom R S)) -> (I : Set) -> (M : (Elem I -> Set)) -> (N : Set) -> (_ : Proof ((i6 : Elem I) -> Proof (AddCommMonoid (M i6)))) -> (_ : Proof (AddCommMonoid N)) -> (_ : Proof ((i5 : Elem I) -> Proof (Module R (M i5)))) -> (_ : Proof (Module S N)) -> (f : Elem (MultilinearMap R S {|sigma|} I (i4 => M i4) N)) -> (_ : Proof (Fintype I)) -> (m : ((i3 : Elem I) -> Elem (M i3))) -> (i : Elem I) -> (c : Elem R) -> (x : Elem (M i)) -> Proof (Eqt N (f (Function__update I M (HSMul__hSMul R ((i1 : Elem I) -> Elem (M i1)) ((i2 : Elem I) -> Elem (M i2)) c m) i x)) (HSMul__hSMul S N N (pow ({|sigma|} c) (minus (Fintype__card I) 1)) (f (Function__update I M m i x)))).
 
 (; doc: Given an `R`-algebra `A`, `mkPiAlgebra` is the multilinear map on `A^ι` associating to `m` the product of all the `m i`.  See also `MultilinearMap.mkPiAlgebraFin` for a version that works with a non-commutative algebra `A` but requires `ι = Fin n`. ;)
 (; //LEAN:MultilinearMap.mkPiAlgebra ;)
-MultilinearMap__mkPiAlgebra : (R : Set) -> (I : Set) -> (A : Set) -> Elem (MultilinearMap R R (RingHom__id R) I (x4 => A) A).
+MultilinearMap__mkPiAlgebra : (R : Set) -> (I : Set) -> (A : Set) -> Elem (MultilinearMap R R (RingHom__id R) I (x => A) A).
 
 (; doc: `-a` computes the negative or opposite of `a`. The meaning of this notation is type-dependent.  Conventions for notations in identifiers:   * The recommended spelling of `-` in identifiers is `neg` (when used as a unary operator). ;)
 (; //LEAN:Neg.neg ;)
@@ -409,7 +409,7 @@ Prod__snd : (X : Set) -> (Y : Set) -> (self : Elem (Prod X Y)) -> Elem Y.
 
 (; doc: Canonical homomorphism from `Rat` to a division ring `K`. This is just the bare function in order to aid in creating instances of `DivisionRing`. ;)
 (; //LEAN:Rat.cast ;)
-Rat__cast : (K : Set) -> (x1 : Elem Rat) -> Elem K.
+Rat__cast : (K : Set) -> (x : Elem Rat) -> Elem K.
 
 (; doc: Coercion `ℚ → α` as a `RingHom`.  ;)
 (; //LEAN:Rat.castHom ;)

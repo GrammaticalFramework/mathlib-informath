@@ -22,7 +22,7 @@ Polynomial__ofMultiset__app : (a1 : Elem (Multiset R)) -> Elem (Polynomial R).
 Polynomial__roots__part1 : (Elem (Polynomial R) -> Elem (Multiset R)).
 
 (; a constant with an instance argument that the statement gives ;)
-Subtype__val__part1 : (Elem (Subtype R (x2 => Membership__mem R (Finset R) s x2)) -> Elem R).
+Subtype__val__part1 : (Elem (Subtype R (x1 => Membership__mem R (Finset R) s x1)) -> Elem R).
 
 (; doc: Defining the homomorphism in the category R-Alg, denoted `A →ₐ[R] B`. ;)
 (; //LEAN:AlgHom ;)
@@ -34,11 +34,11 @@ Algebra : (R : Set) -> (A : Set) -> Prop.
 
 (; doc: Embedding `R →+* A` given by `Algebra` structure. ;)
 (; //LEAN:Algebra.algebraMap ;)
-Algebra__algebraMap : (R : Set) -> (A : Set) -> (x : Proof (CommSemiring R)) -> (x1 : Proof (Semiring A)) -> Elem (RingHom R A).
+Algebra__algebraMap : (R : Set) -> (A : Set) -> (D : Proof (CommSemiring R)) -> (D1 : Proof (Semiring A)) -> Elem (RingHom R A).
 
 (; doc: Two elements of a `Monoid` are `Associated` if one of them is another one multiplied by a unit on the right.  ;)
 (; //LEAN:Associated ;)
-Associated : (M : Set) -> (x1 : Elem M) -> (y : Elem M) -> Prop.
+Associated : (M : Set) -> (x : Elem M) -> (y : Elem M) -> Prop.
 
 (; doc: The bot (`⊥`, `\bot`) element  Conventions for notations in identifiers:   * The recommended spelling of `⊥` in identifiers is `bot`. ;)
 (; //LEAN:Bot.bot ;)
@@ -142,7 +142,7 @@ Fintype : (X : Set) -> Prop.
 Fintype__card : (X : Set) -> Elem Nat.
 
 (; //LEAN:Fintype.card_coe ;)
-Fintype__card_coe : (X : Set) -> (s : Elem (Finset X)) -> (_ : Proof (Fintype (Subtype X (x2 => Membership__mem X (Finset X) s x2)))) -> Proof (Eq (Fintype__card (Subtype X (x1 => Membership__mem X (Finset X) s x1))) (Finset__card X s)).
+Fintype__card_coe : (X : Set) -> (s : Elem (Finset X)) -> (_ : Proof (Fintype (Subtype X (x1 => Membership__mem X (Finset X) s x1)))) -> Proof (Eq (Fintype__card (Subtype X (x => Membership__mem X (Finset X) s x))) (Finset__card X s)).
 
 (; doc: A function `f : α → β` is called injective if `f x = f y` implies `x = y`. ;)
 (; //LEAN:Function.Injective ;)
@@ -223,7 +223,7 @@ List : (X : Set) -> Set.
 
 (; doc: Computes the product of the elements of a list.  Examples: * `[a, b, c].prod = a * (b * (c * 1))` * `[1, 2, 5].prod = 10` ;)
 (; //LEAN:List.prod ;)
-List__prod : (X : Set) -> (x2 : Elem (List X)) -> Elem X.
+List__prod : (X : Set) -> (x : Elem (List X)) -> Elem X.
 
 (; doc: Returns the greater of its two arguments.  Conventions for notations in identifiers:   * The recommended spelling of `max` in identifiers is `max`.   * The recommended spelling of `⊔` in identifiers is `sup` (`⊔` is the preferred notation for `max` when the type is not linearly ordered.). ;)
 (; //LEAN:Max.max ;)
@@ -265,7 +265,7 @@ Multiset__card_map : (X : Set) -> (Y : Set) -> (f : (Elem X -> Elem Y)) -> (s : 
 
 (; doc: `count a s` is the multiplicity of `a` in `s`. ;)
 (; //LEAN:Multiset.count ;)
-Multiset__count : (X : Set) -> (a : Elem X) -> (x1 : Elem (Multiset X)) -> Elem Nat.
+Multiset__count : (X : Set) -> (a : Elem X) -> (x : Elem (Multiset X)) -> Elem Nat.
 
 (; //LEAN:Multiset.eq_of_le_of_card_le ;)
 Multiset__eq_of_le_of_card_le : (X : Set) -> (s : Elem (Multiset X)) -> (t : Elem (Multiset X)) -> (h : Proof (Leq s t)) -> (h1 : Proof (Leq (Multiset__card X t) (Multiset__card X s))) -> Proof (Eqt (Multiset X) s t).
@@ -284,7 +284,7 @@ Multiset__ofList : (X : Set) -> (x : Elem (List X)) -> Elem (Multiset X).
 
 (; doc: Product of a multiset given a commutative monoid structure on `M`. `prod {a, b, c} = a * b * c` ;)
 (; //LEAN:Multiset.prod ;)
-Multiset__prod : (M : Set) -> (x1 : Elem (Multiset M)) -> Elem M.
+Multiset__prod : (M : Set) -> (x : Elem (Multiset M)) -> Elem M.
 
 (; doc: `replicate n a` is the multiset containing only `a` with multiplicity `n`. ;)
 (; //LEAN:Multiset.replicate ;)
@@ -296,7 +296,7 @@ Multiset__toFinset : (X : Set) -> (s : Elem (Multiset X)) -> Elem (Finset X).
 
 (; doc: The canonical homomorphism `Nat → R`. In most use cases, the target type will have a (semi)ring structure, and this homomorphism should be a (semi)ring homomorphism.  `NatCast` and `IntCast` exist to allow different libraries with their own types that can be notated as natural numbers to have consistent `simp` normal forms without needing to create coercion simplification sets that are aware of all combinations. Libraries should make it easy to work with `NatCast` where possible. For instance, in Mathlib there will be such a homomorphism (and thus a `NatCast R` instance) whenever `R` is an additive monoid with a `1`.  The prototypical example is `Int.ofNat`. ;)
 (; //LEAN:Nat.cast ;)
-Nat__cast : (R : Set) -> (x1 : Elem Nat) -> Elem R.
+Nat__cast : (R : Set) -> (x : Elem Nat) -> Elem R.
 
 (; doc: `-a` computes the negative or opposite of `a`. The meaning of this notation is type-dependent.  Conventions for notations in identifiers:   * The recommended spelling of `-` in identifiers is `neg` (when used as a unary operator). ;)
 (; //LEAN:Neg.neg ;)
@@ -355,11 +355,11 @@ Polynomial__eq_leadingCoeff_mul_of_monic_of_dvd_of_natDegree_le : (R : Set) -> (
 
 (; doc: `eval x p` is the evaluation of the polynomial `p` at `x` ;)
 (; //LEAN:Polynomial.eval ;)
-Polynomial__eval : (R : Set) -> (x1 : Elem R) -> (p : Elem (Polynomial R)) -> Elem R.
+Polynomial__eval : (R : Set) -> (x : Elem R) -> (p : Elem (Polynomial R)) -> Elem R.
 
 (; doc: Evaluate a polynomial `p` given a ring hom `f` from the scalar ring to the target and a value `x` for the variable in the target ;)
 (; //LEAN:Polynomial.eval₂ ;)
-Polynomial__eval_u2082_ : (R : Set) -> (S : Set) -> (f : Elem (RingHom R S)) -> (x2 : Elem S) -> (p : Elem (Polynomial R)) -> Elem S.
+Polynomial__eval_u2082_ : (R : Set) -> (S : Set) -> (f : Elem (RingHom R S)) -> (x : Elem S) -> (p : Elem (Polynomial R)) -> Elem S.
 
 (; //LEAN:Polynomial.exists_multiset_roots ;)
 Polynomial__exists_multiset_roots : (R : Set) -> (_ : Proof (CommRing R)) -> (_ : Proof (IsDomain R)) -> (p : Elem (Polynomial R)) -> (h1 : Proof (Neq p 0)) -> Proof (exists (Multiset R) (s => and (Leq (Nat__cast (WithBot Nat) (Multiset__card R s)) (Polynomial__degree R p)) (forall R (a => Eq (Multiset__count R a s) (Polynomial__rootMultiplicity R a p))))).
@@ -373,13 +373,13 @@ Polynomial__leadingCoeff_dvd_leadingCoeff : (R : Set) -> (_ : Proof (Semiring R)
 
 (; doc: `map f p` maps a polynomial `p` across a ring hom `f` ;)
 (; //LEAN:Polynomial.map ;)
-Polynomial__map : (R : Set) -> (S : Set) -> (f : Elem (RingHom R S)) -> (x2 : Elem (Polynomial R)) -> Elem (Polynomial S).
+Polynomial__map : (R : Set) -> (S : Set) -> (f : Elem (RingHom R S)) -> (x : Elem (Polynomial R)) -> Elem (Polynomial S).
 
 (; //LEAN:Polynomial.map_monic_ne_zero ;)
 Polynomial__map_monic_ne_zero : (R : Set) -> (S : Set) -> (_ : Proof (Semiring R)) -> (_ : Proof (Semiring S)) -> (f : Elem (RingHom R S)) -> (p : Elem (Polynomial R)) -> (hp : Proof (Polynomial__Monic R p)) -> Proof (Neq (Polynomial__map R S f p) 0).
 
 (; //LEAN:Polynomial.monic_X_sub_C ;)
-Polynomial__monic_X_sub_C : (R : Set) -> (_ : Proof (Ring R)) -> (x1 : Elem R) -> Proof (Polynomial__Monic R (minus (Polynomial__X R) (Polynomial__C__app x1))).
+Polynomial__monic_X_sub_C : (R : Set) -> (_ : Proof (Ring R)) -> (x : Elem R) -> Proof (Polynomial__Monic R (minus (Polynomial__X R) (Polynomial__C__app x))).
 
 (; //LEAN:Polynomial.monic_finprod_of_monic ;)
 Polynomial__monic_finprod_of_monic : (R : Set) -> (_ : Proof (CommSemiring R)) -> (X : Set) -> (f : (Elem X -> Elem (Polynomial R))) -> (hf : Proof (forall X (i => if (Membership__mem X (powerset X) (Function__mulSupport X (Polynomial R) f) i) (Polynomial__Monic R (f i))))) -> Proof (Polynomial__Monic R (finprod (Polynomial R) X f)).
@@ -398,7 +398,7 @@ Polynomial__natDegree : (R : Set) -> (p : Elem (Polynomial R)) -> Elem Nat.
 Polynomial__natDegree_map_le : (R : Set) -> (S : Set) -> (_ : Proof (Semiring R)) -> (_ : Proof (Semiring S)) -> (f : Elem (RingHom R S)) -> (p : Elem (Polynomial R)) -> Proof (Leq (Polynomial__natDegree S (Polynomial__map R S f p)) (Polynomial__natDegree R p)).
 
 (; //LEAN:Polynomial.natDegree_multiset_prod_X_sub_C_eq_card ;)
-Polynomial__natDegree_multiset_prod_X_sub_C_eq_card : (R : Set) -> (_ : Proof (CommRing R)) -> (s : Elem (Multiset R)) -> Proof (Eq (Polynomial__natDegree R (Multiset__prod (Polynomial R) (Multiset__map R (Polynomial R) (x1 => minus (Polynomial__X R) (Polynomial__C__app x1)) s))) (Multiset__card R s)).
+Polynomial__natDegree_multiset_prod_X_sub_C_eq_card : (R : Set) -> (_ : Proof (CommRing R)) -> (s : Elem (Multiset R)) -> Proof (Eq (Polynomial__natDegree R (Multiset__prod (Polynomial R) (Multiset__map R (Polynomial R) (x => minus (Polynomial__X R) (Polynomial__C__app x)) s))) (Multiset__card R s)).
 
 (; doc: The map sending a collection of roots into a polynomial, as a morphism. ;)
 (; //LEAN:Polynomial.ofMultiset ;)
@@ -417,7 +417,7 @@ Preorder : (X : Set) -> Prop.
 
 (; doc: Introduce a function `inverse` on a monoid with zero `M₀`, which sends `x` to `x⁻¹` if `x` is invertible and to `0` otherwise.  This definition is somewhat ad hoc, but one needs a fully \(rather than partially\) defined inverse function for some purposes, including for calculus.  Note that while this is in the `Ring` namespace for brevity, it requires the weaker assumption `MonoidWithZero M₀` instead of `Ring M₀`.  ;)
 (; //LEAN:Ring.inverse ;)
-Ring__inverse : (X : Set) -> (x1 : Elem X) -> Elem X.
+Ring__inverse : (X : Set) -> (x : Elem X) -> Elem X.
 
 (; doc: Bundled semiring homomorphisms; use this for bundled ring homomorphisms too.  This extends from both `MonoidHom` and `MonoidWithZeroHom` in order to put the fields in a sensible order, even though `MonoidWithZeroHom` already extends `MonoidHom`. ;)
 (; //LEAN:RingHom ;)

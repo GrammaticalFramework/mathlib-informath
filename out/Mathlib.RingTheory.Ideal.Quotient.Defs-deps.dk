@@ -18,7 +18,7 @@ AddCon__toSetoid : (M : Set) -> (self : Elem (AddCon M)) -> Elem (Setoid__on M).
 
 (; doc: The underlying function ;)
 (; //LEAN:AddHom.toFun ;)
-AddHom__toFun : (M : Set) -> (N : Set) -> (self : Elem (AddHom M N)) -> (x2 : Elem M) -> Elem N.
+AddHom__toFun : (M : Set) -> (N : Set) -> (self : Elem (AddHom M N)) -> (x : Elem M) -> Elem N.
 
 (; //LEAN:AddMonoidHom.toZeroHom ;)
 AddMonoidHom__toZeroHom : (M : Set) -> (N : Set) -> (self : Elem (AddMonoidHom M N)) -> Elem (ZeroHom M N).
@@ -28,7 +28,7 @@ AddMonoidHom__toZeroHom : (M : Set) -> (N : Set) -> (self : Elem (AddMonoidHom M
 AddSubgroup : (G : Set) -> Set.
 
 (; //LEAN:Con.mk ;)
-Con__mk : (M : Set) -> (toSetoid : Proof (Setoid M)) -> (mul' : Proof (forall M (w => forall M (x1 => forall M (y => forall M (z => if (Setoid__r M w x1) (if (Setoid__r M y z) (Setoid__r M (times w y) (times x1 z))))))))) -> Elem (Con M).
+Con__mk : (M : Set) -> (toSetoid : Proof (Setoid M)) -> (mul' : Proof (forall M (w => forall M (x => forall M (y => forall M (z => if (Setoid__r M w x) (if (Setoid__r M y z) (Setoid__r M (times w y) (times x z))))))))) -> Elem (Con M).
 
 (; //LEAN:Eq.rec ;)
 Eq__rec : (X : Set) -> (x : Elem X) -> (motive : ((x2 : Elem X) -> (Proof (Eqt X x x2) -> Set))) -> (refl : Elem (motive x (Eq__refl X x))) -> (x1 : Elem X) -> (t : Proof (Eqt X x x1)) -> Elem (motive x1 t).
@@ -57,7 +57,7 @@ Ideal : (R : Set) -> Set.
 Ideal__IsTwoSided : (X : Set) -> (I : Elem (Ideal X)) -> Prop.
 
 (; //LEAN:Ideal.Quotient.factor._proof_1 ;)
-Ideal__Quotient__factor___proof_1 : (R : Set) -> (_ : Proof (Ring R)) -> (S : Elem (Ideal R)) -> (T : Elem (Ideal R)) -> (_ : Proof (Ideal__IsTwoSided R T)) -> (H : Proof (Leq S T)) -> (x1 : Elem R) -> (hx : Proof (Membership__mem R (Ideal R) S x1)) -> Proof (Eqt (HasQuotient__Quotient R (Ideal R) T) (Ideal__Quotient__mk__app T x1) 0).
+Ideal__Quotient__factor___proof_1 : (R : Set) -> (_ : Proof (Ring R)) -> (S : Elem (Ideal R)) -> (T : Elem (Ideal R)) -> (_ : Proof (Ideal__IsTwoSided R T)) -> (H : Proof (Leq S T)) -> (x : Elem R) -> (hx : Proof (Membership__mem R (Ideal R) S x)) -> Proof (Eqt (HasQuotient__Quotient R (Ideal R) T) (Ideal__Quotient__mk__app T x) 0).
 
 (; //LEAN:Ideal.Quotient.lift._proof_1 ;)
 Ideal__Quotient__lift___proof_1 : (R : Set) -> (_ : Proof (Ring R)) -> (S : Set) -> (_ : Proof (Semiring S)) -> (f : Elem (RingHom R S)) -> Proof (Eqt S (f 1) 1).
@@ -69,28 +69,28 @@ Ideal__Quotient__lift___proof_2 : (R : Set) -> (_ : Proof (Ring R)) -> (I : Elem
 Ideal__Quotient__lift___proof_3 : (R : Set) -> (_ : Proof (Ring R)) -> (I : Elem (Ideal R)) -> (S : Set) -> (_ : Proof (Semiring S)) -> (f : Elem (RingHom R S)) -> (H : Proof (forall R (a => if (Membership__mem R (Ideal R) I a) (Eqt S (f a) 0)))) -> Proof (Eqt S (ZeroHom__toFun (HasQuotient__Quotient R (AddSubgroup R) (Submodule__toAddSubgroup R R (Semiring__toModule R) I)) S (AddMonoidHom__toZeroHom (HasQuotient__Quotient R (AddSubgroup R) (Submodule__toAddSubgroup R R (Semiring__toModule R) I)) S (QuotientAddGroup__lift R S (Submodule__toAddSubgroup R R (Semiring__toModule R) I) (RingHom__toAddMonoidHom R S f) H)) 0) 0).
 
 (; //LEAN:Ideal.Quotient.lift._proof_4 ;)
-Ideal__Quotient__lift___proof_4 : (R : Set) -> (_ : Proof (Ring R)) -> (I : Elem (Ideal R)) -> (S : Set) -> (_ : Proof (Semiring S)) -> (f : Elem (RingHom R S)) -> (H : Proof (forall R (a => if (Membership__mem R (Ideal R) I a) (Eqt S (f a) 0)))) -> (x2 : Elem (HasQuotient__Quotient R (AddSubgroup R) (Submodule__toAddSubgroup R R (Semiring__toModule R) I))) -> (y : Elem (HasQuotient__Quotient R (AddSubgroup R) (Submodule__toAddSubgroup R R (Semiring__toModule R) I))) -> Proof (Eqt S (ZeroHom__toFun (HasQuotient__Quotient R (AddSubgroup R) (Submodule__toAddSubgroup R R (Semiring__toModule R) I)) S (AddMonoidHom__toZeroHom (HasQuotient__Quotient R (AddSubgroup R) (Submodule__toAddSubgroup R R (Semiring__toModule R) I)) S (QuotientAddGroup__lift R S (Submodule__toAddSubgroup R R (Semiring__toModule R) I) (RingHom__toAddMonoidHom R S f) H)) (plus x2 y)) (plus (ZeroHom__toFun (HasQuotient__Quotient R (AddSubgroup R) (Submodule__toAddSubgroup R R (Semiring__toModule R) I)) S (AddMonoidHom__toZeroHom (HasQuotient__Quotient R (AddSubgroup R) (Submodule__toAddSubgroup R R (Semiring__toModule R) I)) S (QuotientAddGroup__lift R S (Submodule__toAddSubgroup R R (Semiring__toModule R) I) (RingHom__toAddMonoidHom R S f) H)) x2) (ZeroHom__toFun (HasQuotient__Quotient R (AddSubgroup R) (Submodule__toAddSubgroup R R (Semiring__toModule R) I)) S (AddMonoidHom__toZeroHom (HasQuotient__Quotient R (AddSubgroup R) (Submodule__toAddSubgroup R R (Semiring__toModule R) I)) S (QuotientAddGroup__lift R S (Submodule__toAddSubgroup R R (Semiring__toModule R) I) (RingHom__toAddMonoidHom R S f) H)) y))).
+Ideal__Quotient__lift___proof_4 : (R : Set) -> (_ : Proof (Ring R)) -> (I : Elem (Ideal R)) -> (S : Set) -> (_ : Proof (Semiring S)) -> (f : Elem (RingHom R S)) -> (H : Proof (forall R (a => if (Membership__mem R (Ideal R) I a) (Eqt S (f a) 0)))) -> (x : Elem (HasQuotient__Quotient R (AddSubgroup R) (Submodule__toAddSubgroup R R (Semiring__toModule R) I))) -> (y : Elem (HasQuotient__Quotient R (AddSubgroup R) (Submodule__toAddSubgroup R R (Semiring__toModule R) I))) -> Proof (Eqt S (ZeroHom__toFun (HasQuotient__Quotient R (AddSubgroup R) (Submodule__toAddSubgroup R R (Semiring__toModule R) I)) S (AddMonoidHom__toZeroHom (HasQuotient__Quotient R (AddSubgroup R) (Submodule__toAddSubgroup R R (Semiring__toModule R) I)) S (QuotientAddGroup__lift R S (Submodule__toAddSubgroup R R (Semiring__toModule R) I) (RingHom__toAddMonoidHom R S f) H)) (plus x y)) (plus (ZeroHom__toFun (HasQuotient__Quotient R (AddSubgroup R) (Submodule__toAddSubgroup R R (Semiring__toModule R) I)) S (AddMonoidHom__toZeroHom (HasQuotient__Quotient R (AddSubgroup R) (Submodule__toAddSubgroup R R (Semiring__toModule R) I)) S (QuotientAddGroup__lift R S (Submodule__toAddSubgroup R R (Semiring__toModule R) I) (RingHom__toAddMonoidHom R S f) H)) x) (ZeroHom__toFun (HasQuotient__Quotient R (AddSubgroup R) (Submodule__toAddSubgroup R R (Semiring__toModule R) I)) S (AddMonoidHom__toZeroHom (HasQuotient__Quotient R (AddSubgroup R) (Submodule__toAddSubgroup R R (Semiring__toModule R) I)) S (QuotientAddGroup__lift R S (Submodule__toAddSubgroup R R (Semiring__toModule R) I) (RingHom__toAddMonoidHom R S f) H)) y))).
 
 (; //LEAN:Ideal.Quotient.mk._proof_1 ;)
 Ideal__Quotient__mk___proof_1 : (R : Set) -> (_ : Proof (Ring R)) -> (I : Elem (Ideal R)) -> Proof (Eqt (HasQuotient__Quotient R (Ideal R) I) (Submodule__Quotient__mk R R I 1) (Submodule__Quotient__mk R R I 1)).
 
 (; //LEAN:Ideal.Quotient.mk._proof_2 ;)
-Ideal__Quotient__mk___proof_2 : (R : Set) -> (_ : Proof (Ring R)) -> (I : Elem (Ideal R)) -> (x1 : Elem R) -> (x2 : Elem R) -> Proof (Eqt (HasQuotient__Quotient R (Ideal R) I) (Submodule__Quotient__mk R R I (times x1 x2)) (Submodule__Quotient__mk R R I (times x1 x2))).
+Ideal__Quotient__mk___proof_2 : (R : Set) -> (_ : Proof (Ring R)) -> (I : Elem (Ideal R)) -> (x : Elem R) -> (x1 : Elem R) -> Proof (Eqt (HasQuotient__Quotient R (Ideal R) I) (Submodule__Quotient__mk R R I (times x x1)) (Submodule__Quotient__mk R R I (times x x1))).
 
 (; //LEAN:Ideal.Quotient.mk._proof_3 ;)
 Ideal__Quotient__mk___proof_3 : (R : Set) -> (_ : Proof (Ring R)) -> (I : Elem (Ideal R)) -> Proof (Eqt (HasQuotient__Quotient R (Ideal R) I) (Submodule__Quotient__mk R R I 0) (Submodule__Quotient__mk R R I 0)).
 
 (; //LEAN:Ideal.Quotient.mk._proof_4 ;)
-Ideal__Quotient__mk___proof_4 : (R : Set) -> (_ : Proof (Ring R)) -> (I : Elem (Ideal R)) -> (x1 : Elem R) -> (x2 : Elem R) -> Proof (Eqt (HasQuotient__Quotient R (Ideal R) I) (Submodule__Quotient__mk R R I (plus x1 x2)) (Submodule__Quotient__mk R R I (plus x1 x2))).
+Ideal__Quotient__mk___proof_4 : (R : Set) -> (_ : Proof (Ring R)) -> (I : Elem (Ideal R)) -> (x : Elem R) -> (x1 : Elem R) -> Proof (Eqt (HasQuotient__Quotient R (Ideal R) I) (Submodule__Quotient__mk R R I (plus x x1)) (Submodule__Quotient__mk R R I (plus x x1))).
 
 (; //LEAN:Ideal.Quotient.ringCon._proof_1 ;)
-Ideal__Quotient__ringCon___proof_1 : (R : Set) -> (x : Elem (Ring__on R)) -> (I : Elem (Ideal R)) -> (_ : Proof (Ideal__IsTwoSided R I)) -> (a1 : Elem R) -> (b1 : Elem R) -> (a2 : Elem R) -> (b2 : Elem R) -> (h1 : Proof (Setoid__r__in R (AddCon__toSetoid R (QuotientAddGroup__con R (Submodule__toAddSubgroup R R (Semiring__toModule R) I))) a1 b1)) -> (h2 : Proof (Setoid__r__in R (AddCon__toSetoid R (QuotientAddGroup__con R (Submodule__toAddSubgroup R R (Semiring__toModule R) I))) a2 b2)) -> Proof (Setoid__r__in R (AddCon__toSetoid R (QuotientAddGroup__con R (Submodule__toAddSubgroup R R (Semiring__toModule R) I))) (times a1 a2) (times b1 b2)).
+Ideal__Quotient__ringCon___proof_1 : (R : Set) -> (D : Elem (Ring__on R)) -> (I : Elem (Ideal R)) -> (_ : Proof (Ideal__IsTwoSided R I)) -> (a1 : Elem R) -> (b1 : Elem R) -> (a2 : Elem R) -> (b2 : Elem R) -> (h1 : Proof (Setoid__r__in R (AddCon__toSetoid R (QuotientAddGroup__con R (Submodule__toAddSubgroup R R (Semiring__toModule R) I))) a1 b1)) -> (h2 : Proof (Setoid__r__in R (AddCon__toSetoid R (QuotientAddGroup__con R (Submodule__toAddSubgroup R R (Semiring__toModule R) I))) a2 b2)) -> Proof (Setoid__r__in R (AddCon__toSetoid R (QuotientAddGroup__con R (Submodule__toAddSubgroup R R (Semiring__toModule R) I))) (times a1 a2) (times b1 b2)).
 
 (; //LEAN:Ideal.Quotient.ringCon._proof_3 ;)
-Ideal__Quotient__ringCon___proof_3 : (R : Set) -> (x : Elem (Ring__on R)) -> (I : Elem (Ideal R)) -> (w : Elem R) -> (x1 : Elem R) -> (y : Elem R) -> (z : Elem R) -> (h : Proof (Setoid__r__in R (AddCon__toSetoid R (QuotientAddGroup__con R (Submodule__toAddSubgroup R R (Semiring__toModule R) I))) w x1)) -> (h1 : Proof (Setoid__r__in R (AddCon__toSetoid R (QuotientAddGroup__con R (Submodule__toAddSubgroup R R (Semiring__toModule R) I))) y z)) -> Proof (Setoid__r__in R (AddCon__toSetoid R (QuotientAddGroup__con R (Submodule__toAddSubgroup R R (Semiring__toModule R) I))) (plus w y) (plus x1 z)).
+Ideal__Quotient__ringCon___proof_3 : (R : Set) -> (D : Elem (Ring__on R)) -> (I : Elem (Ideal R)) -> (w : Elem R) -> (x : Elem R) -> (y : Elem R) -> (z : Elem R) -> (h : Proof (Setoid__r__in R (AddCon__toSetoid R (QuotientAddGroup__con R (Submodule__toAddSubgroup R R (Semiring__toModule R) I))) w x)) -> (h1 : Proof (Setoid__r__in R (AddCon__toSetoid R (QuotientAddGroup__con R (Submodule__toAddSubgroup R R (Semiring__toModule R) I))) y z)) -> Proof (Setoid__r__in R (AddCon__toSetoid R (QuotientAddGroup__con R (Submodule__toAddSubgroup R R (Semiring__toModule R) I))) (plus w y) (plus x z)).
 
 (; //LEAN:Ideal.quotEquivOfEq._proof_1 ;)
-Ideal__quotEquivOfEq___proof_1 : (R : Set) -> (_ : Proof (Ring R)) -> (I : Elem (Ideal R)) -> (J : Elem (Ideal R)) -> (_ : Proof (Ideal__IsTwoSided R I)) -> (_ : Proof (Ideal__IsTwoSided R J)) -> (h2 : Proof (Eqt (Ideal R) I J)) -> (x1 : Elem (HasQuotient__Quotient R (Ideal R) I)) -> (y : Elem (HasQuotient__Quotient R (Ideal R) I)) -> Proof (Eqt (HasQuotient__Quotient R (Ideal R) J) (AddHom__toFun (HasQuotient__Quotient R (Submodule R R) I) (HasQuotient__Quotient R (Submodule R R) J) (LinearMap__toAddHom R R (RingHom__id R) (HasQuotient__Quotient R (Submodule R R) I) (HasQuotient__Quotient R (Submodule R R) J) (LinearEquiv__toLinearMap R R (RingHom__id R) (RingHom__id R) (HasQuotient__Quotient R (Submodule R R) I) (HasQuotient__Quotient R (Submodule R R) J) (Submodule__quotEquivOfEq R R I J h2))) (times x1 y)) (times (AddHom__toFun (HasQuotient__Quotient R (Submodule R R) I) (HasQuotient__Quotient R (Submodule R R) J) (LinearMap__toAddHom R R (RingHom__id R) (HasQuotient__Quotient R (Submodule R R) I) (HasQuotient__Quotient R (Submodule R R) J) (LinearEquiv__toLinearMap R R (RingHom__id R) (RingHom__id R) (HasQuotient__Quotient R (Submodule R R) I) (HasQuotient__Quotient R (Submodule R R) J) (Submodule__quotEquivOfEq R R I J h2))) x1) (AddHom__toFun (HasQuotient__Quotient R (Submodule R R) I) (HasQuotient__Quotient R (Submodule R R) J) (LinearMap__toAddHom R R (RingHom__id R) (HasQuotient__Quotient R (Submodule R R) I) (HasQuotient__Quotient R (Submodule R R) J) (LinearEquiv__toLinearMap R R (RingHom__id R) (RingHom__id R) (HasQuotient__Quotient R (Submodule R R) I) (HasQuotient__Quotient R (Submodule R R) J) (Submodule__quotEquivOfEq R R I J h2))) y))).
+Ideal__quotEquivOfEq___proof_1 : (R : Set) -> (_ : Proof (Ring R)) -> (I : Elem (Ideal R)) -> (J : Elem (Ideal R)) -> (_ : Proof (Ideal__IsTwoSided R I)) -> (_ : Proof (Ideal__IsTwoSided R J)) -> (h2 : Proof (Eqt (Ideal R) I J)) -> (x : Elem (HasQuotient__Quotient R (Ideal R) I)) -> (y : Elem (HasQuotient__Quotient R (Ideal R) I)) -> Proof (Eqt (HasQuotient__Quotient R (Ideal R) J) (AddHom__toFun (HasQuotient__Quotient R (Submodule R R) I) (HasQuotient__Quotient R (Submodule R R) J) (LinearMap__toAddHom R R (RingHom__id R) (HasQuotient__Quotient R (Submodule R R) I) (HasQuotient__Quotient R (Submodule R R) J) (LinearEquiv__toLinearMap R R (RingHom__id R) (RingHom__id R) (HasQuotient__Quotient R (Submodule R R) I) (HasQuotient__Quotient R (Submodule R R) J) (Submodule__quotEquivOfEq R R I J h2))) (times x y)) (times (AddHom__toFun (HasQuotient__Quotient R (Submodule R R) I) (HasQuotient__Quotient R (Submodule R R) J) (LinearMap__toAddHom R R (RingHom__id R) (HasQuotient__Quotient R (Submodule R R) I) (HasQuotient__Quotient R (Submodule R R) J) (LinearEquiv__toLinearMap R R (RingHom__id R) (RingHom__id R) (HasQuotient__Quotient R (Submodule R R) I) (HasQuotient__Quotient R (Submodule R R) J) (Submodule__quotEquivOfEq R R I J h2))) x) (AddHom__toFun (HasQuotient__Quotient R (Submodule R R) I) (HasQuotient__Quotient R (Submodule R R) J) (LinearMap__toAddHom R R (RingHom__id R) (HasQuotient__Quotient R (Submodule R R) I) (HasQuotient__Quotient R (Submodule R R) J) (LinearEquiv__toLinearMap R R (RingHom__id R) (RingHom__id R) (HasQuotient__Quotient R (Submodule R R) I) (HasQuotient__Quotient R (Submodule R R) J) (Submodule__quotEquivOfEq R R I J h2))) y))).
 
 (; //LEAN:Ideal.quotEquivOfEq._proof_3 ;)
 Ideal__quotEquivOfEq___proof_3 : (R : Set) -> (_ : Proof (Ring R)) -> (I : Elem (Ideal R)) -> (J : Elem (Ideal R)) -> (h : Proof (Eqt (Ideal R) I J)) -> Proof (Function__LeftInverse (HasQuotient__Quotient R (Submodule R R) I) (HasQuotient__Quotient R (Submodule R R) J) (LinearEquiv__invFun R R (RingHom__id R) (RingHom__id R) (HasQuotient__Quotient R (Submodule R R) I) (HasQuotient__Quotient R (Submodule R R) J) (Submodule__quotEquivOfEq R R I J h)) (AddHom__toFun (HasQuotient__Quotient R (Submodule R R) I) (HasQuotient__Quotient R (Submodule R R) J) (LinearMap__toAddHom R R (RingHom__id R) (HasQuotient__Quotient R (Submodule R R) I) (HasQuotient__Quotient R (Submodule R R) J) (LinearEquiv__toLinearMap R R (RingHom__id R) (RingHom__id R) (HasQuotient__Quotient R (Submodule R R) I) (HasQuotient__Quotient R (Submodule R R) J) (Submodule__quotEquivOfEq R R I J h))))).
@@ -99,7 +99,7 @@ Ideal__quotEquivOfEq___proof_3 : (R : Set) -> (_ : Proof (Ring R)) -> (I : Elem 
 Ideal__quotEquivOfEq___proof_4 : (R : Set) -> (_ : Proof (Ring R)) -> (I : Elem (Ideal R)) -> (J : Elem (Ideal R)) -> (h : Proof (Eqt (Ideal R) I J)) -> Proof (Function__RightInverse (HasQuotient__Quotient R (Submodule R R) I) (HasQuotient__Quotient R (Submodule R R) J) (LinearEquiv__invFun R R (RingHom__id R) (RingHom__id R) (HasQuotient__Quotient R (Submodule R R) I) (HasQuotient__Quotient R (Submodule R R) J) (Submodule__quotEquivOfEq R R I J h)) (AddHom__toFun (HasQuotient__Quotient R (Submodule R R) I) (HasQuotient__Quotient R (Submodule R R) J) (LinearMap__toAddHom R R (RingHom__id R) (HasQuotient__Quotient R (Submodule R R) I) (HasQuotient__Quotient R (Submodule R R) J) (LinearEquiv__toLinearMap R R (RingHom__id R) (RingHom__id R) (HasQuotient__Quotient R (Submodule R R) I) (HasQuotient__Quotient R (Submodule R R) J) (Submodule__quotEquivOfEq R R I J h))))).
 
 (; //LEAN:Ideal.quotEquivOfEq._proof_5 ;)
-Ideal__quotEquivOfEq___proof_5 : (R : Set) -> (_ : Proof (Ring R)) -> (I : Elem (Ideal R)) -> (J : Elem (Ideal R)) -> (h : Proof (Eqt (Ideal R) I J)) -> (x1 : Elem (HasQuotient__Quotient R (Submodule R R) I)) -> (y : Elem (HasQuotient__Quotient R (Submodule R R) I)) -> Proof (Eqt (HasQuotient__Quotient R (Submodule R R) J) (AddHom__toFun (HasQuotient__Quotient R (Submodule R R) I) (HasQuotient__Quotient R (Submodule R R) J) (LinearMap__toAddHom R R (RingHom__id R) (HasQuotient__Quotient R (Submodule R R) I) (HasQuotient__Quotient R (Submodule R R) J) (LinearEquiv__toLinearMap R R (RingHom__id R) (RingHom__id R) (HasQuotient__Quotient R (Submodule R R) I) (HasQuotient__Quotient R (Submodule R R) J) (Submodule__quotEquivOfEq R R I J h))) (plus x1 y)) (plus (AddHom__toFun (HasQuotient__Quotient R (Submodule R R) I) (HasQuotient__Quotient R (Submodule R R) J) (LinearMap__toAddHom R R (RingHom__id R) (HasQuotient__Quotient R (Submodule R R) I) (HasQuotient__Quotient R (Submodule R R) J) (LinearEquiv__toLinearMap R R (RingHom__id R) (RingHom__id R) (HasQuotient__Quotient R (Submodule R R) I) (HasQuotient__Quotient R (Submodule R R) J) (Submodule__quotEquivOfEq R R I J h))) x1) (AddHom__toFun (HasQuotient__Quotient R (Submodule R R) I) (HasQuotient__Quotient R (Submodule R R) J) (LinearMap__toAddHom R R (RingHom__id R) (HasQuotient__Quotient R (Submodule R R) I) (HasQuotient__Quotient R (Submodule R R) J) (LinearEquiv__toLinearMap R R (RingHom__id R) (RingHom__id R) (HasQuotient__Quotient R (Submodule R R) I) (HasQuotient__Quotient R (Submodule R R) J) (Submodule__quotEquivOfEq R R I J h))) y))).
+Ideal__quotEquivOfEq___proof_5 : (R : Set) -> (_ : Proof (Ring R)) -> (I : Elem (Ideal R)) -> (J : Elem (Ideal R)) -> (h : Proof (Eqt (Ideal R) I J)) -> (x : Elem (HasQuotient__Quotient R (Submodule R R) I)) -> (y : Elem (HasQuotient__Quotient R (Submodule R R) I)) -> Proof (Eqt (HasQuotient__Quotient R (Submodule R R) J) (AddHom__toFun (HasQuotient__Quotient R (Submodule R R) I) (HasQuotient__Quotient R (Submodule R R) J) (LinearMap__toAddHom R R (RingHom__id R) (HasQuotient__Quotient R (Submodule R R) I) (HasQuotient__Quotient R (Submodule R R) J) (LinearEquiv__toLinearMap R R (RingHom__id R) (RingHom__id R) (HasQuotient__Quotient R (Submodule R R) I) (HasQuotient__Quotient R (Submodule R R) J) (Submodule__quotEquivOfEq R R I J h))) (plus x y)) (plus (AddHom__toFun (HasQuotient__Quotient R (Submodule R R) I) (HasQuotient__Quotient R (Submodule R R) J) (LinearMap__toAddHom R R (RingHom__id R) (HasQuotient__Quotient R (Submodule R R) I) (HasQuotient__Quotient R (Submodule R R) J) (LinearEquiv__toLinearMap R R (RingHom__id R) (RingHom__id R) (HasQuotient__Quotient R (Submodule R R) I) (HasQuotient__Quotient R (Submodule R R) J) (Submodule__quotEquivOfEq R R I J h))) x) (AddHom__toFun (HasQuotient__Quotient R (Submodule R R) I) (HasQuotient__Quotient R (Submodule R R) J) (LinearMap__toAddHom R R (RingHom__id R) (HasQuotient__Quotient R (Submodule R R) I) (HasQuotient__Quotient R (Submodule R R) J) (LinearEquiv__toLinearMap R R (RingHom__id R) (RingHom__id R) (HasQuotient__Quotient R (Submodule R R) I) (HasQuotient__Quotient R (Submodule R R) J) (Submodule__quotEquivOfEq R R I J h))) y))).
 
 (; doc: **Alias** of `le_trans`. ;)
 (; //LEAN:LE.le.trans ;)
@@ -107,7 +107,7 @@ LE__le__trans : (X : Set) -> (_ : Proof (Preorder X)) -> (a : Elem X) -> (b : El
 
 (; doc: The backward map of an equivalence.  Do NOT use `e.invFun` directly. Use the coercion of `e.symm` instead. ;)
 (; //LEAN:LinearEquiv.invFun ;)
-LinearEquiv__invFun : (R : Set) -> (S : Set) -> ({|sigma|} : Elem (RingHom R S)) -> (sigma' : Elem (RingHom S R)) -> (M : Set) -> (X : Set) -> (self : Elem (LinearEquiv R S {|sigma|} sigma' M X)) -> (x6 : Elem X) -> Elem M.
+LinearEquiv__invFun : (R : Set) -> (S : Set) -> ({|sigma|} : Elem (RingHom R S)) -> (sigma' : Elem (RingHom S R)) -> (M : Set) -> (X : Set) -> (self : Elem (LinearEquiv R S {|sigma|} sigma' M X)) -> (x : Elem X) -> Elem M.
 
 (; doc: The linear map underlying a linear equivalence. ;)
 (; //LEAN:LinearEquiv.toLinearMap ;)
@@ -122,7 +122,7 @@ LinearMap__toAddHom : (R : Set) -> (S : Set) -> ({|sigma|} : Elem (RingHom R S))
 Membership__mem : (X : Set) -> (Z : Set) -> (x : Elem Z) -> (x1 : Elem X) -> Prop.
 
 (; //LEAN:MonoidHom.mk ;)
-MonoidHom__mk : (M : Set) -> (N : Set) -> (toOneHom : Elem (OneHom M N)) -> (map_mul' : Proof (forall M (x2 => forall M (y => Eqt N (OneHom__toFun M N toOneHom (times x2 y)) (times (OneHom__toFun M N toOneHom x2) (OneHom__toFun M N toOneHom y)))))) -> Elem (MonoidHom M N).
+MonoidHom__mk : (M : Set) -> (N : Set) -> (toOneHom : Elem (OneHom M N)) -> (map_mul' : Proof (forall M (x => forall M (y => Eqt N (OneHom__toFun M N toOneHom (times x y)) (times (OneHom__toFun M N toOneHom x) (OneHom__toFun M N toOneHom y)))))) -> Elem (MonoidHom M N).
 
 (; doc: A unital but not-necessarily-associative semiring. ;)
 (; //LEAN:NonAssocSemiring ;)
@@ -163,14 +163,14 @@ Ring : (R : Set) -> Prop.
 RingCon : (R : Set) -> Set.
 
 (; //LEAN:RingCon.mk ;)
-RingCon__mk : (R : Set) -> (toCon : Elem (Con R)) -> (add' : Proof (forall R (w => forall R (x2 => forall R (y => forall R (z => if (Setoid__r__in R (Con__toSetoid R toCon) w x2) (if (Setoid__r__in R (Con__toSetoid R toCon) y z) (Setoid__r__in R (Con__toSetoid R toCon) (plus w y) (plus x2 z))))))))) -> Elem (RingCon R).
+RingCon__mk : (R : Set) -> (toCon : Elem (Con R)) -> (add' : Proof (forall R (w => forall R (x => forall R (y => forall R (z => if (Setoid__r__in R (Con__toSetoid R toCon) w x) (if (Setoid__r__in R (Con__toSetoid R toCon) y z) (Setoid__r__in R (Con__toSetoid R toCon) (plus w y) (plus x z))))))))) -> Elem (RingCon R).
 
 (; doc: An equivalence between two (non-unital non-associative semi)rings that preserves the algebraic structure. ;)
 (; //LEAN:RingEquiv ;)
 RingEquiv : (R : Set) -> (S : Set) -> Set.
 
 (; //LEAN:RingEquiv.mk ;)
-RingEquiv__mk : (R : Set) -> (S : Set) -> (toEquiv : Elem (Equiv R S)) -> (map_mul' : Proof (forall R (x5 => forall R (y1 => Eqt S (Equiv__toFun R S toEquiv (times x5 y1)) (times (Equiv__toFun R S toEquiv x5) (Equiv__toFun R S toEquiv y1)))))) -> (map_add' : Proof (forall R (x4 => forall R (y => Eqt S (Equiv__toFun R S toEquiv (plus x4 y)) (plus (Equiv__toFun R S toEquiv x4) (Equiv__toFun R S toEquiv y)))))) -> Elem (RingEquiv R S).
+RingEquiv__mk : (R : Set) -> (S : Set) -> (toEquiv : Elem (Equiv R S)) -> (map_mul' : Proof (forall R (x1 => forall R (y1 => Eqt S (Equiv__toFun R S toEquiv (times x1 y1)) (times (Equiv__toFun R S toEquiv x1) (Equiv__toFun R S toEquiv y1)))))) -> (map_add' : Proof (forall R (x => forall R (y => Eqt S (Equiv__toFun R S toEquiv (plus x y)) (plus (Equiv__toFun R S toEquiv x) (Equiv__toFun R S toEquiv y)))))) -> Elem (RingEquiv R S).
 
 (; doc: The inverse of a ring isomorphism is a ring isomorphism. ;)
 (; //LEAN:RingEquiv.symm ;)
@@ -195,7 +195,7 @@ RingHom__ext : (X : Set) -> (Y : Set) -> (x : Proof (NonAssocSemiring X)) -> (x1
 RingHom__id : (X : Set) -> Elem (RingHom X X).
 
 (; //LEAN:RingHom.mk ;)
-RingHom__mk : (X : Set) -> (Y : Set) -> (toMonoidHom : Elem (MonoidHom X Y)) -> (map_zero' : Proof (Eqt Y (OneHom__toFun X Y (MonoidHom__toOneHom X Y toMonoidHom) 0) 0)) -> (map_add' : Proof (forall X (x2 => forall X (y => Eqt Y (OneHom__toFun X Y (MonoidHom__toOneHom X Y toMonoidHom) (plus x2 y)) (plus (OneHom__toFun X Y (MonoidHom__toOneHom X Y toMonoidHom) x2) (OneHom__toFun X Y (MonoidHom__toOneHom X Y toMonoidHom) y)))))) -> Elem (RingHom X Y).
+RingHom__mk : (X : Set) -> (Y : Set) -> (toMonoidHom : Elem (MonoidHom X Y)) -> (map_zero' : Proof (Eqt Y (OneHom__toFun X Y (MonoidHom__toOneHom X Y toMonoidHom) 0) 0)) -> (map_add' : Proof (forall X (x => forall X (y => Eqt Y (OneHom__toFun X Y (MonoidHom__toOneHom X Y toMonoidHom) (plus x y)) (plus (OneHom__toFun X Y (MonoidHom__toOneHom X Y toMonoidHom) x) (OneHom__toFun X Y (MonoidHom__toOneHom X Y toMonoidHom) y)))))) -> Elem (RingHom X Y).
 
 (; doc: Reinterpret a ring homomorphism `f : α →+* β` as an additive monoid homomorphism `α →+ β`. The `simp`-normal form is `(f : α →+ β)`. ;)
 (; //LEAN:RingHom.toAddMonoidHom ;)
@@ -228,11 +228,11 @@ Set__preimage : (X : Set) -> (Y : Set) -> (f : (Elem X -> Elem Y)) -> (s : Elem 
 Submodule : (R : Set) -> (M : Set) -> Set.
 
 (; //LEAN:Submodule.Quotient.eq ;)
-Submodule__Quotient__eq : (R : Set) -> (M : Set) -> (_ : Proof (Ring R)) -> (_ : Proof (AddCommGroup M)) -> (_ : Proof (Module R M)) -> (p : Elem (Submodule R M)) -> (x3 : Elem M) -> (y : Elem M) -> Proof (iff (Eqt (HasQuotient__Quotient M (Submodule R M) p) (Submodule__Quotient__mk R M p x3) (Submodule__Quotient__mk R M p y)) (Membership__mem M (Submodule R M) p (minus x3 y))).
+Submodule__Quotient__eq : (R : Set) -> (M : Set) -> (_ : Proof (Ring R)) -> (_ : Proof (AddCommGroup M)) -> (_ : Proof (Module R M)) -> (p : Elem (Submodule R M)) -> (x : Elem M) -> (y : Elem M) -> Proof (iff (Eqt (HasQuotient__Quotient M (Submodule R M) p) (Submodule__Quotient__mk R M p x) (Submodule__Quotient__mk R M p y)) (Membership__mem M (Submodule R M) p (minus x y))).
 
 (; doc: Map associating to an element of `M` the corresponding element of `M/p`, when `p` is a submodule of `M`. ;)
 (; //LEAN:Submodule.Quotient.mk ;)
-Submodule__Quotient__mk : (R : Set) -> (M : Set) -> (p : Elem (Submodule R M)) -> (x3 : Elem M) -> Elem (HasQuotient__Quotient M (Submodule R M) p).
+Submodule__Quotient__mk : (R : Set) -> (M : Set) -> (p : Elem (Submodule R M)) -> (x : Elem M) -> Elem (HasQuotient__Quotient M (Submodule R M) p).
 
 (; //LEAN:Submodule.Quotient.mk_eq_zero ;)
 Submodule__Quotient__mk_eq_zero : (R : Set) -> (M : Set) -> (x : Elem M) -> (_ : Proof (Ring R)) -> (_ : Proof (AddCommGroup M)) -> (_ : Proof (Module R M)) -> (p : Elem (Submodule R M)) -> Proof (iff (Eqt (HasQuotient__Quotient M (Submodule R M) p) (Submodule__Quotient__mk R M p x) 0) (Membership__mem M (Submodule R M) p x)).
@@ -259,7 +259,7 @@ Subtype__val : (X : Set) -> (p : (Elem X -> Prop)) -> (self : Elem (Subtype X (x
 
 (; doc: The underlying function ;)
 (; //LEAN:ZeroHom.toFun ;)
-ZeroHom__toFun : (M : Set) -> (N : Set) -> (self : Elem (ZeroHom M N)) -> (x2 : Elem M) -> Elem N.
+ZeroHom__toFun : (M : Set) -> (N : Set) -> (self : Elem (ZeroHom M N)) -> (x : Elem M) -> Elem N.
 
 (; doc: The relation `≤` on a preorder is reflexive. ;)
 (; //LEAN:le_refl ;)

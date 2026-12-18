@@ -30,7 +30,7 @@ Algebra : (R : Set) -> (A : Set) -> Prop.
 
 (; doc: Embedding `R →+* A` given by `Algebra` structure. ;)
 (; //LEAN:Algebra.algebraMap ;)
-Algebra__algebraMap : (R : Set) -> (A : Set) -> (x : Proof (CommSemiring R)) -> (x1 : Proof (Semiring A)) -> Elem (RingHom R A).
+Algebra__algebraMap : (R : Set) -> (A : Set) -> (D : Proof (CommSemiring R)) -> (D1 : Proof (Semiring A)) -> Elem (RingHom R A).
 
 (; doc: An ordered additive commutative monoid is called `Archimedean` if for any two elements `x`, `y` such that `0 < y`, there exists a natural number `n` such that `x ≤ n • y`. ;)
 (; //LEAN:Archimedean ;)
@@ -151,7 +151,7 @@ Filter__EventuallyEq : (X : Set) -> (Y : Set) -> (l : Elem (Filter X)) -> (f : (
 Filter__HasBasis : (X : Set) -> (I : Set) -> (l : Elem (Filter X)) -> (p : (Elem I -> Prop)) -> (s : (Elem I -> Elem (powerset X))) -> Prop.
 
 (; //LEAN:Filter.Ioi_mem_atTop ;)
-Filter__Ioi_mem_atTop : (X : Set) -> (_ : Proof (Preorder X)) -> (_ : Proof (NoTopOrder X)) -> (x1 : Elem X) -> Proof (Membership__mem (powerset X) (Filter X) (Filter__atTop X) (Set__Ioi X x1)).
+Filter__Ioi_mem_atTop : (X : Set) -> (_ : Proof (Preorder X)) -> (_ : Proof (NoTopOrder X)) -> (x : Elem X) -> Proof (Membership__mem (powerset X) (Filter X) (Filter__atTop X) (Set__Ioi X x)).
 
 (; doc: `Filter.Tendsto` is the generic "limit of a function" predicate. `Tendsto f l₁ l₂` asserts that for every `l₂` neighborhood `a`, the `f`-preimage of `a` is an `l₁` neighborhood. ;)
 (; //LEAN:Filter.Tendsto ;)
@@ -159,7 +159,7 @@ Filter__Tendsto : (X : Set) -> (Y : Set) -> (f : (Elem X -> Elem Y)) -> (l1 : El
 
 (; doc: If a function `f` tends to infinity along a filter, then `f` multiplied by a positive constant (on the right) also tends to infinity. For a version working in `ℕ` or `ℤ`, use `Filter.Tendsto.atTop_mul_const'` instead. ;)
 (; //LEAN:Filter.Tendsto.atTop_mul_const ;)
-Filter__Tendsto__atTop_mul_const : (X : Set) -> (Y : Set) -> (_ : Proof (Semifield X)) -> (_ : Proof (LinearOrder X)) -> (_ : Proof (IsStrictOrderedRing X)) -> (l : Elem (Filter Y)) -> (f : (Elem Y -> Elem X)) -> (r : Elem X) -> (hr : Proof (Lt 0 r)) -> (hf : Proof (Filter__Tendsto Y X f l (Filter__atTop X))) -> Proof (Filter__Tendsto Y X (x2 => times (f x2) r) l (Filter__atTop X)).
+Filter__Tendsto__atTop_mul_const : (X : Set) -> (Y : Set) -> (_ : Proof (Semifield X)) -> (_ : Proof (LinearOrder X)) -> (_ : Proof (IsStrictOrderedRing X)) -> (l : Elem (Filter Y)) -> (f : (Elem Y -> Elem X)) -> (r : Elem X) -> (hr : Proof (Lt 0 r)) -> (hf : Proof (Filter__Tendsto Y X f l (Filter__atTop X))) -> Proof (Filter__Tendsto Y X (x => times (f x) r) l (Filter__atTop X)).
 
 (; //LEAN:Filter.Tendsto.comp ;)
 Filter__Tendsto__comp : (X : Set) -> (Y : Set) -> (Z : Set) -> (f : (Elem X -> Elem Y)) -> (g : (Elem Y -> Elem Z)) -> (x : Elem (Filter X)) -> (y : Elem (Filter Y)) -> (z : Elem (Filter Z)) -> (hg : Proof (Filter__Tendsto Y Z g y z)) -> (hf : Proof (Filter__Tendsto X Y f x y)) -> Proof (Filter__Tendsto X Z (Function__comp X Y Z g f) x z).
@@ -172,24 +172,24 @@ Filter__Tendsto__congr' : (X : Set) -> (Y : Set) -> (f1 : (Elem X -> Elem Y)) ->
 
 (; doc: If `f` tends to infinity along a filter, then `f` multiplied by a positive constant (on the left) also tends to infinity. For a version working in `ℕ` or `ℤ`, use `Filter.Tendsto.const_mul_atTop'` instead. ;)
 (; //LEAN:Filter.Tendsto.const_mul_atTop ;)
-Filter__Tendsto__const_mul_atTop : (X : Set) -> (Y : Set) -> (_ : Proof (Semifield X)) -> (_ : Proof (LinearOrder X)) -> (_ : Proof (IsStrictOrderedRing X)) -> (l : Elem (Filter Y)) -> (f : (Elem Y -> Elem X)) -> (r : Elem X) -> (hr : Proof (Lt 0 r)) -> (hf : Proof (Filter__Tendsto Y X f l (Filter__atTop X))) -> Proof (Filter__Tendsto Y X (x2 => times r (f x2)) l (Filter__atTop X)).
+Filter__Tendsto__const_mul_atTop : (X : Set) -> (Y : Set) -> (_ : Proof (Semifield X)) -> (_ : Proof (LinearOrder X)) -> (_ : Proof (IsStrictOrderedRing X)) -> (l : Elem (Filter Y)) -> (f : (Elem Y -> Elem X)) -> (r : Elem X) -> (hr : Proof (Lt 0 r)) -> (hf : Proof (Filter__Tendsto Y X f l (Filter__atTop X))) -> Proof (Filter__Tendsto Y X (x => times r (f x)) l (Filter__atTop X)).
 
 (; doc: If a function converges to a value in a multiplicative topological group, then its inverse converges to the inverse of this value. For the version in topological groups with zero (including topological fields) assuming additionally that the limit is nonzero, use `Filter.Tendsto.inv₀`. ;)
 (; //LEAN:Filter.Tendsto.inv ;)
-Filter__Tendsto__inv : (G : Set) -> (X : Set) -> (_ : Proof (TopologicalSpace G)) -> (_ : Proof (ContinuousInv G)) -> (f : (Elem X -> Elem G)) -> (l : Elem (Filter X)) -> (y : Elem G) -> (h1 : Proof (Filter__Tendsto X G f l (nhds G y))) -> Proof (Filter__Tendsto X G (x2 => Inv__inv G (f x2)) l (nhds G (Inv__inv G y))).
+Filter__Tendsto__inv : (G : Set) -> (X : Set) -> (_ : Proof (TopologicalSpace G)) -> (_ : Proof (ContinuousInv G)) -> (f : (Elem X -> Elem G)) -> (l : Elem (Filter X)) -> (y : Elem G) -> (h1 : Proof (Filter__Tendsto X G f l (nhds G y))) -> Proof (Filter__Tendsto X G (x => Inv__inv G (f x)) l (nhds G (Inv__inv G y))).
 
 (; //LEAN:Filter.Tendsto.mono_right ;)
 Filter__Tendsto__mono_right : (X : Set) -> (Y : Set) -> (f : (Elem X -> Elem Y)) -> (x : Elem (Filter X)) -> (y : Elem (Filter Y)) -> (z : Elem (Filter Y)) -> (hy : Proof (Filter__Tendsto X Y f x y)) -> (hz : Proof (Leq y z)) -> Proof (Filter__Tendsto X Y f x z).
 
 (; //LEAN:Filter.Tendsto.mul ;)
-Filter__Tendsto__mul : (M : Set) -> (_ : Proof (TopologicalSpace M)) -> (_ : Proof (ContinuousMul M)) -> (X : Set) -> (f : (Elem X -> Elem M)) -> (g : (Elem X -> Elem M)) -> (x2 : Elem (Filter X)) -> (a : Elem M) -> (b : Elem M) -> (hf : Proof (Filter__Tendsto X M f x2 (nhds M a))) -> (hg : Proof (Filter__Tendsto X M g x2 (nhds M b))) -> Proof (Filter__Tendsto X M (x3 => times (f x3) (g x3)) x2 (nhds M (times a b))).
+Filter__Tendsto__mul : (M : Set) -> (_ : Proof (TopologicalSpace M)) -> (_ : Proof (ContinuousMul M)) -> (X : Set) -> (f : (Elem X -> Elem M)) -> (g : (Elem X -> Elem M)) -> (x : Elem (Filter X)) -> (a : Elem M) -> (b : Elem M) -> (hf : Proof (Filter__Tendsto X M f x (nhds M a))) -> (hg : Proof (Filter__Tendsto X M g x (nhds M b))) -> Proof (Filter__Tendsto X M (x1 => times (f x1) (g x1)) x (nhds M (times a b))).
 
 (; doc: In a linearly ordered semifield with the order topology, if `f` tends to a positive constant `C` and `g` tends to `Filter.atTop` then `f * g` tends to `Filter.atTop`.  ;)
 (; //LEAN:Filter.Tendsto.pos_mul_atTop ;)
-Filter__Tendsto__pos_mul_atTop : (X : Set) -> (X1 : Set) -> (_ : Proof (Semifield X)) -> (_ : Proof (LinearOrder X)) -> (_ : Proof (IsStrictOrderedRing X)) -> (_ : Proof (TopologicalSpace X)) -> (_ : Proof (OrderTopology X)) -> (l : Elem (Filter X1)) -> (f : (Elem X1 -> Elem X)) -> (g : (Elem X1 -> Elem X)) -> (C : Elem X) -> (hC : Proof (Lt 0 C)) -> (hf : Proof (Filter__Tendsto X1 X f l (nhds X C))) -> (hg : Proof (Filter__Tendsto X1 X g l (Filter__atTop X))) -> Proof (Filter__Tendsto X1 X (x3 => times (f x3) (g x3)) l (Filter__atTop X)).
+Filter__Tendsto__pos_mul_atTop : (X : Set) -> (X1 : Set) -> (_ : Proof (Semifield X)) -> (_ : Proof (LinearOrder X)) -> (_ : Proof (IsStrictOrderedRing X)) -> (_ : Proof (TopologicalSpace X)) -> (_ : Proof (OrderTopology X)) -> (l : Elem (Filter X1)) -> (f : (Elem X1 -> Elem X)) -> (g : (Elem X1 -> Elem X)) -> (C : Elem X) -> (hC : Proof (Lt 0 C)) -> (hf : Proof (Filter__Tendsto X1 X f l (nhds X C))) -> (hg : Proof (Filter__Tendsto X1 X g l (Filter__atTop X))) -> Proof (Filter__Tendsto X1 X (x => times (f x) (g x)) l (Filter__atTop X)).
 
 (; //LEAN:Filter.Tendsto.sub ;)
-Filter__Tendsto__sub : (G : Set) -> (X : Set) -> (_ : Proof (TopologicalSpace G)) -> (_ : Proof (ContinuousSub G)) -> (f : (Elem X -> Elem G)) -> (g : (Elem X -> Elem G)) -> (l : Elem (Filter X)) -> (a : Elem G) -> (b : Elem G) -> (hf : Proof (Filter__Tendsto X G f l (nhds G a))) -> (hg : Proof (Filter__Tendsto X G g l (nhds G b))) -> Proof (Filter__Tendsto X G (x2 => minus (f x2) (g x2)) l (nhds G (minus a b))).
+Filter__Tendsto__sub : (G : Set) -> (X : Set) -> (_ : Proof (TopologicalSpace G)) -> (_ : Proof (ContinuousSub G)) -> (f : (Elem X -> Elem G)) -> (g : (Elem X -> Elem G)) -> (l : Elem (Filter X)) -> (a : Elem G) -> (b : Elem G) -> (hf : Proof (Filter__Tendsto X G f l (nhds G a))) -> (hg : Proof (Filter__Tendsto X G g l (nhds G b))) -> Proof (Filter__Tendsto X G (x => minus (f x) (g x)) l (nhds G (minus a b))).
 
 (; doc: `atTop` is the filter representing the limit `→ ∞` on an ordered set. It is generated by the collection of up-sets `{b | a ≤ b}`. (The preorder need not have a top element for this to be well defined, and indeed is trivial when a top element `x` exists, i.e., it coincides with `pure x`.) ;)
 (; //LEAN:Filter.atTop ;)
@@ -246,7 +246,7 @@ FloorSemiring : (X : Set) -> Prop.
 
 (; doc: `FloorSemiring.floor a` computes the greatest natural `n` such that `(n : α) ≤ a`. ;)
 (; //LEAN:FloorSemiring.floor ;)
-FloorSemiring__floor : (X : Set) -> (x : Proof (Semiring X)) -> (x1 : Proof (PartialOrder X)) -> (x2 : Elem X) -> Elem Nat.
+FloorSemiring__floor : (X : Set) -> (D : Proof (Semiring X)) -> (D1 : Proof (PartialOrder X)) -> (x : Elem X) -> Elem Nat.
 
 (; doc: Function composition, usually written with the infix operator `∘`. A new function is created from two existing functions, where one function's output is used as input to the other.  Examples:  * `Function.comp List.reverse (List.drop 2) [3, 2, 4, 1] = [1, 4]`  * `(List.reverse ∘ List.drop 2) [3, 2, 4, 1] = [1, 4]`  Conventions for notations in identifiers:   * The recommended spelling of `∘` in identifiers is `comp`. ;)
 (; //LEAN:Function.comp ;)
@@ -345,7 +345,7 @@ NNReal__toReal : (x : Elem NNReal) -> Elem Real.
 
 (; doc: The canonical homomorphism `Nat → R`. In most use cases, the target type will have a (semi)ring structure, and this homomorphism should be a (semi)ring homomorphism.  `NatCast` and `IntCast` exist to allow different libraries with their own types that can be notated as natural numbers to have consistent `simp` normal forms without needing to create coercion simplification sets that are aware of all combinations. Libraries should make it easy to work with `NatCast` where possible. For instance, in Mathlib there will be such a homomorphism (and thus a `NatCast R` instance) whenever `R` is an additive monoid with a `1`.  The prototypical example is `Int.ofNat`. ;)
 (; //LEAN:Nat.cast ;)
-Nat__cast : (R : Set) -> (x1 : Elem Nat) -> Elem R.
+Nat__cast : (R : Set) -> (x : Elem Nat) -> Elem R.
 
 (; //LEAN:Nat.cast_add ;)
 Nat__cast_add : (R : Set) -> (_ : Proof (AddMonoidWithOne R)) -> (m : Elem Nat) -> (n : Elem Nat) -> Proof (Eqt R (Nat__cast R (plus m n)) (plus (Nat__cast R m) (Nat__cast R n))).
@@ -355,14 +355,14 @@ Nat__cast_one : (R : Set) -> (_ : Proof (AddMonoidWithOne R)) -> Proof (Eqt R (N
 
 (; doc: `⌈a⌉₊` is the least natural `n` such that `a ≤ n` ;)
 (; //LEAN:Nat.ceil ;)
-Nat__ceil : (X : Set) -> (x3 : Elem X) -> Elem Nat.
+Nat__ceil : (X : Set) -> (x : Elem X) -> Elem Nat.
 
 (; //LEAN:Nat.factorial_le ;)
 Nat__factorial_le : (m : Elem Nat) -> (n : Elem Nat) -> (h : Proof (Leq m n)) -> Proof (Leq (factorial m) (factorial n)).
 
 (; doc: `⌊a⌋₊` is the greatest natural `n` such that `n ≤ a`. If `a` is negative, then `⌊a⌋₊ = 0`. ;)
 (; //LEAN:Nat.floor ;)
-Nat__floor : (X : Set) -> (x3 : Elem X) -> Elem Nat.
+Nat__floor : (X : Set) -> (x : Elem X) -> Elem Nat.
 
 (; //LEAN:Nat.self_le_factorial ;)
 Nat__self_le_factorial : (n : Elem Nat) -> Proof (Leq n (factorial n)).
@@ -429,7 +429,7 @@ Set__Subset : (X : Set) -> (s1 : Elem (powerset X)) -> (s2 : Elem (powerset X)) 
 Set__exists_range_iff : (X : Set) -> (I : Set) -> (f : (Elem I -> Elem X)) -> (p : (Elem X -> Prop)) -> Proof (iff (exists X (a => and (Membership__mem X (powerset X) (Set__range X I f) a) (p a))) (exists I (i => p (f i)))).
 
 (; //LEAN:Set.mem_Ioi._simp_1 ;)
-Set__mem_Ioi___simp_1 : (X : Set) -> (_ : Proof (Preorder X)) -> (b : Elem X) -> (x1 : Elem X) -> Proof (Eqt Prop (Membership__mem X (powerset X) (Set__Ioi X b) x1) (Lt b x1)).
+Set__mem_Ioi___simp_1 : (X : Set) -> (_ : Proof (Preorder X)) -> (b : Elem X) -> (x : Elem X) -> Proof (Eqt Prop (Membership__mem X (powerset X) (Set__Ioi X b) x) (Lt b x)).
 
 (; doc: Turn a predicate `p : α → Prop` into a set, also written as `{x | p x}` ;)
 (; //LEAN:Set.ofPred ;)
@@ -486,7 +486,7 @@ True : Prop.
 abs : (X : Set) -> (a : Elem X) -> Elem X.
 
 (; //LEAN:add_one_pow_unbounded_of_pos ;)
-add_one_pow_unbounded_of_pos : (R : Set) -> (_ : Proof (Semiring R)) -> (_ : Proof (PartialOrder R)) -> (_ : Proof (IsStrictOrderedRing R)) -> (_ : Proof (Archimedean R)) -> (y : Elem R) -> (x2 : Elem R) -> (hy : Proof (Lt 0 y)) -> Proof (exists Nat (n => Lt x2 (pow (plus y 1) n))).
+add_one_pow_unbounded_of_pos : (R : Set) -> (_ : Proof (Semiring R)) -> (_ : Proof (PartialOrder R)) -> (_ : Proof (IsStrictOrderedRing R)) -> (_ : Proof (Archimedean R)) -> (y : Elem R) -> (x : Elem R) -> (hy : Proof (Lt 0 y)) -> Proof (exists Nat (n => Lt x (pow (plus y 1) n))).
 
 (; doc: If the distance between consecutive points of a sequence is estimated by a summable series, then the original sequence is a Cauchy sequence.  ;)
 (; //LEAN:cauchySeq_of_dist_le_of_summable ;)
@@ -515,14 +515,14 @@ eq_true : (p : Prop) -> (h : Proof p) -> Proof (Eqt Prop p True).
 
 (; doc: For any `y < 1` and any positive `x`, there exists `n : ℕ` with `y ^ n < x`.  ;)
 (; //LEAN:exists_pow_lt_of_lt_one ;)
-exists_pow_lt_of_lt_one : (K : Set) -> (_ : Proof (Semifield K)) -> (_ : Proof (LinearOrder K)) -> (_ : Proof (IsStrictOrderedRing K)) -> (_ : Proof (Archimedean K)) -> (x2 : Elem K) -> (y : Elem K) -> (_ : Proof (ExistsAddOfLE K)) -> (hx : Proof (Lt 0 x2)) -> (hy : Proof (Lt y 1)) -> Proof (exists Nat (n => Lt (pow y n) x2)).
+exists_pow_lt_of_lt_one : (K : Set) -> (_ : Proof (Semifield K)) -> (_ : Proof (LinearOrder K)) -> (_ : Proof (IsStrictOrderedRing K)) -> (_ : Proof (Archimedean K)) -> (x : Elem K) -> (y : Elem K) -> (_ : Proof (ExistsAddOfLE K)) -> (hx : Proof (Lt 0 x)) -> (hy : Proof (Lt y 1)) -> Proof (exists Nat (n => Lt (pow y n) x)).
 
 (; doc: **Function extensionality.** If two functions return equal results for all possible arguments, then they are equal.  It is called “extensionality” because it provides a way to prove two objects equal based on the properties of the underlying mathematical functions, rather than based on the syntax used to denote them. Function extensionality is a theorem that can be [proved using quotient types](https://lean-lang.org/doc/reference/4.36.0-rc2/find/?domain=Verso.Genre.Manual.section&name=quotient-funext). ;)
 (; //LEAN:funext ;)
 funext : (X : Set) -> (beta : (Elem X -> Set)) -> (f : ((x3 : Elem X) -> Elem (beta x3))) -> (g : ((x2 : Elem X) -> Elem (beta x2))) -> (h : Proof (forall X (x1 => Eqt (beta x1) (f x1) (g x1)))) -> Proof (Eqt ((x : Elem X) -> Elem (beta x)) f g).
 
 (; //LEAN:geom_sum_eq ;)
-geom_sum_eq : (K : Set) -> (_ : Proof (DivisionRing K)) -> (x1 : Elem K) -> (h : Proof (Neq x1 1)) -> (n : Elem Nat) -> Proof (Eqt K (Finset__sum Nat K (Finset__range n) (i => pow x1 i)) (div (minus (pow x1 n) 1) (minus x1 1))).
+geom_sum_eq : (K : Set) -> (_ : Proof (DivisionRing K)) -> (x : Elem K) -> (h : Proof (Neq x 1)) -> (n : Elem Nat) -> Proof (Eqt K (Finset__sum Nat K (Finset__range n) (i => pow x i)) (div (minus (pow x n) 1) (minus x 1))).
 
 (; doc: A series of non-negative real numbers converges to `r` in the sense of `HasSum` if and only if the sequence of partial sum converges to `r`. ;)
 (; //LEAN:hasSum_iff_tendsto_nat_of_nonneg ;)
@@ -556,7 +556,7 @@ ite : (X : Set) -> (c : Prop) -> (t : Elem X) -> (e : Elem X) -> Elem X.
 le_add_of_nonneg_left : (X : Set) -> (a : Elem X) -> (b : Elem X) -> (_ : Proof (AddZeroClass X)) -> (_ : Proof (LE X)) -> (h1 : Proof (Leq 0 b)) -> Proof (Leq a (plus b a)).
 
 (; //LEAN:lt_self_iff_false._simp_1 ;)
-lt_self_iff_false___simp_1 : (X : Set) -> (_ : Proof (Preorder X)) -> (x1 : Elem X) -> Proof (Eqt Prop (Lt x1 x1) false).
+lt_self_iff_false___simp_1 : (X : Set) -> (_ : Proof (Preorder X)) -> (x : Elem X) -> Proof (Eqt Prop (Lt x x) false).
 
 (; //LEAN:ne_of_lt ;)
 ne_of_lt : (X : Set) -> (_ : Proof (Preorder X)) -> (a : Elem X) -> (b : Elem X) -> (h : Proof (Lt a b)) -> Proof (Neq a b).
@@ -572,15 +572,15 @@ neg_sub : (X : Set) -> (_ : Proof (SubtractionMonoid X)) -> (a : Elem X) -> (b :
 
 (; doc: A set is called a neighborhood of `x` if it contains an open set around `x`. The set of all neighborhoods of `x` forms a filter, the neighborhood filter at `x`, is here defined as the infimum over the principal filters of all open sets containing `x`. ;)
 (; //LEAN:nhds ;)
-nhds : (X : Set) -> (x1 : Elem X) -> Elem (Filter X).
+nhds : (X : Set) -> (x : Elem X) -> Elem (Filter X).
 
 (; doc: The "neighborhood within" filter. Elements of `𝓝[s] x` are sets containing the intersection of `s` and a neighborhood of `x`. ;)
 (; //LEAN:nhdsWithin ;)
-nhdsWithin : (X : Set) -> (x1 : Elem X) -> (s : Elem (powerset X)) -> Elem (Filter X).
+nhdsWithin : (X : Set) -> (x : Elem X) -> (s : Elem (powerset X)) -> Elem (Filter X).
 
 (; doc: A set `s` is not bounded above if and only if for each `x` there exists `y ∈ s` that is greater than `x`. A version for preorders is called `not_bddAbove_iff'`. ;)
 (; //LEAN:not_bddAbove_iff ;)
-not_bddAbove_iff : (X : Set) -> (_ : Proof (LinearOrder X)) -> (s : Elem (powerset X)) -> Proof (iff (not (BddAbove X s)) (forall X (x1 => exists X (y => and (Membership__mem X (powerset X) s y) (Lt x1 y))))).
+not_bddAbove_iff : (X : Set) -> (_ : Proof (LinearOrder X)) -> (s : Elem (powerset X)) -> Proof (iff (not (BddAbove X s)) (forall X (x => exists X (y => and (Membership__mem X (powerset X) s y) (Lt x y))))).
 
 (; //LEAN:not_false_eq_true ;)
 not_false_eq_true : Proof (Eqt Prop (not false) True).
@@ -604,16 +604,16 @@ pow_nonneg : (X : Set) -> (_ : Proof (MonoidWithZero X)) -> (_ : Proof (Preorder
 pow_pos : (X : Set) -> (_ : Proof (MonoidWithZero X)) -> (_ : Proof (PartialOrder X)) -> (a : Elem X) -> (_ : Proof (ZeroLEOneClass X)) -> (ha : Proof (Lt 0 a)) -> (n : Elem Nat) -> Proof (Lt 0 (pow a n)).
 
 (; //LEAN:pow_right_mono₀ ;)
-pow_right_mono_u2080_ : (X : Set) -> (_ : Proof (MonoidWithZero X)) -> (_ : Proof (Preorder X)) -> (a : Elem X) -> (_ : Proof (ZeroLEOneClass X)) -> (h2 : Proof (Leq 1 a)) -> Proof (Monotone Nat X (x2 => pow a x2)).
+pow_right_mono_u2080_ : (X : Set) -> (_ : Proof (MonoidWithZero X)) -> (_ : Proof (Preorder X)) -> (a : Elem X) -> (_ : Proof (ZeroLEOneClass X)) -> (h2 : Proof (Leq 1 a)) -> Proof (Monotone Nat X (x => pow a x)).
 
 (; //LEAN:pow_succ ;)
 pow_succ : (M : Set) -> (_ : Proof (Monoid M)) -> (a : Elem M) -> (n : Elem Nat) -> Proof (Eqt M (pow a (plus n 1)) (times (pow a n) a)).
 
 (; //LEAN:tendsto_const_nhds ;)
-tendsto_const_nhds : (X : Set) -> (_ : Proof (TopologicalSpace X)) -> (X1 : Set) -> (x1 : Elem X) -> (f : Elem (Filter X1)) -> Proof (Filter__Tendsto X1 X (x2 => x1) f (nhds X x1)).
+tendsto_const_nhds : (X : Set) -> (_ : Proof (TopologicalSpace X)) -> (X1 : Set) -> (x : Elem X) -> (f : Elem (Filter X1)) -> Proof (Filter__Tendsto X1 X (x1 => x) f (nhds X x)).
 
 (; //LEAN:tendsto_const_nhds_iff._simp_1 ;)
-tendsto_const_nhds_iff___simp_1 : (X : Set) -> (Y : Set) -> (_ : Proof (TopologicalSpace X)) -> (_ : Proof (T1Space X)) -> (l : Elem (Filter Y)) -> (_ : Proof (Filter__NeBot Y l)) -> (c : Elem X) -> (d : Elem X) -> Proof (Eqt Prop (Filter__Tendsto Y X (x1 => c) l (nhds X d)) (Eqt X c d)).
+tendsto_const_nhds_iff___simp_1 : (X : Set) -> (Y : Set) -> (_ : Proof (TopologicalSpace X)) -> (_ : Proof (T1Space X)) -> (l : Elem (Filter Y)) -> (_ : Proof (Filter__NeBot Y l)) -> (c : Elem X) -> (d : Elem X) -> Proof (Eqt Prop (Filter__Tendsto Y X (x => c) l (nhds X d)) (Eqt X c d)).
 
 (; //LEAN:tendsto_inv_atTop_zero ;)
 tendsto_inv_atTop_zero : (X : Set) -> (_ : Proof (Semifield X)) -> (_ : Proof (LinearOrder X)) -> (_ : Proof (IsStrictOrderedRing X)) -> (_ : Proof (TopologicalSpace X)) -> (_ : Proof (OrderTopology X)) -> Proof (Filter__Tendsto X X (r => Inv__inv X r) (Filter__atTop X) (nhds X 0)).
@@ -634,7 +634,7 @@ tsum : (X : Set) -> (Y : Set) -> (f : (Elem Y -> Elem X)) -> (L : Elem (optParam
 
 (; doc: See also `Summable.tsum_le_tsum_of_inj` for more general result without `CompleteLattice` assumption. ;)
 (; //LEAN:tsum_comp_le_tsum_of_injective ;)
-tsum_comp_le_tsum_of_injective : (I : Set) -> (X : Set) -> (_ : Proof (AddCommMonoid X)) -> (_ : Proof (CompleteLattice X)) -> (_ : Proof (CanonicallyOrderedAdd X)) -> (_ : Proof (TopologicalSpace X)) -> (_ : Proof (SupConvergenceClass X)) -> (X1 : Set) -> (_ : Proof (IsOrderedAddMonoid X)) -> (_ : Proof (OrderClosedTopology X)) -> (f : (Elem I -> Elem X1)) -> (hf : Proof (Function__Injective I X1 f)) -> (g : (Elem X1 -> Elem X)) -> Proof (Leq (tsum X I (x3 => g (f x3)) (SummationFilter__unconditional I)) (tsum X X1 (y => g y) (SummationFilter__unconditional X1))).
+tsum_comp_le_tsum_of_injective : (I : Set) -> (X : Set) -> (_ : Proof (AddCommMonoid X)) -> (_ : Proof (CompleteLattice X)) -> (_ : Proof (CanonicallyOrderedAdd X)) -> (_ : Proof (TopologicalSpace X)) -> (_ : Proof (SupConvergenceClass X)) -> (X1 : Set) -> (_ : Proof (IsOrderedAddMonoid X)) -> (_ : Proof (OrderClosedTopology X)) -> (f : (Elem I -> Elem X1)) -> (hf : Proof (Function__Injective I X1 f)) -> (g : (Elem X1 -> Elem X)) -> Proof (Leq (tsum X I (x => g (f x)) (SummationFilter__unconditional I)) (tsum X X1 (y => g y) (SummationFilter__unconditional X1))).
 
 (; doc: The uniformity is a filter on α × α (inferred from an ambient uniform space structure on α). ;)
 (; //LEAN:uniformity ;)

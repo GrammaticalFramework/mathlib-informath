@@ -14,33 +14,33 @@ Ideal__IsTwoSided__mk : (X : Set) -> (_ : Proof (Semiring X)) -> (I : Elem (Idea
 Ideal__isTwoSided_iff : (X : Set) -> (_ : Proof (Semiring X)) -> (I : Elem (Ideal X)) -> Proof (iff (Ideal__IsTwoSided X I) (forall X (a => forall X (b => if (Membership__mem X (Ideal X) I a) (Membership__mem X (Ideal X) I (times a b)))))).
 
 (; //LEAN:Ideal.IsTwoSided.mul_mem_of_left ;)
-Ideal__IsTwoSided__mul_mem_of_left : (X : Set) -> (x : Proof (Semiring X)) -> (I : Elem (Ideal X)) -> (_ : Proof (Ideal__IsTwoSided X I)) -> (a : Elem X) -> (b : Elem X) -> (h : Proof (Membership__mem X (Ideal X) I a)) -> Proof (Membership__mem X (Ideal X) I (times a b)).
+Ideal__IsTwoSided__mul_mem_of_left : (X : Set) -> (D : Proof (Semiring X)) -> (I : Elem (Ideal X)) -> (_ : Proof (Ideal__IsTwoSided X I)) -> (a : Elem X) -> (b : Elem X) -> (h : Proof (Membership__mem X (Ideal X) I a)) -> Proof (Membership__mem X (Ideal X) I (times a b)).
 
 (; //LEAN:Ideal.zero_mem ;)
 def Ideal__zero_mem : (X : Set) -> (_ : Proof (Semiring X)) -> (I : Elem (Ideal X)) -> Proof (Membership__mem X (Ideal X) I 0) :=
-  X => x => I => Submodule__zero_mem X X (Semiring__toModule X) I.
+  X => D => I => Submodule__zero_mem X X (Semiring__toModule X) I.
 
 (; //LEAN:Ideal.add_mem ;)
 def Ideal__add_mem : (X : Set) -> (_ : Proof (Semiring X)) -> (I : Elem (Ideal X)) -> (a : Elem X) -> (b : Elem X) -> (h : Proof (Membership__mem X (Ideal X) I a)) -> (h1 : Proof (Membership__mem X (Ideal X) I b)) -> Proof (Membership__mem X (Ideal X) I (plus a b)) :=
-  X => x => I => a => b => Submodule__add_mem X X (Semiring__toModule X) I a b.
+  X => D => I => a => b => Submodule__add_mem X X (Semiring__toModule X) I a b.
 
 (; //LEAN:Ideal.mul_mem_left ;)
 def Ideal__mul_mem_left : (X : Set) -> (_ : Proof (Semiring X)) -> (I : Elem (Ideal X)) -> (a : Elem X) -> (b : Elem X) -> (h : Proof (Membership__mem X (Ideal X) I b)) -> Proof (Membership__mem X (Ideal X) I (times a b)) :=
-  X => x => I => a => b => Submodule__smul_mem X X (Semiring__toModule X) I b a.
+  X => D => I => a => b => Submodule__smul_mem X X (Semiring__toModule X) I b a.
 
 (; //LEAN:Ideal.mul_mem_right ;)
 def Ideal__mul_mem_right : (X : Set) -> (a : Elem X) -> (b : Elem X) -> (_ : Proof (Semiring X)) -> (I : Elem (Ideal X)) -> (_ : Proof (Ideal__IsTwoSided X I)) -> (h1 : Proof (Membership__mem X (Ideal X) I a)) -> Proof (Membership__mem X (Ideal X) I (times a b)) :=
-  X => a => b => x => I => h => h1 => Ideal__IsTwoSided__mul_mem_of_left X x I a b h1.
+  X => a => b => D => I => h => h1 => Ideal__IsTwoSided__mul_mem_of_left X D I a b h1.
 
 (; //LEAN:Ideal.ext ;)
-def Ideal__ext : (X : Set) -> (_ : Proof (Semiring X)) -> (I : Elem (Ideal X)) -> (J : Elem (Ideal X)) -> (h : Proof (forall X (x1 => iff (Membership__mem X (Ideal X) I x1) (Membership__mem X (Ideal X) J x1)))) -> Proof (Eqt (Ideal X) I J) :=
-  X => x => I => J => h => Submodule__ext X X I J h.
+def Ideal__ext : (X : Set) -> (_ : Proof (Semiring X)) -> (I : Elem (Ideal X)) -> (J : Elem (Ideal X)) -> (h : Proof (forall X (x => iff (Membership__mem X (Ideal X) I x) (Membership__mem X (Ideal X) J x)))) -> Proof (Eqt (Ideal X) I J) :=
+  X => D => I => J => h => Submodule__ext X X I J h.
 
 (; //LEAN:Ideal.ext_iff ;)
-Ideal__ext_iff : (X : Set) -> (_ : Proof (Semiring X)) -> (I : Elem (Ideal X)) -> (J : Elem (Ideal X)) -> Proof (iff (Eqt (Ideal X) I J) (forall X (x1 => iff (Membership__mem X (Ideal X) I x1) (Membership__mem X (Ideal X) J x1)))).
+Ideal__ext_iff : (X : Set) -> (_ : Proof (Semiring X)) -> (I : Elem (Ideal X)) -> (J : Elem (Ideal X)) -> Proof (iff (Eqt (Ideal X) I J) (forall X (x => iff (Membership__mem X (Ideal X) I x) (Membership__mem X (Ideal X) J x)))).
 
 (; //LEAN:Ideal.unit_mul_mem_iff_mem ;)
-Ideal__unit_mul_mem_iff_mem : (X : Set) -> (_ : Proof (Semiring X)) -> (I : Elem (Ideal X)) -> (x1 : Elem X) -> (y : Elem X) -> (hy : Proof (IsUnit X y)) -> Proof (iff (Membership__mem X (Ideal X) I (times y x1)) (Membership__mem X (Ideal X) I x1)).
+Ideal__unit_mul_mem_iff_mem : (X : Set) -> (_ : Proof (Semiring X)) -> (I : Elem (Ideal X)) -> (x : Elem X) -> (y : Elem X) -> (hy : Proof (IsUnit X y)) -> Proof (iff (Membership__mem X (Ideal X) I (times y x)) (Membership__mem X (Ideal X) I x)).
 
 (; //LEAN:Ideal.pow_mem_of_mem ;)
 Ideal__pow_mem_of_mem : (X : Set) -> (_ : Proof (Semiring X)) -> (I : Elem (Ideal X)) -> (a : Elem X) -> (ha : Proof (Membership__mem X (Ideal X) I a)) -> (n : Elem Nat) -> (hn : Proof (Lt 0 n)) -> Proof (Membership__mem X (Ideal X) I (pow a n)).
@@ -50,29 +50,29 @@ Ideal__pow_mem_of_pow_mem : (X : Set) -> (_ : Proof (Semiring X)) -> (I : Elem (
 
 (; //LEAN:Module.eqIdeal ;)
 def Module__eqIdeal : (R : Set) -> (M : Set) -> (m : Elem M) -> (m' : Elem M) -> Elem (Ideal R) :=
-  R => M => m => m' => Submodule__mk R R (AddSubmonoid__mk R (AddSubsemigroup__mk R (Set__ofPred R (r => Eqt M (HSMul__hSMul R M M r m) (HSMul__hSMul R M M r m'))) (x3 => x4 => h => h' => Module__eqIdeal___proof_1 R M m m' x3 x4 h h')) (Module__eqIdeal___proof_3 R M m m')) (x5 => x6 => h1 => Module__eqIdeal___proof_4 R M m m' x5 x6 h1).
+  R => M => m => m' => Submodule__mk R R (AddSubmonoid__mk R (AddSubsemigroup__mk R (Set__ofPred R (r => Eqt M (HSMul__hSMul R M M r m) (HSMul__hSMul R M M r m'))) (x => x1 => h => h' => Module__eqIdeal___proof_1 R M m m' x x1 h h')) (Module__eqIdeal___proof_3 R M m m')) (x2 => x3 => h1 => Module__eqIdeal___proof_4 R M m m' x2 x3 h1).
 
 (; //LEAN:Ideal.mul_unit_mem_iff_mem ;)
-Ideal__mul_unit_mem_iff_mem : (X : Set) -> (_ : Proof (CommSemiring X)) -> (I : Elem (Ideal X)) -> (x1 : Elem X) -> (y : Elem X) -> (hy : Proof (IsUnit X y)) -> Proof (iff (Membership__mem X (Ideal X) I (times x1 y)) (Membership__mem X (Ideal X) I x1)).
+Ideal__mul_unit_mem_iff_mem : (X : Set) -> (_ : Proof (CommSemiring X)) -> (I : Elem (Ideal X)) -> (x : Elem X) -> (y : Elem X) -> (hy : Proof (IsUnit X y)) -> Proof (iff (Membership__mem X (Ideal X) I (times x y)) (Membership__mem X (Ideal X) I x)).
 
 (; //LEAN:Ideal.mem_of_dvd ;)
 Ideal__mem_of_dvd : (X : Set) -> (a : Elem X) -> (b : Elem X) -> (_ : Proof (CommSemiring X)) -> (I : Elem (Ideal X)) -> (hab : Proof (divide a b)) -> (ha : Proof (Membership__mem X (Ideal X) I a)) -> Proof (Membership__mem X (Ideal X) I b).
 
 (; //LEAN:Ideal.neg_mem_iff ;)
 def Ideal__neg_mem_iff : (X : Set) -> (_ : Proof (Ring X)) -> (I : Elem (Ideal X)) -> (a : Elem X) -> Proof (iff (Membership__mem X (Ideal X) I (Neg__neg X a)) (Membership__mem X (Ideal X) I a)) :=
-  X => x => I => a => Submodule__neg_mem_iff X X (Semiring__toModule X) I a.
+  X => D => I => a => Submodule__neg_mem_iff X X (Semiring__toModule X) I a.
 
 (; //LEAN:Ideal.add_mem_iff_left ;)
 def Ideal__add_mem_iff_left : (X : Set) -> (_ : Proof (Ring X)) -> (I : Elem (Ideal X)) -> (a : Elem X) -> (b : Elem X) -> (h : Proof (Membership__mem X (Ideal X) I b)) -> Proof (iff (Membership__mem X (Ideal X) I (plus a b)) (Membership__mem X (Ideal X) I a)) :=
-  X => x => I => a => b => Submodule__add_mem_iff_left X X (Semiring__toModule X) I a b.
+  X => D => I => a => b => Submodule__add_mem_iff_left X X (Semiring__toModule X) I a b.
 
 (; //LEAN:Ideal.add_mem_iff_right ;)
 def Ideal__add_mem_iff_right : (X : Set) -> (_ : Proof (Ring X)) -> (I : Elem (Ideal X)) -> (a : Elem X) -> (b : Elem X) -> (h : Proof (Membership__mem X (Ideal X) I a)) -> Proof (iff (Membership__mem X (Ideal X) I (plus a b)) (Membership__mem X (Ideal X) I b)) :=
-  X => x => I => a => b => Submodule__add_mem_iff_right X X (Semiring__toModule X) I a b.
+  X => D => I => a => b => Submodule__add_mem_iff_right X X (Semiring__toModule X) I a b.
 
 (; //LEAN:Ideal.sub_mem ;)
 def Ideal__sub_mem : (X : Set) -> (_ : Proof (Ring X)) -> (I : Elem (Ideal X)) -> (a : Elem X) -> (b : Elem X) -> (h : Proof (Membership__mem X (Ideal X) I a)) -> (h1 : Proof (Membership__mem X (Ideal X) I b)) -> Proof (Membership__mem X (Ideal X) I (minus a b)) :=
-  X => x => I => a => b => Submodule__sub_mem X X (Semiring__toModule X) I a b.
+  X => D => I => a => b => Submodule__sub_mem X X (Semiring__toModule X) I a b.
 
 (; //LEAN:Ideal.mul_sub_mul_mem ;)
 Ideal__mul_sub_mul_mem : (X : Set) -> (_ : Proof (Ring X)) -> (I : Elem (Ideal X)) -> (a : Elem X) -> (b : Elem X) -> (c : Elem X) -> (d : Elem X) -> (_ : Proof (Ideal__IsTwoSided X I)) -> (h1 : Proof (Membership__mem X (Ideal X) I (minus a b))) -> (h2 : Proof (Membership__mem X (Ideal X) I (minus c d))) -> Proof (Membership__mem X (Ideal X) I (minus (times a c) (times b d))).
@@ -82,10 +82,10 @@ def Ideal__inertia : (X : Set) -> (G : Set) -> (I : Elem (Ideal X)) -> Elem (Sub
   X => G => I => AddSubgroup__inertia X (Submodule__toAddSubgroup X X (Semiring__toModule X) I) G.
 
 (; //LEAN:Ideal.mem_inertia ;)
-def Ideal__mem_inertia : (X : Set) -> (_ : Proof (Ring X)) -> (G : Set) -> (_ : Proof (Group G)) -> (_ : Proof (MulAction G X)) -> (I : Elem (Ideal X)) -> ({|sigma|} : Elem G) -> Proof (iff (Membership__mem G (Subgroup G) (Ideal__inertia X G I) {|sigma|}) (forall X (x3 => Membership__mem X (Ideal X) I (minus (HSMul__hSMul G X X {|sigma|} x3) x3)))) :=
-  X => x => G => x1 => x2 => I => {|sigma|} => AddSubgroup__mem_inertia X (Submodule__toAddSubgroup X X (Semiring__toModule X) I) G {|sigma|}.
+def Ideal__mem_inertia : (X : Set) -> (_ : Proof (Ring X)) -> (G : Set) -> (_ : Proof (Group G)) -> (_ : Proof (MulAction G X)) -> (I : Elem (Ideal X)) -> ({|sigma|} : Elem G) -> Proof (iff (Membership__mem G (Subgroup G) (Ideal__inertia X G I) {|sigma|}) (forall X (x => Membership__mem X (Ideal X) I (minus (HSMul__hSMul G X X {|sigma|} x) x)))) :=
+  X => D => G => D1 => D2 => I => {|sigma|} => AddSubgroup__mem_inertia X (Submodule__toAddSubgroup X X (Semiring__toModule X) I) G {|sigma|}.
 
 (; //LEAN:Ideal.coe_mem_inertia ;)
-def Ideal__coe_mem_inertia : (X : Set) -> (_ : Proof (Ring X)) -> (G : Set) -> (_ : Proof (Group G)) -> (_ : Proof (MulAction G X)) -> (I : Elem (Ideal X)) -> (H : Elem (Subgroup G)) -> ({|sigma|} : Elem (Subtype G (x7 => Membership__mem G (Subgroup G) H x7))) -> Proof (iff (Membership__mem G (Subgroup G) (Ideal__inertia X G I) (Subtype__val G (x3 => Membership__mem G (Subgroup G) H x3) {|sigma|})) (Membership__mem (Subtype G (x4 => Membership__mem G (Subgroup G) H x4)) (Subgroup (Subtype G (x5 => Membership__mem G (Subgroup G) H x5))) (Ideal__inertia X (Subtype G (x6 => Membership__mem G (Subgroup G) H x6)) I) {|sigma|})) :=
-  X => x => G => x1 => x2 => I => H => {|sigma|} => AddSubgroup__coe_mem_inertia X (Submodule__toAddSubgroup X X (Semiring__toModule X) I) G H {|sigma|}.
+def Ideal__coe_mem_inertia : (X : Set) -> (_ : Proof (Ring X)) -> (G : Set) -> (_ : Proof (Group G)) -> (_ : Proof (MulAction G X)) -> (I : Elem (Ideal X)) -> (H : Elem (Subgroup G)) -> ({|sigma|} : Elem (Subtype G (x4 => Membership__mem G (Subgroup G) H x4))) -> Proof (iff (Membership__mem G (Subgroup G) (Ideal__inertia X G I) (Subtype__val G (x => Membership__mem G (Subgroup G) H x) {|sigma|})) (Membership__mem (Subtype G (x1 => Membership__mem G (Subgroup G) H x1)) (Subgroup (Subtype G (x2 => Membership__mem G (Subgroup G) H x2))) (Ideal__inertia X (Subtype G (x3 => Membership__mem G (Subgroup G) H x3)) I) {|sigma|})) :=
+  X => D => G => D1 => D2 => I => H => {|sigma|} => AddSubgroup__coe_mem_inertia X (Submodule__toAddSubgroup X X (Semiring__toModule X) I) G H {|sigma|}.
 

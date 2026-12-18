@@ -1,10 +1,10 @@
 (; constants used by Mathlib.Topology.Basic, declared with their translated types ;)
 
 (; a constant with an instance argument that the statement gives ;)
-IsClosed__in : (X : Set) -> (x : Elem (TopologicalSpace__on X)) -> (s : Elem (powerset X)) -> Prop.
+IsClosed__in : (X : Set) -> (D : Elem (TopologicalSpace__on X)) -> (s : Elem (powerset X)) -> Prop.
 
 (; a constant with an instance argument that the statement gives ;)
-IsOpen__in : (X : Set) -> (x : Elem (TopologicalSpace__on X)) -> (x1 : Elem (powerset X)) -> Prop.
+IsOpen__in : (X : Set) -> (D : Elem (TopologicalSpace__on X)) -> (x : Elem (powerset X)) -> Prop.
 
 (; the structures of a class on its parameters ;)
 TopologicalSpace__on : (X : Set) -> Set.
@@ -73,7 +73,7 @@ IsClosed : (X : Set) -> (s : Elem (powerset X)) -> Prop.
 
 (; doc: The complement of a closed set is an open set. ;)
 (; //LEAN:IsClosed.isOpen_compl ;)
-IsClosed__isOpen_compl : (X : Set) -> (x : Proof (TopologicalSpace X)) -> (s : Elem (powerset X)) -> (_ : Proof (IsClosed X s)) -> Proof (IsOpen X (Compl__compl (powerset X) s)).
+IsClosed__isOpen_compl : (X : Set) -> (D : Proof (TopologicalSpace X)) -> (s : Elem (powerset X)) -> (_ : Proof (IsClosed X s)) -> Proof (IsOpen X (Compl__compl (powerset X) s)).
 
 (; //LEAN:IsClosed.mk ;)
 IsClosed__mk : (X : Set) -> (_ : Proof (TopologicalSpace X)) -> (s : Elem (powerset X)) -> (isOpen_compl : Proof (IsOpen X (Compl__compl (powerset X) s))) -> Proof (IsClosed X s).
@@ -84,7 +84,7 @@ IsLocallyClosed : (X : Set) -> (s : Elem (powerset X)) -> Prop.
 
 (; doc: `IsOpen s` means that `s` is open in the ambient topological space on `X` ;)
 (; //LEAN:IsOpen ;)
-IsOpen : (X : Set) -> (x1 : Elem (powerset X)) -> Prop.
+IsOpen : (X : Set) -> (x : Elem (powerset X)) -> Prop.
 
 (; //LEAN:IsOpen.inter ;)
 IsOpen__inter : (X : Set) -> (_ : Proof (TopologicalSpace X)) -> (s : Elem (powerset X)) -> (t : Elem (powerset X)) -> (hs : Proof (IsOpen X s)) -> (ht : Proof (IsOpen X t)) -> Proof (IsOpen X (Inter__inter (powerset X) s t)).
@@ -189,7 +189,7 @@ isOpen_univ : (X : Set) -> (_ : Proof (TopologicalSpace X)) -> Proof (IsOpen X (
 
 (; doc: A set is called a neighborhood of `x` if it contains an open set around `x`. The set of all neighborhoods of `x` forms a filter, the neighborhood filter at `x`, is here defined as the infimum over the principal filters of all open sets containing `x`. ;)
 (; //LEAN:nhds ;)
-nhds : (X : Set) -> (x1 : Elem X) -> Elem (Filter X).
+nhds : (X : Set) -> (x : Elem X) -> Elem (Filter X).
 
 (; doc: `rfl : a = a` is the unique constructor of the equality type. This is the same as `Eq.refl` except that it takes `a` implicitly instead of explicitly.  This is a more powerful theorem than it may appear at first, because although the statement of the theorem is `a = a`, Lean will allow anything that is definitionally equal to that type. So, for instance, `2 + 2 = 4` is proven in Lean by `rfl`, because both sides are the same up to definitional equality. ;)
 (; //LEAN:rfl ;)

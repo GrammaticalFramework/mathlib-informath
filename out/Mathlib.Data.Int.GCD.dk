@@ -135,8 +135,8 @@ Commute__pow_eq_pow_iff_of_coprime : (X : Set) -> (_ : Proof (GroupWithZero X)) 
 
 (; //LEAN:pow_eq_pow_iff_of_coprime ;)
 def pow_eq_pow_iff_of_coprime : (X : Set) -> (_ : Proof (CommGroupWithZero X)) -> (a : Elem X) -> (b : Elem X) -> (m : Elem Nat) -> (n : Elem Nat) -> (hmn : Proof (Nat__Coprime m n)) -> Proof (iff (Eqt X (pow a m) (pow b n)) (exists X (c => and (Eqt X a (pow c n)) (Eqt X b (pow c m))))) :=
-  X => x => a => b => m => n => hmn => Commute__pow_eq_pow_iff_of_coprime X a b m n (Commute__all X a b) hmn.
+  X => D => a => b => m => n => hmn => Commute__pow_eq_pow_iff_of_coprime X a b m n (Commute__all X a b) hmn.
 
 (; //LEAN:pow_mem_range_pow_of_coprime ;)
-pow_mem_range_pow_of_coprime : (X : Set) -> (_ : Proof (CommGroupWithZero X)) -> (m : Elem Nat) -> (n : Elem Nat) -> (hmn : Proof (Nat__Coprime m n)) -> (a : Elem X) -> Proof (iff (Membership__mem X (powerset X) (Set__range X X (x1 => pow x1 n)) (pow a m)) (Membership__mem X (powerset X) (Set__range X X (x2 => pow x2 n)) a)).
+pow_mem_range_pow_of_coprime : (X : Set) -> (_ : Proof (CommGroupWithZero X)) -> (m : Elem Nat) -> (n : Elem Nat) -> (hmn : Proof (Nat__Coprime m n)) -> (a : Elem X) -> Proof (iff (Membership__mem X (powerset X) (Set__range X X (x => pow x n)) (pow a m)) (Membership__mem X (powerset X) (Set__range X X (x1 => pow x1 n)) a)).
 

@@ -19,59 +19,59 @@ def Polynomial__support : (R : Set) -> (p : Elem (Polynomial R)) -> Elem (Finset
 
 (; //LEAN:Polynomial.support_ofCoeff ;)
 def Polynomial__support_ofCoeff : (R : Set) -> (_ : Proof (Semiring R)) -> (q : Elem (Finsupp Nat R)) -> Proof (Eqt (Finset Nat) (Polynomial__support R (AddMonoidAlgebra__ofCoeff R Nat q)) (Finsupp__support Nat R q)) :=
-  R => x => q => rfl (Finset Nat) (Polynomial__support R (AddMonoidAlgebra__ofCoeff R Nat q)).
+  R => D => q => rfl (Finset Nat) (Polynomial__support R (AddMonoidAlgebra__ofCoeff R Nat q)).
 
 (; //LEAN:Polynomial.support_zero ;)
 def Polynomial__support_zero : (R : Set) -> (_ : Proof (Semiring R)) -> Proof (Eqt (Finset Nat) (Polynomial__support R 0) (EmptyCollection__emptyCollection (Finset Nat))) :=
-  R => x => rfl (Finset Nat) (Polynomial__support R 0).
+  R => D => rfl (Finset Nat) (Polynomial__support R 0).
 
 (; //LEAN:Polynomial.support_eq_empty ;)
 Polynomial__support_eq_empty : (R : Set) -> (_ : Proof (Semiring R)) -> (p : Elem (Polynomial R)) -> Proof (iff (Eqt (Finset Nat) (Polynomial__support R p) (EmptyCollection__emptyCollection (Finset Nat))) (Eqt (Polynomial R) p 0)).
 
 (; //LEAN:Polynomial.support_nonempty ;)
 def Polynomial__support_nonempty : (R : Set) -> (_ : Proof (Semiring R)) -> (p : Elem (Polynomial R)) -> Proof (iff (Finset__Nonempty Nat (Polynomial__support R p)) (Neq p 0)) :=
-  R => x => p => Iff__trans (Finset__Nonempty Nat (Polynomial__support R p)) (Neq (Polynomial__support R p) (EmptyCollection__emptyCollection (Finset Nat))) (Neq p 0) (Finset__nonempty_iff_ne_empty Nat (Polynomial__support R p)) (Iff__not (Eqt (Finset Nat) (Polynomial__support R p) (EmptyCollection__emptyCollection (Finset Nat))) (Eqt (Polynomial R) p 0) (Polynomial__support_eq_empty R p)).
+  R => D => p => Iff__trans (Finset__Nonempty Nat (Polynomial__support R p)) (Neq (Polynomial__support R p) (EmptyCollection__emptyCollection (Finset Nat))) (Neq p 0) (Finset__nonempty_iff_ne_empty Nat (Polynomial__support R p)) (Iff__not (Eqt (Finset Nat) (Polynomial__support R p) (EmptyCollection__emptyCollection (Finset Nat))) (Eqt (Polynomial R) p 0) (Polynomial__support_eq_empty R p)).
 
 (; //LEAN:Polynomial.card_support_eq_zero ;)
 Polynomial__card_support_eq_zero : (R : Set) -> (_ : Proof (Semiring R)) -> (p : Elem (Polynomial R)) -> Proof (iff (Eq (Finset__card Nat (Polynomial__support R p)) 0) (Eqt (Polynomial R) p 0)).
 
 (; //LEAN:Polynomial.monomial ;)
 def Polynomial__monomial : (R : Set) -> (n : Elem Nat) -> Elem (LinearMap R R (RingHom__id R) R (Polynomial R)) :=
-  R => n => LinearMap__mk R R (RingHom__id R) R (Polynomial R) (AddHom__mk R (Polynomial R) (t => AddMonoidAlgebra__single R Nat n t) (x1 => y => Polynomial__monomial___proof_1 R n x1 y)) (r => x2 => Polynomial__monomial___proof_2 R n r x2).
+  R => n => LinearMap__mk R R (RingHom__id R) R (Polynomial R) (AddHom__mk R (Polynomial R) (t => AddMonoidAlgebra__single R Nat n t) (x => y => Polynomial__monomial___proof_1 R n x y)) (r => x1 => Polynomial__monomial___proof_2 R n r x1).
 
 (; //LEAN:Polynomial.coeff_monomial ;)
 Polynomial__coeff_monomial : (R : Set) -> (_ : Proof (Semiring R)) -> (n : Elem Nat) -> (r : Elem R) -> Proof (Eqt (Finsupp Nat R) (AddMonoidAlgebra__coeff R Nat (Polynomial__monomial__app n r)) (Finsupp__single Nat R n r)).
 
 (; //LEAN:Polynomial.single_eq_monomial ;)
 def Polynomial__single_eq_monomial : (R : Set) -> (_ : Proof (Semiring R)) -> (n : Elem Nat) -> (r : Elem R) -> Proof (Eqt (Polynomial R) (AddMonoidAlgebra__single R Nat n r) (Polynomial__monomial__app n r)) :=
-  R => x => n => r => rfl (Polynomial R) (AddMonoidAlgebra__single R Nat n r).
+  R => D => n => r => rfl (Polynomial R) (AddMonoidAlgebra__single R Nat n r).
 
 (; //LEAN:Polynomial.monomial_zero_right ;)
 def Polynomial__monomial_zero_right : (R : Set) -> (_ : Proof (Semiring R)) -> (n : Elem Nat) -> Proof (Eqt (Polynomial R) (Polynomial__monomial__app n 0) 0) :=
-  R => x => n => LinearMap__map_zero R R R (Polynomial R) (RingHom__id R) (Polynomial__monomial R n).
+  R => D => n => LinearMap__map_zero R R R (Polynomial R) (RingHom__id R) (Polynomial__monomial R n).
 
 (; //LEAN:Polynomial.monomial_zero_one ;)
 def Polynomial__monomial_zero_one : (R : Set) -> (_ : Proof (Semiring R)) -> Proof (Eqt (Polynomial R) (Polynomial__monomial__app 0 1) 1) :=
-  R => x => rfl (Polynomial R) (Polynomial__monomial__app 0 1).
+  R => D => rfl (Polynomial R) (Polynomial__monomial__app 0 1).
 
 (; //LEAN:Polynomial.monomial_mul_monomial ;)
 def Polynomial__monomial_mul_monomial : (R : Set) -> (_ : Proof (Semiring R)) -> (n : Elem Nat) -> (m : Elem Nat) -> (r : Elem R) -> (s : Elem R) -> Proof (Eqt (Polynomial R) (times (Polynomial__monomial__app n r) (Polynomial__monomial__app m s)) (Polynomial__monomial__app (plus n m) (times r s))) :=
-  R => x => n => m => r => s => AddMonoidAlgebra__single_mul_single R Nat n m r s.
+  R => D => n => m => r => s => AddMonoidAlgebra__single_mul_single R Nat n m r s.
 
 (; //LEAN:Polynomial.monomial_pow ;)
 Polynomial__monomial_pow : (R : Set) -> (_ : Proof (Semiring R)) -> (n : Elem Nat) -> (r : Elem R) -> (k : Elem Nat) -> Proof (Eqt (Polynomial R) (pow (Polynomial__monomial__app n r) k) (Polynomial__monomial__app (times n k) (pow r k))).
 
 (; //LEAN:Polynomial.smul_monomial ;)
 def Polynomial__smul_monomial : (R : Set) -> (_ : Proof (Semiring R)) -> (S : Set) -> (_ : Proof (SMulZeroClass S R)) -> (a : Elem S) -> (n : Elem Nat) -> (b : Elem R) -> Proof (Eqt (Polynomial R) (HSMul__hSMul S (Polynomial R) (Polynomial R) a (Polynomial__monomial__app n b)) (Polynomial__monomial__app n (HSMul__hSMul S R R a b))) :=
-  R => x => S => x1 => a => n => b => AddMonoidAlgebra__smul_single R Nat S a n b.
+  R => D => S => D1 => a => n => b => AddMonoidAlgebra__smul_single R Nat S a n b.
 
 (; //LEAN:Polynomial.monomial_injective ;)
 def Polynomial__monomial_injective : (R : Set) -> (_ : Proof (Semiring R)) -> (n : Elem Nat) -> Proof (Function__Injective R (Polynomial R) (Polynomial__monomial R n)) :=
-  R => x => n => AddMonoidAlgebra__single_right_injective R Nat n.
+  R => D => n => AddMonoidAlgebra__single_right_injective R Nat n.
 
 (; //LEAN:Polynomial.monomial_eq_zero_iff ;)
 def Polynomial__monomial_eq_zero_iff : (R : Set) -> (_ : Proof (Semiring R)) -> (t : Elem R) -> (n : Elem Nat) -> Proof (iff (Eqt (Polynomial R) (Polynomial__monomial__app n t) 0) (Eqt R t 0)) :=
-  R => x => t => n => LinearMap__map_eq_zero_iff R R R (Polynomial R) (RingHom__id R) (Polynomial__monomial R n) (Polynomial__monomial_injective R n) t.
+  R => D => t => n => LinearMap__map_eq_zero_iff R R R (Polynomial R) (RingHom__id R) (Polynomial__monomial R n) (Polynomial__monomial_injective R n) t.
 
 (; //LEAN:Polynomial.monomial_eq_monomial_iff ;)
 Polynomial__monomial_eq_monomial_iff : (R : Set) -> (_ : Proof (Semiring R)) -> (m : Elem Nat) -> (n : Elem Nat) -> (a : Elem R) -> (b : Elem R) -> Proof (iff (Eqt (Polynomial R) (Polynomial__monomial__app m a) (Polynomial__monomial__app n b)) (or (and (Eq m n) (Eqt R a b)) (and (Eqt R a 0) (Eqt R b 0)))).
@@ -85,38 +85,38 @@ def Polynomial__C : (R : Set) -> Elem (RingHom R (Polynomial R)) :=
 
 (; //LEAN:Polynomial.monomial_zero_left ;)
 def Polynomial__monomial_zero_left : (R : Set) -> (_ : Proof (Semiring R)) -> (a : Elem R) -> Proof (Eqt (Polynomial R) (Polynomial__monomial__app 0 a) (Polynomial__C__app a)) :=
-  R => x => a => rfl (Polynomial R) (Polynomial__monomial__app 0 a).
+  R => D => a => rfl (Polynomial R) (Polynomial__monomial__app 0 a).
 
 (; //LEAN:Polynomial.C_0 ;)
 Polynomial__C_0 : (R : Set) -> (_ : Proof (Semiring R)) -> Proof (Eqt (Polynomial R) (Polynomial__C__app 0) 0).
 
 (; //LEAN:Polynomial.C_1 ;)
 def Polynomial__C_1 : (R : Set) -> (_ : Proof (Semiring R)) -> Proof (Eqt (Polynomial R) (Polynomial__C__app 1) 1) :=
-  R => x => rfl (Polynomial R) (Polynomial__C__app 1).
+  R => D => rfl (Polynomial R) (Polynomial__C__app 1).
 
 (; //LEAN:Polynomial.C_ofNat ;)
 def Polynomial__C_ofNat : (R : Set) -> (_ : Proof (Semiring R)) -> (n : Elem Nat) -> (_ : Proof (Nat__AtLeastTwo n)) -> Proof (Eqt (Polynomial R) (Polynomial__C__app (OfNat__ofNat R n)) (OfNat__ofNat (Polynomial R) n)) :=
-  R => x => n => h => rfl (Polynomial R) (Polynomial__C__app (OfNat__ofNat R n)).
+  R => D => n => h => rfl (Polynomial R) (Polynomial__C__app (OfNat__ofNat R n)).
 
 (; //LEAN:Polynomial.C_mul ;)
 def Polynomial__C_mul : (R : Set) -> (a : Elem R) -> (b : Elem R) -> (_ : Proof (Semiring R)) -> Proof (Eqt (Polynomial R) (Polynomial__C__app (times a b)) (times (Polynomial__C__app a) (Polynomial__C__app b))) :=
-  R => a => b => x => RingHom__map_mul R (Polynomial R) (Semiring__toNonAssocSemiring R) (AddMonoidAlgebra__nonAssocSemiring R Nat) (Polynomial__C R) a b.
+  R => a => b => D => RingHom__map_mul R (Polynomial R) (Semiring__toNonAssocSemiring R) (AddMonoidAlgebra__nonAssocSemiring R Nat) (Polynomial__C R) a b.
 
 (; //LEAN:Polynomial.C_add ;)
 def Polynomial__C_add : (R : Set) -> (a : Elem R) -> (b : Elem R) -> (_ : Proof (Semiring R)) -> Proof (Eqt (Polynomial R) (Polynomial__C__app (plus a b)) (plus (Polynomial__C__app a) (Polynomial__C__app b))) :=
-  R => a => b => x => RingHom__map_add R (Polynomial R) (Semiring__toNonAssocSemiring R) (AddMonoidAlgebra__nonAssocSemiring R Nat) (Polynomial__C R) a b.
+  R => a => b => D => RingHom__map_add R (Polynomial R) (Semiring__toNonAssocSemiring R) (AddMonoidAlgebra__nonAssocSemiring R Nat) (Polynomial__C R) a b.
 
 (; //LEAN:Polynomial.smul_C ;)
 def Polynomial__smul_C : (R : Set) -> (_ : Proof (Semiring R)) -> (S : Set) -> (_ : Proof (SMulZeroClass S R)) -> (s : Elem S) -> (r : Elem R) -> Proof (Eqt (Polynomial R) (HSMul__hSMul S (Polynomial R) (Polynomial R) s (Polynomial__C__app r)) (Polynomial__C__app (HSMul__hSMul S R R s r))) :=
-  R => x => S => x1 => s => r => Polynomial__smul_monomial R S s 0 r.
+  R => D => S => D1 => s => r => Polynomial__smul_monomial R S s 0 r.
 
 (; //LEAN:Polynomial.C_pow ;)
 def Polynomial__C_pow : (R : Set) -> (a : Elem R) -> (n : Elem Nat) -> (_ : Proof (Semiring R)) -> Proof (Eqt (Polynomial R) (Polynomial__C__app (pow a n)) (pow (Polynomial__C__app a) n)) :=
-  R => a => n => x => RingHom__map_pow R (Polynomial R) (Polynomial__C R) a n.
+  R => a => n => D => RingHom__map_pow R (Polynomial R) (Polynomial__C R) a n.
 
 (; //LEAN:Polynomial.C_eq_natCast ;)
 def Polynomial__C_eq_natCast : (R : Set) -> (_ : Proof (Semiring R)) -> (n : Elem Nat) -> Proof (Eqt (Polynomial R) (Polynomial__C__app (Nat__cast R n)) (Nat__cast (Polynomial R) n)) :=
-  R => x => n => map_natCast R (Polynomial R) (RingHom R (Polynomial R)) (Polynomial__C R) n.
+  R => D => n => map_natCast R (Polynomial R) (RingHom R (Polynomial R)) (Polynomial__C R) n.
 
 (; //LEAN:Polynomial.C_mul_monomial ;)
 Polynomial__C_mul_monomial : (R : Set) -> (a : Elem R) -> (b : Elem R) -> (n : Elem Nat) -> (_ : Proof (Semiring R)) -> Proof (Eqt (Polynomial R) (times (Polynomial__C__app a) (Polynomial__monomial__app n b)) (Polynomial__monomial__app n (times a b))).
@@ -130,14 +130,14 @@ def Polynomial__X : (R : Set) -> Elem (Polynomial R) :=
 
 (; //LEAN:Polynomial.monomial_one_one_eq_X ;)
 def Polynomial__monomial_one_one_eq_X : (R : Set) -> (_ : Proof (Semiring R)) -> Proof (Eqt (Polynomial R) (Polynomial__monomial__app 1 1) (Polynomial__X R)) :=
-  R => x => rfl (Polynomial R) (Polynomial__monomial__app 1 1).
+  R => D => rfl (Polynomial R) (Polynomial__monomial__app 1 1).
 
 (; //LEAN:Polynomial.monomial_one_right_eq_X_pow ;)
 Polynomial__monomial_one_right_eq_X_pow : (R : Set) -> (_ : Proof (Semiring R)) -> (n : Elem Nat) -> Proof (Eqt (Polynomial R) (Polynomial__monomial__app n 1) (pow (Polynomial__X R) n)).
 
 (; //LEAN:Polynomial.X_eq_single ;)
 def Polynomial__X_eq_single : (R : Set) -> (_ : Proof (Semiring R)) -> Proof (Eqt (Polynomial R) (Polynomial__X R) (AddMonoidAlgebra__single R Nat 1 1)) :=
-  R => x => rfl (Polynomial R) (Polynomial__X R).
+  R => D => rfl (Polynomial R) (Polynomial__X R).
 
 (; //LEAN:Polynomial.X_ne_C ;)
 Polynomial__X_ne_C : (R : Set) -> (_ : Proof (Semiring R)) -> (a : Elem R) -> Proof (Neq (Polynomial__X R) (Polynomial__C__app a)).
@@ -150,26 +150,26 @@ Polynomial__X_pow_mul : (R : Set) -> (_ : Proof (Semiring R)) -> (p : Elem (Poly
 
 (; //LEAN:Polynomial.X_mul_C ;)
 def Polynomial__X_mul_C : (R : Set) -> (_ : Proof (Semiring R)) -> (r : Elem R) -> Proof (Eqt (Polynomial R) (times (Polynomial__X R) (Polynomial__C__app r)) (times (Polynomial__C__app r) (Polynomial__X R))) :=
-  R => x => r => Polynomial__X_mul R (Polynomial__C__app r).
+  R => D => r => Polynomial__X_mul R (Polynomial__C__app r).
 
 (; //LEAN:Polynomial.X_pow_mul_C ;)
 def Polynomial__X_pow_mul_C : (R : Set) -> (_ : Proof (Semiring R)) -> (r : Elem R) -> (n : Elem Nat) -> Proof (Eqt (Polynomial R) (times (pow (Polynomial__X R) n) (Polynomial__C__app r)) (times (Polynomial__C__app r) (pow (Polynomial__X R) n))) :=
-  R => x => r => n => Polynomial__X_pow_mul R (Polynomial__C__app r) n.
+  R => D => r => n => Polynomial__X_pow_mul R (Polynomial__C__app r) n.
 
 (; //LEAN:Polynomial.X_pow_mul_assoc ;)
 Polynomial__X_pow_mul_assoc : (R : Set) -> (_ : Proof (Semiring R)) -> (p : Elem (Polynomial R)) -> (q : Elem (Polynomial R)) -> (n : Elem Nat) -> Proof (Eqt (Polynomial R) (times (times p (pow (Polynomial__X R) n)) q) (times (times p q) (pow (Polynomial__X R) n))).
 
 (; //LEAN:Polynomial.X_pow_mul_assoc_C ;)
 def Polynomial__X_pow_mul_assoc_C : (R : Set) -> (_ : Proof (Semiring R)) -> (p : Elem (Polynomial R)) -> (n : Elem Nat) -> (r : Elem R) -> Proof (Eqt (Polynomial R) (times (times p (pow (Polynomial__X R) n)) (Polynomial__C__app r)) (times (times p (Polynomial__C__app r)) (pow (Polynomial__X R) n))) :=
-  R => x => p => n => r => Polynomial__X_pow_mul_assoc R p (Polynomial__C__app r) n.
+  R => D => p => n => r => Polynomial__X_pow_mul_assoc R p (Polynomial__C__app r) n.
 
 (; //LEAN:Polynomial.commute_X ;)
 def Polynomial__commute_X : (R : Set) -> (_ : Proof (Semiring R)) -> (p : Elem (Polynomial R)) -> Proof (Commute (Polynomial R) (Polynomial__X R) p) :=
-  R => x => p => Polynomial__X_mul R p.
+  R => D => p => Polynomial__X_mul R p.
 
 (; //LEAN:Polynomial.commute_X_pow ;)
 def Polynomial__commute_X_pow : (R : Set) -> (_ : Proof (Semiring R)) -> (p : Elem (Polynomial R)) -> (n : Elem Nat) -> Proof (Commute (Polynomial R) (pow (Polynomial__X R) n) p) :=
-  R => x => p => n => Polynomial__X_pow_mul R p n.
+  R => D => p => n => Polynomial__X_pow_mul R p n.
 
 (; //LEAN:Polynomial.monomial_mul_X ;)
 Polynomial__monomial_mul_X : (R : Set) -> (_ : Proof (Semiring R)) -> (n : Elem Nat) -> (r : Elem R) -> Proof (Eqt (Polynomial R) (times (Polynomial__monomial__app n r) (Polynomial__X R)) (Polynomial__monomial__app (plus n 1) r)).
@@ -188,15 +188,15 @@ Polynomial__coeff_monomial_apply : (R : Set) -> (a : Elem R) -> (m : Elem Nat) -
 
 (; //LEAN:Polynomial.coeff_monomial_same ;)
 def Polynomial__coeff_monomial_same : (R : Set) -> (_ : Proof (Semiring R)) -> (n : Elem Nat) -> (c : Elem R) -> Proof (Eqt R (AddMonoidAlgebra__coeff__app (Polynomial__monomial__app n c) n) c) :=
-  R => x => n => c => Finsupp__single_eq_same Nat R n c.
+  R => D => n => c => Finsupp__single_eq_same Nat R n c.
 
 (; //LEAN:Polynomial.coeff_monomial_of_ne ;)
 def Polynomial__coeff_monomial_of_ne : (R : Set) -> (_ : Proof (Semiring R)) -> (m : Elem Nat) -> (n : Elem Nat) -> (c : Elem R) -> (h : Proof (Neq m n)) -> Proof (Eqt R (AddMonoidAlgebra__coeff__app (Polynomial__monomial__app n c) m) 0) :=
-  R => x => m => n => c => h => Finsupp__single_eq_of_ne Nat R n m c h.
+  R => D => m => n => c => h => Finsupp__single_eq_of_ne Nat R n m c h.
 
 (; //LEAN:Polynomial.coeff_zero ;)
 def Polynomial__coeff_zero : (R : Set) -> (_ : Proof (Semiring R)) -> (n : Elem Nat) -> Proof (Eqt R (AddMonoidAlgebra__coeff__app 0 n) 0) :=
-  R => x => n => rfl R (AddMonoidAlgebra__coeff__app 0 n).
+  R => D => n => rfl R (AddMonoidAlgebra__coeff__app 0 n).
 
 (; //LEAN:Polynomial.coeff_one ;)
 Polynomial__coeff_one : (R : Set) -> (_ : Proof (Semiring R)) -> (n : Elem Nat) -> Proof (Eqt R (AddMonoidAlgebra__coeff__app 1 n) (ite R (Eq n 0) 1 0)).
@@ -251,55 +251,55 @@ Polynomial__C_mul_X_eq_monomial : (R : Set) -> (a : Elem R) -> (_ : Proof (Semir
 
 (; //LEAN:Polynomial.C_injective ;)
 def Polynomial__C_injective : (R : Set) -> (_ : Proof (Semiring R)) -> Proof (Function__Injective R (Polynomial R) (Polynomial__C R)) :=
-  R => x => Polynomial__monomial_injective R 0.
+  R => D => Polynomial__monomial_injective R 0.
 
 (; //LEAN:Polynomial.C_inj ;)
 def Polynomial__C_inj : (R : Set) -> (a : Elem R) -> (b : Elem R) -> (_ : Proof (Semiring R)) -> Proof (iff (Eqt (Polynomial R) (Polynomial__C__app a) (Polynomial__C__app b)) (Eqt R a b)) :=
-  R => a => b => x => Function__Injective__eq_iff R (Polynomial R) (Polynomial__C R) (Polynomial__C_injective R) a b.
+  R => a => b => D => Function__Injective__eq_iff R (Polynomial R) (Polynomial__C R) (Polynomial__C_injective R) a b.
 
 (; //LEAN:Polynomial.C_eq_zero ;)
 def Polynomial__C_eq_zero : (R : Set) -> (a : Elem R) -> (_ : Proof (Semiring R)) -> Proof (iff (Eqt (Polynomial R) (Polynomial__C__app a) 0) (Eqt R a 0)) :=
-  R => a => x => Function__Injective__eq_iff' R (Polynomial R) (Polynomial__C R) (Polynomial__C_injective R) a 0 0 (map_zero R (Polynomial R) (RingHom R (Polynomial R)) (Polynomial__C R)).
+  R => a => D => Function__Injective__eq_iff' R (Polynomial R) (Polynomial__C R) (Polynomial__C_injective R) a 0 0 (map_zero R (Polynomial R) (RingHom R (Polynomial R)) (Polynomial__C R)).
 
 (; //LEAN:Polynomial.C_ne_zero ;)
 def Polynomial__C_ne_zero : (R : Set) -> (a : Elem R) -> (_ : Proof (Semiring R)) -> Proof (iff (Neq (Polynomial__C__app a) 0) (Neq a 0)) :=
-  R => a => x => Iff__not (Eqt (Polynomial R) (Polynomial__C__app a) 0) (Eqt R a 0) (Polynomial__C_eq_zero R a).
+  R => a => D => Iff__not (Eqt (Polynomial R) (Polynomial__C__app a) 0) (Eqt R a 0) (Polynomial__C_eq_zero R a).
 
 (; //LEAN:Polynomial.subsingleton_iff_subsingleton ;)
 def Polynomial__subsingleton_iff_subsingleton : (R : Set) -> (_ : Proof (Semiring R)) -> Proof (iff (Subsingleton (Polynomial R)) (Subsingleton R)) :=
-  R => x => iffI (Subsingleton (Polynomial R)) (Subsingleton R) (Function__Injective__subsingleton R (Polynomial R) (Polynomial__C R) (Polynomial__C_injective R)) (h => inferInstance (Subsingleton (Polynomial R))).
+  R => D => iffI (Subsingleton (Polynomial R)) (Subsingleton R) (Function__Injective__subsingleton R (Polynomial R) (Polynomial__C R) (Polynomial__C_injective R)) (h => inferInstance (Subsingleton (Polynomial R))).
 
 (; //LEAN:Polynomial.Nontrivial.of_polynomial_ne ;)
 def Polynomial__Nontrivial__of_polynomial_ne : (R : Set) -> (_ : Proof (Semiring R)) -> (p : Elem (Polynomial R)) -> (q : Elem (Polynomial R)) -> (h : Proof (Neq p q)) -> Proof (Nontrivial R) :=
-  R => x => p => q => h => Or__resolve_left (Subsingleton R) (Nontrivial R) (subsingleton_or_nontrivial R) (ifI (Subsingleton R) false (hI => ifE (Eqt (Polynomial R) p q) false h (Subsingleton__elim (Polynomial R) p q))).
+  R => D => p => q => h => Or__resolve_left (Subsingleton R) (Nontrivial R) (subsingleton_or_nontrivial R) (ifI (Subsingleton R) false (hI => ifE (Eqt (Polynomial R) p q) false h (Subsingleton__elim (Polynomial R) p q))).
 
 (; //LEAN:Polynomial.forall_eq_iff_forall_eq ;)
 Polynomial__forall_eq_iff_forall_eq : (R : Set) -> (_ : Proof (Semiring R)) -> Proof (iff (forall (Polynomial R) (f => forall (Polynomial R) (g => Eqt (Polynomial R) f g))) (forall R (a => forall R (b => Eqt R a b)))).
 
 (; //LEAN:Polynomial.addSubmonoid_closure_setOfPred_eq_monomial ;)
 def Polynomial__addSubmonoid_closure_setOfPred_eq_monomial : (R : Set) -> (_ : Proof (Semiring R)) -> Proof (Eqt (AddSubmonoid (Polynomial R)) (AddSubmonoid__closure (Polynomial R) (Set__ofPred (Polynomial R) (p => exists Nat (n => exists R (a => Eqt (Polynomial R) p (Polynomial__monomial__app n a)))))) (Top__top (AddSubmonoid (Polynomial R)))) :=
-  R => x => AddMonoidAlgebra__addSubmonoidClosure_single R Nat.
+  R => D => AddMonoidAlgebra__addSubmonoidClosure_single R Nat.
 
 (; //LEAN:Polynomial.addHom_ext ;)
 def Polynomial__addHom_ext : (R : Set) -> (_ : Proof (Semiring R)) -> (M : Set) -> (_ : Proof (AddZeroClass M)) -> (f : Elem (AddMonoidHom (Polynomial R) M)) -> (g : Elem (AddMonoidHom (Polynomial R) M)) -> (h : Proof (forall Nat (n => forall R (a => Eqt M (f (Polynomial__monomial__app n a)) (g (Polynomial__monomial__app n a)))))) -> Proof (Eqt (AddMonoidHom (Polynomial R) M) f g) :=
-  R => x => M => x1 => f => g => h => AddMonoidHom__eq_of_eqOn_denseM (Polynomial R) M (Set__ofPred (Polynomial R) (p => exists Nat (n => exists R (a => Eqt (Polynomial R) p (Polynomial__monomial__app n a))))) (Polynomial__addSubmonoid_closure_setOfPred_eq_monomial R) f g (forallI (Polynomial R) (p1 => if (Membership__mem (Polynomial R) (powerset (Polynomial R)) (Set__ofPred (Polynomial R) (p4 => exists Nat (n5 => exists R (a7 => Eqt (Polynomial R) p4 (Polynomial__monomial__app n5 a7))))) p1) (Eqt M (f p1) (g p1))) (p1 => ifI (Membership__mem (Polynomial R) (powerset (Polynomial R)) (Set__ofPred (Polynomial R) (p3 => exists Nat (n4 => exists R (a6 => Eqt (Polynomial R) p3 (Polynomial__monomial__app n4 a6))))) p1) (Eqt M (f p1) (g p1)) (h1 => existsE Nat (n1 => exists R (a1 => Eqt (Polynomial R) p1 (Polynomial__monomial__app n1 a1))) (Eqt M (f p1) (g p1)) h1 (n2 => h2 => existsE R (a2 => Eqt (Polynomial R) p1 (Polynomial__monomial__app n2 a2)) (Eqt M (f p1) (g p1)) h2 (a3 => h3 => Eq__ndrec (Polynomial R) (Polynomial__monomial__app n2 a3) (p2 => Eqt M (f p2) (g p2)) (forallE R (a5 => Eqt M (f (Polynomial__monomial__app n2 a5)) (g (Polynomial__monomial__app n2 a5))) (forallE Nat (n3 => forall R (a4 => Eqt M (f (Polynomial__monomial__app n3 a4)) (g (Polynomial__monomial__app n3 a4)))) h n2) a3) p1 (Eq__symm (Polynomial R) p1 (Polynomial__monomial__app n2 a3) h3)))))).
+  R => D => M => D1 => f => g => h => AddMonoidHom__eq_of_eqOn_denseM (Polynomial R) M (Set__ofPred (Polynomial R) (p => exists Nat (n => exists R (a => Eqt (Polynomial R) p (Polynomial__monomial__app n a))))) (Polynomial__addSubmonoid_closure_setOfPred_eq_monomial R) f g (forallI (Polynomial R) (p1 => if (Membership__mem (Polynomial R) (powerset (Polynomial R)) (Set__ofPred (Polynomial R) (p4 => exists Nat (n5 => exists R (a7 => Eqt (Polynomial R) p4 (Polynomial__monomial__app n5 a7))))) p1) (Eqt M (f p1) (g p1))) (p1 => ifI (Membership__mem (Polynomial R) (powerset (Polynomial R)) (Set__ofPred (Polynomial R) (p3 => exists Nat (n4 => exists R (a6 => Eqt (Polynomial R) p3 (Polynomial__monomial__app n4 a6))))) p1) (Eqt M (f p1) (g p1)) (h1 => existsE Nat (n1 => exists R (a1 => Eqt (Polynomial R) p1 (Polynomial__monomial__app n1 a1))) (Eqt M (f p1) (g p1)) h1 (n2 => h2 => existsE R (a2 => Eqt (Polynomial R) p1 (Polynomial__monomial__app n2 a2)) (Eqt M (f p1) (g p1)) h2 (a3 => h3 => Eq__ndrec (Polynomial R) (Polynomial__monomial__app n2 a3) (p2 => Eqt M (f p2) (g p2)) (forallE R (a5 => Eqt M (f (Polynomial__monomial__app n2 a5)) (g (Polynomial__monomial__app n2 a5))) (forallE Nat (n3 => forall R (a4 => Eqt M (f (Polynomial__monomial__app n3 a4)) (g (Polynomial__monomial__app n3 a4)))) h n2) a3) p1 (Eq__symm (Polynomial R) p1 (Polynomial__monomial__app n2 a3) h3)))))).
 
 (; //LEAN:Polynomial.addHom_ext_iff ;)
 Polynomial__addHom_ext_iff : (R : Set) -> (_ : Proof (Semiring R)) -> (M : Set) -> (_ : Proof (AddZeroClass M)) -> (f : Elem (AddMonoidHom (Polynomial R) M)) -> (g : Elem (AddMonoidHom (Polynomial R) M)) -> Proof (iff (Eqt (AddMonoidHom (Polynomial R) M) f g) (forall Nat (n => forall R (a => Eqt M (f (Polynomial__monomial__app n a)) (g (Polynomial__monomial__app n a)))))).
 
 (; //LEAN:Polynomial.addHom_ext' ;)
 def Polynomial__addHom_ext' : (R : Set) -> (_ : Proof (Semiring R)) -> (M : Set) -> (_ : Proof (AddZeroClass M)) -> (f : Elem (AddMonoidHom (Polynomial R) M)) -> (g : Elem (AddMonoidHom (Polynomial R) M)) -> (h : Proof (forall Nat (n => Eqt (AddMonoidHom R M) (AddMonoidHom__comp R (Polynomial R) M f (LinearMap__toAddMonoidHom R R R (Polynomial R) (Semiring__toModule R) (AddMonoidAlgebra__instModule R R Nat) (RingHom__id R) (Polynomial__monomial R n))) (AddMonoidHom__comp R (Polynomial R) M g (LinearMap__toAddMonoidHom R R R (Polynomial R) (Semiring__toModule R) (AddMonoidAlgebra__instModule R R Nat) (RingHom__id R) (Polynomial__monomial R n)))))) -> Proof (Eqt (AddMonoidHom (Polynomial R) M) f g) :=
-  R => x => M => x1 => f => g => h => Polynomial__addHom_ext R M f g (forallI Nat (n => forall R (x3 => Eqt M (AddMonoidHom__comp__app f (LinearMap__toAddMonoidHom R R R (Polynomial R) (Semiring__toModule R) (AddMonoidAlgebra__instModule R R Nat) (RingHom__id R) (Polynomial__monomial R n)) x3) (AddMonoidHom__comp__app g (LinearMap__toAddMonoidHom R R R (Polynomial R) (Semiring__toModule R) (AddMonoidAlgebra__instModule R R Nat) (RingHom__id R) (Polynomial__monomial R n)) x3))) (n => DFunLike__congr_fun (AddMonoidHom R M) R (x2 => M) (AddMonoidHom__comp R (Polynomial R) M f (LinearMap__toAddMonoidHom R R R (Polynomial R) (Semiring__toModule R) (AddMonoidAlgebra__instModule R R Nat) (RingHom__id R) (Polynomial__monomial R n))) (AddMonoidHom__comp R (Polynomial R) M g (LinearMap__toAddMonoidHom R R R (Polynomial R) (Semiring__toModule R) (AddMonoidAlgebra__instModule R R Nat) (RingHom__id R) (Polynomial__monomial R n))) (forallE Nat (n1 => Eqt (AddMonoidHom R M) (AddMonoidHom__comp R (Polynomial R) M f (LinearMap__toAddMonoidHom R R R (Polynomial R) (Semiring__toModule R) (AddMonoidAlgebra__instModule R R Nat) (RingHom__id R) (Polynomial__monomial R n1))) (AddMonoidHom__comp R (Polynomial R) M g (LinearMap__toAddMonoidHom R R R (Polynomial R) (Semiring__toModule R) (AddMonoidAlgebra__instModule R R Nat) (RingHom__id R) (Polynomial__monomial R n1)))) h n))).
+  R => D => M => D1 => f => g => h => Polynomial__addHom_ext R M f g (forallI Nat (n => forall R (x1 => Eqt M (AddMonoidHom__comp__app f (LinearMap__toAddMonoidHom R R R (Polynomial R) (Semiring__toModule R) (AddMonoidAlgebra__instModule R R Nat) (RingHom__id R) (Polynomial__monomial R n)) x1) (AddMonoidHom__comp__app g (LinearMap__toAddMonoidHom R R R (Polynomial R) (Semiring__toModule R) (AddMonoidAlgebra__instModule R R Nat) (RingHom__id R) (Polynomial__monomial R n)) x1))) (n => DFunLike__congr_fun (AddMonoidHom R M) R (x => M) (AddMonoidHom__comp R (Polynomial R) M f (LinearMap__toAddMonoidHom R R R (Polynomial R) (Semiring__toModule R) (AddMonoidAlgebra__instModule R R Nat) (RingHom__id R) (Polynomial__monomial R n))) (AddMonoidHom__comp R (Polynomial R) M g (LinearMap__toAddMonoidHom R R R (Polynomial R) (Semiring__toModule R) (AddMonoidAlgebra__instModule R R Nat) (RingHom__id R) (Polynomial__monomial R n))) (forallE Nat (n1 => Eqt (AddMonoidHom R M) (AddMonoidHom__comp R (Polynomial R) M f (LinearMap__toAddMonoidHom R R R (Polynomial R) (Semiring__toModule R) (AddMonoidAlgebra__instModule R R Nat) (RingHom__id R) (Polynomial__monomial R n1))) (AddMonoidHom__comp R (Polynomial R) M g (LinearMap__toAddMonoidHom R R R (Polynomial R) (Semiring__toModule R) (AddMonoidAlgebra__instModule R R Nat) (RingHom__id R) (Polynomial__monomial R n1)))) h n))).
 
 (; //LEAN:Polynomial.addHom_ext'_iff ;)
 Polynomial__addHom_ext'_iff : (R : Set) -> (_ : Proof (Semiring R)) -> (M : Set) -> (_ : Proof (AddZeroClass M)) -> (f : Elem (AddMonoidHom (Polynomial R) M)) -> (g : Elem (AddMonoidHom (Polynomial R) M)) -> Proof (iff (Eqt (AddMonoidHom (Polynomial R) M) f g) (forall Nat (n => Eqt (AddMonoidHom R M) (AddMonoidHom__comp R (Polynomial R) M f (LinearMap__toAddMonoidHom R R R (Polynomial R) (Semiring__toModule R) (AddMonoidAlgebra__instModule R R Nat) (RingHom__id R) (Polynomial__monomial R n))) (AddMonoidHom__comp R (Polynomial R) M g (LinearMap__toAddMonoidHom R R R (Polynomial R) (Semiring__toModule R) (AddMonoidAlgebra__instModule R R Nat) (RingHom__id R) (Polynomial__monomial R n)))))).
 
 (; //LEAN:Polynomial.lhom_ext'_iff ;)
-Polynomial__lhom_ext'_iff : (R : Set) -> (_ : Proof (Semiring R)) -> (M : Set) -> (_ : Proof (AddCommMonoid M)) -> (_ : Proof (Module R M)) -> (f : Elem (LinearMap R R (RingHom__id R) (Polynomial R) M)) -> (g : Elem (LinearMap R R (RingHom__id R) (Polynomial R) M)) -> Proof (iff (Eqt (LinearMap R R (RingHom__id R) (Polynomial R) M) f g) (forall Nat (n => Eqt (LinearMap R R (RingHom__id R) R M) (LinearMap__comp R R R R (Polynomial R) M (Semiring__toModule R) (AddMonoidAlgebra__instModule R R Nat) x2 (RingHom__id R) (RingHom__id R) (RingHom__id R) f (Polynomial__monomial R n)) (LinearMap__comp R R R R (Polynomial R) M (Semiring__toModule R) (AddMonoidAlgebra__instModule R R Nat) x2 (RingHom__id R) (RingHom__id R) (RingHom__id R) g (Polynomial__monomial R n))))).
+Polynomial__lhom_ext'_iff : (R : Set) -> (_ : Proof (Semiring R)) -> (M : Set) -> (_ : Proof (AddCommMonoid M)) -> (_ : Proof (Module R M)) -> (f : Elem (LinearMap R R (RingHom__id R) (Polynomial R) M)) -> (g : Elem (LinearMap R R (RingHom__id R) (Polynomial R) M)) -> Proof (iff (Eqt (LinearMap R R (RingHom__id R) (Polynomial R) M) f g) (forall Nat (n => Eqt (LinearMap R R (RingHom__id R) R M) (LinearMap__comp R R R R (Polynomial R) M (Semiring__toModule R) (AddMonoidAlgebra__instModule R R Nat) D2 (RingHom__id R) (RingHom__id R) (RingHom__id R) f (Polynomial__monomial R n)) (LinearMap__comp R R R R (Polynomial R) M (Semiring__toModule R) (AddMonoidAlgebra__instModule R R Nat) D2 (RingHom__id R) (RingHom__id R) (RingHom__id R) g (Polynomial__monomial R n))))).
 
 (; //LEAN:Polynomial.lhom_ext' ;)
-def Polynomial__lhom_ext' : (R : Set) -> (_ : Proof (Semiring R)) -> (M : Set) -> (_ : Proof (AddCommMonoid M)) -> (_ : Proof (Module R M)) -> (f : Elem (LinearMap R R (RingHom__id R) (Polynomial R) M)) -> (g : Elem (LinearMap R R (RingHom__id R) (Polynomial R) M)) -> (h : Proof (forall Nat (n => Eqt (LinearMap R R (RingHom__id R) R M) (LinearMap__comp R R R R (Polynomial R) M (Semiring__toModule R) (AddMonoidAlgebra__instModule R R Nat) x2 (RingHom__id R) (RingHom__id R) (RingHom__id R) f (Polynomial__monomial R n)) (LinearMap__comp R R R R (Polynomial R) M (Semiring__toModule R) (AddMonoidAlgebra__instModule R R Nat) x2 (RingHom__id R) (RingHom__id R) (RingHom__id R) g (Polynomial__monomial R n))))) -> Proof (Eqt (LinearMap R R (RingHom__id R) (Polynomial R) M) f g) :=
-  R => x => M => x1 => x2 => f => g => h => LinearMap__toAddMonoidHom_injective R R (Polynomial R) M (RingHom__id R) f g (Polynomial__addHom_ext R M (LinearMap__toAddMonoidHom R R (Polynomial R) M (AddMonoidAlgebra__instModule R R Nat) x2 (RingHom__id R) f) (LinearMap__toAddMonoidHom R R (Polynomial R) M (AddMonoidAlgebra__instModule R R Nat) x2 (RingHom__id R) g) (forallI Nat (n => forall R (x3 => Eqt M (LinearMap__comp__app f (Polynomial__monomial R n) x3) (LinearMap__comp__app g (Polynomial__monomial R n) x3))) (n => LinearMap__congr_fun R R R M (RingHom__id R) (LinearMap__comp R R R R (Polynomial R) M (Semiring__toModule R) (AddMonoidAlgebra__instModule R R Nat) x2 (RingHom__id R) (RingHom__id R) (RingHom__id R) f (Polynomial__monomial R n)) (LinearMap__comp R R R R (Polynomial R) M (Semiring__toModule R) (AddMonoidAlgebra__instModule R R Nat) x2 (RingHom__id R) (RingHom__id R) (RingHom__id R) g (Polynomial__monomial R n)) (forallE Nat (n1 => Eqt (LinearMap R R (RingHom__id R) R M) (LinearMap__comp R R R R (Polynomial R) M (Semiring__toModule R) (AddMonoidAlgebra__instModule R R Nat) x2 (RingHom__id R) (RingHom__id R) (RingHom__id R) f (Polynomial__monomial R n1)) (LinearMap__comp R R R R (Polynomial R) M (Semiring__toModule R) (AddMonoidAlgebra__instModule R R Nat) x2 (RingHom__id R) (RingHom__id R) (RingHom__id R) g (Polynomial__monomial R n1))) h n)))).
+def Polynomial__lhom_ext' : (R : Set) -> (_ : Proof (Semiring R)) -> (M : Set) -> (_ : Proof (AddCommMonoid M)) -> (_ : Proof (Module R M)) -> (f : Elem (LinearMap R R (RingHom__id R) (Polynomial R) M)) -> (g : Elem (LinearMap R R (RingHom__id R) (Polynomial R) M)) -> (h : Proof (forall Nat (n => Eqt (LinearMap R R (RingHom__id R) R M) (LinearMap__comp R R R R (Polynomial R) M (Semiring__toModule R) (AddMonoidAlgebra__instModule R R Nat) D2 (RingHom__id R) (RingHom__id R) (RingHom__id R) f (Polynomial__monomial R n)) (LinearMap__comp R R R R (Polynomial R) M (Semiring__toModule R) (AddMonoidAlgebra__instModule R R Nat) D2 (RingHom__id R) (RingHom__id R) (RingHom__id R) g (Polynomial__monomial R n))))) -> Proof (Eqt (LinearMap R R (RingHom__id R) (Polynomial R) M) f g) :=
+  R => D => M => D1 => D2 => f => g => h => LinearMap__toAddMonoidHom_injective R R (Polynomial R) M (RingHom__id R) f g (Polynomial__addHom_ext R M (LinearMap__toAddMonoidHom R R (Polynomial R) M (AddMonoidAlgebra__instModule R R Nat) D2 (RingHom__id R) f) (LinearMap__toAddMonoidHom R R (Polynomial R) M (AddMonoidAlgebra__instModule R R Nat) D2 (RingHom__id R) g) (forallI Nat (n => forall R (x => Eqt M (LinearMap__comp__app f (Polynomial__monomial R n) x) (LinearMap__comp__app g (Polynomial__monomial R n) x))) (n => LinearMap__congr_fun R R R M (RingHom__id R) (LinearMap__comp R R R R (Polynomial R) M (Semiring__toModule R) (AddMonoidAlgebra__instModule R R Nat) D2 (RingHom__id R) (RingHom__id R) (RingHom__id R) f (Polynomial__monomial R n)) (LinearMap__comp R R R R (Polynomial R) M (Semiring__toModule R) (AddMonoidAlgebra__instModule R R Nat) D2 (RingHom__id R) (RingHom__id R) (RingHom__id R) g (Polynomial__monomial R n)) (forallE Nat (n1 => Eqt (LinearMap R R (RingHom__id R) R M) (LinearMap__comp R R R R (Polynomial R) M (Semiring__toModule R) (AddMonoidAlgebra__instModule R R Nat) D2 (RingHom__id R) (RingHom__id R) (RingHom__id R) f (Polynomial__monomial R n1)) (LinearMap__comp R R R R (Polynomial R) M (Semiring__toModule R) (AddMonoidAlgebra__instModule R R Nat) D2 (RingHom__id R) (RingHom__id R) (RingHom__id R) g (Polynomial__monomial R n1))) h n)))).
 
 (; //LEAN:Polynomial.eq_zero_of_eq_zero ;)
 Polynomial__eq_zero_of_eq_zero : (R : Set) -> (_ : Proof (Semiring R)) -> (h : Proof (Eqt R 0 1)) -> (p : Elem (Polynomial R)) -> Proof (Eqt (Polynomial R) p 0).
@@ -312,11 +312,11 @@ Polynomial__support_monomial_subset : (R : Set) -> (_ : Proof (Semiring R)) -> (
 
 (; //LEAN:Polynomial.support_C ;)
 def Polynomial__support_C : (R : Set) -> (_ : Proof (Semiring R)) -> (a : Elem R) -> (h : Proof (Neq a 0)) -> Proof (Eqt (Finset Nat) (Polynomial__support R (Polynomial__C__app a)) (Singleton__singleton Nat (Finset Nat) 0)) :=
-  R => x => a => h => Polynomial__support_monomial R 0 a h.
+  R => D => a => h => Polynomial__support_monomial R 0 a h.
 
 (; //LEAN:Polynomial.support_C_subset ;)
 def Polynomial__support_C_subset : (R : Set) -> (_ : Proof (Semiring R)) -> (a : Elem R) -> Proof (Set__Subset Nat (Polynomial__support R (Polynomial__C__app a)) (Singleton__singleton Nat (Finset Nat) 0)) :=
-  R => x => a => Polynomial__support_monomial_subset R 0 a.
+  R => D => a => Polynomial__support_monomial_subset R 0 a.
 
 (; //LEAN:Polynomial.support_C_mul_X ;)
 Polynomial__support_C_mul_X : (R : Set) -> (_ : Proof (Semiring R)) -> (c : Elem R) -> (h : Proof (Neq c 0)) -> Proof (Eqt (Finset Nat) (Polynomial__support R (times (Polynomial__C__app c) (Polynomial__X R))) (Singleton__singleton Nat (Finset Nat) 1)).
@@ -331,16 +331,16 @@ Polynomial__support_C_mul_X_pow : (R : Set) -> (_ : Proof (Semiring R)) -> (n : 
 Polynomial__support_C_mul_X_pow_subset : (R : Set) -> (_ : Proof (Semiring R)) -> (n : Elem Nat) -> (c : Elem R) -> Proof (Set__Subset Nat (Polynomial__support R (times (Polynomial__C__app c) (pow (Polynomial__X R) n))) (Singleton__singleton Nat (Finset Nat) n)).
 
 (; //LEAN:Polynomial.support_binomial_subset ;)
-def Polynomial__support_binomial_subset : (R : Set) -> (_ : Proof (Semiring R)) -> (k : Elem Nat) -> (m : Elem Nat) -> (x1 : Elem R) -> (y : Elem R) -> Proof (Set__Subset Nat (Polynomial__support R (plus (times (Polynomial__C__app x1) (pow (Polynomial__X R) k)) (times (Polynomial__C__app y) (pow (Polynomial__X R) m)))) (Insert__insert Nat (Finset Nat) k (Singleton__singleton Nat (Finset Nat) m))) :=
-  R => x => k => m => x1 => y => LE__le__trans (Finset Nat) (Polynomial__support R (plus (times (Polynomial__C__app x1) (pow (Polynomial__X R) k)) (times (Polynomial__C__app y) (pow (Polynomial__X R) m)))) (Union__union (Finset Nat) (Polynomial__support R (times (Polynomial__C__app x1) (pow (Polynomial__X R) k))) (Polynomial__support R (times (Polynomial__C__app y) (pow (Polynomial__X R) m)))) (Insert__insert Nat (Finset Nat) k (Singleton__singleton Nat (Finset Nat) m)) (Polynomial__support_add R (times (Polynomial__C__app x1) (pow (Polynomial__X R) k)) (times (Polynomial__C__app y) (pow (Polynomial__X R) m))) (Finset__union_subset Nat (Polynomial__support R (times (Polynomial__C__app x1) (pow (Polynomial__X R) k))) (Polynomial__support R (times (Polynomial__C__app y) (pow (Polynomial__X R) m))) (Insert__insert Nat (Finset Nat) k (Singleton__singleton Nat (Finset Nat) m)) (LE__le__trans (Finset Nat) (Polynomial__support R (times (Polynomial__C__app x1) (pow (Polynomial__X R) k))) (Singleton__singleton Nat (Finset Nat) k) (Insert__insert Nat (Finset Nat) k (Singleton__singleton Nat (Finset Nat) m)) (Polynomial__support_C_mul_X_pow_subset R k x1) (iffEr (Set__Subset Nat (Singleton__singleton Nat (Finset Nat) k) (Insert__insert Nat (Finset Nat) k (Singleton__singleton Nat (Finset Nat) m))) (Membership__mem Nat (Finset Nat) (Insert__insert Nat (Finset Nat) k (Singleton__singleton Nat (Finset Nat) m)) k) (Finset__singleton_subset_iff Nat (Insert__insert Nat (Finset Nat) k (Singleton__singleton Nat (Finset Nat) m)) k) (Finset__mem_insert_self Nat k (Singleton__singleton Nat (Finset Nat) m)))) (LE__le__trans (Finset Nat) (Polynomial__support R (times (Polynomial__C__app y) (pow (Polynomial__X R) m))) (Singleton__singleton Nat (Finset Nat) m) (Insert__insert Nat (Finset Nat) k (Singleton__singleton Nat (Finset Nat) m)) (Polynomial__support_C_mul_X_pow_subset R m y) (iffEr (Set__Subset Nat (Singleton__singleton Nat (Finset Nat) m) (Insert__insert Nat (Finset Nat) k (Singleton__singleton Nat (Finset Nat) m))) (Membership__mem Nat (Finset Nat) (Insert__insert Nat (Finset Nat) k (Singleton__singleton Nat (Finset Nat) m)) m) (Finset__singleton_subset_iff Nat (Insert__insert Nat (Finset Nat) k (Singleton__singleton Nat (Finset Nat) m)) m) (Finset__mem_insert_of_mem Nat (Singleton__singleton Nat (Finset Nat) m) m k (Finset__mem_singleton_self Nat m))))).
+def Polynomial__support_binomial_subset : (R : Set) -> (_ : Proof (Semiring R)) -> (k : Elem Nat) -> (m : Elem Nat) -> (x : Elem R) -> (y : Elem R) -> Proof (Set__Subset Nat (Polynomial__support R (plus (times (Polynomial__C__app x) (pow (Polynomial__X R) k)) (times (Polynomial__C__app y) (pow (Polynomial__X R) m)))) (Insert__insert Nat (Finset Nat) k (Singleton__singleton Nat (Finset Nat) m))) :=
+  R => D => k => m => x => y => LE__le__trans (Finset Nat) (Polynomial__support R (plus (times (Polynomial__C__app x) (pow (Polynomial__X R) k)) (times (Polynomial__C__app y) (pow (Polynomial__X R) m)))) (Union__union (Finset Nat) (Polynomial__support R (times (Polynomial__C__app x) (pow (Polynomial__X R) k))) (Polynomial__support R (times (Polynomial__C__app y) (pow (Polynomial__X R) m)))) (Insert__insert Nat (Finset Nat) k (Singleton__singleton Nat (Finset Nat) m)) (Polynomial__support_add R (times (Polynomial__C__app x) (pow (Polynomial__X R) k)) (times (Polynomial__C__app y) (pow (Polynomial__X R) m))) (Finset__union_subset Nat (Polynomial__support R (times (Polynomial__C__app x) (pow (Polynomial__X R) k))) (Polynomial__support R (times (Polynomial__C__app y) (pow (Polynomial__X R) m))) (Insert__insert Nat (Finset Nat) k (Singleton__singleton Nat (Finset Nat) m)) (LE__le__trans (Finset Nat) (Polynomial__support R (times (Polynomial__C__app x) (pow (Polynomial__X R) k))) (Singleton__singleton Nat (Finset Nat) k) (Insert__insert Nat (Finset Nat) k (Singleton__singleton Nat (Finset Nat) m)) (Polynomial__support_C_mul_X_pow_subset R k x) (iffEr (Set__Subset Nat (Singleton__singleton Nat (Finset Nat) k) (Insert__insert Nat (Finset Nat) k (Singleton__singleton Nat (Finset Nat) m))) (Membership__mem Nat (Finset Nat) (Insert__insert Nat (Finset Nat) k (Singleton__singleton Nat (Finset Nat) m)) k) (Finset__singleton_subset_iff Nat (Insert__insert Nat (Finset Nat) k (Singleton__singleton Nat (Finset Nat) m)) k) (Finset__mem_insert_self Nat k (Singleton__singleton Nat (Finset Nat) m)))) (LE__le__trans (Finset Nat) (Polynomial__support R (times (Polynomial__C__app y) (pow (Polynomial__X R) m))) (Singleton__singleton Nat (Finset Nat) m) (Insert__insert Nat (Finset Nat) k (Singleton__singleton Nat (Finset Nat) m)) (Polynomial__support_C_mul_X_pow_subset R m y) (iffEr (Set__Subset Nat (Singleton__singleton Nat (Finset Nat) m) (Insert__insert Nat (Finset Nat) k (Singleton__singleton Nat (Finset Nat) m))) (Membership__mem Nat (Finset Nat) (Insert__insert Nat (Finset Nat) k (Singleton__singleton Nat (Finset Nat) m)) m) (Finset__singleton_subset_iff Nat (Insert__insert Nat (Finset Nat) k (Singleton__singleton Nat (Finset Nat) m)) m) (Finset__mem_insert_of_mem Nat (Singleton__singleton Nat (Finset Nat) m) m k (Finset__mem_singleton_self Nat m))))).
 
 (; //LEAN:Polynomial.support_trinomial_subset ;)
-def Polynomial__support_trinomial_subset : (R : Set) -> (_ : Proof (Semiring R)) -> (k : Elem Nat) -> (m : Elem Nat) -> (n : Elem Nat) -> (x1 : Elem R) -> (y : Elem R) -> (z : Elem R) -> Proof (Set__Subset Nat (Polynomial__support R (plus (plus (times (Polynomial__C__app x1) (pow (Polynomial__X R) k)) (times (Polynomial__C__app y) (pow (Polynomial__X R) m))) (times (Polynomial__C__app z) (pow (Polynomial__X R) n)))) (Insert__insert Nat (Finset Nat) k (Insert__insert Nat (Finset Nat) m (Singleton__singleton Nat (Finset Nat) n)))) :=
-  R => x => k => m => n => x1 => y => z => LE__le__trans (Finset Nat) (Polynomial__support R (plus (plus (times (Polynomial__C__app x1) (pow (Polynomial__X R) k)) (times (Polynomial__C__app y) (pow (Polynomial__X R) m))) (times (Polynomial__C__app z) (pow (Polynomial__X R) n)))) (Union__union (Finset Nat) (Polynomial__support R (plus (times (Polynomial__C__app x1) (pow (Polynomial__X R) k)) (times (Polynomial__C__app y) (pow (Polynomial__X R) m)))) (Polynomial__support R (times (Polynomial__C__app z) (pow (Polynomial__X R) n)))) (Insert__insert Nat (Finset Nat) k (Insert__insert Nat (Finset Nat) m (Singleton__singleton Nat (Finset Nat) n))) (Polynomial__support_add R (plus (times (Polynomial__C__app x1) (pow (Polynomial__X R) k)) (times (Polynomial__C__app y) (pow (Polynomial__X R) m))) (times (Polynomial__C__app z) (pow (Polynomial__X R) n))) (Finset__union_subset Nat (Polynomial__support R (plus (times (Polynomial__C__app x1) (pow (Polynomial__X R) k)) (times (Polynomial__C__app y) (pow (Polynomial__X R) m)))) (Polynomial__support R (times (Polynomial__C__app z) (pow (Polynomial__X R) n))) (Insert__insert Nat (Finset Nat) k (Insert__insert Nat (Finset Nat) m (Singleton__singleton Nat (Finset Nat) n))) (LE__le__trans (Finset Nat) (Polynomial__support R (plus (times (Polynomial__C__app x1) (pow (Polynomial__X R) k)) (times (Polynomial__C__app y) (pow (Polynomial__X R) m)))) (Union__union (Finset Nat) (Polynomial__support R (times (Polynomial__C__app x1) (pow (Polynomial__X R) k))) (Polynomial__support R (times (Polynomial__C__app y) (pow (Polynomial__X R) m)))) (Insert__insert Nat (Finset Nat) k (Insert__insert Nat (Finset Nat) m (Singleton__singleton Nat (Finset Nat) n))) (Polynomial__support_add R (times (Polynomial__C__app x1) (pow (Polynomial__X R) k)) (times (Polynomial__C__app y) (pow (Polynomial__X R) m))) (Finset__union_subset Nat (Polynomial__support R (times (Polynomial__C__app x1) (pow (Polynomial__X R) k))) (Polynomial__support R (times (Polynomial__C__app y) (pow (Polynomial__X R) m))) (Insert__insert Nat (Finset Nat) k (Insert__insert Nat (Finset Nat) m (Singleton__singleton Nat (Finset Nat) n))) (LE__le__trans (Finset Nat) (Polynomial__support R (times (Polynomial__C__app x1) (pow (Polynomial__X R) k))) (Singleton__singleton Nat (Finset Nat) k) (Insert__insert Nat (Finset Nat) k (Insert__insert Nat (Finset Nat) m (Singleton__singleton Nat (Finset Nat) n))) (Polynomial__support_C_mul_X_pow_subset R k x1) (iffEr (Set__Subset Nat (Singleton__singleton Nat (Finset Nat) k) (Insert__insert Nat (Finset Nat) k (Insert__insert Nat (Finset Nat) m (Singleton__singleton Nat (Finset Nat) n)))) (Membership__mem Nat (Finset Nat) (Insert__insert Nat (Finset Nat) k (Insert__insert Nat (Finset Nat) m (Singleton__singleton Nat (Finset Nat) n))) k) (Finset__singleton_subset_iff Nat (Insert__insert Nat (Finset Nat) k (Insert__insert Nat (Finset Nat) m (Singleton__singleton Nat (Finset Nat) n))) k) (Finset__mem_insert_self Nat k (Insert__insert Nat (Finset Nat) m (Singleton__singleton Nat (Finset Nat) n))))) (LE__le__trans (Finset Nat) (Polynomial__support R (times (Polynomial__C__app y) (pow (Polynomial__X R) m))) (Singleton__singleton Nat (Finset Nat) m) (Insert__insert Nat (Finset Nat) k (Insert__insert Nat (Finset Nat) m (Singleton__singleton Nat (Finset Nat) n))) (Polynomial__support_C_mul_X_pow_subset R m y) (iffEr (Set__Subset Nat (Singleton__singleton Nat (Finset Nat) m) (Insert__insert Nat (Finset Nat) k (Insert__insert Nat (Finset Nat) m (Singleton__singleton Nat (Finset Nat) n)))) (Membership__mem Nat (Finset Nat) (Insert__insert Nat (Finset Nat) k (Insert__insert Nat (Finset Nat) m (Singleton__singleton Nat (Finset Nat) n))) m) (Finset__singleton_subset_iff Nat (Insert__insert Nat (Finset Nat) k (Insert__insert Nat (Finset Nat) m (Singleton__singleton Nat (Finset Nat) n))) m) (Finset__mem_insert_of_mem Nat (Insert__insert Nat (Finset Nat) m (Singleton__singleton Nat (Finset Nat) n)) m k (Finset__mem_insert_self Nat m (Singleton__singleton Nat (Finset Nat) n))))))) (LE__le__trans (Finset Nat) (Polynomial__support R (times (Polynomial__C__app z) (pow (Polynomial__X R) n))) (Singleton__singleton Nat (Finset Nat) n) (Insert__insert Nat (Finset Nat) k (Insert__insert Nat (Finset Nat) m (Singleton__singleton Nat (Finset Nat) n))) (Polynomial__support_C_mul_X_pow_subset R n z) (iffEr (Set__Subset Nat (Singleton__singleton Nat (Finset Nat) n) (Insert__insert Nat (Finset Nat) k (Insert__insert Nat (Finset Nat) m (Singleton__singleton Nat (Finset Nat) n)))) (Membership__mem Nat (Finset Nat) (Insert__insert Nat (Finset Nat) k (Insert__insert Nat (Finset Nat) m (Singleton__singleton Nat (Finset Nat) n))) n) (Finset__singleton_subset_iff Nat (Insert__insert Nat (Finset Nat) k (Insert__insert Nat (Finset Nat) m (Singleton__singleton Nat (Finset Nat) n))) n) (Finset__mem_insert_of_mem Nat (Insert__insert Nat (Finset Nat) m (Singleton__singleton Nat (Finset Nat) n)) n k (Finset__mem_insert_of_mem Nat (Singleton__singleton Nat (Finset Nat) n) n m (Finset__mem_singleton_self Nat n)))))).
+def Polynomial__support_trinomial_subset : (R : Set) -> (_ : Proof (Semiring R)) -> (k : Elem Nat) -> (m : Elem Nat) -> (n : Elem Nat) -> (x : Elem R) -> (y : Elem R) -> (z : Elem R) -> Proof (Set__Subset Nat (Polynomial__support R (plus (plus (times (Polynomial__C__app x) (pow (Polynomial__X R) k)) (times (Polynomial__C__app y) (pow (Polynomial__X R) m))) (times (Polynomial__C__app z) (pow (Polynomial__X R) n)))) (Insert__insert Nat (Finset Nat) k (Insert__insert Nat (Finset Nat) m (Singleton__singleton Nat (Finset Nat) n)))) :=
+  R => D => k => m => n => x => y => z => LE__le__trans (Finset Nat) (Polynomial__support R (plus (plus (times (Polynomial__C__app x) (pow (Polynomial__X R) k)) (times (Polynomial__C__app y) (pow (Polynomial__X R) m))) (times (Polynomial__C__app z) (pow (Polynomial__X R) n)))) (Union__union (Finset Nat) (Polynomial__support R (plus (times (Polynomial__C__app x) (pow (Polynomial__X R) k)) (times (Polynomial__C__app y) (pow (Polynomial__X R) m)))) (Polynomial__support R (times (Polynomial__C__app z) (pow (Polynomial__X R) n)))) (Insert__insert Nat (Finset Nat) k (Insert__insert Nat (Finset Nat) m (Singleton__singleton Nat (Finset Nat) n))) (Polynomial__support_add R (plus (times (Polynomial__C__app x) (pow (Polynomial__X R) k)) (times (Polynomial__C__app y) (pow (Polynomial__X R) m))) (times (Polynomial__C__app z) (pow (Polynomial__X R) n))) (Finset__union_subset Nat (Polynomial__support R (plus (times (Polynomial__C__app x) (pow (Polynomial__X R) k)) (times (Polynomial__C__app y) (pow (Polynomial__X R) m)))) (Polynomial__support R (times (Polynomial__C__app z) (pow (Polynomial__X R) n))) (Insert__insert Nat (Finset Nat) k (Insert__insert Nat (Finset Nat) m (Singleton__singleton Nat (Finset Nat) n))) (LE__le__trans (Finset Nat) (Polynomial__support R (plus (times (Polynomial__C__app x) (pow (Polynomial__X R) k)) (times (Polynomial__C__app y) (pow (Polynomial__X R) m)))) (Union__union (Finset Nat) (Polynomial__support R (times (Polynomial__C__app x) (pow (Polynomial__X R) k))) (Polynomial__support R (times (Polynomial__C__app y) (pow (Polynomial__X R) m)))) (Insert__insert Nat (Finset Nat) k (Insert__insert Nat (Finset Nat) m (Singleton__singleton Nat (Finset Nat) n))) (Polynomial__support_add R (times (Polynomial__C__app x) (pow (Polynomial__X R) k)) (times (Polynomial__C__app y) (pow (Polynomial__X R) m))) (Finset__union_subset Nat (Polynomial__support R (times (Polynomial__C__app x) (pow (Polynomial__X R) k))) (Polynomial__support R (times (Polynomial__C__app y) (pow (Polynomial__X R) m))) (Insert__insert Nat (Finset Nat) k (Insert__insert Nat (Finset Nat) m (Singleton__singleton Nat (Finset Nat) n))) (LE__le__trans (Finset Nat) (Polynomial__support R (times (Polynomial__C__app x) (pow (Polynomial__X R) k))) (Singleton__singleton Nat (Finset Nat) k) (Insert__insert Nat (Finset Nat) k (Insert__insert Nat (Finset Nat) m (Singleton__singleton Nat (Finset Nat) n))) (Polynomial__support_C_mul_X_pow_subset R k x) (iffEr (Set__Subset Nat (Singleton__singleton Nat (Finset Nat) k) (Insert__insert Nat (Finset Nat) k (Insert__insert Nat (Finset Nat) m (Singleton__singleton Nat (Finset Nat) n)))) (Membership__mem Nat (Finset Nat) (Insert__insert Nat (Finset Nat) k (Insert__insert Nat (Finset Nat) m (Singleton__singleton Nat (Finset Nat) n))) k) (Finset__singleton_subset_iff Nat (Insert__insert Nat (Finset Nat) k (Insert__insert Nat (Finset Nat) m (Singleton__singleton Nat (Finset Nat) n))) k) (Finset__mem_insert_self Nat k (Insert__insert Nat (Finset Nat) m (Singleton__singleton Nat (Finset Nat) n))))) (LE__le__trans (Finset Nat) (Polynomial__support R (times (Polynomial__C__app y) (pow (Polynomial__X R) m))) (Singleton__singleton Nat (Finset Nat) m) (Insert__insert Nat (Finset Nat) k (Insert__insert Nat (Finset Nat) m (Singleton__singleton Nat (Finset Nat) n))) (Polynomial__support_C_mul_X_pow_subset R m y) (iffEr (Set__Subset Nat (Singleton__singleton Nat (Finset Nat) m) (Insert__insert Nat (Finset Nat) k (Insert__insert Nat (Finset Nat) m (Singleton__singleton Nat (Finset Nat) n)))) (Membership__mem Nat (Finset Nat) (Insert__insert Nat (Finset Nat) k (Insert__insert Nat (Finset Nat) m (Singleton__singleton Nat (Finset Nat) n))) m) (Finset__singleton_subset_iff Nat (Insert__insert Nat (Finset Nat) k (Insert__insert Nat (Finset Nat) m (Singleton__singleton Nat (Finset Nat) n))) m) (Finset__mem_insert_of_mem Nat (Insert__insert Nat (Finset Nat) m (Singleton__singleton Nat (Finset Nat) n)) m k (Finset__mem_insert_self Nat m (Singleton__singleton Nat (Finset Nat) n))))))) (LE__le__trans (Finset Nat) (Polynomial__support R (times (Polynomial__C__app z) (pow (Polynomial__X R) n))) (Singleton__singleton Nat (Finset Nat) n) (Insert__insert Nat (Finset Nat) k (Insert__insert Nat (Finset Nat) m (Singleton__singleton Nat (Finset Nat) n))) (Polynomial__support_C_mul_X_pow_subset R n z) (iffEr (Set__Subset Nat (Singleton__singleton Nat (Finset Nat) n) (Insert__insert Nat (Finset Nat) k (Insert__insert Nat (Finset Nat) m (Singleton__singleton Nat (Finset Nat) n)))) (Membership__mem Nat (Finset Nat) (Insert__insert Nat (Finset Nat) k (Insert__insert Nat (Finset Nat) m (Singleton__singleton Nat (Finset Nat) n))) n) (Finset__singleton_subset_iff Nat (Insert__insert Nat (Finset Nat) k (Insert__insert Nat (Finset Nat) m (Singleton__singleton Nat (Finset Nat) n))) n) (Finset__mem_insert_of_mem Nat (Insert__insert Nat (Finset Nat) m (Singleton__singleton Nat (Finset Nat) n)) n k (Finset__mem_insert_of_mem Nat (Singleton__singleton Nat (Finset Nat) n) n m (Finset__mem_singleton_self Nat n)))))).
 
 (; //LEAN:Polynomial.X_pow_eq_monomial ;)
 def Polynomial__X_pow_eq_monomial : (R : Set) -> (_ : Proof (Semiring R)) -> (n : Elem Nat) -> Proof (Eqt (Polynomial R) (pow (Polynomial__X R) n) (Polynomial__monomial__app n 1)) :=
-  R => x => n => Eq__symm (Polynomial R) (Polynomial__monomial__app n 1) (pow (Polynomial__X R) n) (Polynomial__monomial_one_right_eq_X_pow R n).
+  R => D => n => Eq__symm (Polynomial R) (Polynomial__monomial__app n 1) (pow (Polynomial__X R) n) (Polynomial__monomial_one_right_eq_X_pow R n).
 
 (; //LEAN:Polynomial.smul_X_eq_monomial ;)
 Polynomial__smul_X_eq_monomial : (R : Set) -> (a : Elem R) -> (_ : Proof (Semiring R)) -> (n : Elem Nat) -> Proof (Eqt (Polynomial R) (HSMul__hSMul R (Polynomial R) (Polynomial R) a (pow (Polynomial__X R) n)) (Polynomial__monomial__app n a)).
@@ -362,7 +362,7 @@ Polynomial__binomial_eq_binomial : (R : Set) -> (_ : Proof (Semiring R)) -> (k :
 
 (; //LEAN:Polynomial.natCast_mul ;)
 def Polynomial__natCast_mul : (R : Set) -> (_ : Proof (Semiring R)) -> (n : Elem Nat) -> (p : Elem (Polynomial R)) -> Proof (Eqt (Polynomial R) (times (Nat__cast (Polynomial R) n) p) (HSMul__hSMul Nat (Polynomial R) (Polynomial R) n p)) :=
-  R => x => n => p => Eq__symm (Polynomial R) (HSMul__hSMul Nat (Polynomial R) (Polynomial R) n p) (times (Nat__cast (Polynomial R) n) p) (nsmul_eq_mul (Polynomial R) n p).
+  R => D => n => p => Eq__symm (Polynomial R) (HSMul__hSMul Nat (Polynomial R) (Polynomial R) n p) (times (Nat__cast (Polynomial R) n) p) (nsmul_eq_mul (Polynomial R) n p).
 
 (; //LEAN:Polynomial.sum ;)
 def Polynomial__sum : (R : Set) -> (S : Set) -> (p : Elem (Polynomial R)) -> (f : (Elem Nat -> (Elem R -> Elem S))) -> Elem S :=
@@ -370,57 +370,57 @@ def Polynomial__sum : (R : Set) -> (S : Set) -> (p : Elem (Polynomial R)) -> (f 
 
 (; //LEAN:Polynomial.sum_def ;)
 def Polynomial__sum_def : (R : Set) -> (_ : Proof (Semiring R)) -> (S : Set) -> (_ : Proof (AddCommMonoid S)) -> (p : Elem (Polynomial R)) -> (f : (Elem Nat -> (Elem R -> Elem S))) -> Proof (Eqt S (Polynomial__sum R S p f) (Finset__sum Nat S (Polynomial__support R p) (n => f n (AddMonoidAlgebra__coeff__app p n)))) :=
-  R => x => S => x1 => p => f => rfl S (Polynomial__sum R S p f).
+  R => D => S => D1 => p => f => rfl S (Polynomial__sum R S p f).
 
 (; //LEAN:Polynomial.sum_eq_of_subset ;)
 def Polynomial__sum_eq_of_subset : (R : Set) -> (_ : Proof (Semiring R)) -> (S : Set) -> (_ : Proof (AddCommMonoid S)) -> (p : Elem (Polynomial R)) -> (f : (Elem Nat -> (Elem R -> Elem S))) -> (hf : Proof (forall Nat (i => Eqt S (f i 0) 0))) -> (s : Elem (Finset Nat)) -> (hs : Proof (Set__Subset Nat (Polynomial__support R p) s)) -> Proof (Eqt S (Polynomial__sum R S p f) (Finset__sum Nat S s (n => f n (AddMonoidAlgebra__coeff__app p n)))) :=
-  R => x => S => x1 => p => f => hf => s => hs => Finsupp__sum_of_support_subset Nat R S (AddMonoidAlgebra__coeff R Nat p) s hs f (forallI Nat (i => if (Membership__mem Nat (Finset Nat) s i) (Eqt S (f i 0) 0)) (i => ifI (Membership__mem Nat (Finset Nat) s i) (Eqt S (f i 0) 0) (h => forallE Nat (i1 => Eqt S (f i1 0) 0) hf i))).
+  R => D => S => D1 => p => f => hf => s => hs => Finsupp__sum_of_support_subset Nat R S (AddMonoidAlgebra__coeff R Nat p) s hs f (forallI Nat (i => if (Membership__mem Nat (Finset Nat) s i) (Eqt S (f i 0) 0)) (i => ifI (Membership__mem Nat (Finset Nat) s i) (Eqt S (f i 0) 0) (h => forallE Nat (i1 => Eqt S (f i1 0) 0) hf i))).
 
 (; //LEAN:Polynomial.mul_eq_sum_sum ;)
 def Polynomial__mul_eq_sum_sum : (R : Set) -> (_ : Proof (Semiring R)) -> (p : Elem (Polynomial R)) -> (q : Elem (Polynomial R)) -> Proof (Eqt (Polynomial R) (times p q) (Finset__sum Nat (Polynomial R) (Polynomial__support R p) (i => Polynomial__sum R (Polynomial R) q (j => a => Polynomial__monomial__app (plus i j) (times (AddMonoidAlgebra__coeff__app p i) a))))) :=
-  R => x => p => q => AddMonoidAlgebra__mul_def R Nat p q.
+  R => D => p => q => AddMonoidAlgebra__mul_def R Nat p q.
 
 (; //LEAN:Polynomial.sum_zero_index ;)
 Polynomial__sum_zero_index : (R : Set) -> (_ : Proof (Semiring R)) -> (S : Set) -> (_ : Proof (AddCommMonoid S)) -> (f : (Elem Nat -> (Elem R -> Elem S))) -> Proof (Eqt S (Polynomial__sum R S 0 f) 0).
 
 (; //LEAN:Polynomial.sum_monomial_index ;)
 def Polynomial__sum_monomial_index : (R : Set) -> (_ : Proof (Semiring R)) -> (S : Set) -> (_ : Proof (AddCommMonoid S)) -> (n : Elem Nat) -> (a : Elem R) -> (f : (Elem Nat -> (Elem R -> Elem S))) -> (hf : Proof (Eqt S (f n 0) 0)) -> Proof (Eqt S (Polynomial__sum R S (Polynomial__monomial__app n a) f) (f n a)) :=
-  R => x => S => x1 => n => a => f => hf => Finsupp__sum_single_index Nat R S n a f hf.
+  R => D => S => D1 => n => a => f => hf => Finsupp__sum_single_index Nat R S n a f hf.
 
 (; //LEAN:Polynomial.sum_C_index ;)
 def Polynomial__sum_C_index : (R : Set) -> (_ : Proof (Semiring R)) -> (a : Elem R) -> (Y : Set) -> (_ : Proof (AddCommMonoid Y)) -> (f : (Elem Nat -> (Elem R -> Elem Y))) -> (h : Proof (Eqt Y (f 0 0) 0)) -> Proof (Eqt Y (Polynomial__sum R Y (Polynomial__C__app a) f) (f 0 a)) :=
-  R => x => a => Y => x1 => f => h => Polynomial__sum_monomial_index R Y 0 a f h.
+  R => D => a => Y => D1 => f => h => Polynomial__sum_monomial_index R Y 0 a f h.
 
 (; //LEAN:Polynomial.sum_X_index ;)
 def Polynomial__sum_X_index : (R : Set) -> (_ : Proof (Semiring R)) -> (S : Set) -> (_ : Proof (AddCommMonoid S)) -> (f : (Elem Nat -> (Elem R -> Elem S))) -> (hf : Proof (Eqt S (f 1 0) 0)) -> Proof (Eqt S (Polynomial__sum R S (Polynomial__X R) f) (f 1 1)) :=
-  R => x => S => x1 => f => hf => Polynomial__sum_monomial_index R S 1 1 f hf.
+  R => D => S => D1 => f => hf => Polynomial__sum_monomial_index R S 1 1 f hf.
 
 (; //LEAN:Polynomial.sum_add_index ;)
 def Polynomial__sum_add_index : (R : Set) -> (_ : Proof (Semiring R)) -> (S : Set) -> (_ : Proof (AddCommMonoid S)) -> (p : Elem (Polynomial R)) -> (q : Elem (Polynomial R)) -> (f : (Elem Nat -> (Elem R -> Elem S))) -> (hf : Proof (forall Nat (i => Eqt S (f i 0) 0))) -> (h_add : Proof (forall Nat (a => forall R (b1 => forall R (b2 => Eqt S (f a (plus b1 b2)) (plus (f a b1) (f a b2))))))) -> Proof (Eqt S (Polynomial__sum R S (plus p q) f) (plus (Polynomial__sum R S p f) (Polynomial__sum R S q f))) :=
-  R => x => S => x1 => p => q => f => hf => h_add => Finsupp__sum_add_index Nat R S (Equiv__toFun (AddMonoidAlgebra R Nat) (Finsupp Nat R) (AddMonoidAlgebra__coeffEquiv R Nat) p) (Equiv__toFun (AddMonoidAlgebra R Nat) (Finsupp Nat R) (AddMonoidAlgebra__coeffEquiv R Nat) q) f (forallI Nat (i => if (Membership__mem Nat (Finset Nat) (Union__union (Finset Nat) (Finsupp__support Nat R (Equiv__toFun (AddMonoidAlgebra R Nat) (Finsupp Nat R) (AddMonoidAlgebra__coeffEquiv R Nat) p)) (Finsupp__support Nat R (Equiv__toFun (AddMonoidAlgebra R Nat) (Finsupp Nat R) (AddMonoidAlgebra__coeffEquiv R Nat) q))) i) (Eqt S (f i 0) 0)) (i => ifI (Membership__mem Nat (Finset Nat) (Union__union (Finset Nat) (Finsupp__support Nat R (Equiv__toFun (AddMonoidAlgebra R Nat) (Finsupp Nat R) (AddMonoidAlgebra__coeffEquiv R Nat) p)) (Finsupp__support Nat R (Equiv__toFun (AddMonoidAlgebra R Nat) (Finsupp Nat R) (AddMonoidAlgebra__coeffEquiv R Nat) q))) i) (Eqt S (f i 0) 0) (h => forallE Nat (i1 => Eqt S (f i1 0) 0) hf i))) (forallI Nat (a => if (Membership__mem Nat (Finset Nat) (Union__union (Finset Nat) (Finsupp__support Nat R (Equiv__toFun (AddMonoidAlgebra R Nat) (Finsupp Nat R) (AddMonoidAlgebra__coeffEquiv R Nat) p)) (Finsupp__support Nat R (Equiv__toFun (AddMonoidAlgebra R Nat) (Finsupp Nat R) (AddMonoidAlgebra__coeffEquiv R Nat) q))) a) (forall R (b14 => forall R (b26 => Eqt S (f a (plus b14 b26)) (plus (f a b14) (f a b26)))))) (a => ifI (Membership__mem Nat (Finset Nat) (Union__union (Finset Nat) (Finsupp__support Nat R (Equiv__toFun (AddMonoidAlgebra R Nat) (Finsupp Nat R) (AddMonoidAlgebra__coeffEquiv R Nat) p)) (Finsupp__support Nat R (Equiv__toFun (AddMonoidAlgebra R Nat) (Finsupp Nat R) (AddMonoidAlgebra__coeffEquiv R Nat) q))) a) (forall R (b13 => forall R (b25 => Eqt S (f a (plus b13 b25)) (plus (f a b13) (f a b25))))) (h2 => forallI R (b1 => forall R (b24 => Eqt S (f a (plus b1 b24)) (plus (f a b1) (f a b24)))) (b1 => forallI R (b2 => Eqt S (f a (plus b1 b2)) (plus (f a b1) (f a b2))) (b2 => forallE R (b23 => Eqt S (f a (plus b1 b23)) (plus (f a b1) (f a b23))) (forallE R (b12 => forall R (b22 => Eqt S (f a (plus b12 b22)) (plus (f a b12) (f a b22)))) (forallE Nat (a1 => forall R (b11 => forall R (b21 => Eqt S (f a1 (plus b11 b21)) (plus (f a1 b11) (f a1 b21))))) h_add a) b1) b2))))).
+  R => D => S => D1 => p => q => f => hf => h_add => Finsupp__sum_add_index Nat R S (Equiv__toFun (AddMonoidAlgebra R Nat) (Finsupp Nat R) (AddMonoidAlgebra__coeffEquiv R Nat) p) (Equiv__toFun (AddMonoidAlgebra R Nat) (Finsupp Nat R) (AddMonoidAlgebra__coeffEquiv R Nat) q) f (forallI Nat (i => if (Membership__mem Nat (Finset Nat) (Union__union (Finset Nat) (Finsupp__support Nat R (Equiv__toFun (AddMonoidAlgebra R Nat) (Finsupp Nat R) (AddMonoidAlgebra__coeffEquiv R Nat) p)) (Finsupp__support Nat R (Equiv__toFun (AddMonoidAlgebra R Nat) (Finsupp Nat R) (AddMonoidAlgebra__coeffEquiv R Nat) q))) i) (Eqt S (f i 0) 0)) (i => ifI (Membership__mem Nat (Finset Nat) (Union__union (Finset Nat) (Finsupp__support Nat R (Equiv__toFun (AddMonoidAlgebra R Nat) (Finsupp Nat R) (AddMonoidAlgebra__coeffEquiv R Nat) p)) (Finsupp__support Nat R (Equiv__toFun (AddMonoidAlgebra R Nat) (Finsupp Nat R) (AddMonoidAlgebra__coeffEquiv R Nat) q))) i) (Eqt S (f i 0) 0) (h => forallE Nat (i1 => Eqt S (f i1 0) 0) hf i))) (forallI Nat (a => if (Membership__mem Nat (Finset Nat) (Union__union (Finset Nat) (Finsupp__support Nat R (Equiv__toFun (AddMonoidAlgebra R Nat) (Finsupp Nat R) (AddMonoidAlgebra__coeffEquiv R Nat) p)) (Finsupp__support Nat R (Equiv__toFun (AddMonoidAlgebra R Nat) (Finsupp Nat R) (AddMonoidAlgebra__coeffEquiv R Nat) q))) a) (forall R (b14 => forall R (b26 => Eqt S (f a (plus b14 b26)) (plus (f a b14) (f a b26)))))) (a => ifI (Membership__mem Nat (Finset Nat) (Union__union (Finset Nat) (Finsupp__support Nat R (Equiv__toFun (AddMonoidAlgebra R Nat) (Finsupp Nat R) (AddMonoidAlgebra__coeffEquiv R Nat) p)) (Finsupp__support Nat R (Equiv__toFun (AddMonoidAlgebra R Nat) (Finsupp Nat R) (AddMonoidAlgebra__coeffEquiv R Nat) q))) a) (forall R (b13 => forall R (b25 => Eqt S (f a (plus b13 b25)) (plus (f a b13) (f a b25))))) (h2 => forallI R (b1 => forall R (b24 => Eqt S (f a (plus b1 b24)) (plus (f a b1) (f a b24)))) (b1 => forallI R (b2 => Eqt S (f a (plus b1 b2)) (plus (f a b1) (f a b2))) (b2 => forallE R (b23 => Eqt S (f a (plus b1 b23)) (plus (f a b1) (f a b23))) (forallE R (b12 => forall R (b22 => Eqt S (f a (plus b12 b22)) (plus (f a b12) (f a b22)))) (forallE Nat (a1 => forall R (b11 => forall R (b21 => Eqt S (f a1 (plus b11 b21)) (plus (f a1 b11) (f a1 b21))))) h_add a) b1) b2))))).
 
 (; //LEAN:Polynomial.sum_add' ;)
 Polynomial__sum_add' : (R : Set) -> (_ : Proof (Semiring R)) -> (S : Set) -> (_ : Proof (AddCommMonoid S)) -> (p : Elem (Polynomial R)) -> (f : (Elem Nat -> (Elem R -> Elem S))) -> (g : (Elem Nat -> (Elem R -> Elem S))) -> Proof (Eqt S (Polynomial__sum R S p (plus f g)) (plus (Polynomial__sum R S p f) (Polynomial__sum R S p g))).
 
 (; //LEAN:Polynomial.sum_add ;)
-def Polynomial__sum_add : (R : Set) -> (_ : Proof (Semiring R)) -> (S : Set) -> (_ : Proof (AddCommMonoid S)) -> (p : Elem (Polynomial R)) -> (f : (Elem Nat -> (Elem R -> Elem S))) -> (g : (Elem Nat -> (Elem R -> Elem S))) -> Proof (Eqt S (Polynomial__sum R S p (n => x2 => plus (f n x2) (g n x2))) (plus (Polynomial__sum R S p f) (Polynomial__sum R S p g))) :=
-  R => x => S => x1 => p => f => g => Polynomial__sum_add' R S p f g.
+def Polynomial__sum_add : (R : Set) -> (_ : Proof (Semiring R)) -> (S : Set) -> (_ : Proof (AddCommMonoid S)) -> (p : Elem (Polynomial R)) -> (f : (Elem Nat -> (Elem R -> Elem S))) -> (g : (Elem Nat -> (Elem R -> Elem S))) -> Proof (Eqt S (Polynomial__sum R S p (n => x => plus (f n x) (g n x))) (plus (Polynomial__sum R S p f) (Polynomial__sum R S p g))) :=
+  R => D => S => D1 => p => f => g => Polynomial__sum_add' R S p f g.
 
 (; //LEAN:Polynomial.sum_smul_index ;)
 def Polynomial__sum_smul_index : (R : Set) -> (_ : Proof (Semiring R)) -> (S : Set) -> (_ : Proof (AddCommMonoid S)) -> (p : Elem (Polynomial R)) -> (b : Elem R) -> (f : (Elem Nat -> (Elem R -> Elem S))) -> (hf : Proof (forall Nat (i => Eqt S (f i 0) 0))) -> Proof (Eqt S (Polynomial__sum R S (HSMul__hSMul R (Polynomial R) (Polynomial R) b p) f) (Polynomial__sum R S p (n => a => f n (times b a)))) :=
-  R => x => S => x1 => p => b => f => hf => Finsupp__sum_smul_index Nat S R (Equiv__toFun (AddMonoidAlgebra R Nat) (Finsupp Nat R) (AddMonoidAlgebra__coeffEquiv R Nat) p) b f hf.
+  R => D => S => D1 => p => b => f => hf => Finsupp__sum_smul_index Nat S R (Equiv__toFun (AddMonoidAlgebra R Nat) (Finsupp Nat R) (AddMonoidAlgebra__coeffEquiv R Nat) p) b f hf.
 
 (; //LEAN:Polynomial.sum_smul_index' ;)
 def Polynomial__sum_smul_index' : (R : Set) -> (_ : Proof (Semiring R)) -> (S : Set) -> (T : Set) -> (_ : Proof (DistribSMul T R)) -> (_ : Proof (AddCommMonoid S)) -> (p : Elem (Polynomial R)) -> (b : Elem T) -> (f : (Elem Nat -> (Elem R -> Elem S))) -> (hf : Proof (forall Nat (i => Eqt S (f i 0) 0))) -> Proof (Eqt S (Polynomial__sum R S (HSMul__hSMul T (Polynomial R) (Polynomial R) b p) f) (Polynomial__sum R S p (n => a => f n (HSMul__hSMul T R R b a)))) :=
-  R => x => S => T => x1 => x2 => p => b => f => hf => Finsupp__sum_smul_index' Nat R S T (Equiv__toFun (AddMonoidAlgebra R Nat) (Finsupp Nat R) (AddMonoidAlgebra__coeffEquiv R Nat) p) b f hf.
+  R => D => S => T => D1 => D2 => p => b => f => hf => Finsupp__sum_smul_index' Nat R S T (Equiv__toFun (AddMonoidAlgebra R Nat) (Finsupp Nat R) (AddMonoidAlgebra__coeffEquiv R Nat) p) b f hf.
 
 (; //LEAN:Polynomial.smul_sum ;)
 def Polynomial__smul_sum : (R : Set) -> (_ : Proof (Semiring R)) -> (S : Set) -> (T : Set) -> (_ : Proof (AddCommMonoid S)) -> (_ : Proof (DistribSMul T S)) -> (p : Elem (Polynomial R)) -> (b : Elem T) -> (f : (Elem Nat -> (Elem R -> Elem S))) -> Proof (Eqt S (HSMul__hSMul T S S b (Polynomial__sum R S p f)) (Polynomial__sum R S p (n => a => HSMul__hSMul T S S b (f n a)))) :=
-  R => x => S => T => x1 => x2 => p => b => f => Finsupp__smul_sum Nat R T S (AddMonoidAlgebra__coeff R Nat p) b f.
+  R => D => S => T => D1 => D2 => p => b => f => Finsupp__smul_sum Nat R T S (AddMonoidAlgebra__coeff R Nat p) b f.
 
 (; //LEAN:Polynomial.sum_monomial_eq ;)
 def Polynomial__sum_monomial_eq : (R : Set) -> (_ : Proof (Semiring R)) -> (p : Elem (Polynomial R)) -> Proof (Eqt (Polynomial R) (Polynomial__sum R (Polynomial R) p (n => a => Polynomial__monomial__app n a)) p) :=
-  R => x => p => AddMonoidAlgebra__sum_coeff_single R Nat p.
+  R => D => p => AddMonoidAlgebra__sum_coeff_single R Nat p.
 
 (; //LEAN:Polynomial.sum_C_mul_X_pow_eq ;)
 Polynomial__sum_C_mul_X_pow_eq : (R : Set) -> (_ : Proof (Semiring R)) -> (p : Elem (Polynomial R)) -> Proof (Eqt (Polynomial R) (Polynomial__sum R (Polynomial R) p (n => a => times (Polynomial__C__app a) (pow (Polynomial__X R) n))) p).
@@ -430,21 +430,21 @@ Polynomial__induction_on : (R : Set) -> (_ : Proof (Semiring R)) -> (motive : (E
 
 (; //LEAN:Polynomial.induction_on' ;)
 def Polynomial__induction_on' : (R : Set) -> (_ : Proof (Semiring R)) -> (motive : (Elem (Polynomial R) -> Prop)) -> (p : Elem (Polynomial R)) -> (add : Proof (forall (Polynomial R) (p1 => forall (Polynomial R) (q => if (motive p1) (if (motive q) (motive (plus p1 q))))))) -> (monomial : Proof (forall Nat (n => forall R (a => motive (Polynomial__monomial__app n a))))) -> Proof (motive p) :=
-  R => x => motive => p => add => monomial => Polynomial__induction_on R (x1 => motive x1) p (forallE Nat (n => forall R (a => motive (Polynomial__monomial__app n a))) monomial 0) add (forallI Nat (n1 => forall R (a5 => if (motive (times (Polynomial__C__app a5) (pow (Polynomial__X R) n1))) (motive (times (Polynomial__C__app a5) (pow (Polynomial__X R) (plus n1 1)))))) (n1 => forallI R (a1 => if (motive (times (Polynomial__C__app a1) (pow (Polynomial__X R) n1))) (motive (times (Polynomial__C__app a1) (pow (Polynomial__X R) (plus n1 1))))) (a1 => ifI (motive (times (Polynomial__C__app a1) (pow (Polynomial__X R) n1))) (motive (times (Polynomial__C__app a1) (pow (Polynomial__X R) (plus n1 1)))) (h => Eq__mpr (motive (times (Polynomial__C__app a1) (pow (Polynomial__X R) (plus n1 1)))) (motive (Polynomial__monomial__app (plus n1 1) a1)) (id (Eqt Prop (motive (times (Polynomial__C__app a1) (pow (Polynomial__X R) (plus n1 1)))) (motive (Polynomial__monomial__app (plus n1 1) a1))) (congrArg (Polynomial R) Prop (times (Polynomial__C__app a1) (pow (Polynomial__X R) (plus n1 1))) (Polynomial__monomial__app (plus n1 1) a1) (a2 => motive a2) (Polynomial__C_mul_X_pow_eq_monomial R a1 (plus n1 1)))) (forallE R (a4 => motive (Polynomial__monomial__app (plus n1 1) a4)) (forallE Nat (n2 => forall R (a3 => motive (Polynomial__monomial__app n2 a3))) monomial (plus n1 1)) a1))))).
+  R => D => motive => p => add => monomial => Polynomial__induction_on R (x => motive x) p (forallE Nat (n => forall R (a => motive (Polynomial__monomial__app n a))) monomial 0) add (forallI Nat (n1 => forall R (a5 => if (motive (times (Polynomial__C__app a5) (pow (Polynomial__X R) n1))) (motive (times (Polynomial__C__app a5) (pow (Polynomial__X R) (plus n1 1)))))) (n1 => forallI R (a1 => if (motive (times (Polynomial__C__app a1) (pow (Polynomial__X R) n1))) (motive (times (Polynomial__C__app a1) (pow (Polynomial__X R) (plus n1 1))))) (a1 => ifI (motive (times (Polynomial__C__app a1) (pow (Polynomial__X R) n1))) (motive (times (Polynomial__C__app a1) (pow (Polynomial__X R) (plus n1 1)))) (h => Eq__mpr (motive (times (Polynomial__C__app a1) (pow (Polynomial__X R) (plus n1 1)))) (motive (Polynomial__monomial__app (plus n1 1) a1)) (id (Eqt Prop (motive (times (Polynomial__C__app a1) (pow (Polynomial__X R) (plus n1 1)))) (motive (Polynomial__monomial__app (plus n1 1) a1))) (congrArg (Polynomial R) Prop (times (Polynomial__C__app a1) (pow (Polynomial__X R) (plus n1 1))) (Polynomial__monomial__app (plus n1 1) a1) (a2 => motive a2) (Polynomial__C_mul_X_pow_eq_monomial R a1 (plus n1 1)))) (forallE R (a4 => motive (Polynomial__monomial__app (plus n1 1) a4)) (forallE Nat (n2 => forall R (a3 => motive (Polynomial__monomial__app n2 a3))) monomial (plus n1 1)) a1))))).
 
 (; //LEAN:Polynomial.support_erase ;)
 Polynomial__support_erase : (R : Set) -> (_ : Proof (Semiring R)) -> (p : Elem (Polynomial R)) -> (n : Elem Nat) -> Proof (Eqt (Finset Nat) (Polynomial__support R (AddMonoidAlgebra__erase R Nat n p)) (Finset__erase Nat (Polynomial__support R p) n)).
 
 (; //LEAN:Polynomial.monomial_add_erase ;)
 def Polynomial__monomial_add_erase : (R : Set) -> (_ : Proof (Semiring R)) -> (p : Elem (Polynomial R)) -> (n : Elem Nat) -> Proof (Eqt (Polynomial R) (plus (Polynomial__monomial__app n (AddMonoidAlgebra__coeff__app p n)) (AddMonoidAlgebra__erase R Nat n p)) p) :=
-  R => x => p => n => AddMonoidAlgebra__single_add_erase R Nat n p.
+  R => D => p => n => AddMonoidAlgebra__single_add_erase R Nat n p.
 
 (; //LEAN:Polynomial.coeff_erase ;)
 Polynomial__coeff_erase : (R : Set) -> (_ : Proof (Semiring R)) -> (p : Elem (Polynomial R)) -> (n : Elem Nat) -> (i : Elem Nat) -> Proof (Eqt R (AddMonoidAlgebra__coeff__app (AddMonoidAlgebra__erase R Nat n p) i) (ite R (Eq i n) 0 (AddMonoidAlgebra__coeff__app p i))).
 
 (; //LEAN:Polynomial.erase_monomial ;)
 def Polynomial__erase_monomial : (R : Set) -> (_ : Proof (Semiring R)) -> (n : Elem Nat) -> (a : Elem R) -> Proof (Eqt (AddMonoidAlgebra R Nat) (AddMonoidAlgebra__erase R Nat n (Polynomial__monomial__app n a)) 0) :=
-  R => x => n => a => AddMonoidAlgebra__erase_single R Nat n a.
+  R => D => n => a => AddMonoidAlgebra__erase_single R Nat n a.
 
 (; //LEAN:Polynomial.coeff_update ;)
 Polynomial__coeff_update : (R : Set) -> (_ : Proof (Semiring R)) -> (p : Elem (Polynomial R)) -> (n : Elem Nat) -> (a : Elem R) -> Proof (Eqt (Elem Nat -> Elem R) (AddMonoidAlgebra__coeff R Nat (AddMonoidAlgebra__update R Nat n a p)) (Function__update Nat (a2 => R) (AddMonoidAlgebra__coeff R Nat p) n a)).
@@ -473,7 +473,7 @@ def Polynomial__coeffs : (R : Set) -> (p : Elem (Polynomial R)) -> Elem (Finset 
 
 (; //LEAN:Polynomial.coeffs_zero ;)
 def Polynomial__coeffs_zero : (R : Set) -> (_ : Proof (Semiring R)) -> Proof (Eqt (Finset R) (Polynomial__coeffs R 0) (EmptyCollection__emptyCollection (Finset R))) :=
-  R => x => rfl (Finset R) (Polynomial__coeffs R 0).
+  R => D => rfl (Finset R) (Polynomial__coeffs R 0).
 
 (; //LEAN:Polynomial.mem_coeffs_iff ;)
 Polynomial__mem_coeffs_iff : (R : Set) -> (_ : Proof (Semiring R)) -> (p : Elem (Polynomial R)) -> (c : Elem R) -> Proof (iff (Membership__mem R (Finset R) (Polynomial__coeffs R p) c) (exists Nat (n => and (Membership__mem Nat (Finset Nat) (Polynomial__support R p) n) (Eqt R c (AddMonoidAlgebra__coeff__app p n))))).
@@ -519,19 +519,19 @@ Polynomial__C_eq_intCast : (R : Set) -> (_ : Proof (Ring R)) -> (n : Elem Int) -
 
 (; //LEAN:Polynomial.C_neg ;)
 def Polynomial__C_neg : (R : Set) -> (a : Elem R) -> (_ : Proof (Ring R)) -> Proof (Eqt (Polynomial R) (Polynomial__C__app (Neg__neg R a)) (Neg__neg (Polynomial R) (Polynomial__C__app a))) :=
-  R => a => x => map_neg R (Polynomial R) (RingHom R (Polynomial R)) (Polynomial__C R) a.
+  R => a => D => map_neg R (Polynomial R) (RingHom R (Polynomial R)) (Polynomial__C R) a.
 
 (; //LEAN:Polynomial.C_sub ;)
 def Polynomial__C_sub : (R : Set) -> (a : Elem R) -> (b : Elem R) -> (_ : Proof (Ring R)) -> Proof (Eqt (Polynomial R) (Polynomial__C__app (minus a b)) (minus (Polynomial__C__app a) (Polynomial__C__app b))) :=
-  R => a => b => x => map_sub R (Polynomial R) (RingHom R (Polynomial R)) (Polynomial__C R) a b.
+  R => a => b => D => map_sub R (Polynomial R) (RingHom R (Polynomial R)) (Polynomial__C R) a b.
 
 (; //LEAN:Polynomial.X_ne_zero ;)
 def Polynomial__X_ne_zero : (R : Set) -> (_ : Proof (Semiring R)) -> Proof (Neq (Polynomial__X R) 0) :=
-  R => x => mt (Eqt (Polynomial R) (Polynomial__X R) 0) (Eqt R (AddMonoidAlgebra__coeff__app (Polynomial__X R) 1) (AddMonoidAlgebra__coeff__app 0 1)) (congr_arg (AddMonoidAlgebra R Nat) R (Polynomial__X R) 0 (p => AddMonoidAlgebra__coeff__app p 1)) (of_eq_true (not (Eqt R (AddMonoidAlgebra__coeff__app (Polynomial__X R) 1) (AddMonoidAlgebra__coeff__app 0 1))) (Eq__trans Prop (not (Eqt R (AddMonoidAlgebra__coeff__app (Polynomial__X R) 1) (AddMonoidAlgebra__coeff__app 0 1))) (not false) True (congrArg Prop Prop (Eqt R (AddMonoidAlgebra__coeff__app (Polynomial__X R) 1) (AddMonoidAlgebra__coeff__app 0 1)) false not (Eq__trans Prop (Eqt R (AddMonoidAlgebra__coeff__app (Polynomial__X R) 1) 0) (Eqt R 1 0) false (congrFun' R Prop (x1 => Eqt R (AddMonoidAlgebra__coeff__app (Polynomial__X R) 1) x1) (x2 => Eqt R 1 x2) (congrArg R (Elem R -> Prop) (AddMonoidAlgebra__coeff__app (Polynomial__X R) 1) 1 (x4 => x5 => Eqt R x4 x5) (Polynomial__coeff_X_one R)) 0) (one_ne_zero___simp_1 R))) not_false_eq_true)).
+  R => D => mt (Eqt (Polynomial R) (Polynomial__X R) 0) (Eqt R (AddMonoidAlgebra__coeff__app (Polynomial__X R) 1) (AddMonoidAlgebra__coeff__app 0 1)) (congr_arg (AddMonoidAlgebra R Nat) R (Polynomial__X R) 0 (p => AddMonoidAlgebra__coeff__app p 1)) (of_eq_true (not (Eqt R (AddMonoidAlgebra__coeff__app (Polynomial__X R) 1) (AddMonoidAlgebra__coeff__app 0 1))) (Eq__trans Prop (not (Eqt R (AddMonoidAlgebra__coeff__app (Polynomial__X R) 1) (AddMonoidAlgebra__coeff__app 0 1))) (not false) True (congrArg Prop Prop (Eqt R (AddMonoidAlgebra__coeff__app (Polynomial__X R) 1) (AddMonoidAlgebra__coeff__app 0 1)) false not (Eq__trans Prop (Eqt R (AddMonoidAlgebra__coeff__app (Polynomial__X R) 1) 0) (Eqt R 1 0) false (congrFun' R Prop (x => Eqt R (AddMonoidAlgebra__coeff__app (Polynomial__X R) 1) x) (x1 => Eqt R 1 x1) (congrArg R (Elem R -> Prop) (AddMonoidAlgebra__coeff__app (Polynomial__X R) 1) 1 (x3 => x4 => Eqt R x3 x4) (Polynomial__coeff_X_one R)) 0) (one_ne_zero___simp_1 R))) not_false_eq_true)).
 
 (; //LEAN:Polynomial.noZeroDivisors_iff ;)
 def Polynomial__noZeroDivisors_iff : (R : Set) -> (_ : Proof (Semiring R)) -> Proof (iff (NoZeroDivisors (Polynomial R)) (NoZeroDivisors R)) :=
-  R => x => iffI (NoZeroDivisors (Polynomial R)) (NoZeroDivisors R) (h => Function__Injective__noZeroDivisors R (Polynomial R) (Polynomial__C R) (Polynomial__C_injective R) (Polynomial__C_0 R) (forallI R (x1 => forall R (x3 => Eqt (Polynomial R) (Polynomial__C__app (times x1 x3)) (times (Polynomial__C__app x1) (Polynomial__C__app x3)))) (x1 => forallI R (x2 => Eqt (Polynomial R) (Polynomial__C__app (times x1 x2)) (times (Polynomial__C__app x1) (Polynomial__C__app x2))) (x2 => Polynomial__C_mul R x1 x2)))) (h1 => inferInstance (NoZeroDivisors (Polynomial R))).
+  R => D => iffI (NoZeroDivisors (Polynomial R)) (NoZeroDivisors R) (h => Function__Injective__noZeroDivisors R (Polynomial R) (Polynomial__C R) (Polynomial__C_injective R) (Polynomial__C_0 R) (forallI R (x => forall R (x2 => Eqt (Polynomial R) (Polynomial__C__app (times x x2)) (times (Polynomial__C__app x) (Polynomial__C__app x2)))) (x => forallI R (x1 => Eqt (Polynomial R) (Polynomial__C__app (times x x1)) (times (Polynomial__C__app x) (Polynomial__C__app x1))) (x1 => Polynomial__C_mul R x x1)))) (h1 => inferInstance (NoZeroDivisors (Polynomial R))).
 
 (; //LEAN:Polynomial.nnqsmul_eq_C_mul ;)
 Polynomial__nnqsmul_eq_C_mul : (R : Set) -> (_ : Proof (DivisionSemiring R)) -> (q : Elem NNRat) -> (f : Elem (Polynomial R)) -> Proof (Eqt (Polynomial R) (HSMul__hSMul NNRat (Polynomial R) (Polynomial R) q f) (times (Polynomial__C__app (NNRat__cast R q)) f)).
@@ -541,7 +541,7 @@ Polynomial__qsmul_eq_C_mul : (R : Set) -> (_ : Proof (DivisionRing R)) -> (a : E
 
 (; //LEAN:Polynomial.nontrivial_iff ;)
 def Polynomial__nontrivial_iff : (R : Set) -> (_ : Proof (Semiring R)) -> Proof (iff (Nontrivial (Polynomial R)) (Nontrivial R)) :=
-  R => x => iffI (Nontrivial (Polynomial R)) (Nontrivial R) (h => existsE (Polynomial R) (x1 => exists (Polynomial R) (y => Neq x1 y)) (Nontrivial R) (exists_pair_ne (Polynomial R)) (r => s => ifI (Neq r s) (Nontrivial R) (hrs => Polynomial__Nontrivial__of_polynomial_ne R r s hrs))) (h1 => inferInstance (Nontrivial (Polynomial R))).
+  R => D => iffI (Nontrivial (Polynomial R)) (Nontrivial R) (h => existsE (Polynomial R) (x => exists (Polynomial R) (y => Neq x y)) (Nontrivial R) (exists_pair_ne (Polynomial R)) (r => s => ifI (Neq r s) (Nontrivial R) (hrs => Polynomial__Nontrivial__of_polynomial_ne R r s hrs))) (h1 => inferInstance (Nontrivial (Polynomial R))).
 
 (; //LEAN:Polynomial.ofMultiset ;)
 def Polynomial__ofMultiset : (R : Set) -> Elem (AddChar (Multiset R) (Polynomial R)) :=

@@ -13,7 +13,7 @@ CommMonoidWithZero : (X : Set) -> Prop.
 DecompositionMonoid : (X : Set) -> Prop.
 
 (; //LEAN:DecompositionMonoid.primal ;)
-DecompositionMonoid__primal : (X : Set) -> (x : Proof (Semigroup X)) -> (_ : Proof (DecompositionMonoid X)) -> (a : Elem X) -> Proof (IsPrimal X a).
+DecompositionMonoid__primal : (X : Set) -> (D : Proof (Semigroup X)) -> (_ : Proof (DecompositionMonoid X)) -> (a : Elem X) -> Proof (IsPrimal X a).
 
 (; doc: Non-dependent recursor for the equality type. ;)
 (; //LEAN:Eq.ndrec ;)
@@ -102,7 +102,7 @@ dvd_rfl : (X : Set) -> (_ : Proof (Monoid X)) -> (a : Elem X) -> Proof (divide a
 isUnit_of_dvd_one : (X : Set) -> (_ : Proof (CommMonoid X)) -> (a : Elem X) -> (h : Proof (divide a 1)) -> Proof (IsUnit X a).
 
 (; //LEAN:isUnit_of_dvd_unit ;)
-isUnit_of_dvd_unit : (X : Set) -> (_ : Proof (CommMonoid X)) -> (x1 : Elem X) -> (y : Elem X) -> (xy : Proof (divide x1 y)) -> (hu : Proof (IsUnit X y)) -> Proof (IsUnit X x1).
+isUnit_of_dvd_unit : (X : Set) -> (_ : Proof (CommMonoid X)) -> (x : Elem X) -> (y : Elem X) -> (xy : Proof (divide x y)) -> (hu : Proof (IsUnit X y)) -> Proof (IsUnit X x).
 
 (; //LEAN:isUnit_one ;)
 isUnit_one : (M : Set) -> (_ : Proof (Monoid M)) -> Proof (IsUnit M 1).

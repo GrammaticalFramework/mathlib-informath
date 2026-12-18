@@ -26,20 +26,20 @@ def Filter__Tendsto__cexp : (X : Set) -> (l : Elem (Filter X)) -> (f : (Elem X -
   X => l => f => z => hf => Filter__Tendsto__comp X Complex Complex f Complex__exp l (nhds Complex z) (nhds Complex (Complex__exp z)) (Continuous__tendsto Complex Complex Complex__exp Complex__continuous_exp z) hf.
 
 (; //LEAN:ContinuousWithinAt.cexp ;)
-def ContinuousWithinAt__cexp : (X : Set) -> (_ : Proof (TopologicalSpace X)) -> (f : (Elem X -> Elem Complex)) -> (s : Elem (powerset X)) -> (x1 : Elem X) -> (h : Proof (ContinuousWithinAt X Complex f s x1)) -> Proof (ContinuousWithinAt X Complex (y => Complex__exp (f y)) s x1) :=
-  X => x => f => s => x1 => h => Filter__Tendsto__cexp X (nhdsWithin X x1 s) f (f x1) h.
+def ContinuousWithinAt__cexp : (X : Set) -> (_ : Proof (TopologicalSpace X)) -> (f : (Elem X -> Elem Complex)) -> (s : Elem (powerset X)) -> (x : Elem X) -> (h : Proof (ContinuousWithinAt X Complex f s x)) -> Proof (ContinuousWithinAt X Complex (y => Complex__exp (f y)) s x) :=
+  X => D => f => s => x => h => Filter__Tendsto__cexp X (nhdsWithin X x s) f (f x) h.
 
 (; //LEAN:ContinuousAt.cexp ;)
-def ContinuousAt__cexp : (X : Set) -> (_ : Proof (TopologicalSpace X)) -> (f : (Elem X -> Elem Complex)) -> (x1 : Elem X) -> (h : Proof (ContinuousAt X Complex f x1)) -> Proof (ContinuousAt X Complex (y => Complex__exp (f y)) x1) :=
-  X => x => f => x1 => h => Filter__Tendsto__cexp X (nhds X x1) f (f x1) h.
+def ContinuousAt__cexp : (X : Set) -> (_ : Proof (TopologicalSpace X)) -> (f : (Elem X -> Elem Complex)) -> (x : Elem X) -> (h : Proof (ContinuousAt X Complex f x)) -> Proof (ContinuousAt X Complex (y => Complex__exp (f y)) x) :=
+  X => D => f => x => h => Filter__Tendsto__cexp X (nhds X x) f (f x) h.
 
 (; //LEAN:ContinuousOn.cexp ;)
 def ContinuousOn__cexp : (X : Set) -> (_ : Proof (TopologicalSpace X)) -> (f : (Elem X -> Elem Complex)) -> (s : Elem (powerset X)) -> (h : Proof (ContinuousOn X Complex f s)) -> Proof (ContinuousOn X Complex (y => Complex__exp (f y)) s) :=
-  X => x => f => s => h => forallI X (x1 => if (Membership__mem X (powerset X) s x1) (ContinuousWithinAt X Complex (y1 => Complex__exp (f y1)) s x1)) (x1 => ifI (Membership__mem X (powerset X) s x1) (ContinuousWithinAt X Complex (y => Complex__exp (f y)) s x1) (hx => ContinuousWithinAt__cexp X f s x1 (ifE (Membership__mem X (powerset X) s x1) (ContinuousWithinAt X Complex f s x1) (forallE X (x2 => if (Membership__mem X (powerset X) s x2) (ContinuousWithinAt X Complex f s x2)) h x1) hx))).
+  X => D => f => s => h => forallI X (x => if (Membership__mem X (powerset X) s x) (ContinuousWithinAt X Complex (y1 => Complex__exp (f y1)) s x)) (x => ifI (Membership__mem X (powerset X) s x) (ContinuousWithinAt X Complex (y => Complex__exp (f y)) s x) (hx => ContinuousWithinAt__cexp X f s x (ifE (Membership__mem X (powerset X) s x) (ContinuousWithinAt X Complex f s x) (forallE X (x1 => if (Membership__mem X (powerset X) s x1) (ContinuousWithinAt X Complex f s x1)) h x) hx))).
 
 (; //LEAN:Continuous.cexp ;)
 def Continuous__cexp : (X : Set) -> (_ : Proof (TopologicalSpace X)) -> (f : (Elem X -> Elem Complex)) -> (h : Proof (Continuous X Complex f)) -> Proof (Continuous X Complex (y => Complex__exp (f y))) :=
-  X => x => f => h => iffEr (Continuous X Complex (y => Complex__exp (f y))) (forall X (x1 => ContinuousAt X Complex (y1 => Complex__exp (f y1)) x1)) (continuous_iff_continuousAt X Complex (y2 => Complex__exp (f y2))) (x2 => ContinuousAt__cexp X f x2 (Continuous__continuousAt X Complex f x2 h)).
+  X => D => f => h => iffEr (Continuous X Complex (y => Complex__exp (f y))) (forall X (x => ContinuousAt X Complex (y1 => Complex__exp (f y1)) x)) (continuous_iff_continuousAt X Complex (y2 => Complex__exp (f y2))) (x1 => ContinuousAt__cexp X f x1 (Continuous__continuousAt X Complex f x1 h)).
 
 (; //LEAN:UniformContinuousOn.cexp ;)
 UniformContinuousOn__cexp : (a : Elem Real) -> Proof (UniformContinuousOn Complex Complex Complex__exp (Set__ofPred Complex (x => Leq (Complex__re x) a))).
@@ -62,20 +62,20 @@ def Filter__Tendsto__rexp : (X : Set) -> (l : Elem (Filter X)) -> (f : (Elem X -
   X => l => f => z => hf => Filter__Tendsto__comp X Real Real f Real__exp__part1 l (nhds Real z) (nhds Real (Real__exp z)) (Continuous__tendsto Real Real Real__exp__part1 Real__continuous_exp z) hf.
 
 (; //LEAN:ContinuousWithinAt.rexp ;)
-def ContinuousWithinAt__rexp : (X : Set) -> (_ : Proof (TopologicalSpace X)) -> (f : (Elem X -> Elem Real)) -> (s : Elem (powerset X)) -> (x1 : Elem X) -> (h : Proof (ContinuousWithinAt X Real f s x1)) -> Proof (ContinuousWithinAt X Real (y => Real__exp (f y)) s x1) :=
-  X => x => f => s => x1 => h => Filter__Tendsto__rexp X (nhdsWithin X x1 s) f (f x1) h.
+def ContinuousWithinAt__rexp : (X : Set) -> (_ : Proof (TopologicalSpace X)) -> (f : (Elem X -> Elem Real)) -> (s : Elem (powerset X)) -> (x : Elem X) -> (h : Proof (ContinuousWithinAt X Real f s x)) -> Proof (ContinuousWithinAt X Real (y => Real__exp (f y)) s x) :=
+  X => D => f => s => x => h => Filter__Tendsto__rexp X (nhdsWithin X x s) f (f x) h.
 
 (; //LEAN:ContinuousAt.rexp ;)
-def ContinuousAt__rexp : (X : Set) -> (_ : Proof (TopologicalSpace X)) -> (f : (Elem X -> Elem Real)) -> (x1 : Elem X) -> (h : Proof (ContinuousAt X Real f x1)) -> Proof (ContinuousAt X Real (y => Real__exp (f y)) x1) :=
-  X => x => f => x1 => h => Filter__Tendsto__rexp X (nhds X x1) f (f x1) h.
+def ContinuousAt__rexp : (X : Set) -> (_ : Proof (TopologicalSpace X)) -> (f : (Elem X -> Elem Real)) -> (x : Elem X) -> (h : Proof (ContinuousAt X Real f x)) -> Proof (ContinuousAt X Real (y => Real__exp (f y)) x) :=
+  X => D => f => x => h => Filter__Tendsto__rexp X (nhds X x) f (f x) h.
 
 (; //LEAN:ContinuousOn.rexp ;)
 def ContinuousOn__rexp : (X : Set) -> (_ : Proof (TopologicalSpace X)) -> (f : (Elem X -> Elem Real)) -> (s : Elem (powerset X)) -> (h : Proof (ContinuousOn X Real f s)) -> Proof (ContinuousOn X Real (y => Real__exp (f y)) s) :=
-  X => x => f => s => h => forallI X (x1 => if (Membership__mem X (powerset X) s x1) (ContinuousWithinAt X Real (y1 => Real__exp (f y1)) s x1)) (x1 => ifI (Membership__mem X (powerset X) s x1) (ContinuousWithinAt X Real (y => Real__exp (f y)) s x1) (hx => ContinuousWithinAt__rexp X f s x1 (ifE (Membership__mem X (powerset X) s x1) (ContinuousWithinAt X Real f s x1) (forallE X (x2 => if (Membership__mem X (powerset X) s x2) (ContinuousWithinAt X Real f s x2)) h x1) hx))).
+  X => D => f => s => h => forallI X (x => if (Membership__mem X (powerset X) s x) (ContinuousWithinAt X Real (y1 => Real__exp (f y1)) s x)) (x => ifI (Membership__mem X (powerset X) s x) (ContinuousWithinAt X Real (y => Real__exp (f y)) s x) (hx => ContinuousWithinAt__rexp X f s x (ifE (Membership__mem X (powerset X) s x) (ContinuousWithinAt X Real f s x) (forallE X (x1 => if (Membership__mem X (powerset X) s x1) (ContinuousWithinAt X Real f s x1)) h x) hx))).
 
 (; //LEAN:Continuous.rexp ;)
 def Continuous__rexp : (X : Set) -> (_ : Proof (TopologicalSpace X)) -> (f : (Elem X -> Elem Real)) -> (h : Proof (Continuous X Real f)) -> Proof (Continuous X Real (y => Real__exp (f y))) :=
-  X => x => f => h => iffEr (Continuous X Real (y => Real__exp (f y))) (forall X (x1 => ContinuousAt X Real (y1 => Real__exp (f y1)) x1)) (continuous_iff_continuousAt X Real (y2 => Real__exp (f y2))) (x2 => ContinuousAt__rexp X f x2 (Continuous__continuousAt X Real f x2 h)).
+  X => D => f => h => iffEr (Continuous X Real (y => Real__exp (f y))) (forall X (x => ContinuousAt X Real (y1 => Real__exp (f y1)) x)) (continuous_iff_continuousAt X Real (y2 => Real__exp (f y2))) (x1 => ContinuousAt__rexp X f x1 (Continuous__continuousAt X Real f x1 h)).
 
 (; //LEAN:Real.exp_half ;)
 Real__exp_half : (x : Elem Real) -> Proof (Eq (Real__exp (div x 2)) (Real__sqrt (Real__exp x))).

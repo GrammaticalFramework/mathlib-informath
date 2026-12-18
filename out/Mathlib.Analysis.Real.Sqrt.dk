@@ -352,20 +352,20 @@ def Filter__Tendsto__sqrt : (X : Set) -> (f : (Elem X -> Elem Real)) -> (l : Ele
   X => f => l => x => h => Filter__Tendsto__comp X Real Real f (x1 => Real__sqrt x1) l (nhds Real x) (nhds Real (Real__sqrt x)) (Continuous__tendsto Real Real (x2 => Real__sqrt x2) Real__continuous_sqrt x) h.
 
 (; //LEAN:ContinuousWithinAt.sqrt ;)
-def ContinuousWithinAt__sqrt : (X : Set) -> (_ : Proof (TopologicalSpace X)) -> (f : (Elem X -> Elem Real)) -> (s : Elem (powerset X)) -> (x1 : Elem X) -> (h : Proof (ContinuousWithinAt X Real f s x1)) -> Proof (ContinuousWithinAt X Real (x2 => Real__sqrt (f x2)) s x1) :=
-  X => x => f => s => x1 => h => Filter__Tendsto__sqrt X f (nhdsWithin X x1 s) (f x1) h.
+def ContinuousWithinAt__sqrt : (X : Set) -> (_ : Proof (TopologicalSpace X)) -> (f : (Elem X -> Elem Real)) -> (s : Elem (powerset X)) -> (x : Elem X) -> (h : Proof (ContinuousWithinAt X Real f s x)) -> Proof (ContinuousWithinAt X Real (x1 => Real__sqrt (f x1)) s x) :=
+  X => D => f => s => x => h => Filter__Tendsto__sqrt X f (nhdsWithin X x s) (f x) h.
 
 (; //LEAN:ContinuousAt.sqrt ;)
-def ContinuousAt__sqrt : (X : Set) -> (_ : Proof (TopologicalSpace X)) -> (f : (Elem X -> Elem Real)) -> (x1 : Elem X) -> (h : Proof (ContinuousAt X Real f x1)) -> Proof (ContinuousAt X Real (x2 => Real__sqrt (f x2)) x1) :=
-  X => x => f => x1 => h => Filter__Tendsto__sqrt X f (nhds X x1) (f x1) h.
+def ContinuousAt__sqrt : (X : Set) -> (_ : Proof (TopologicalSpace X)) -> (f : (Elem X -> Elem Real)) -> (x : Elem X) -> (h : Proof (ContinuousAt X Real f x)) -> Proof (ContinuousAt X Real (x1 => Real__sqrt (f x1)) x) :=
+  X => D => f => x => h => Filter__Tendsto__sqrt X f (nhds X x) (f x) h.
 
 (; //LEAN:ContinuousOn.sqrt ;)
-def ContinuousOn__sqrt : (X : Set) -> (_ : Proof (TopologicalSpace X)) -> (f : (Elem X -> Elem Real)) -> (s : Elem (powerset X)) -> (h : Proof (ContinuousOn X Real f s)) -> Proof (ContinuousOn X Real (x1 => Real__sqrt (f x1)) s) :=
-  X => x => f => s => h => forallI X (x1 => if (Membership__mem X (powerset X) s x1) (ContinuousWithinAt X Real (x4 => Real__sqrt (f x4)) s x1)) (x1 => ifI (Membership__mem X (powerset X) s x1) (ContinuousWithinAt X Real (x3 => Real__sqrt (f x3)) s x1) (hx => ContinuousWithinAt__sqrt X f s x1 (ifE (Membership__mem X (powerset X) s x1) (ContinuousWithinAt X Real f s x1) (forallE X (x2 => if (Membership__mem X (powerset X) s x2) (ContinuousWithinAt X Real f s x2)) h x1) hx))).
+def ContinuousOn__sqrt : (X : Set) -> (_ : Proof (TopologicalSpace X)) -> (f : (Elem X -> Elem Real)) -> (s : Elem (powerset X)) -> (h : Proof (ContinuousOn X Real f s)) -> Proof (ContinuousOn X Real (x => Real__sqrt (f x)) s) :=
+  X => D => f => s => h => forallI X (x => if (Membership__mem X (powerset X) s x) (ContinuousWithinAt X Real (x3 => Real__sqrt (f x3)) s x)) (x => ifI (Membership__mem X (powerset X) s x) (ContinuousWithinAt X Real (x2 => Real__sqrt (f x2)) s x) (hx => ContinuousWithinAt__sqrt X f s x (ifE (Membership__mem X (powerset X) s x) (ContinuousWithinAt X Real f s x) (forallE X (x1 => if (Membership__mem X (powerset X) s x1) (ContinuousWithinAt X Real f s x1)) h x) hx))).
 
 (; //LEAN:Continuous.sqrt ;)
-def Continuous__sqrt : (X : Set) -> (_ : Proof (TopologicalSpace X)) -> (f : (Elem X -> Elem Real)) -> (h : Proof (Continuous X Real f)) -> Proof (Continuous X Real (x1 => Real__sqrt (f x1))) :=
-  X => x => f => h => Continuous__comp X Real Real f (x1 => Real__sqrt x1) Real__continuous_sqrt h.
+def Continuous__sqrt : (X : Set) -> (_ : Proof (TopologicalSpace X)) -> (f : (Elem X -> Elem Real)) -> (h : Proof (Continuous X Real f)) -> Proof (Continuous X Real (x => Real__sqrt (f x))) :=
+  X => D => f => h => Continuous__comp X Real Real f (x => Real__sqrt x) Real__continuous_sqrt h.
 
 (; //LEAN:NNReal.sum_mul_le_sqrt_mul_sqrt ;)
 def NNReal__sum_mul_le_sqrt_mul_sqrt : (I : Set) -> (s : Elem (Finset I)) -> (f : (Elem I -> Elem NNReal)) -> (g : (Elem I -> Elem NNReal)) -> Proof (Leq (Finset__sum I NNReal s (i => times (f i) (g i))) (times (NNReal__sqrt__app (Finset__sum I NNReal s (i1 => pow (f i1) 2))) (NNReal__sqrt__app (Finset__sum I NNReal s (i2 => pow (g i2) 2))))) :=
