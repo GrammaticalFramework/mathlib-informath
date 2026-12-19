@@ -2,8 +2,7 @@
 # mathlib-informath's definitions.dkgf, mathlib.dkgf, structures.dkgf and the
 # generated grh-names.dkgf (scripts/name-table.py). Written from the Lean
 # definitions and their comments, in words of Informath's lexicon where a
-# phrase parses, otherwise in LaTeX. The Mathlib entries are those of
-# ../riemann.dkgf.
+# phrase parses, otherwise in LaTeX.
 
 ## Mathlib constants without a fitting entry in mathlib.dkgf
 

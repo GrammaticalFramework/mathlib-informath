@@ -31,13 +31,10 @@ Read them on the web:
   OpenAI's Lean formalization of finite-time blowup, and
   [a comparison](https://grammaticalframework.github.io/mathlib-informath/examples/navier-stokes/comparison.html)
   with the article *Navier–Stokes lost in translation* ([about](examples/navier-stokes/README.md))
-* **[Riemann](https://grammaticalframework.github.io/mathlib-informath/examples/riemann/)**:
-  the top of Levent Alpöge's Lean submission claiming the Riemann hypothesis: the claimed
-  statements, the statement the proof proves, the hypotheses of its last step
-  and the notions they use, with
-  [a comparison](https://grammaticalframework.github.io/mathlib-informath/examples/riemann/comparison.html)
-  and [The Generalized Riemann Hypothesis](https://grammaticalframework.github.io/mathlib-informath/examples/riemann/book/),
-  its proof in the format of a book ([about](examples/riemann/README.md))
+* **[The Generalized Riemann Hypothesis](https://grammaticalframework.github.io/mathlib-informath/examples/riemann/book/)**:
+  the Lean proof of [grh-lean](https://github.com/lsernau/grh-lean), a rewriting of Levent Alpöge's
+  proof, in the format of a book, also [in pdf](examples/riemann/book/grh-book.pdf)
+  ([about](examples/riemann/book/README.md))
 
 ## What the Mathlib pages show
 
@@ -225,7 +222,7 @@ Two directives of the tables unfold definitions. `#UNFOLD c ...` replaces every
 application of the constants by their definientia, β-reduced (the Fourier
 series of examples/navier-stokes). `#UNFOLD_STATEMENT c ...` does it only for a
 statement that is an application of one of them, such as
-`theorem riemannHypothesis : RiemannHypothesis` in examples/riemann: its
+`theorem riemannHypothesis : RiemannHypothesis` in examples/riemann/book: its
 reading is the definition's proposition and not only its name, the json gives
 Lean's form of the unfolded statement (`"unfolded"`), and the pages show it
 below the source.
@@ -483,8 +480,6 @@ No license found in the source repository (December 2026). These are quoted with
 to the source; the rights belong to their authors, and mathlib-informath gives no
 permission to reuse them:
 
-* [homeowmorphism/riemann-hypothesis-original](https://github.com/homeowmorphism/riemann-hypothesis-original) (the submission of L. Alpöge),
-  in `examples/riemann` except `book`
 * in `examples/100theorems/exporter/external`:
   [Thm28](examples/100theorems/exporter/external/Thm28.lean), [Thm87](examples/100theorems/exporter/external/Thm87.lean) from [plby/lean-proofs](https://github.com/plby/lean-proofs);
   [Thm29a](examples/100theorems/exporter/external/Thm29a.lean) from [wwylele/Feuerbach](https://github.com/wwylele/Feuerbach);
