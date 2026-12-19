@@ -79,3 +79,27 @@ riemann: none.
 
 The script also counts `~/claude/papers/mathlib`, where the paper is now, as
 "paper".
+
+## Update 2026-12-19
+
+Measured again with the same command, which replaces the part of December
+14 – 16 above, and added to the snapshot:
+
+| | mathlib-informath: after the snapshot (Dec 14 – 19) | together | examples/riemann together | examples/navier-stokes together |
+|---|---|---|---|---|
+| days with activity | 6 | 28 | 8 | 5 |
+| subagents | 19 | 19 | 1 | 1 |
+| active hours, wall-clock | 20.4 | 46.8 | 11.0 | 3.1 |
+| active hours, main session | 20.4 | 46.8 | 10.9 | 3.0 |
+| agent-hours, subagents summed | 1.5 | 1.5 | < 0.1 | < 0.1 |
+| assistant messages | 2 307 | 4 652 | 1 024 | 262 |
+| output tokens | 2.0 M | 4.0 M | 0.6 M | 0.2 M |
+| total tokens | 393 M | 1 490 M | 290 M | 103 M |
+| of which Informath changes made for it | 123 M | 418 M | 40 M | 6 M |
+| cost | ≈ $152 | ≈ $520 | ≈ $109 | ≈ $34 |
+
+The cost after the snapshot is now from the sessions' counters, not estimated;
+it lacks only the last session (155 messages), which has no counter yet. Of
+the 175 commits, 40 are outside the available transcripts. Writing the paper:
+1.5 active hours, 180 messages, 48 M tokens, ≈ $17 together; turns that mostly
+ran this repository's scripts for the paper count as mathlib-informath.
