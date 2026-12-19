@@ -449,9 +449,46 @@ back by hand:
 
 ## License
 
-[BSD 3-Clause](LICENSE), except for third-party material, which keeps its own
-license. In particular, the statements, proofs and other Lean code quoted from
-[Mathlib](https://github.com/leanprover-community/mathlib4), and the files copied
-from it to `examples/100theorems/exporter/MathlibNewer`, are under
-[Apache 2.0](examples/100theorems/exporter/MathlibNewer/LICENSE), and the code
-from other repositories in `examples` is under the licenses of those repositories.
+The scripts, the exporters, the symbol tables and the documentation of
+mathlib-informath are under the [BSD 3-Clause](LICENSE) license. The Lean code that
+it quotes, in the pages and in `examples`, is **not** under BSD: it keeps the license
+of its source, as follows.
+
+[Apache 2.0](examples/100theorems/exporter/MathlibNewer/LICENSE):
+
+* [Mathlib](https://github.com/leanprover-community/mathlib4): the statements,
+  proofs and other code quoted in the pages, and the files copied to
+  `examples/100theorems/exporter/MathlibNewer`
+* [openai/NavierStokesAndEuler](https://github.com/openai/NavierStokesAndEuler), in `examples/navier-stokes`
+* [lsernau/grh-lean](https://github.com/lsernau/grh-lean), in `examples/riemann/book`
+* in `examples/100theorems/exporter/external`:
+  [Thm05](examples/100theorems/exporter/external/Thm05.lean) from [AlexKontorovich/PrimeNumberTheoremAnd](https://github.com/AlexKontorovich/PrimeNumberTheoremAnd);
+  [Thm08](examples/100theorems/exporter/external/Thm08.lean) from [wwylele/Compass](https://github.com/wwylele/Compass);
+  [Thm12](examples/100theorems/exporter/external/Thm12.lean) from [Richiesutie/ParallelPostulate](https://github.com/Richiesutie/ParallelPostulate);
+  [Thm21](examples/100theorems/exporter/external/Thm21.lean) from [TauCetiProject/TauCeti](https://github.com/TauCetiProject/TauCeti);
+  [Thm29b](examples/100theorems/exporter/external/Thm29b.lean), [Thm50](examples/100theorems/exporter/external/Thm50.lean), [Thm84](examples/100theorems/exporter/external/Thm84.lean) from [Solarys431/unico-lean-proofs](https://github.com/Solarys431/unico-lean-proofs);
+  [Thm32b](examples/100theorems/exporter/external/Thm32b.lean) from [RBarish-UTokyo/FourColorTheorem-Lean4](https://github.com/RBarish-UTokyo/FourColorTheorem-Lean4);
+  [Thm33](examples/100theorems/exporter/external/Thm33.lean) from [anthropics/fermats-last-theorem](https://github.com/anthropics/fermats-last-theorem);
+  [Thm41](examples/100theorems/exporter/external/Thm41.lean) from [deancureton/Puiseux](https://github.com/deancureton/Puiseux);
+  [Thm43](examples/100theorems/exporter/external/Thm43.lean) from [kim-em/isoperimetric](https://github.com/kim-em/isoperimetric);
+  [Thm74](examples/100theorems/exporter/external/Thm74.lean) from [leanprover/lean4](https://github.com/leanprover/lean4);
+  [Thm92](examples/100theorems/exporter/external/Thm92.lean) from [rkirov/jordan_pick](https://github.com/rkirov/jordan_pick)
+
+MIT:
+
+* [Thm13](examples/100theorems/exporter/external/Thm13.lean) from [tangentproofs/eulers-gem](https://github.com/tangentproofs/eulers-gem): [license](LICENSES/MIT-eulers-gem.txt)
+* [Thm32a](examples/100theorems/exporter/external/Thm32a.lean) from [corun1024/4ct](https://github.com/corun1024/4ct): [license and credits](LICENSES/MIT-4ct.txt)
+
+No license found in the source repository (December 2026). These are quoted with links
+to the source; the rights belong to their authors, and mathlib-informath gives no
+permission to reuse them:
+
+* [homeowmorphism/riemann-hypothesis-original](https://github.com/homeowmorphism/riemann-hypothesis-original) (the submission of L. Alpöge),
+  in `examples/riemann` except `book`
+* in `examples/100theorems/exporter/external`:
+  [Thm28](examples/100theorems/exporter/external/Thm28.lean), [Thm87](examples/100theorems/exporter/external/Thm87.lean) from [plby/lean-proofs](https://github.com/plby/lean-proofs);
+  [Thm29a](examples/100theorems/exporter/external/Thm29a.lean) from [wwylele/Feuerbach](https://github.com/wwylele/Feuerbach);
+  [Thm31](examples/100theorems/exporter/external/Thm31.lean) from [b-mehta/combinatorics](https://github.com/b-mehta/combinatorics);
+  [Thm36](examples/100theorems/exporter/external/Thm36.lean) from [Shamrock-Frost/BrouwerFixedPoint](https://github.com/Shamrock-Frost/BrouwerFixedPoint)
+
+`paper/easychair.cls` is under the terms of [easychair.org](https://easychair.org).
