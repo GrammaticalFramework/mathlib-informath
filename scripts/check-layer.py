@@ -12,6 +12,10 @@ For each entry `c : ...` of the layer:
     (all of them if it has two or fewer, none twice, none beyond its number);
   * symbolic variants use no #k beyond the number of arguments.
 Prints `OK c` or `BAD c: reason` per entry and a summary; exit status 1 if any is bad.
+For suggestions, it also prints `NOTE c: ...`, without counting them as bad, if
+  * the entry changes nothing: its GF trees and formulas are those of the present
+    entry (as when only "a" is changed to "an", which GF does by itself);
+  * mathlib.dkgf has an entry for c, which overrides the layer: to be edited there.
 """
 import importlib.util, json, os, re, subprocess, sys, tempfile
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -40,7 +44,34 @@ def signatures(entries):
             defs[p[0]] = (int(p[3]), p[2])
     return defs
 
-def check(path, verbose=False):
+def table_trees(entries):
+    """c -> its variants as RunInformath reads them: GF trees with profiles, and formulas"""
+    with tempfile.NamedTemporaryFile('w', suffix='.dkgf', delete=False) as tmp:
+        tmp.write(''.join('%s : %s\n' % e for e in entries.items()))
+    pr = subprocess.run([RUN, tmp.name], capture_output=True, text=True).stdout
+    os.unlink(tmp.name)
+    return {m.group(1): m.group(2) for m in re.finditer(r"^([A-Za-z_][\w']*) : (.*)", pr, re.M)}
+
+def notes(entries):
+    """c -> a remark on an entry that parses but would have no effect"""
+    present, where = {}, {}
+    for f in ('definitions.dkgf', 'mathlib.dkgf', 'structures.dkgf'):      # the later override the earlier
+        for l in open(os.path.join(HERE, f), encoding='utf-8'):
+            m = re.match(r"^([A-Za-z_][\w']*) : (.*)", l)
+            if m and m.group(1) in entries:
+                present[m.group(1)], where[m.group(1)] = m.group(2), f
+    old, new = table_trees(present), table_trees({c: entries[c] for c in present})
+    formulas = lambda e: re.findall(r'\$[^$]*\$', e)       # printed under generated names
+    verbal = lambda t: [v for v in t.split(' | ') if not v.strip().startswith("'")]
+    out = {}
+    for c in present:
+        if where[c] != 'definitions.dkgf':
+            out[c] = 'overridden by %s: edit the entry there' % where[c]
+        elif c in old and c in new and verbal(old[c]) == verbal(new[c]) and formulas(present[c]) == formulas(entries[c]):
+            out[c] = 'changes nothing: the same GF tree as the present entry %s' % present[c]
+    return out
+
+def check(path, verbose=False, suggestions=False):
     text = open(path, encoding='utf-8').read()
     lines = text.split('\n')
     entries = {}
@@ -92,14 +123,20 @@ def check(path, verbose=False):
     for c in entries:
         if c in bad: print('BAD %s: %s' % (c, bad[c]))
         elif verbose: print('OK', c)
-    print('# %d entries, %d OK, %d bad' % (len(entries), len(entries) - len(bad), len(bad)))
+    remarks = notes({c: e for c, e in entries.items() if c not in bad}) if suggestions else {}
+    for c in entries:
+        if c in remarks: print('NOTE %s: %s' % (c, remarks[c]))
+    print('# %d entries, %d OK, %d bad' % (len(entries), len(entries) - len(bad), len(bad)) +
+          (', %d OK without effect' % len(remarks) if remarks else ''))
     return bad
 
 if __name__ == '__main__':
     os.environ.setdefault('INFORMATH_ROOT', os.path.expanduser('~/claude/informath'))
     paths = [a for a in sys.argv[1:] if not a.startswith('-')]
+    # a table of the repository is not compared with the tables made from it
+    suggestions = not all(os.path.basename(p) in ('revised.dkgf', 'mathlib.dkgf', 'definitions.dkgf') for p in paths)
     if len(paths) > 1:           # several files (suggestions): checked as one table
         with tempfile.NamedTemporaryFile('w', suffix='.dkgf', delete=False) as tmp:
             for p in paths: tmp.write(open(p, encoding='utf-8').read() + '\n')
         paths = [tmp.name]
-    sys.exit(1 if check(paths[0], '-v' in sys.argv) else 0)
+    sys.exit(1 if check(paths[0], '-v' in sys.argv, suggestions) else 0)

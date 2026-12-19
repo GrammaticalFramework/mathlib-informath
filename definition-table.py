@@ -414,6 +414,20 @@ def cut_generic(c):
     return [cut] if cut != c else []
 
 
+# "a" before a vowel letter that is not a vowel sound: a uniform, a unit, a unary,
+# a Euclidean, a one-point; and "an" before a letter read as its name: an s-finite, an R1
+A_WORD = re.compile(r'(?:uni(?!n)|una(?=ry)|us(?=[aeu])|eu|one\b|once\b)', re.I)
+AN_LETTER = re.compile(r'[FHLMNRSXfhlmnrsx](?=[-0-9]|\b)')
+
+def articles(text):
+    """The indefinite articles of a wording as the next word needs them. GF reads
+    both a and an, and gives the same tree."""
+    def article(m):
+        w = m.group(2)
+        an = bool(AN_LETTER.match(w)) or (w[0].lower() in 'aeiouéωα' and not A_WORD.match(w))
+        return ('an ' if an else 'a ') + w
+    return re.sub(r'\b(an?) ([^\W\d_][\w-]*)', article, text)
+
 def parse_all(cands):
     """candidate -> its parses, as (GF tree, profile), in one call."""
     r = subprocess.run([RUN, '-parse-example'], input='\n'.join(cands) + '\n', capture_output=True, text=True)
@@ -819,7 +833,7 @@ def main():
         worded = set()
         for d, c, src in table:
             worded.add(d['dk'])
-            f.write('%s : "%s"%s\n' % (d['dk'], c, ' | ' + d['notation'] if d.get('notation') else ''))
+            f.write('%s : "%s"%s\n' % (d['dk'], articles(c), ' | ' + d['notation'] if d.get('notation') else ''))
         for d, cat, nargs, cs in rows:
             if d.get('notation') and d['dk'] not in worded:
                 f.write('%s : %s\n' % (d['dk'], d['notation']))
@@ -831,7 +845,7 @@ def main():
         f.write('constant\tmodule\tcategory\targuments\tentry\tsource\tother parsing\tnot parsing (unknown words)\n')
         for d, cat, nargs, good, bad in tsv:
             f.write('%s\t%s\t%s\t%d\t%s\t%s\t%s\t%s\n' % (
-                d['dk'], d['module'], cat, nargs, good[0][0] if good else '', good[0][1] if good else '',
+                d['dk'], d['module'], cat, nargs, articles(good[0][0]) if good else '', good[0][1] if good else '',
                 ' | '.join(c for c, _, _ in good[1:]),
                 ' | '.join('%s (%s) [%s]' % (c, src, ' '.join(w for w in re.findall(r"[A-Za-zÀ-ÿ][A-Za-zÀ-ÿ'-]*", c) if w in unknown))
                            for c, src in bad)))

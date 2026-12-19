@@ -3863,3 +3863,68 @@ WittVector__map : "the ring homomorphism induced by #1"
 ZFSet__map : "the image of #2 under #1"
 # tateComplex.map
 tateComplex__map : "the morphism induced by #1"
+
+# AlgebraicGeometry.Etale (33 uses): AlgebraicGeometry.Etale {X Y : AlgebraicGeometry.Scheme} (f : X ⟶ Y) : Prop
+# was: "#1 is a etale"
+# an adjective, not a noun: no article
+AlgebraicGeometry__Etale : "#1 is étale"
+# CantorScheme.Antitone (2 uses): CantorScheme.Antitone {β : Type u_1} {α : Type u_2} (A : List β → Set α) : Prop
+# was: "#1 is a antitone"
+# an adjective, not a noun: no article
+CantorScheme__Antitone : "#1 is antitone"
+# CategoryTheory.Artinian (4 uses): CategoryTheory.Artinian (C : Type u_1) [CategoryTheory.Category.{v_1, u_1} C] : Prop
+# was: "#1 is a Artinian"
+# an adjective, not a noun: no article
+CategoryTheory__Artinian : "#1 is Artinian"
+# CategoryTheory.Limits.MultispanIndex.SymmStruct (19 uses): CategoryTheory.Limits.MultispanIndex.SymmStruct {C : Type u} [CategoryTheory.Category.{v, u} C] {ι : Type w} (I : CategoryTheory.Limits.MultispanIndex (CategoryTheory.Limits.MultispanShape.prod ι) C) : Type (max v w)
+# was: "inverse structure of #1"
+# The symmetry data of a multispan index, not an inverse.
+CategoryTheory__Limits__MultispanIndex__SymmStruct : "symmetry structure of #1"
+# IsSymmOp (6 uses): IsSymmOp {α : Sort u} {β : Sort v} (op : α → α → β) : Prop
+# was: "#1 is a inverse opposite"
+# op a b = op b a; also "a inverse".
+IsSymmOp : "#1 is a symmetric operation"
+# LinearMap.BilinForm.IsRefl (29 uses): LinearMap.BilinForm.IsRefl {R : Type u_1} {M : Type u_2} [CommSemiring R] [AddCommMonoid M] [Module R M] (B : LinearMap.BilinForm R M) : Prop
+# was: "#1 is a identity"
+# "Refl" is reflexive, not identity.
+LinearMap__BilinForm__IsRefl : "#1 is reflexive"
+# LinearMap.BilinForm.IsSymm (43 uses): LinearMap.BilinForm.IsSymm {R : Type u_1} {M : Type u_2} [CommSemiring R] [AddCommMonoid M] [Module R M] (B : LinearMap.BilinForm R M) : Prop
+# was: "#1 is inverse"
+# A bilinear form B with B x y = B y x.
+LinearMap__BilinForm__IsSymm : "#1 is symmetric"
+# LinearMap.IsRefl (14 uses): LinearMap.IsRefl {R : Type u_1} {R₁ : Type u_2} {M : Type u_5} {M₁ : Type u_6} [CommSemiring R] [AddCommMonoid M] [Module R M] [CommSemiring R₁] [AddCommMonoid M₁] [Module R₁ M₁] {I₁ I₂ : R₁ →+* R} (B : M₁ →ₛₗ[I₁] M₁ →ₛₗ[I₂] M) : Prop
+# was: "#1 is a identity"
+# "Refl" is reflexive, not identity (Mathlib: a sesquilinear map is reflexive).
+LinearMap__IsRefl : "#1 is reflexive"
+# LinearMap.IsSymm (63 uses): LinearMap.IsSymm {R : Type u_1} {M : Type u_5} [CommSemiring R] [AddCommMonoid M] [Module R M] {I : R →+* R} (B : M →ₛₗ[I] M →ₗ[R] R) : Prop
+# was: "#1 is inverse"
+# A sesquilinear form B with B x y = B y x.
+LinearMap__IsSymm : "#1 is symmetric"
+# Matrix.IsAdjMatrix (36 uses): Matrix.IsAdjMatrix {α : Type u_1} {V : Type u_2} [Zero α] [One α] (A : Matrix V V α) : Prop
+# was: "#1 is a adjoint matrix"
+# "Adj" is adjacency here (Mathlib's docstring), not adjoint.
+Matrix__IsAdjMatrix : "#1 is an adjacency matrix"
+# Matrix.IsSymm (87 uses): Matrix.IsSymm {α : Type u_1} {n : Type u_3} (A : Matrix n n α) : Prop
+# was: "#1 is inverse"
+# A matrix is symmetric if its transpose is itself (Mathlib's docstring).
+Matrix__IsSymm : "#1 is symmetric"
+# MeasureTheory.Measure.IsEverywherePos (11 uses): MeasureTheory.Measure.IsEverywherePos {α : Type u_1} [TopologicalSpace α] [MeasurableSpace α] (μ : MeasureTheory.Measure α) (s : Set α) : Prop
+# was: "#2 is a everywhere positive part with respect to #1"
+# "Pos" is positive, not positive part.
+MeasureTheory__Measure__IsEverywherePos : "#2 is everywhere positive with respect to #1"
+# RingHom.Etale (26 uses): RingHom.Etale {R : Type u_3} {S : Type u_4} [CommRing R] [CommRing S] (f : R →+* S) : Prop
+# was: "#1 is a etale"
+# an adjective, not a noun: no article
+RingHom__Etale : "#1 is étale"
+# SetRel.IsRefl (19 uses): SetRel.IsRefl {α : Type u_1} (R : SetRel α α) : Prop
+# was: "#1 is a identity"
+# A relation R with a ~[R] a.
+SetRel__IsRefl : "#1 is reflexive"
+# SetRel.IsSymm (55 uses): SetRel.IsSymm {α : Type u_1} (R : SetRel α α) : Prop
+# was: "#1 is inverse"
+# A relation with x R y → y R x.
+SetRel__IsSymm : "#1 is symmetric"
+# unitInterval.symm (46 uses): unitInterval.symm : ↑unitInterval → ↑unitInterval
+# was: "the inverse of #1" | $\sigma #1$
+# σ t = 1 − t on [0, 1], a reflection, not an inverse.
+unitInterval__symm : "the reflection of #1" | $\sigma #1$
