@@ -152,6 +152,11 @@ definiens, read by Informath (`python3 build-definitions.py`, about half an hour
 RunInformath processes; the readings are cached in
 `out/definition-readings.json`).
 
+Contributors to the symbol table, with suggested entries: Andy Gordon
+([@AndrewDGordon](https://github.com/AndrewDGordon), pull request
+[#1](https://github.com/GrammaticalFramework/mathlib-informath/pull/1): symmetric and
+reflexive relations and matrices, ergodic actions, regular measures, and others).
+
 ## Files
 
 | | |

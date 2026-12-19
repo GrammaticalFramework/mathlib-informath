@@ -1,6 +1,8 @@
 # Revised entries for frequently used Mathlib definitions (15-16 December 2026),
 # written from docstrings and Lean types and checked by scripts/check-layer.py;
 # they override definitions.dkgf.  See doc/revised-layer-diff.md.  To be reviewed.
+# 30 entries, IsSymm and IsRefl among them, come from the suggestions of Andy Gordon
+# (AndrewDGordon) in pull request #1, 19 December 2026, 14 of them reworded.
 
 # DFunLike.coe (58296): DFunLike.coe: function application
 DFunLike__coe : "the value of #1 at #2" | $#1(#2)$
@@ -3928,3 +3930,74 @@ SetRel__IsSymm : "#1 is symmetric"
 # was: "the inverse of #1" | $\sigma #1$
 # σ t = 1 − t on [0, 1], a reflection, not an inverse.
 unitInterval__symm : "the reflection of #1" | $\sigma #1$
+
+# CompTriple.IsId (6 uses): CompTriple.IsId {M : Type u_1} (σ : M → M) : Prop
+# was: "#1 is a identity"
+# σ is the identity map; "a identity".
+# reworded to parse; suggested: "#1 is the identity"
+CompTriple__IsId : "#1 is equal to the identity"
+# ErgodicSMul (19 uses): ErgodicSMul (G : Type u_1) (α : Type u_2) [SMul G α] {x✝ : MeasurableSpace α} (μ : MeasureTheory.Measure α) : Prop
+# was: "#3 is a ergodic product"
+# An ergodic action, not a product.
+# reworded to parse; suggested: "the action of #1 on #2 is ergodic with respect to #3"
+ErgodicSMul : "#3 is ergodic with respect to the action of #1"
+# ErgodicVAdd (17 uses): ErgodicVAdd (G : Type u_1) (α : Type u_2) [VAdd G α] {x✝ : MeasurableSpace α} (μ : MeasureTheory.Measure α) : Prop
+# was: "#3 is a ergodic sum"
+# An ergodic action, not a sum.
+# reworded to parse; suggested: "the additive action of #1 on #2 is ergodic with respect to #3"
+ErgodicVAdd : "#3 is ergodic with respect to the additive action of #1"
+# HasEnoughRootsOfUnity (66 uses): HasEnoughRootsOfUnity (M : Type u_1) [CommMonoid M] (n : ℕ) : Prop
+# was: "#2 has a enough root of unity"
+# #2 is n, the monoid is #1; also "a enough root".
+# reworded to parse; suggested: "#1 has enough #2-th roots of unity"
+HasEnoughRootsOfUnity : "#1 has enough roots of unity of order #2"
+# IsAddLeftRegular (66 uses): IsAddLeftRegular {R : Type u_1} [Add R] (c : R) : Prop
+# was: "#1 is a additive left regular"
+# an adjective, not a noun: no article
+# reworded to parse; suggested: "#1 is additive left regular"
+IsAddLeftRegular : "#1 is an additive left regular element"
+# IsAddPGroup (66 uses): IsAddPGroup (p : ℕ) (G : Type u_1) [AddGroup G] : Prop
+# was: "#1 is a additive group"
+# #1 is the prime p; the group is #2.
+# reworded to parse; suggested: "#2 is an additive #1-group" (the prime #1 is not expressed yet)
+IsAddPGroup : "#2 is an additive group"
+# IsAddRegular (46 uses): IsAddRegular {R : Type u_2} [Add R] (c : R) : Prop
+# was: "#1 is a additive regular"
+# an adjective, not a noun: no article
+# reworded to parse; suggested: "#1 is additive regular"
+IsAddRegular : "#1 is additively regular"
+# IsAddRightRegular (59 uses): IsAddRightRegular {R : Type u_1} [Add R] (c : R) : Prop
+# was: "#1 is a additive right regular"
+# an adjective, not a noun: no article
+# reworded to parse; suggested: "#1 is additive right regular"
+IsAddRightRegular : "#1 is an additive right regular element"
+# IsAddTorsion (47 uses): IsAddTorsion (G : Type u_1) [AddMonoid G] : Prop
+# was: "#1 is a additive torsion"
+# an adjective, not a noun: no article
+# reworded to parse; suggested: "#1 is additive torsion"
+IsAddTorsion : "#1 is an additive torsion monoid"
+# IsVAddRegular (35 uses): IsVAddRegular {R : Type u_1} (M : Type u_3) [VAdd R M] (c : R) : Prop
+# was: "#2 is a additive regular"
+# an adjective, not a noun: no article
+# reworded to parse; suggested: "#2 is additive regular"
+IsVAddRegular : "#2 is additively regular"
+# MeasureTheory.Measure.InnerRegular (52 uses): MeasureTheory.Measure.InnerRegular {α : Type u_1} [MeasurableSpace α] [TopologicalSpace α] (μ : MeasureTheory.Measure α) : Prop
+# was: "#1 is a inner regular"
+# an adjective, not a noun: no article
+# reworded to parse; suggested: "#1 is inner regular"
+MeasureTheory__Measure__InnerRegular : "#1 is an inner regular measure"
+# MeasureTheory.Measure.IsAddRightInvariant (62 uses): MeasureTheory.Measure.IsAddRightInvariant {G : Type u_1} [MeasurableSpace G] [Add G] (μ : MeasureTheory.Measure G) : Prop
+# was: "#1 is a additive right invariant"
+# an adjective, not a noun: no article
+# reworded to parse; suggested: "#1 is additive right invariant"
+MeasureTheory__Measure__IsAddRightInvariant : "#1 is an additive right invariant measure"
+# MeasureTheory.Measure.OuterRegular (32 uses): MeasureTheory.Measure.OuterRegular {α : Type u_1} [MeasurableSpace α] [TopologicalSpace α] (μ : MeasureTheory.Measure α) : Prop
+# was: "#1 is a outer regular"
+# an adjective, not a noun: no article
+# reworded to parse; suggested: "#1 is outer regular"
+MeasureTheory__Measure__OuterRegular : "#1 is an outer regular measure"
+# MonoidHom.CompTriple.IsId (6 uses): MonoidHom.CompTriple.IsId {M : Type u_1} [Monoid M] (σ : M →* M) : Prop
+# was: "#1 is a identity"
+# σ is the identity map; "a identity".
+# reworded to parse; suggested: "#1 is the identity"
+MonoidHom__CompTriple__IsId : "#1 is equal to the identity"
