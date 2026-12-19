@@ -1,0 +1,4 @@
+# Matroid.InvariantCardinalRank (29 uses): Matroid.InvariantCardinalRank {α : Type u} (M : Matroid α) : Prop
+# was: "#1 is a invariant cardinal rank"
+# "a" before a vowel sound
+Matroid__InvariantCardinalRank : "#1 is an invariant cardinal rank"

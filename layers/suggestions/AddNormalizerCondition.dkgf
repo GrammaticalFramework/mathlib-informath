@@ -1,0 +1,4 @@
+# AddNormalizerCondition (3 uses): AddNormalizerCondition (G : Type u_1) [AddGroup G] : Prop
+# was: "#1 is a additive normalizer condition"
+# "a" before a vowel sound
+AddNormalizerCondition : "#1 is an additive normalizer condition"

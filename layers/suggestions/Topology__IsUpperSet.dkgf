@@ -1,0 +1,4 @@
+# Topology.IsUpperSet (44 uses): Topology.IsUpperSet (α : Type u_4) [t : TopologicalSpace α] [Preorder α] : Prop
+# was: "#1 is a upper set"
+# "a" before a vowel sound
+Topology__IsUpperSet : "#1 is an upper set"

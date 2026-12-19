@@ -1,0 +1,4 @@
+# Finpartition.IsEquipartition (47 uses): Finpartition.IsEquipartition {α : Type u_1} [DecidableEq α] {s : Finset α} (P : Finpartition s) : Prop
+# was: "#1 is a equipartition"
+# "a" before a vowel sound
+Finpartition__IsEquipartition : "#1 is an equipartition"

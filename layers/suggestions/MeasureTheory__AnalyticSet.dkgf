@@ -1,0 +1,4 @@
+# MeasureTheory.AnalyticSet (14 uses): MeasureTheory.AnalyticSet {α : Type u_1} [TopologicalSpace α] (s : Set α) : Prop
+# was: "#1 is a analytic set"
+# "a" before a vowel sound
+MeasureTheory__AnalyticSet : "#1 is an analytic set"

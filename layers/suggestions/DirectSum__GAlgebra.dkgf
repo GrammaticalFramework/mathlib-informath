@@ -1,0 +1,4 @@
+# DirectSum.GAlgebra (33 uses): DirectSum.GAlgebra {ι : Type uι} (R : Type uR) (A : ι → Type uA) [CommSemiring R] [(i : ι) → AddCommMonoid (A i)] [(i : ι) → Module R (A i)] [AddMonoid ι] [DirectSum.GSemiring A] : Type (max uA uR)
+# was: "#2 is a algebra"
+# "a" before a vowel sound
+DirectSum__GAlgebra : "#2 is an algebra"

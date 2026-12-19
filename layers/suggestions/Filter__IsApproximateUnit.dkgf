@@ -1,0 +1,4 @@
+# Filter.IsApproximateUnit (17 uses): Filter.IsApproximateUnit {α : Type u_1} [TopologicalSpace α] [Mul α] (l : Filter α) : Prop
+# was: "#1 is a approximate unit"
+# "a" before a vowel sound
+Filter__IsApproximateUnit : "#1 is an approximate unit"

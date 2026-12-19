@@ -1,0 +1,4 @@
+# CategoryTheory.Limits.InitialMonoClass (19 uses): CategoryTheory.Limits.InitialMonoClass (C : Type u₁) [CategoryTheory.Category.{v₁, u₁} C] : Prop
+# was: "#1 is a initial monomorphism class"
+# "a" before a vowel sound
+CategoryTheory__Limits__InitialMonoClass : "#1 is an initial monomorphism class"

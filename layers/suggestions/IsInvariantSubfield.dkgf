@@ -1,0 +1,4 @@
+# IsInvariantSubfield (5 uses): IsInvariantSubfield (M : Type u) [Monoid M] {F : Type v} [Field F] [MulSemiringAction M F] (S : Subfield F) : Prop
+# was: "#2 is a invariant subfield"
+# "a" before a vowel sound
+IsInvariantSubfield : "#2 is an invariant subfield"

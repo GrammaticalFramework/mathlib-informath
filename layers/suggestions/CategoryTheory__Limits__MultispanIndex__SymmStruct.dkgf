@@ -1,0 +1,4 @@
+# CategoryTheory.Limits.MultispanIndex.SymmStruct (19 uses): CategoryTheory.Limits.MultispanIndex.SymmStruct {C : Type u} [CategoryTheory.Category.{v, u} C] {ι : Type w} (I : CategoryTheory.Limits.MultispanIndex (CategoryTheory.Limits.MultispanShape.prod ι) C) : Type (max v w)
+# was: "inverse structure of #1"
+# The symmetry data of a multispan index, not an inverse.
+CategoryTheory__Limits__MultispanIndex__SymmStruct : "symmetry structure of #1"

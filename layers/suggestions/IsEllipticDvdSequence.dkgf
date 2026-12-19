@@ -1,0 +1,4 @@
+# IsEllipticDvdSequence (7 uses): IsEllipticDvdSequence {R : Type u_1} [CommRing R] (W : ℤ → R) : Prop
+# was: "#1 is a elliptic divisibility sequence"
+# "a" before a vowel sound
+IsEllipticDvdSequence : "#1 is an elliptic divisibility sequence"

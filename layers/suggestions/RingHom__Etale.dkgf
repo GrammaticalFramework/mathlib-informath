@@ -1,0 +1,4 @@
+# RingHom.Etale (26 uses): RingHom.Etale {R : Type u_3} {S : Type u_4} [CommRing R] [CommRing S] (f : R →+* S) : Prop
+# was: "#1 is a etale"
+# an adjective, not a noun: no article
+RingHom__Etale : "#1 is étale"

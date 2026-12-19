@@ -1,0 +1,4 @@
+# IsOpenQuotientMap (77 uses): IsOpenQuotientMap {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (f : X → Y) : Prop
+# was: "#1 is a open quotient map"
+# "a" before a vowel sound
+IsOpenQuotientMap : "#1 is an open quotient map"

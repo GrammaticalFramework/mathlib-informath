@@ -1,0 +1,4 @@
+# AddGroupFilterBasis (54 uses): AddGroupFilterBasis (A : Type u) [AddGroup A] : Type u
+# was: "#1 is a additive group filter basis"
+# "a" before a vowel sound
+AddGroupFilterBasis : "#1 is an additive group filter basis"

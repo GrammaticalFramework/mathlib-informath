@@ -1,0 +1,4 @@
+# InvariantBasisNumber (17 uses): InvariantBasisNumber (R : Type u) [Semiring R] : Prop
+# was: "#1 is a invariant basis number"
+# "a" before a vowel sound
+InvariantBasisNumber : "#1 is an invariant basis number"

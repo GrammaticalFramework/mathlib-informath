@@ -1,0 +1,4 @@
+# EuclideanGeometry.OrthocentricSystem (4 uses): EuclideanGeometry.OrthocentricSystem {V : Type u_1} {P : Type u_2} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [MetricSpace P] [NormedAddTorsor V P] (s : Set P) : Prop
+# was: "#1 is a orthocentric system"
+# "a" before a vowel sound
+EuclideanGeometry__OrthocentricSystem : "#1 is an orthocentric system"

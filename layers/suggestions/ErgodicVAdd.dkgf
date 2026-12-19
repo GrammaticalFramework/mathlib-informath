@@ -1,0 +1,4 @@
+# ErgodicVAdd (17 uses): ErgodicVAdd (G : Type u_1) (α : Type u_2) [VAdd G α] {x✝ : MeasurableSpace α} (μ : MeasureTheory.Measure α) : Prop
+# was: "#3 is a ergodic sum"
+# An ergodic action, not a sum.
+ErgodicVAdd : "the additive action of #1 on #2 is ergodic with respect to #3"

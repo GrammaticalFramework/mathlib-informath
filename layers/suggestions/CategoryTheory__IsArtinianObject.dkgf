@@ -1,0 +1,4 @@
+# CategoryTheory.IsArtinianObject (15 uses): CategoryTheory.IsArtinianObject {C : Type u} [CategoryTheory.Category.{v, u} C] (X : C) : Prop
+# was: "#1 is a Artinian object"
+# "a" before a vowel sound
+CategoryTheory__IsArtinianObject : "#1 is an Artinian object"

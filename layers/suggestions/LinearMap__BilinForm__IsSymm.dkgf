@@ -1,0 +1,4 @@
+# LinearMap.BilinForm.IsSymm (43 uses): LinearMap.BilinForm.IsSymm {R : Type u_1} {M : Type u_2} [CommSemiring R] [AddCommMonoid M] [Module R M] (B : LinearMap.BilinForm R M) : Prop
+# was: "#1 is inverse"
+# A bilinear form B with B x y = B y x.
+LinearMap__BilinForm__IsSymm : "#1 is symmetric"

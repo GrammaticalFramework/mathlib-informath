@@ -1,0 +1,4 @@
+# NumberField.IsInfinitePlace (3 uses): NumberField.IsInfinitePlace {K : Type u_1} [Field K] (w : AbsoluteValue K ℝ) : Prop
+# was: "#1 is a infinite place"
+# "a" before a vowel sound
+NumberField__IsInfinitePlace : "#1 is an infinite place"

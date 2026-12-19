@@ -1,0 +1,4 @@
+# RingPreordering.IsOrdering (6 uses): RingPreordering.IsOrdering {R : Type u_1} [CommRing R] (P : RingPreordering R) : Prop
+# was: "#1 is a ordering"
+# "a" before a vowel sound
+RingPreordering__IsOrdering : "#1 is an ordering"

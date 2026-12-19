@@ -1,0 +1,4 @@
+# unitInterval.symm (46 uses): unitInterval.symm : ↑unitInterval → ↑unitInterval
+# was: "the inverse of #1" | $\sigma #1$
+# σ t = 1 − t on [0, 1], a reflection, not an inverse.
+unitInterval__symm : "the reflection of #1" | $\sigma #1$

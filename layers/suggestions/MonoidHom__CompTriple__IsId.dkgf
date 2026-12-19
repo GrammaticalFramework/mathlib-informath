@@ -1,0 +1,4 @@
+# MonoidHom.CompTriple.IsId (6 uses): MonoidHom.CompTriple.IsId {M : Type u_1} [Monoid M] (σ : M →* M) : Prop
+# was: "#1 is a identity"
+# σ is the identity map; "a identity".
+MonoidHom__CompTriple__IsId : "#1 is the identity"

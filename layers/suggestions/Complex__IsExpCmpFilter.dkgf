@@ -1,0 +1,4 @@
+# Complex.IsExpCmpFilter (23 uses): Complex.IsExpCmpFilter (l : Filter ℂ) : Prop
+# was: "#1 is a exponential comparison filter"
+# "a" before a vowel sound
+Complex__IsExpCmpFilter : "#1 is an exponential comparison filter"

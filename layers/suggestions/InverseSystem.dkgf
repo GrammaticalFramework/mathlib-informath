@@ -1,0 +1,4 @@
+# InverseSystem (13 uses): InverseSystem {ι : Type u_1} [Preorder ι] {F : ι → Type u_4} (f : ⦃i j : ι⦄ → i ≤ j → F j → F i) : Prop
+# was: "#1 is a inverse system"
+# "a" before a vowel sound
+InverseSystem : "#1 is an inverse system"

@@ -1,0 +1,4 @@
+# Filter.IsIncreasingApproximateUnit (16 uses): Filter.IsIncreasingApproximateUnit {A : Type u_1} [NonUnitalCStarAlgebra A] [PartialOrder A] (l : Filter A) : Prop
+# was: "#1 is a increasing approximate unit"
+# "a" before a vowel sound
+Filter__IsIncreasingApproximateUnit : "#1 is an increasing approximate unit"

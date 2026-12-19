@@ -1,0 +1,4 @@
+# IsUpperModularLattice (10 uses): IsUpperModularLattice (α : Type u_2) [Lattice α] : Prop
+# was: "#1 is a upper modular lattice"
+# "a" before a vowel sound
+IsUpperModularLattice : "#1 is an upper modular lattice"

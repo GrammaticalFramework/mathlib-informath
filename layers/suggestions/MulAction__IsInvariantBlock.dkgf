@@ -1,0 +1,4 @@
+# MulAction.IsInvariantBlock (4 uses): MulAction.IsInvariantBlock (G : Type u_1) {X : Type u_2} [SMul G X] (B : Set X) : Prop
+# was: "#2 is a invariant block"
+# "a" before a vowel sound
+MulAction__IsInvariantBlock : "#2 is an invariant block"

@@ -1,0 +1,4 @@
+# FirstOrder.Language.Amalgamation (6 uses): FirstOrder.Language.Amalgamation {L : FirstOrder.Language} (K : Set (CategoryTheory.Bundled L.Structure)) : Prop
+# was: "#1 is a amalgamation"
+# "a" before a vowel sound
+FirstOrder__Language__Amalgamation : "#1 is an amalgamation"

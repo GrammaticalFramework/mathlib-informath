@@ -1,0 +1,4 @@
+# LinearMap.IsSymm (63 uses): LinearMap.IsSymm {R : Type u_1} {M : Type u_5} [CommSemiring R] [AddCommMonoid M] [Module R M] {I : R →+* R} (B : M →ₛₗ[I] M →ₗ[R] R) : Prop
+# was: "#1 is inverse"
+# A sesquilinear form B with B x y = B y x.
+LinearMap__IsSymm : "#1 is symmetric"

@@ -1,0 +1,4 @@
+# IsInvariantSubring (8 uses): IsInvariantSubring (M : Type u_1) {R : Type u_2} [Monoid M] [Ring R] [MulSemiringAction M R] (S : Subring R) : Prop
+# was: "#2 is a invariant subring"
+# "a" before a vowel sound
+IsInvariantSubring : "#2 is an invariant subring"

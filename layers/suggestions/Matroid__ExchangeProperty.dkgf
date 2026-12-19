@@ -1,0 +1,4 @@
+# Matroid.ExchangeProperty (25 uses): Matroid.ExchangeProperty {α : Type u_1} (P : Set α → Prop) : Prop
+# was: "#1 is a exchange property"
+# "a" before a vowel sound
+Matroid__ExchangeProperty : "#1 is an exchange property"

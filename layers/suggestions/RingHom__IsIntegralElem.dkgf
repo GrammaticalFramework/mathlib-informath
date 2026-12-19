@@ -1,0 +1,4 @@
+# RingHom.IsIntegralElem (24 uses): RingHom.IsIntegralElem {R : Type u_1} {A : Type u_3} [CommRing R] [Ring A] (f : R →+* A) (x : A) : Prop
+# was: "#2 is a integral element with respect to #1"
+# "a" before a vowel sound
+RingHom__IsIntegralElem : "#2 is an integral element with respect to #1"

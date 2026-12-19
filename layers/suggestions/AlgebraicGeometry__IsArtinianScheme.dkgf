@@ -1,0 +1,4 @@
+# AlgebraicGeometry.IsArtinianScheme (7 uses): AlgebraicGeometry.IsArtinianScheme (X : AlgebraicGeometry.Scheme) : Prop
+# was: "#1 is a Artinian scheme"
+# "a" before a vowel sound
+AlgebraicGeometry__IsArtinianScheme : "#1 is an Artinian scheme"

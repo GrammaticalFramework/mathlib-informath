@@ -1,0 +1,4 @@
+# AlgebraicGeometry.PresheafedSpace.IsOpenImmersion (67 uses): AlgebraicGeometry.PresheafedSpace.IsOpenImmersion {C : Type u} [CategoryTheory.Category.{v, u} C] {X Y : AlgebraicGeometry.PresheafedSpace C} (f : X ⟶ Y) : Prop
+# was: "#1 is a open immersion"
+# "a" before a vowel sound
+AlgebraicGeometry__PresheafedSpace__IsOpenImmersion : "#1 is an open immersion"

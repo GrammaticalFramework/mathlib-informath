@@ -1,0 +1,4 @@
+# IsAddPGroup (66 uses): IsAddPGroup (p : ℕ) (G : Type u_1) [AddGroup G] : Prop
+# was: "#1 is a additive group"
+# #1 is the prime p; the group is #2.
+IsAddPGroup : "#2 is an additive #1-group"

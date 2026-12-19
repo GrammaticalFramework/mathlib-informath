@@ -1,0 +1,4 @@
+# MeasureTheory.Measure.IsAddRightInvariant (62 uses): MeasureTheory.Measure.IsAddRightInvariant {G : Type u_1} [MeasurableSpace G] [Add G] (μ : MeasureTheory.Measure G) : Prop
+# was: "#1 is a additive right invariant"
+# an adjective, not a noun: no article
+MeasureTheory__Measure__IsAddRightInvariant : "#1 is additive right invariant"

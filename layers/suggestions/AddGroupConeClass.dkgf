@@ -1,0 +1,4 @@
+# AddGroupConeClass (13 uses): AddGroupConeClass (S : Type u_2) (G : outParam (Type u_3)) [AddCommGroup G] [SetLike S G] : Prop
+# was: "#2 is a additive group cone class"
+# "a" before a vowel sound
+AddGroupConeClass : "#2 is an additive group cone class"

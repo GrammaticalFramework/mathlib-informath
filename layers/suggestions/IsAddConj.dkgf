@@ -1,0 +1,4 @@
+# IsAddConj (15 uses): IsAddConj {α : Type u} [AddMonoid α] (a b : α) : Prop
+# was: "#1 is a additive conjugate with respect to #2"
+# "a" before a vowel sound
+IsAddConj : "#1 is an additive conjugate with respect to #2"

@@ -1,0 +1,4 @@
+# IsEllipticSequence (12 uses): IsEllipticSequence {R : Type u_1} [CommRing R] (W : ℤ → R) : Prop
+# was: "#1 is a elliptic sequence"
+# "a" before a vowel sound
+IsEllipticSequence : "#1 is an elliptic sequence"

@@ -1,0 +1,4 @@
+# IsSymmOp (6 uses): IsSymmOp {α : Sort u} {β : Sort v} (op : α → α → β) : Prop
+# was: "#1 is a inverse opposite"
+# op a b = op b a; also "a inverse".
+IsSymmOp : "#1 is a symmetric operation"

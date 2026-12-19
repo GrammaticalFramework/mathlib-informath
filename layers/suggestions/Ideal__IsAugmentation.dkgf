@@ -1,0 +1,4 @@
+# Ideal.IsAugmentation (2 uses): Ideal.IsAugmentation (R : Type u_1) [CommSemiring R] {A : Type u_2} [Semiring A] [Algebra R A] (I : Ideal A) : Prop
+# was: "#2 is a augmentation"
+# "a" before a vowel sound
+Ideal__IsAugmentation : "#2 is an augmentation"

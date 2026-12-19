@@ -1,0 +1,4 @@
+# Finset.Ioo (181 uses): Finset.Ioo {α : Type u_1} [Preorder α] [LocallyFiniteOrder α] (a b : α) : Finset α
+# was: "the open interval from #1 to #2" | $(#1, #2)$
+# $(#1, #2)$ is also a pair.
+Finset__Ioo : "the open interval from #1 to #2"

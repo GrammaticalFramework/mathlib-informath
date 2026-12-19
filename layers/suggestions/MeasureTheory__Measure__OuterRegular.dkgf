@@ -1,0 +1,4 @@
+# MeasureTheory.Measure.OuterRegular (32 uses): MeasureTheory.Measure.OuterRegular {α : Type u_1} [MeasurableSpace α] [TopologicalSpace α] (μ : MeasureTheory.Measure α) : Prop
+# was: "#1 is a outer regular"
+# an adjective, not a noun: no article
+MeasureTheory__Measure__OuterRegular : "#1 is outer regular"

@@ -1,0 +1,4 @@
+# CategoryTheory.Artinian (4 uses): CategoryTheory.Artinian (C : Type u_1) [CategoryTheory.Category.{v_1, u_1} C] : Prop
+# was: "#1 is a Artinian"
+# an adjective, not a noun: no article
+CategoryTheory__Artinian : "#1 is Artinian"

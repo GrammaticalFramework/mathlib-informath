@@ -1,0 +1,4 @@
+# IsAddQuotientCoveringMap (56 uses): IsAddQuotientCoveringMap {E : Type u_1} {X : Type u_2} [TopologicalSpace E] [TopologicalSpace X] (f : E → X) (G : Type u_4) [AddGroup G] [AddAction G E] : Prop
+# was: "#1 is a additive quotient covering map"
+# "a" before a vowel sound
+IsAddQuotientCoveringMap : "#1 is an additive quotient covering map"

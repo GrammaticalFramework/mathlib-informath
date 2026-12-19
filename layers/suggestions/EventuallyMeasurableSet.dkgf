@@ -1,0 +1,4 @@
+# EventuallyMeasurableSet (5 uses): EventuallyMeasurableSet {α : Type u_1} (m : MeasurableSpace α) (l : Filter α) [CountableInterFilter l] (s : Set α) : Prop
+# was: "#3 is a eventually measurable set with respect to #2"
+# "a" before a vowel sound
+EventuallyMeasurableSet : "#3 is an eventually measurable set with respect to #2"

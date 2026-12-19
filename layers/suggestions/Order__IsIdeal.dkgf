@@ -1,0 +1,4 @@
+# Order.IsIdeal (23 uses): Order.IsIdeal {P : Type u_2} [LE P] (I : Set P) : Prop
+# was: "#1 is a ideal"
+# "a" before a vowel sound
+Order__IsIdeal : "#1 is an ideal"

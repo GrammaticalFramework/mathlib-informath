@@ -1,0 +1,4 @@
+# CategoryTheory.ExponentiableMorphism (41 uses): CategoryTheory.ExponentiableMorphism {C : Type u} [CategoryTheory.Category.{v, u} C] {I J : C} (f : I ⟶ J) [CategoryTheory.ChosenPullbacksAlong f] : Type (max u v)
+# was: "#1 is a exponentiable morphism"
+# "a" before a vowel sound
+CategoryTheory__ExponentiableMorphism : "#1 is an exponentiable morphism"

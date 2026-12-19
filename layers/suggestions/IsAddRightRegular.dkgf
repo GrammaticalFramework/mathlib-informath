@@ -1,0 +1,4 @@
+# IsAddRightRegular (59 uses): IsAddRightRegular {R : Type u_1} [Add R] (c : R) : Prop
+# was: "#1 is a additive right regular"
+# an adjective, not a noun: no article
+IsAddRightRegular : "#1 is additive right regular"

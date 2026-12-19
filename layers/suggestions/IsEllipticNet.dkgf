@@ -1,0 +1,4 @@
+# IsEllipticNet (7 uses): IsEllipticNet {R : Type u_1} [CommRing R] (W : ℤ → R) : Prop
+# was: "#1 is a elliptic net"
+# "a" before a vowel sound
+IsEllipticNet : "#1 is an elliptic net"

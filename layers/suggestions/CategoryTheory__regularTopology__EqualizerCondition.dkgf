@@ -1,0 +1,4 @@
+# CategoryTheory.regularTopology.EqualizerCondition (29 uses): CategoryTheory.regularTopology.EqualizerCondition {C : Type u_1} {D : Type u_2} [CategoryTheory.Category.{v_1, u_1} C] [CategoryTheory.Category.{v_2, u_2} D] (P : CategoryTheory.Functor Cᵒᵖ D) : Prop
+# was: "#1 is a equalizer condition"
+# "a" before a vowel sound
+CategoryTheory__regularTopology__EqualizerCondition : "#1 is an equalizer condition"

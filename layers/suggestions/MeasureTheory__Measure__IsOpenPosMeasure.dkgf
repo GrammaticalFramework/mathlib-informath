@@ -1,0 +1,4 @@
+# MeasureTheory.Measure.IsOpenPosMeasure (82 uses): MeasureTheory.Measure.IsOpenPosMeasure {X : Type u_1} [TopologicalSpace X] {m : MeasurableSpace X} (μ : MeasureTheory.Measure X) : Prop
+# was: "#1 is a open positive part measure"
+# "Pos" is positive, not positive part.
+MeasureTheory__Measure__IsOpenPosMeasure : "#1 is positive on nonempty open sets"

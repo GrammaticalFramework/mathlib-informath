@@ -1,0 +1,4 @@
+# CategoryTheory.AB5StarOfSize (7 uses): CategoryTheory.AB5StarOfSize (C : Type u) [CategoryTheory.Category.{v, u} C] [CategoryTheory.Limits.HasCofilteredLimitsOfSize.{w, w', v, u} C] : Prop
+# was: "#1 is a abelian group star of size"
+# Grothendieck's axiom AB5*, not an abelian group.
+CategoryTheory__AB5StarOfSize : "#1 satisfies AB5*"

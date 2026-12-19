@@ -1,0 +1,4 @@
+# FirstOrder.Language.IsExtensionPair (10 uses): FirstOrder.Language.IsExtensionPair (L : FirstOrder.Language) (M : Type w) (N : Type w') [L.Structure M] [L.Structure N] : Prop
+# was: "#1 is a extension pair"
+# "a" before a vowel sound
+FirstOrder__Language__IsExtensionPair : "#1 is an extension pair"

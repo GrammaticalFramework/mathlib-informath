@@ -1,0 +1,4 @@
+# CantorScheme.Antitone (2 uses): CantorScheme.Antitone {β : Type u_1} {α : Type u_2} (A : List β → Set α) : Prop
+# was: "#1 is a antitone"
+# an adjective, not a noun: no article
+CantorScheme__Antitone : "#1 is antitone"

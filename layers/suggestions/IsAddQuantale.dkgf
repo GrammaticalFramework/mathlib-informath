@@ -1,0 +1,4 @@
+# IsAddQuantale (25 uses): IsAddQuantale (α : Type u_1) [AddSemigroup α] [CompleteLattice α] : Prop
+# was: "#1 is a additive quantale"
+# "a" before a vowel sound
+IsAddQuantale : "#1 is an additive quantale"

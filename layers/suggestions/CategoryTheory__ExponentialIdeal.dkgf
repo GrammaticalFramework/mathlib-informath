@@ -1,0 +1,4 @@
+# CategoryTheory.ExponentialIdeal (16 uses): CategoryTheory.ExponentialIdeal {C : Type u₁} {D : Type u₂} [CategoryTheory.Category.{v₁, u₁} C] [CategoryTheory.Category.{v₁, u₂} D] (i : CategoryTheory.Functor D C) [CategoryTheory.CartesianMonoidalCategory C] [CategoryTheory.MonoidalClosed C] : Prop
+# was: "#1 is a exponential ideal"
+# "a" before a vowel sound
+CategoryTheory__ExponentialIdeal : "#1 is an exponential ideal"

@@ -1,0 +1,4 @@
+# InfPrime (27 uses): InfPrime {α : Type u_2} [SemilatticeInf α] (a : α) : Prop
+# was: "#1 is a infimum prime"
+# "a" before a vowel sound
+InfPrime : "#1 is an infimum prime"

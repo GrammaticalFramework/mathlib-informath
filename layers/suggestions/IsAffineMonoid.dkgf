@@ -1,0 +1,4 @@
+# IsAffineMonoid (3 uses): IsAffineMonoid (M : Type u_1) [CommMonoid M] : Prop
+# was: "#1 is a affine monoid"
+# "a" before a vowel sound
+IsAffineMonoid : "#1 is an affine monoid"

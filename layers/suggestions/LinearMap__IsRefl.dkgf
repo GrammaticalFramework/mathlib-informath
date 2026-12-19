@@ -1,0 +1,4 @@
+# LinearMap.IsRefl (14 uses): LinearMap.IsRefl {R : Type u_1} {R₁ : Type u_2} {M : Type u_5} {M₁ : Type u_6} [CommSemiring R] [AddCommMonoid M] [Module R M] [CommSemiring R₁] [AddCommMonoid M₁] [Module R₁ M₁] {I₁ I₂ : R₁ →+* R} (B : M₁ →ₛₗ[I₁] M₁ →ₛₗ[I₂] M) : Prop
+# was: "#1 is a identity"
+# "Refl" is reflexive, not identity (Mathlib: a sesquilinear map is reflexive).
+LinearMap__IsRefl : "#1 is reflexive"

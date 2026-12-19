@@ -1,0 +1,4 @@
+# MeasureTheory.Measure.IsEverywherePos (11 uses): MeasureTheory.Measure.IsEverywherePos {α : Type u_1} [TopologicalSpace α] [MeasurableSpace α] (μ : MeasureTheory.Measure α) (s : Set α) : Prop
+# was: "#2 is a everywhere positive part with respect to #1"
+# "Pos" is positive, not positive part.
+MeasureTheory__Measure__IsEverywherePos : "#2 is everywhere positive with respect to #1"

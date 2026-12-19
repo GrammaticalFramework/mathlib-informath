@@ -1,0 +1,4 @@
+# Filter.IsAntitoneBasis (6 uses): Filter.IsAntitoneBasis {α : Type u_1} {ι'' : Type u_5} [Preorder ι''] (s'' : ι'' → Set α) : Prop
+# was: "#1 is a antitone basis"
+# "a" before a vowel sound
+Filter__IsAntitoneBasis : "#1 is an antitone basis"

@@ -1,0 +1,4 @@
+# InvMemClass (19 uses): InvMemClass (S : Type u_3) (G : outParam (Type u_4)) [Inv G] [SetLike S G] : Prop
+# was: "#2 is a inverse membership class"
+# "a" before a vowel sound
+InvMemClass : "#2 is an inverse membership class"
