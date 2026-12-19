@@ -15,3 +15,10 @@ out/roundtrip/
 out/counts.tsv
 out/layer-work/
 out/signatures.tsv
+out/renames.tsv
+out/update-state.json
+out/.update-lock
+out/*.tmp
+out/*.rejected
+*.rejected
+.defs-*

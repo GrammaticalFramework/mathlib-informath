@@ -414,6 +414,35 @@ An additive class whose multiplicative version is exported before it
 translations: its name, its parent's and its fields' (`mul_comm` is
 `add_comm`), and the notation (`*` is `+`, `1` is `0`, $a^{-1}$ is $-a$).
 
+## Updating
+
+The symbol table, the synoptic view, the definition pages and the data of
+[mathlex](https://github.com/OpenMath/mathlex) (if it is beside this directory)
+are made from each other, in this order, by one command:
+
+    python3 scripts/update.py -check          # tells what is out of date
+    python3 scripts/update.py                 # makes it again
+
+Only the steps whose inputs have changed are run, and a stopped update goes on
+from where it was. The version of Mathlib is fixed in `mathlib-version`, to be
+moved on purpose a few times a year:
+
+    (cd ../mathlib4 && git fetch && git checkout <version> && lake exe cache get)
+    cp ../mathlib4/lean-toolchain .
+    python3 scripts/update.py -new-mathlib
+
+Mathlib's renamings are followed in the files written by hand
+(`layers/revised.dkgf`, `mathlib.dkgf`, `structures.dkgf`, `mapping.tsv`,
+`binders.txt`, `structures.txt` and the alignments of mathlex) by
+`scripts/rename-constants.py`, from the deprecated names in Mathlib. It renames
+a constant if the new one has the same arguments, lists the other cases as
+unclear, and records the renamings in `layers/renamed.tsv`. Mathlib deletes
+deprecated names after some months, so it is best not to wait much longer than
+that between updates.
+
+The informalized modules (`mathlib-informath.html`) are not included: see
+Building.
+
 ## Building
 
 Requirements: a Mathlib checkout beside this one (`../mathlib4`, with

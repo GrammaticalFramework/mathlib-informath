@@ -3263,8 +3263,8 @@ HeytingHom : "Heyting homomorphism from #1 to #2"
 # .map, made "the image of #j under #i" when #i is a function (a homomorphism, a functor,
 # a map) and the result is of the kind of #j, and "the <map> induced by #i" when the one
 # argument is a function and the result a map; chosen by the Dedukti types.
-# Abelianization.map
-Abelianization__map : "the monoid homomorphism induced by #1"
+# Group.Abelianization.map
+Group__Abelianization__map : "the monoid homomorphism induced by #1"
 # AbstractCompletion.map
 AbstractCompletion__map : "the image of #4 under #3"
 # AbstractMeasure.map

@@ -171,6 +171,25 @@ def read_chunk(job):
     return out
 
 
+def table_entries():
+    """constant -> its entry in the symbol table that the readings are made with"""
+    out = {}
+    # (not informath(), whose files are removed after the readings)
+    for t in load('build_index', 'build-index.py').TABLES:
+        for l in open(os.path.join(HERE, t)):
+            m = re.match(r'^([^#\s]\S*) : (.*)', l)
+            if m:
+                out[m.group(1)] = m.group(2).strip()
+    out.update(CLASS_NOUNS)
+    return out
+
+
+def reading_key(text, entries):
+    """a hash of a declaration and the entries of the constants in it"""
+    used = sorted(set(re.findall(r"[^\s():.,;=>]+", text)) & entries.keys())
+    return hashlib.sha1('\n'.join([text] + [c + ' : ' + entries[c] for c in used]).encode()).hexdigest()[:24]
+
+
 def all_readings(decls, workers, reread, retry=False):
     """The readings of all definitions, from the cache and from new calls."""
     cache = {} if reread or not os.path.exists(CACHE) else json.load(open(CACHE))
@@ -178,13 +197,12 @@ def all_readings(decls, workers, reread, retry=False):
     for n, v in cache.items():
         if not isinstance(v, dict):
             cache[n] = {}
-    # a definition is read again if its declaration or the symbol tables have
-    # changed since its readings were made (a new Mathlib, a new table); a
-    # change of the grammar needs -reread
-    tables = hashlib.sha1(''.join(open(os.path.join(HERE, t)).read() for t in ('definitions.dkgf', 'mathlib.dkgf'))
-                          .encode()).hexdigest()[:12]
+    # a definition is read again if its declaration or an entry of a constant in
+    # it has changed since its readings were made (a new Mathlib, a new wording);
+    # a change of the grammar needs -reread
+    entries = table_entries()
     for d in decls:
-        key = hashlib.sha1(declaration(d).encode()).hexdigest()[:12] + tables
+        key = reading_key(declaration(d), entries)
         if cache.get(d['lean'], {}).get('key') != key:
             cache[d['lean']] = {'key': key}
         elif retry:
