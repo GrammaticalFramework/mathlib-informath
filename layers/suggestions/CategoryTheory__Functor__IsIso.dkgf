@@ -1,0 +1,4 @@
+# CategoryTheory.Functor.IsIso (15 uses): CategoryTheory.Functor.IsIso {C : Type u_1} {D : Type u_2} [CategoryTheory.Category.{v_1, u_1} C] [CategoryTheory.Category.{v_2, u_2} D] (F : CategoryTheory.Functor C D) : Prop
+# was: "#1 is a isomorphism"
+# "a" before a vowel sound
+CategoryTheory__Functor__IsIso : "#1 is an isomorphism"

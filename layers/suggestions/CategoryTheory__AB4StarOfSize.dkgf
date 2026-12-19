@@ -1,0 +1,4 @@
+# CategoryTheory.AB4StarOfSize (6 uses): CategoryTheory.AB4StarOfSize (C : Type u) [CategoryTheory.Category.{v, u} C] [CategoryTheory.Limits.HasProducts C] : Prop
+# was: "#1 is a abelian group star of size"
+# Grothendieck's axiom AB4*, not an abelian group.
+CategoryTheory__AB4StarOfSize : "#1 satisfies AB4*"

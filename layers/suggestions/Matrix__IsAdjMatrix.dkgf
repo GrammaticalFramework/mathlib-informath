@@ -1,0 +1,4 @@
+# Matrix.IsAdjMatrix (36 uses): Matrix.IsAdjMatrix {α : Type u_1} {V : Type u_2} [Zero α] [One α] (A : Matrix V V α) : Prop
+# was: "#1 is a adjoint matrix"
+# "Adj" is adjacency here (Mathlib's docstring), not adjoint.
+Matrix__IsAdjMatrix : "#1 is an adjacency matrix"

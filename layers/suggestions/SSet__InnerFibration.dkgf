@@ -1,0 +1,4 @@
+# SSet.InnerFibration (13 uses): SSet.InnerFibration {X Y : SSet} (q : X ⟶ Y) : Prop
+# was: "#1 is a inner fibration"
+# "a" before a vowel sound
+SSet__InnerFibration : "#1 is an inner fibration"

@@ -1,0 +1,4 @@
+# CategoryTheory.AB4OfSize (6 uses): CategoryTheory.AB4OfSize (C : Type u) [CategoryTheory.Category.{v, u} C] [CategoryTheory.Limits.HasCoproducts C] : Prop
+# was: "#1 is a abelian group of size"
+# Grothendieck's axiom AB4 (coproducts are exact), not an abelian group.
+CategoryTheory__AB4OfSize : "#1 satisfies AB4"

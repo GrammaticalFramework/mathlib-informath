@@ -1,0 +1,4 @@
+# AddGroupExtension.IsAddConj (3 uses): AddGroupExtension.IsAddConj {N : Type u_1} {E : Type u_2} {G : Type u_3} [AddGroup N] [AddGroup E] [AddGroup G] (S : AddGroupExtension N E G) (s s' : S.Splitting) : Prop
+# was: "#2 is a additive conjugate with respect to #3"
+# "a" before a vowel sound
+AddGroupExtension__IsAddConj : "#2 is an additive conjugate with respect to #3"

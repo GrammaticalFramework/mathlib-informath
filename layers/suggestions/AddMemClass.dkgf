@@ -1,0 +1,4 @@
+# AddMemClass (31 uses): AddMemClass (S : Type u_3) (M : outParam (Type u_4)) [Add M] [SetLike S M] : Prop
+# was: "#2 is a additive membership class"
+# "a" before a vowel sound
+AddMemClass : "#2 is an additive membership class"

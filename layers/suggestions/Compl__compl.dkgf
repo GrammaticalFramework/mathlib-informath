@@ -1,0 +1,4 @@
+# Compl.compl (2052 uses): Compl.compl {α : Type u_1} [self : Compl α] : α → α
+# was: "the complement of #1" | $#1^{c}$
+# $#1^{c}$ is also a power with exponent c.
+Compl__compl : "the complement of #1" | $#1^{\complement}$

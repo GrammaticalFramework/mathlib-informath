@@ -1,0 +1,4 @@
+# Matrix.det (542 uses): Matrix.det {n : Type u_2} [DecidableEq n] [Fintype n] {R : Type v} [CommRing R] (M : Matrix n n R) : R
+# was: "the determinant of #1" | $\det #1$
+# $\det #1$ without brackets: $\det M \cdot N$ reads as the determinant of a product.
+Matrix__det : "the determinant of #1" | $\det(#1)$

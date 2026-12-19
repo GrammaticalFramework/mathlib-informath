@@ -1,0 +1,4 @@
+# Polynomial.C (965 uses): Polynomial.C {R : Type u} [Semiring R] : R →+* Polynomial R
+# was: "the constant polynomial homomorphism" | $C$
+# $C$ is also a variable named C.
+Polynomial__C : "the constant polynomial homomorphism" | $\operatorname{C}$

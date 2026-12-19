@@ -1,0 +1,4 @@
+# Ideal.IsInertiaRing (9 uses): Ideal.IsInertiaRing {B : Type u_1} [CommRing B] (G : Type u_2) [Group G] [MulSemiringAction G B] (P : Ideal B) (R : Type u_3) [CommRing R] [Algebra R B] : Prop
+# was: "#2 is a inertia ring"
+# "a" before a vowel sound
+Ideal__IsInertiaRing : "#2 is an inertia ring"

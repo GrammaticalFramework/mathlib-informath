@@ -1,0 +1,4 @@
+# Subgroup.IsAscendingCentralSeries (6 uses): Subgroup.IsAscendingCentralSeries {G : Type u_1} [Group G] (H : ℕ → Subgroup G) : Prop
+# was: "#1 is a ascending central series"
+# "a" before a vowel sound
+Subgroup__IsAscendingCentralSeries : "#1 is an ascending central series"

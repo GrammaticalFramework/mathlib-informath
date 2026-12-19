@@ -1,0 +1,4 @@
+# ZFSet.IsOrdinal (37 uses): ZFSet.IsOrdinal (x : ZFSet.{u_1}) : Prop
+# was: "#1 is a ordinal"
+# "a" before a vowel sound
+ZFSet__IsOrdinal : "#1 is an ordinal"

@@ -1,0 +1,4 @@
+# CategoryTheory.IsAccessibleCategory (11 uses): CategoryTheory.IsAccessibleCategory (C : Type u) [hC : CategoryTheory.Category.{v, u} C] : Prop
+# was: "#1 is a accessible category"
+# "a" before a vowel sound
+CategoryTheory__IsAccessibleCategory : "#1 is an accessible category"

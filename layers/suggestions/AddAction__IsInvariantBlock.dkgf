@@ -1,0 +1,4 @@
+# AddAction.IsInvariantBlock (4 uses): AddAction.IsInvariantBlock (G : Type u_1) {X : Type u_2} [VAdd G X] (B : Set X) : Prop
+# was: "#2 is a invariant block"
+# "a" before a vowel sound
+AddAction__IsInvariantBlock : "#2 is an invariant block"

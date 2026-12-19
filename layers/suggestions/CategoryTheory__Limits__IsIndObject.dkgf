@@ -1,0 +1,4 @@
+# CategoryTheory.Limits.IsIndObject (25 uses): CategoryTheory.Limits.IsIndObject {C : Type u} [CategoryTheory.Category.{v, u} C] (A : CategoryTheory.Functor Cᵒᵖ (Type v)) : Prop
+# was: "#1 is a ind object"
+# "a" before a vowel sound
+CategoryTheory__Limits__IsIndObject : "#1 is an ind object"

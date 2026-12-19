@@ -1,0 +1,4 @@
+# IsInertiaField (12 uses): IsInertiaField (K : Type u_2) (L : Type u_3) {B : Type u_4} [Field K] [Field L] [Algebra K L] [CommRing B] (P : Ideal B) (E : Type u_6) [Field E] [Algebra E L] [MulSemiringAction Gal(L/K) B] : Prop
+# was: "#3 is a inertia field"
+# "a" before a vowel sound
+IsInertiaField : "#3 is an inertia field"

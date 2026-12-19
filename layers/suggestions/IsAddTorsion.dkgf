@@ -1,0 +1,4 @@
+# IsAddTorsion (47 uses): IsAddTorsion (G : Type u_1) [AddMonoid G] : Prop
+# was: "#1 is a additive torsion"
+# an adjective, not a noun: no article
+IsAddTorsion : "#1 is additive torsion"

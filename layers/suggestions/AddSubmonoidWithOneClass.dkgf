@@ -1,0 +1,4 @@
+# AddSubmonoidWithOneClass (6 uses): AddSubmonoidWithOneClass (S : Type u_1) (R : outParam (Type u_2)) [AddMonoidWithOne R] [SetLike S R] : Prop
+# was: "#2 is a additive submonoid with one class"
+# "a" before a vowel sound
+AddSubmonoidWithOneClass : "#2 is an additive submonoid with one class"

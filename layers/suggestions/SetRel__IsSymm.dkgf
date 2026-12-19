@@ -1,0 +1,4 @@
+# SetRel.IsSymm (55 uses): SetRel.IsSymm {α : Type u_1} (R : SetRel α α) : Prop
+# was: "#1 is inverse"
+# A relation with x R y → y R x.
+SetRel__IsSymm : "#1 is symmetric"

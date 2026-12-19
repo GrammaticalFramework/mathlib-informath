@@ -1,0 +1,4 @@
+# HasEnoughRootsOfUnity (66 uses): HasEnoughRootsOfUnity (M : Type u_1) [CommMonoid M] (n : ℕ) : Prop
+# was: "#2 has a enough root of unity"
+# #2 is n, the monoid is #1; also "a enough root".
+HasEnoughRootsOfUnity : "#1 has enough #2-th roots of unity"

@@ -1,0 +1,4 @@
+# IsLocalization.IsInteger (21 uses): IsLocalization.IsInteger (R : Type u_1) [CommSemiring R] {S : Type u_2} [CommSemiring S] [Algebra R S] (a : S) : Prop
+# was: "#2 is a integer"
+# "a" before a vowel sound
+IsLocalization__IsInteger : "#2 is an integer"

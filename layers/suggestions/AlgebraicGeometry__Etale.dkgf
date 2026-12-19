@@ -1,0 +1,4 @@
+# AlgebraicGeometry.Etale (33 uses): AlgebraicGeometry.Etale {X Y : AlgebraicGeometry.Scheme} (f : X ⟶ Y) : Prop
+# was: "#1 is a etale"
+# an adjective, not a noun: no article
+AlgebraicGeometry__Etale : "#1 is étale"

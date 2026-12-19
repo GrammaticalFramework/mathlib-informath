@@ -1,0 +1,4 @@
+# IsometricContinuousFunctionalCalculus (84 uses): IsometricContinuousFunctionalCalculus (R : Type u_1) (A : Type u_2) (p : outParam (A → Prop)) [CommSemiring R] [StarRing R] [MetricSpace R] [IsTopologicalSemiring R] [ContinuousStar R] [Ring A] [StarRing A] [MetricSpace A] [Algebra R A] : Prop
+# was: "#3 is a isometric continuous functional calculus"
+# "a" before a vowel sound
+IsometricContinuousFunctionalCalculus : "#3 is an isometric continuous functional calculus"

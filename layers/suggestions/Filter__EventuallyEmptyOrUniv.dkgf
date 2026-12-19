@@ -1,0 +1,4 @@
+# Filter.EventuallyEmptyOrUniv (62 uses): Filter.EventuallyEmptyOrUniv {α : Type u_1} (s : Set α) (l : Filter α) : Prop
+# was: "#1 is a eventually empty or universal set with respect to #2"
+# "a" before a vowel sound
+Filter__EventuallyEmptyOrUniv : "#1 is an eventually empty or universal set with respect to #2"

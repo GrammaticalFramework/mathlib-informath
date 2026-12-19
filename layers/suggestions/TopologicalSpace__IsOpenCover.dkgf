@@ -1,0 +1,4 @@
+# TopologicalSpace.IsOpenCover (60 uses): TopologicalSpace.IsOpenCover {ι : Type u_1} {X : Type u_2} [TopologicalSpace X] (u : ι → TopologicalSpace.Opens X) : Prop
+# was: "#1 is a open cover"
+# "a" before a vowel sound
+TopologicalSpace__IsOpenCover : "#1 is an open cover"

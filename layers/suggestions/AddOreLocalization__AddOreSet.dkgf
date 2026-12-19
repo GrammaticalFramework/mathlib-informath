@@ -1,0 +1,4 @@
+# AddOreLocalization.AddOreSet (77 uses): AddOreLocalization.AddOreSet {R : Type u_1} [AddMonoid R] (S : AddSubmonoid R) : Type u_1
+# was: "#1 is a additive Ore set"
+# "a" before a vowel sound
+AddOreLocalization__AddOreSet : "#1 is an additive Ore set"

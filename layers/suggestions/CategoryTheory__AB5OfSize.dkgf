@@ -1,0 +1,4 @@
+# CategoryTheory.AB5OfSize (13 uses): CategoryTheory.AB5OfSize (C : Type u) [CategoryTheory.Category.{v, u} C] [CategoryTheory.Limits.HasFilteredColimitsOfSize.{w, w', v, u} C] : Prop
+# was: "#1 is a abelian group of size"
+# Grothendieck's axiom AB5, not an abelian group.
+CategoryTheory__AB5OfSize : "#1 satisfies AB5"

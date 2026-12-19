@@ -1,0 +1,4 @@
+# ErgodicSMul (19 uses): ErgodicSMul (G : Type u_1) (α : Type u_2) [SMul G α] {x✝ : MeasurableSpace α} (μ : MeasureTheory.Measure α) : Prop
+# was: "#3 is a ergodic product"
+# An ergodic action, not a product.
+ErgodicSMul : "the action of #1 on #2 is ergodic with respect to #3"

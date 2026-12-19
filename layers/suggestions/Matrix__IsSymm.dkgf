@@ -1,0 +1,4 @@
+# Matrix.IsSymm (87 uses): Matrix.IsSymm {α : Type u_1} {n : Type u_3} (A : Matrix n n α) : Prop
+# was: "#1 is inverse"
+# A matrix is symmetric if its transpose is itself (Mathlib's docstring).
+Matrix__IsSymm : "#1 is symmetric"

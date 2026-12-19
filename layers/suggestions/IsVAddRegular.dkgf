@@ -1,0 +1,4 @@
+# IsVAddRegular (35 uses): IsVAddRegular {R : Type u_1} (M : Type u_3) [VAdd R M] (c : R) : Prop
+# was: "#2 is a additive regular"
+# an adjective, not a noun: no article
+IsVAddRegular : "#2 is additive regular"

@@ -1,0 +1,4 @@
+# AlgebraicGeometry.IsImmersion (27 uses): AlgebraicGeometry.IsImmersion {X Y : AlgebraicGeometry.Scheme} (f : X ⟶ Y) : Prop
+# was: "#1 is a immersion"
+# "a" before a vowel sound
+AlgebraicGeometry__IsImmersion : "#1 is an immersion"

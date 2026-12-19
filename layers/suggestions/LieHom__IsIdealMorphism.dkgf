@@ -1,0 +1,4 @@
+# LieHom.IsIdealMorphism (10 uses): LieHom.IsIdealMorphism {R : Type u_1} {L : Type u_2} {L' : Type u_3} [CommRing R] [LieRing L] [LieAlgebra R L] [LieRing L'] [LieAlgebra R L'] (f : L →ₗ⁅R⁆ L') : Prop
+# was: "#1 is a ideal morphism"
+# "a" before a vowel sound
+LieHom__IsIdealMorphism : "#1 is an ideal morphism"

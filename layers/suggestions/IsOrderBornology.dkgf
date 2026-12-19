@@ -1,0 +1,4 @@
+# IsOrderBornology (22 uses): IsOrderBornology (α : Type u_1) [Bornology α] [Preorder α] : Prop
+# was: "#1 is a order bornology"
+# "a" before a vowel sound
+IsOrderBornology : "#1 is an order bornology"
