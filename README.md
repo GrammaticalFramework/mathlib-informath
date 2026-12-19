@@ -460,15 +460,15 @@ of its source, as follows.
   proofs and other code quoted in the pages, and the files copied to
   `examples/100theorems/exporter/MathlibNewer`
 * [openai/NavierStokesAndEuler](https://github.com/openai/NavierStokesAndEuler), in `examples/navier-stokes`
-* [lsernau/grh-lean](https://github.com/lsernau/grh-lean), in `examples/riemann/book`
+* [lsernau/grh-lean](https://github.com/lsernau/grh-lean), in `examples/riemann/book` ([notice](LICENSES/NOTICE-grh-lean.txt))
 * in `examples/100theorems/exporter/external`:
   [Thm05](examples/100theorems/exporter/external/Thm05.lean) from [AlexKontorovich/PrimeNumberTheoremAnd](https://github.com/AlexKontorovich/PrimeNumberTheoremAnd);
   [Thm08](examples/100theorems/exporter/external/Thm08.lean) from [wwylele/Compass](https://github.com/wwylele/Compass);
   [Thm12](examples/100theorems/exporter/external/Thm12.lean) from [Richiesutie/ParallelPostulate](https://github.com/Richiesutie/ParallelPostulate);
   [Thm21](examples/100theorems/exporter/external/Thm21.lean) from [TauCetiProject/TauCeti](https://github.com/TauCetiProject/TauCeti);
   [Thm29b](examples/100theorems/exporter/external/Thm29b.lean), [Thm50](examples/100theorems/exporter/external/Thm50.lean), [Thm84](examples/100theorems/exporter/external/Thm84.lean) from [Solarys431/unico-lean-proofs](https://github.com/Solarys431/unico-lean-proofs);
-  [Thm32b](examples/100theorems/exporter/external/Thm32b.lean) from [RBarish-UTokyo/FourColorTheorem-Lean4](https://github.com/RBarish-UTokyo/FourColorTheorem-Lean4);
-  [Thm33](examples/100theorems/exporter/external/Thm33.lean) from [anthropics/fermats-last-theorem](https://github.com/anthropics/fermats-last-theorem);
+  [Thm32b](examples/100theorems/exporter/external/Thm32b.lean) from [RBarish-UTokyo/FourColorTheorem-Lean4](https://github.com/RBarish-UTokyo/FourColorTheorem-Lean4) ([notice](LICENSES/NOTICE-FourColorTheorem-Lean4.txt));
+  [Thm33](examples/100theorems/exporter/external/Thm33.lean) from [anthropics/fermats-last-theorem](https://github.com/anthropics/fermats-last-theorem) ([notice](LICENSES/NOTICE-fermats-last-theorem.txt));
   [Thm41](examples/100theorems/exporter/external/Thm41.lean) from [deancureton/Puiseux](https://github.com/deancureton/Puiseux);
   [Thm43](examples/100theorems/exporter/external/Thm43.lean) from [kim-em/isoperimetric](https://github.com/kim-em/isoperimetric);
   [Thm74](examples/100theorems/exporter/external/Thm74.lean) from [leanprover/lean4](https://github.com/leanprover/lean4);
