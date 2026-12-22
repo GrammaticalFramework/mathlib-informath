@@ -40,6 +40,16 @@ MATHLIB, MATHLEX = '../mathlib4', '../mathlex'
 STATE, VERSION = 'out/update-state.json', 'mathlib-version'
 TYPES = MATHLEX + '/from-mathlib/lean-types.jsonl.gz'
 GRAMMAR = [ROOT + '/share/InformathFull.pgf', ROOT + '/share/baseconstants.dk', ROOT + '/share/baseconstants.dkgf']
+# The table, the synopsis and the pages use the English grammar (parsing) and the French
+# and LaTeX ones (readings), not German, Swedish or Czech: they follow the sources of the
+# grammar without those languages instead of the compiled grammar, so that a change in
+# German alone does not reread the 41,000 definitions (an hour); mathlex has them all.
+# The compiled grammar must be newer than these sources (check_grammar).
+OTHER_LANGUAGES = ('Ger', 'Swe', 'Cze', 'Fin', 'Pol')
+READING_SOURCES = sorted(p for p in glob.glob(ROOT + '/grammars/*.gf') + glob.glob(ROOT + '/grammars/next/*.gf')
+                         if not p.endswith(tuple(l + '.gf' for l in OTHER_LANGUAGES)))
+READING_GRAMMAR = READING_SOURCES + [ROOT + '/grammars/Informath.probs', ROOT + '/share/InformathEng.pgf',
+                                     ROOT + '/share/baseconstants.dk', ROOT + '/share/baseconstants.dkgf']
 TABLES = ['definitions.dkgf', 'mathlib.dkgf', 'structures.dkgf']
 MAX_LOSS = 0.05         # an export or a table that loses more than this of its entries is an error
 WORKERS = 8
@@ -135,7 +145,7 @@ def synopsis(state):
 
 def pages(state):
     # build-definitions.py notices new declarations and tables, not a new grammar
-    grammar = fingerprint(GRAMMAR)
+    grammar = fingerprint(READING_GRAMMAR)
     new = state.get('pages-grammar') not in (None, grammar)
     run([sys.executable, '-u', 'build-definitions.py', '-workers=%d' % WORKERS] + (['-reread'] if new else []))
     state['pages-grammar'] = grammar
@@ -183,12 +193,12 @@ STEPS = [
     ('signatures', signatures, LEAN + ['out/counts.tsv', 'scripts/Signatures.lean'], ['out/signatures.tsv']),
     ('export', export, LEAN + HAND + ['Export.lean'], ['out/definitions.jsonl']),
     ('table', table, ['out/definitions.jsonl', 'definition-table.py', 'suggest-entries.py', 'layers/revised.dkgf',
-                      'translations.tsv'] + HAND + GRAMMAR, ['definitions.dkgf', 'out/definition-table.tsv']),
+                      'translations.tsv'] + HAND + READING_GRAMMAR, ['definitions.dkgf', 'out/definition-table.tsv']),
     ('synopsis', synopsis, ['out/counts.tsv', 'out/signatures.tsv', 'out/definitions.jsonl', 'out/definition-table.tsv',
                             'scripts/synopsis.py', 'scripts/synopsis-template.html', 'layers/revised.dkgf',
-                            'layers/revised-notes.tsv'] + TABLES + GRAMMAR, ['synopsis.html', 'synopsis-data.js', 'layers/signatures.tsv']),
+                            'layers/revised-notes.tsv'] + TABLES + READING_GRAMMAR, ['synopsis.html', 'synopsis-data.js', 'layers/signatures.tsv']),
     ('pages', pages, ['out/definitions.jsonl', 'out/definition-table.tsv', 'build-definitions.py', 'build-html.py',
-                      'build-index.py'] + TABLES + GRAMMAR, ['definitions.html', 'definitions-data.js', 'definitions/']),
+                      'build-index.py'] + TABLES + READING_GRAMMAR, ['definitions.html', 'definitions-data.js', 'definitions/']),
     ('types', types, LEAN + ['out/definitions.jsonl', 'out/signatures.tsv', 'mapping.tsv', MATHLEX + '/scripts/LeanTypes.lean',
                              MATHLEX + '/scripts/symbol_table.py'] + TABLES, [TYPES]),
     ('mathlex', mathlex, [TYPES, X + 'alignments.tsv', 'out/definitions.jsonl', 'out/definition-table.tsv', 'out/signatures.tsv',
@@ -239,6 +249,18 @@ def reason(name, inputs, outputs, state):
     return 'changed: ' + ', '.join(os.path.relpath(p) for p in changed) if changed else None
 
 
+def check_grammar():
+    """the compiled grammars are newer than their sources: a step that follows the sources
+    must not read a grammar compiled before they changed"""
+    eng = [p for p in READING_SOURCES if not p.endswith('Fre.gf')]
+    for pgf, sources in ((ROOT + '/share/InformathFull.pgf', READING_SOURCES + glob.glob(ROOT + '/grammars/*.gf')),
+                         (ROOT + '/share/InformathEng.pgf', eng)):
+        newest = max(sources, key=os.path.getmtime)
+        if os.path.getmtime(pgf) < os.path.getmtime(newest):
+            raise Failed('%s is older than %s: compile the grammars first (make full_grammar, '
+                         'make -B share/InformathEng.pgf in %s)' % (os.path.relpath(pgf), os.path.relpath(newest), ROOT))
+
+
 def check_mathlib(new_mathlib, dry):
     """the version of Mathlib is the one of mathlib-version, and it is built"""
     head = output(['git', 'rev-parse', 'HEAD'], MATHLIB)
@@ -279,6 +301,7 @@ def main():
     start, stale = time.time(), []
     try:
         new = check_mathlib(opt.new_mathlib, opt.check)
+        check_grammar()
         if not opt.check:
             run(['lake', 'build', 'export'])
         for name, step, inputs, outputs in STEPS:
