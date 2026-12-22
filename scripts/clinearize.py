@@ -31,6 +31,15 @@ def keep_first_case(toks, s):
     return s
 
 
+# German compounds (Informath's UtilitiesGer.compoundCN), whose parts are joined by &@:
+# the second part uncapitalized, and a linking s after -ung, -ion, -tät, -heit, -keit
+# and -schaft (Stabilisator&@Äquivalenz, Funktion&@Raum: Stabilisatoräquivalenz,
+# Funktionsraum); as Informath's Lexing.compoundTok
+def compound(s):
+    return re.sub(r'(ung|ion|tät|heit|keit|schaft)?&@(.)',
+                  lambda m: (m.group(1) + 's' if m.group(1) else '') + m.group(2).lower(), s)
+
+
 def bind_tok(ws):
     out = []
     i = 0
@@ -108,7 +117,7 @@ DOLLARS = {'$', '$$', '\\[', '\\]', '\\(', '\\)'}
 
 
 def unlex_mixed(ws):
-    ws = [x for w in bind_tok(ws) for x in split_suffix(w)]
+    ws = [x for w in bind_tok(ws) for x in split_suffix(compound(w))]
     parts, env, s = [], False, ws
     while s:
         k = next((i for i, w in enumerate(s) if w in DOLLARS), None)
